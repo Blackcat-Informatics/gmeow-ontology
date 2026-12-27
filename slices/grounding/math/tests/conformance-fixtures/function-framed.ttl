@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a function declaring its domain, codomain, image, and injectivity/
-# surjectivity/bijectivity. Conforms to math:FunctionFramingShape. Bound by
+# surjectivity/bijectivity. Conforms to math:Function-shape. Bound by
 # ex:ecFunctionFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .

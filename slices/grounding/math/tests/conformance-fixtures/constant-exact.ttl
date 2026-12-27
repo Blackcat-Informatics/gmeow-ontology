@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a named math:MathematicalConstant as an exact individual, carrying no
-# raw decimal literal. Conforms to math:MathematicalConstantShape. Bound by
+# raw decimal literal. Conforms to math:MathematicalConstant-shape. Bound by
 # ex:ecConstantExact.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .

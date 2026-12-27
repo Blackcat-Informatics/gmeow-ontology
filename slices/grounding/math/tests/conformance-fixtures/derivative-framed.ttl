@@ -4,7 +4,7 @@
 # Well-formed: a derivative naming what it differentiates, its variable, and its
 # order — and, as a math:BindingExpression, the math:VariableDeclaration it binds
 # and its body through an indexed math:argumentSlot. Conforms to
-# math:DerivativeShape and math:BindingExpressionShape. Bound by ex:ecDerivativeFramed.
+# math:Derivative-shape and math:BindingExpression-shape. Bound by ex:ecDerivativeFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

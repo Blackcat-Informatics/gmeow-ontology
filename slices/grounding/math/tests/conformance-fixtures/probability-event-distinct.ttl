@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:ProbabilityEventOccurrentDisjointShape (Rule P11): a
+# Clean conformance fixture for the probability-event disjointness axiom (Rule P11): a
 # math:ProbabilityEvent — a measurable set of outcomes (the rain-event SET in a forecast
 # space) — that is NOT typed logic:Event, so the sh:not [ sh:class logic:Event ] stays
 # satisfied. It carries neither math:hasElement nor math:memberCondition, so the inherited

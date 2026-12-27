@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:DistributionFamilyShape (Rule P6a) and
-# math:DistributionParameterizationShape (Rule P6b): a math:Distribution that names its
+# Clean conformance fixture for math:Distribution-shape (Rule P6a) and
+# math:DistributionParameterizationDeclaredConstraint (Rule P6b): a math:Distribution that names its
 # math:distributionFamily (normal) AND its math:distributionParameterization
 # (mean/stddev), supplying one math:DistributionParameter per required role. Because it
 # names a parameterization, P6b (the supplied-parameter-needs-parameterization SPARQL gate)

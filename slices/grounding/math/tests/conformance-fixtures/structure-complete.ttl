@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a math:Group declaring its carrier, operation, and an axiom it satisfies.
-# Conforms to math:AlgebraicStructureShape. Bound by ex:ecStructureComplete.
+# Conforms to math:AlgebraicStructure-shape. Bound by ex:ecStructureComplete.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

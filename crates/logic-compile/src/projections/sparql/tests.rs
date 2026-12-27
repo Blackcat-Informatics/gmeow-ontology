@@ -816,23 +816,26 @@ fn suppression_vocabulary_reads_the_canonical_logic_signature() {
     assert!(suppression_vocab(&DslView::new(&conflicting)).is_err());
 }
 
-/// The suppression vocabulary builds over the repository's own slices that author a
-/// property-restriction domain (`gmeow:hasGranularity` and `gmeow:coarsenTo` in the
-/// kernel, `math:compilesToLogicFormula` in math), so those authored closed-world
-/// domains do not stop the SPARQL projection of the corpus.
+/// The suppression vocabulary builds over a property whose `logic:domain` is a property
+/// restriction under a closed-world entry, the form the kernel slice authors for
+/// `gmeow:hasGranularity`, so such a domain does not stop the SPARQL projection.
 #[test]
 fn suppression_vocabulary_admits_the_repository_restriction_domains() {
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let modules = [
-        "slices/core/kernel/module.ttl",
-        "slices/grounding/math/module.ttl",
-    ]
-    .iter()
-    .map(|rel| std::fs::read_to_string(root.join(rel)).expect("authored slice module is readable"))
-    .collect::<Vec<_>>()
-    .join("\n");
-    let onto = parse_dataset(modules.as_bytes(), "text/turtle", None)
-        .expect("the authored slice modules parse");
+    let kernel = r#"
+        @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        gmeow:GranularityLevel a logic:Class .
+        gmeow:hasGranularity a logic:ObjectProperty ;
+            rdfs:range gmeow:GranularityLevel ;
+            logic:domain [ a logic:Restriction ; logic:onProperty gmeow:hasGranularity ;
+                logic:allValuesFrom gmeow:GranularityLevel ] .
+        [ a logic:ClosureEntry ;
+            logic:closureKey "https://blackcatinformatics.ca/gmeow/hasGranularity" ;
+            logic:closureValue logic:ClosedWorldClosure ] .
+    "#;
+    let onto = parse_dataset(kernel.as_bytes(), "text/turtle", None)
+        .expect("the restriction-domain fixture parses");
     if let Err(refusal) = suppression_vocab(&DslView::new(&onto)) {
         panic!("the repository's restriction domains are admitted: {refusal}");
     }

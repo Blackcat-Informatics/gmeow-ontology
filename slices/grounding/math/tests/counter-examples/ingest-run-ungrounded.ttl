@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:IngestRunShape: a bridge run that carries the process-layer
+# Counter-example for math:IngestRun-shape: a bridge run that carries the process-layer
 # witness (logic:instantiatesSchema / logic:instantiatesPlan) and its lift correspondence
 # (math:ingestCorrespondence) but does NOT retain its source through math:parseSource —
 # without the in-band witness the put leg would be a backward-execution guess, not a

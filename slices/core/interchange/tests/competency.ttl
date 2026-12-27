@@ -376,7 +376,8 @@ test:coverage-maps-without-accepted-case a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/coverage.ttl" ;
     gmeow:cqQueryFile "slices/core/interchange/queries/competency/coverage-maps-without-accepted-case.rq" ;
     gmeow:cqRationale "Every directed domain map has been exercised by an accepted case."@x-gmeow-english ;
-    gmeow:cqResultShape test:coverage-maps-without-accepted-caseShape .
+    gmeow:cqResultShape test:coverage-maps-without-accepted-caseShape ;
+    gmeow:cqExpectRowCount 0 .
 test:coverage-maps-without-accepted-caseShape a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
     logic:declaresColumn [ logic:columnVariable "map" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
@@ -385,7 +386,8 @@ test:coverage-domains-without-refusal a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/coverage.ttl" ;
     gmeow:cqQueryFile "slices/core/interchange/queries/competency/coverage-domains-without-refusal.rq" ;
     gmeow:cqRationale "Every mapped domain and constructor has a refused case."@x-gmeow-english ;
-    gmeow:cqResultShape test:coverage-domains-without-refusalShape .
+    gmeow:cqResultShape test:coverage-domains-without-refusalShape ;
+    gmeow:cqExpectRowCount 0 .
 test:coverage-domains-without-refusalShape a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
     logic:declaresColumn [ logic:columnVariable "domain" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
@@ -394,7 +396,8 @@ test:coverage-no-domain-wide-case a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/coverage.ttl" ;
     gmeow:cqQueryFile "slices/core/interchange/queries/competency/coverage-no-domain-wide-case.rq" ;
     gmeow:cqRationale "No executed case is offered as evidence over a whole domain."@x-gmeow-english ;
-    gmeow:cqResultShape test:coverage-no-domain-wide-caseShape .
+    gmeow:cqResultShape test:coverage-no-domain-wide-caseShape ;
+    gmeow:cqExpectRowCount 0 .
 test:coverage-no-domain-wide-caseShape a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
     logic:declaresColumn [ logic:columnVariable "c" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .

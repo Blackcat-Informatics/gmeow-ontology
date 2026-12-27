@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:ProbabilityValueFramedShape (Rule P3): a
-# math:ProbabilityValue that names its gmeow:hasReferenceFrame, so the sh:or (reference
-# frame OR probability model) is satisfied. Following the exact-rational discipline (AC#6)
+# Clean conformance fixture for math:ProbabilityValueFramedConstraint (Rule P3): a
+# math:ProbabilityValue that names its gmeow:hasReferenceFrame, so the choice (reference
+# frame OR probability model) is satisfied. Following the exact-rational discipline
 # its exact magnitude 1/2 is carried as a math:RationalValue (also satisfying
-# math:RationalValueShape); it is not typed math:OddsValue / math:LogOddsValue (P2) and
+# math:RationalValueDenominatorNonZeroConstraint); it is not typed math:OddsValue / math:LogOddsValue (P2) and
 # carries no logic:confidence (P10). It MUST raise NO probability failure class.
 # Positive counterpart of counter-examples/probability-value-unframed.ttl.
 # Bound by tests/example-conformance.ttl (ex:ecProbabilityValueFramed).

@@ -5,7 +5,7 @@
 # Pythagorean equation) that declares math:denotationKind math:denotesProposition,
 # lowers to a logic:Formula through math:compilesToLogicFormula, and records its
 # math:logicLoweringPreservation as logic:ExactPreservation. Conforms to
-# math:LogicLoweringShape and validates with no findings. Bound by ex:ecLogicLoweringDeclared.
+# math:LogicLoweringDeclaredConstraint and validates with no findings. Bound by ex:ecLogicLoweringDeclared.
 @prefix math:  <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
 @prefix ex:    <http://example.org/math/> .

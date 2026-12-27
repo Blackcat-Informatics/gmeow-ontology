@@ -597,7 +597,7 @@ fn build_plan_projection(
     let source_digest = input_digest(dataset)?;
     let standpoint = facts.optional_resource(plan, &gmeow("accordingTo"))?;
     let precondition_roots = facts.resources(plan, &logic("precondition"));
-    let body = facts.one_resource(plan, &logic("body"))?;
+    let body = facts.one_resource(plan, &logic("planBody"))?;
     if !facts.has_type(&body, &logic("Loop")) {
         return Err(exec_error(format!(
             "logic:Plan <{plan}> body is not an explicitly bounded logic:Loop"
@@ -993,10 +993,10 @@ fn read_action(
         limits.max_reachable_guard_nodes,
     )?;
     let mut outcomes = Vec::new();
-    for outcome in facts.resources(schema, &logic("outcome")) {
+    for outcome in facts.resources(schema, &logic("nondeterministicOutcome")) {
         outcomes.push(ProjectedOutcome {
             source_node: outcome.clone(),
-            case: facts.one_resource(&outcome, &logic("outcomeCase"))?,
+            case: facts.one_resource(&outcome, &logic("outcomeSituation"))?,
             continuation: facts.optional_resource(&outcome, &logic("then"))?,
             compensation: facts.optional_resource(&outcome, &logic("compensation"))?,
         });
@@ -1031,7 +1031,7 @@ fn read_action(
         schema: schema.to_owned(),
         preconditions,
         effects,
-        resources: facts.resources(schema, &logic("resource")),
+        resources: facts.resources(schema, &logic("actionResource")),
         capabilities: facts.resources(schema, &logic("capability")),
         observations: facts.resources(schema, &logic("observation")),
         outcomes,

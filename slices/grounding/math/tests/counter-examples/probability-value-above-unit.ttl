@@ -1,12 +1,12 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:ProbabilityValueRangeShape (Rule P1): a math:ProbabilityValue
+# Counter-example for math:ProbabilityValueRangeConstraint (Rule P1): a math:ProbabilityValue
 # whose math:quantityValue magnitude (1.5) lies ABOVE the closed unit interval [0, 1].
 # Single violation: the range gate on math:quantityValue fires — shacl.MaxInclusiveConstraintComponent
 # (math:ProbabilityOutOfBounds). It carries a gmeow:hasReferenceFrame so the framing gate
-# math:ProbabilityValueFramedShape (P3) stays SATISFIED, it is not typed math:OddsValue /
-# math:LogOddsValue so math:ProbabilityScaleDisjointShape (P2) stays satisfied, and it
+# math:ProbabilityValueFramedConstraint (P3) stays SATISFIED, it is not typed math:OddsValue /
+# math:LogOddsValue so the probability-scale disjointness axiom (P2) stays satisfied, and it
 # carries no logic:confidence so math:ConfidenceAsProbabilityConstraint (P10) stays silent —
 # so EXACTLY ONE finding is raised and NO sibling probability shape also fires.
 # Back-reference: math:ProbabilityValue / math:ProbabilityOutOfBounds (slices/grounding/math/module.ttl).

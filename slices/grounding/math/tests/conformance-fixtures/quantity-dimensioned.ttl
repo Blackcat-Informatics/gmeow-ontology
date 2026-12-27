@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a quantity carrying its dimension. Conforms to
-# math:QuantityDimensionShape. Bound by ex:ecQuantityDimensioned.
+# math:Quantity-shape. Bound by ex:ecQuantityDimensioned.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

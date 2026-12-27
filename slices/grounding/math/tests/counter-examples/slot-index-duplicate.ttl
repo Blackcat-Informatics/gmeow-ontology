@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:SlotIndexUniquenessShape: two math:argumentSlot cells of one
+# Counter-example for math:ArgumentSlotIndexUniquenessConstraint: two math:argumentSlot cells of one
 # binder share math:slotIndex 0, so operand order is ambiguous. Each slot is otherwise
 # well-formed (index + expression), isolating the SPARQL uniqueness violation. Validation
 # MUST emit shacl.SPARQLConstraintComponent (math:DuplicateArgumentSlotIndex). Bound by

@@ -3,8 +3,8 @@
 #
 # Well-formed: a limit naming its expression and its limit point (mode optional) —
 # and, as a math:BindingExpression, the math:VariableDeclaration it binds and its
-# body through an indexed math:argumentSlot. Conforms to math:LimitShape and
-# math:BindingExpressionShape. Bound by ex:ecLimitFramed.
+# body through an indexed math:argumentSlot. Conforms to math:Limit-shape and
+# math:BindingExpression-shape. Bound by ex:ecLimitFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

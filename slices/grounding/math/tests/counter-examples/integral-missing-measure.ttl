@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:IntegralShape: a math:Integral naming its integrand and
+# Counter-example for math:Integral-shape: a math:Integral naming its integrand and
 # domain but omitting math:withRespectTo (sh:minCount 1), so validation MUST emit
 # shacl.MinCountConstraintComponent (and no other finding). The integrand declares its
-# frame so math:FunctionFramingShape stays satisfied.
+# frame so math:Function-shape stays satisfied.
 # Bound by tests/example-conformance.ttl (ex:ecIntegralMissingMeasure).
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

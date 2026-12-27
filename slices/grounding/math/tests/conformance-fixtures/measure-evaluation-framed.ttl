@@ -9,7 +9,7 @@
 # μ(regionB) = 5 are finite and comparable side by side. Each satisfies the exact-one
 # cardinality on all three roles and the non-negativity gate. Zero and the named
 # positive-infinity pole below also satisfy the value contract. This conforms to the
-# derived math:MeasureEvaluationShape and validates with no findings. Bound by
+# derived math:MeasureEvaluation-shape and validates with no findings. Bound by
 # ex:ecMeasureEvaluationFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .

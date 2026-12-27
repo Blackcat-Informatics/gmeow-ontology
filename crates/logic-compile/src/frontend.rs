@@ -554,6 +554,14 @@ fn is_recovery_case_structural_predicate(prop_local: &str) -> bool {
     matches!(prop_local, "recoveryCase" | "recoveryTransform")
 }
 
+/// The guard edge of a plan branch or conditional step is plan structure, not a domain
+/// axiom. The plan projection reads the edge and its condition from the source graph;
+/// retaining the edge in `LogicProgram::axioms` would leave a fact that names a formula
+/// the program deliberately does not assert.
+fn is_plan_guard_structural_predicate(prop_local: &str) -> bool {
+    prop_local == "guard"
+}
+
 /// The reserved `logic:` predicate-local names that carry a `logic:Constraint` (or a compact
 /// constraint-sugar record) — its integrity/severity/message/formalizes annotations, the sugar
 /// pattern parameters, and the aggregate-comparison satellite. Like the formula-structural
@@ -1155,6 +1163,9 @@ fn extract_axioms(
             continue;
         }
         if is_recovery_case_structural_predicate(p_local) {
+            continue;
+        }
+        if is_plan_guard_structural_predicate(p_local) {
             continue;
         }
         // Rule-aggregation triples (the reduce spec carried on a logic:Rule node) are consumed

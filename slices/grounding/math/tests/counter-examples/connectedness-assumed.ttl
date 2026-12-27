@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:ConnectedSpaceShape: a math:ConnectedSpace that does not declare
+# Counter-example for math:ConnectedSpace-shape: a math:ConnectedSpace that does not declare
 # math:isConnected (sh:minCount 1) — connectedness assumed from the type, not declared.
 # Validation MUST emit shacl.MinCountConstraintComponent (math:UndeclaredTopologicalProperty).
 # Bound by ex:ecConnectednessAssumed.

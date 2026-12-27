@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:StabilityCalibrationRecordShape: a math:StabilityCalibrationRecord
+# Counter-example for math:StabilityCalibrationRecord-shape: a math:StabilityCalibrationRecord
 # naming its math:credenceDerivationKind and its math:stabilityGuarantee but omitting
 # math:calibrationEvidence (sh:minCount 1) — the math:PersistenceLifetime whose persistence
 # produced the credence. A calibrated credence with no persistence evidence is an unwarranted

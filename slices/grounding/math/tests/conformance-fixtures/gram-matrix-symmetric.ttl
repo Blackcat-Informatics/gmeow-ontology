@@ -4,8 +4,8 @@
 # Well-formed: a math:GramMatrix G = [[1, 1/4], [1/4, 1]] naming the
 # math:SymmetricBilinearForm it represents and the math:Basis it is taken in, with
 # symmetric entries — each off-diagonal entry shares the same exact math:RationalValue
-# with its transpose. Conforms to math:GramMatrixShape (and its rational entries to
-# math:RationalValueShape). Bound by ex:ecGramMatrixSymmetric.
+# with its transpose. Conforms to math:GramMatrixSymmetryConstraint (and its rational entries to
+# math:RationalValueDenominatorNonZeroConstraint). Bound by ex:ecGramMatrixSymmetric.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

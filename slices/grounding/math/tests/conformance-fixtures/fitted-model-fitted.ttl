@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a fitted model bound to its data (math:fittedToData) and its specification
-# (math:modelFormula). Conforms to math:FittedModelShape and math:ModelFormulaShape.
+# (math:modelFormula). Conforms to math:FittedModel-shape and math:ModelFormula-shape.
 # Bound by ex:ecFittedModelFitted.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix math: <https://blackcatinformatics.ca/math/> .

@@ -23283,8 +23283,8 @@ msgid "Do not point it at an expression the source's math:normalForm edge does n
 msgstr "Ne pas le faire pointer vers une expression que l’arête math:normalForm de la source ne nomme pas AUSSI — une déclaration nommant une autre paire que l’arête qu’elle doit attribuer ne décharge rien (math:UndeclaredNormalForm reste actif sur l’arête réelle)."
 
 msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not omit it: a strength-less declaration is ill-formed (the unqualified min/max-cardinality-1 pair) — it satisfies neither the structural-key-equality guard nor the coarser-than-structural attribution guard, so a strength-less declaration would otherwise discharge the whole normal-form contract for free. Do not assert two different strengths on one declaration; it is single-valued."
-msgstr "Ne pas l’omettre : une déclaration sans force est mal formée (la paire non qualifiée de cardinalité min/max 1) — elle ne satisfait ni la garde d’égalité de clé structurelle ni la garde d’attribution plus grossière que structurelle, de sorte qu’une déclaration sans force déchargerait autrement gratuitement tout le contrat de forme normale. Ne pas affirmer deux forces différentes sur une même déclaration ; elle est monovaluée."
+msgid "Do not omit it: a strength-less declaration is ill-formed (a closed-world entry requires a strength and a maximum allows only one) — it satisfies neither the structural-key-equality guard nor the coarser-than-structural attribution guard, so a strength-less declaration would otherwise discharge the whole normal-form contract for free. Do not assert two different strengths on one declaration; it is single-valued."
+msgstr "Ne pas l’omettre : une déclaration sans force est mal formée (une entrée en monde clos exige une force et un maximum n’en admet qu’une seule) — elle ne satisfait ni la garde d’égalité de clé structurelle ni la garde d’attribution plus grossière que structurelle, de sorte qu’une déclaration sans force déchargerait autrement gratuitement tout le contrat de forme normale. Ne pas affirmer deux forces différentes sur une même déclaration ; elle est monovaluée."
 
 msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not mint one for a purely structural (α-equivalence) claim — math:structuralNormalization needs no procedure, since it is decided directly from math:structuralKey equality, never an attributed convention."
@@ -23995,8 +23995,8 @@ msgid "Point math:UndeclaredNormalFormConstraint (the closed-world conditional-e
 msgstr "Y faire pointer math:UndeclaredNormalFormConstraint (la règle d’existence conditionnelle en monde clos) via gmeow:enforcesFailureClass ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Bind it through gmeow:enforcesFailureClass from BOTH halves of the obligation: the unqualified min/max-cardinality-1 restriction pair on math:NormalizationDeclaration's math:normalizationStrength (the COUNT half) and math:NormalizationStrengthValueConstraint (the WHICH-FOUR half). Both are deliberately type-free — the count is unqualified and the value set is tested by IRI membership — because the four rung individuals are typed in this bundle rather than in a consumer's graph, and a type-dependent check would reject correct consumer data."
-msgstr "Le lier via gmeow:enforcesFailureClass depuis LES DEUX moitiés de l’obligation : la paire de restrictions non qualifiées de cardinalité min/max 1 sur le math:normalizationStrength de math:NormalizationDeclaration (la moitié COMPTE) et math:NormalizationStrengthValueConstraint (la moitié LEQUEL-DES-QUATRE). Les deux sont délibérément sans type — le compte est non qualifié et l’ensemble des valeurs est testé par appartenance d’IRI — parce que les quatre individus d’échelon sont typés dans ce paquet plutôt que dans le graphe d’un consommateur, et qu’une vérification dépendante du type rejetterait des données de consommateur correctes."
+msgid "Bind it through gmeow:enforcesFailureClass from BOTH halves of the obligation: the closed-world entry and the maximum of one on math:NormalizationDeclaration's math:normalizationStrength (the COUNT half) and math:NormalizationStrengthValueConstraint (the WHICH-FOUR half). Both are deliberately type-free — the count accepts a value of any type and the value set is tested by IRI membership — because the four rung individuals are typed in this bundle rather than in a consumer's graph, and a type-dependent check would reject correct consumer data."
+msgstr "Le lier via gmeow:enforcesFailureClass depuis LES DEUX moitiés de l’obligation : l’entrée en monde clos et le maximum de un sur le math:normalizationStrength de math:NormalizationDeclaration (la moitié COMPTE) et math:NormalizationStrengthValueConstraint (la moitié LEQUEL-DES-QUATRE). Les deux sont délibérément sans type — le compte accepte une valeur de tout type et l’ensemble des valeurs est testé par appartenance d’IRI — parce que les quatre individus d’échelon sont typés dans ce paquet plutôt que dans le graphe d’un consommateur, et qu’une vérification dépendante du type rejetterait des données de consommateur correctes."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Point math:FalseStructuralNormalizationClaimConstraint (the closed-world digest-equality rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
@@ -28487,8 +28487,8 @@ msgid "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
 msgstr "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
 
 msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The domain restrictions on the lowering property require the denotation kind and the judgment to be present."
-msgstr "La contrainte vérifie chaque traduction d’une expression mathématique en formule logique. Le sujet doit être une expression mathématique et non un énoncé mathématique, son type de dénotation doit être une proposition, la cible doit être une formule logique, et le jugement de préservation de l’expression doit être un type de préservation logique. Les restrictions de domaine sur la propriété de traduction exigent que le type de dénotation et le jugement soient présents."
+msgid "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The constraints math:LogicLoweringDenotationKindRequiredConstraint and math:LogicLoweringPreservationRequiredConstraint require the denotation kind and the judgment to be present."
+msgstr "La contrainte vérifie chaque traduction d’une expression mathématique en formule logique. Le sujet doit être une expression mathématique et non un énoncé mathématique, son type de dénotation doit être une proposition, la cible doit être une formule logique, et le jugement de préservation de l’expression doit être un type de préservation logique. Les contraintes math:LogicLoweringDenotationKindRequiredConstraint et math:LogicLoweringPreservationRequiredConstraint exigent que le type de dénotation et le jugement soient présents."
 
 msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a mathematical expression to the preservation polarity of its lowering into logic, reusing the shared loss-ledger vocabulary of logic preservation kinds. It records how faithfully the lowering keeps the expression’s meaning."
@@ -30569,3 +30569,87 @@ msgstr "À éviter de choisir « constructeur annulable, application entrante »
 msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Refer to math:nullableInwardMap by IRI and add no local copy."
 msgstr "Désignez math:nullableInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formula lowering denotation-kind constraint"
+msgstr "Contrainte de type de dénotation pour la traduction en formule"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every subject of math:compilesToLogicFormula names a math:denotationKind."
+msgstr "Tout sujet de math:compilesToLogicFormula nomme un math:denotationKind."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires a denotation kind to be present on the lowered expression. It does not decide which kind is admissible; math:LogicLoweringDeclaredConstraint checks each supplied kind."
+msgstr "La contrainte exige la présence d’un type de dénotation sur l’expression traduite. Elle ne décide pas quel type est admissible ; math:LogicLoweringDeclaredConstraint vérifie chaque type fourni."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:expression math:compilesToLogicFormula ex:formula ; math:denotationKind math:denotesProposition ."
+msgstr "ex:expression math:compilesToLogicFormula ex:formula ; math:denotationKind math:denotesProposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject a lowering whose expression does not say what it denotes."
+msgstr "À utiliser pour rejeter une traduction dont l’expression ne dit pas ce qu’elle dénote."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an expression that lowers to no logic formula, which may omit its denotation kind."
+msgstr "À éviter pour une expression qui n’est traduite en aucune formule logique et qui peut omettre son type de dénotation."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State math:denotationKind on the same expression that carries math:compilesToLogicFormula."
+msgstr "Indiquez math:denotationKind sur l’expression même qui porte math:compilesToLogicFormula."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formula lowering preservation constraint"
+msgstr "Contrainte de préservation pour la traduction en formule"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every subject of math:compilesToLogicFormula names a math:logicLoweringPreservation judgment."
+msgstr "Tout sujet de math:compilesToLogicFormula nomme un jugement math:logicLoweringPreservation."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires a preservation judgment to be present on the lowered expression. It does not decide whether the value is a preservation kind; math:LogicLoweringDeclaredConstraint checks each supplied judgment."
+msgstr "La contrainte exige la présence d’un jugement de préservation sur l’expression traduite. Elle ne décide pas si la valeur est un type de préservation ; math:LogicLoweringDeclaredConstraint vérifie chaque jugement fourni."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:expression math:compilesToLogicFormula ex:formula ; math:logicLoweringPreservation logic:ExactPreservation ."
+msgstr "ex:expression math:compilesToLogicFormula ex:formula ; math:logicLoweringPreservation logic:ExactPreservation ."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject a lowering that does not say how much of the meaning it preserves."
+msgstr "À utiliser pour rejeter une traduction qui ne dit pas quelle part du sens elle préserve."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the preservation judgment of a correspondence or projection, which its own record carries."
+msgstr "À éviter pour le jugement de préservation d’une correspondance ou d’une projection, que porte son propre enregistrement."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State math:logicLoweringPreservation on the same expression that carries math:compilesToLogicFormula."
+msgstr "Indiquez math:logicLoweringPreservation sur l’expression même qui porte math:compilesToLogicFormula."
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Estimate target constraint"
+msgstr "Contrainte de cible d’une estimation"
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every math:Estimate names its target: the math:Estimand through math:estimatesEstimand, the model parameter through math:estimatedParameter, or both."
+msgstr "Toute math:Estimate nomme sa cible : la math:Estimand par math:estimatesEstimand, le paramètre du modèle par math:estimatedParameter, ou les deux."
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires at least one target property to be present and admits both together. The estimator that produced the estimate is a separate requirement."
+msgstr "La contrainte exige la présence d’au moins une propriété de cible et admet les deux ensemble. L’estimateur qui a produit l’estimation est une exigence distincte."
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:estimate a math:Estimate ; math:estimatesEstimand ex:averageTreatmentEffect ; math:estimator ex:olsEstimator ."
+msgstr "ex:estimate a math:Estimate ; math:estimatesEstimand ex:averageTreatmentEffect ; math:estimator ex:olsEstimator ."
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject an estimate that reports a value without naming the quantity it estimates."
+msgstr "À utiliser pour rejeter une estimation qui rapporte une valeur sans nommer la grandeur qu’elle estime."
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a descriptive statistic computed from data, which names no estimation target."
+msgstr "À éviter pour une statistique descriptive calculée à partir de données, qui ne nomme aucune cible d’estimation."
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:estimatesEstimand at a study estimand, or math:estimatedParameter at a model parameter; supply both when the parameter identifies the estimand."
+msgstr "Faites pointer math:estimatesEstimand vers une grandeur cible de l’étude, ou math:estimatedParameter vers un paramètre du modèle ; fournissez les deux lorsque le paramètre identifie la grandeur cible."

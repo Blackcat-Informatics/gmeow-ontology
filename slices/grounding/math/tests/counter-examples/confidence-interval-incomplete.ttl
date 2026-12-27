@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:IncompleteConfidenceIntervalShape (Rule I4): a
+# Counter-example for math:ConfidenceInterval-shape (Rule I4): a
 # math:ConfidenceInterval carrying its two bounds through math:hasIntervalBound (so the
 # sh:minCount 2 bound arm is SATISFIED) but omitting math:confidenceLevel, tripping the
 # level arm's sh:minCount 1 — shacl.MinCountConstraintComponent (math:IncompleteConfidenceInterval).
-# Single violation: it is NOT typed math:CredibleInterval, so math:IntervalKindConflationShape
+# Single violation: it is NOT typed math:CredibleInterval, so math:IntervalKindConflationConstraint
 # (Rule I3) stays satisfied, and its two bounds keep the bound arm satisfied — EXACTLY ONE
 # finding, no sibling fires.
 # Back-reference: math:IncompleteConfidenceInterval (slices/grounding/math/module.ttl).

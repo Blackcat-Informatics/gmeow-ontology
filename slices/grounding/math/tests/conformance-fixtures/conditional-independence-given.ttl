@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:ConditionalIndependenceGivenShape (Rule P9): a
+# Clean conformance fixture for math:ConditionalIndependenceAssertion-shape (Rule P9): a
 # math:ConditionalIndependenceAssertion A ⫫ B | C that names its subject
 # (math:independenceSubject), the event it is independent of (math:independentOf), AND its
 # conditioning set (math:independentGiven) — the C. All three events are measure-theoretic

@@ -1,12 +1,12 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:DistributionParameterizationShape (Rule P6b): a PARAMETRIC
+# Counter-example for math:DistributionParameterizationDeclaredConstraint (Rule P6b): a PARAMETRIC
 # math:Distribution — one that SUPPLIES a math:hasDistributionParameter — that names NO
 # math:distributionParameterization, so the SHACL-SPARQL "supplied parameter with no
 # named parameterization" constraint fires — shacl.SPARQLConstraintComponent
 # (math:MissingDistributionParameterization).
-# Single violation: it names its math:distributionFamily so math:DistributionFamilyShape
+# Single violation: it names its math:distributionFamily so math:Distribution-shape
 # (P6a) stays SATISFIED, and it names no math:distributionParameterization so
 # math:ParameterRoleCardinalityConstraint (P7) has no required role to count and stays
 # SILENT — EXACTLY ONE finding. (P6a's MinCount and P6b's SPARQL are DISTINCT components;

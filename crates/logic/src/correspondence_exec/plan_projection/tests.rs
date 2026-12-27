@@ -25,7 +25,7 @@ fn plan_dataset() -> std::sync::Arc<RdfDataset> {
     let plan = builder.intern_iri(PLAN).unwrap();
     let cycle = builder.intern_iri(CYCLE).unwrap();
     let plan_class = builder.intern_iri(&logic("Plan")).unwrap();
-    let body_pred = builder.intern_iri(&logic("body")).unwrap();
+    let body_pred = builder.intern_iri(&logic("planBody")).unwrap();
     let loop_class = builder.intern_iri(&logic("Loop")).unwrap();
     let loop_count_pred = builder.intern_iri(&logic("loopCount")).unwrap();
     let loop_period_pred = builder.intern_iri(&logic("loopPeriod")).unwrap();
@@ -41,7 +41,7 @@ fn plan_dataset() -> std::sync::Arc<RdfDataset> {
         .unwrap();
     let period = builder
         .intern_literal(RdfLiteral::typed(
-            "P3W",
+            "P21D",
             "http://www.w3.org/2001/XMLSchema#duration",
         ))
         .unwrap();
@@ -90,7 +90,7 @@ fn plan_dataset() -> std::sync::Arc<RdfDataset> {
         .unwrap();
 
     let action_class = builder.intern_iri(&logic("ActionSchema")).unwrap();
-    let resource_pred = builder.intern_iri(&logic("resource")).unwrap();
+    let resource_pred = builder.intern_iri(&logic("actionResource")).unwrap();
     let nurse = builder.intern_iri("urn:gmeow:resource:nurse").unwrap();
     for action in [prepare, observe] {
         builder

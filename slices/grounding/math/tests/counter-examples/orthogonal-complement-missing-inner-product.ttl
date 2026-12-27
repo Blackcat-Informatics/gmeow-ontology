@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:OrthogonalComplementShape: an orthogonal complement
-# naming its ambient space and complement-semantics (so math:ComplementShape passes)
+# Counter-example for math:OrthogonalComplement-shape: an orthogonal complement
+# naming its ambient space and complement-semantics (so math:Complement-shape passes)
 # but omitting math:definedByInnerProduct (sh:minCount 1). Referenced nodes are typed
 # minimally so ONLY the missing-inner-product violation fires. Validation MUST emit
 # shacl.MinCountConstraintComponent and NO other finding (math:UnqualifiedOrthogonalComplement).

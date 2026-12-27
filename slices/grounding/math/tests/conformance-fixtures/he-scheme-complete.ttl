@@ -5,7 +5,7 @@
 # math:homomorphicOver, its math:securityAssumption (a lattice-hardness assumption), its
 # math:noiseModel, and — as a math:RingHomomorphism — its math:preservedOperation and its
 # math:preservationLaw (a resource denoting a logic: formula). Conforms to
-# math:HomomorphicEncryptionSchemeShape, math:HomomorphismShape, and math:PreservationLawShape.
+# math:HomomorphicEncryptionScheme-shape, math:Homomorphism-shape, and math:PreservationLawNodeKindConstraint.
 # Bound by ex:ecHeSchemeComplete.
 @prefix math:  <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .

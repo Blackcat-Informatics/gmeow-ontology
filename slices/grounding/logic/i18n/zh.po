@@ -9523,8 +9523,8 @@ msgid "An anti-rigid sortal an instance falls under during a stage of its existe
 msgstr "一个反刚性分类子，实例在其存在的某个阶段内落入其下，该阶段由其自身内在状态的一次变化所决定 —— 儿童、成人、空置、占用。反刚性：存在一个存在世界，实例在其中缺乏该 Phase（反刚性证见）。与 Role 相对照，后者的变化是关系性的而非内在的。"
 
 msgctxt "https://blackcatinformatics.ca/logic/planBody|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a logic:Plan to the ROOT node of its program TREE — the structured-program form an interpreter walks, distinct from logic:planFlowEdge, which gathers the binary-edge FLOW-GRAPH form the Tarjan acyclicity certifier runs over. The root is normally a transaction-program combinator (logic:SerialConjunction, logic:Choice, logic:ConcurrentComposition, logic:Fallback, or logic:Iteration), but a single-step plan roots directly at a logic:ActionSchema leaf — no synthetic wrapper combinator is required. Single-valued: a plan has one program root, from which the whole tree is reachable through logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition. A plan whose program tree carries a logic:Iteration loop is OUTSIDE the certified acyclic DAG fragment by construction — the loop is legitimate canonical program structure, not a well-formedness defect — so such a plan does NOT run logic:executedUnderContract the DAG-workflow profile. Domain logic:Plan, range a transaction-program combinator node OR a logic:ActionSchema leaf (stated in prose, matching the module's domain/range convention)."
-msgstr "将一个 logic:Plan 关联到其程序树的根节点 —— 解释器所游走的结构化程序形式，区别于 logic:planFlowEdge，后者汇集 Tarjan 无环性证明器所运行的二元边流图形式。根通常是一个事务程序组合子（logic:SerialConjunction、logic:Choice、logic:ConcurrentComposition、logic:Fallback 或 logic:Iteration），但单步计划直接以一个 logic:ActionSchema 叶为根 —— 无需合成的包装组合子。单值：一个计划有一个程序根，整棵树经由 logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition 从中可达。其程序树携带 logic:Iteration 循环的计划在构造上处于被认证的无环 DAG 片段之外 —— 该循环是合法的规范程序结构，而非良构缺陷 —— 故此类计划不 logic:executedUnderContract DAG 工作流配置。定义域 logic:Plan，值域一个事务程序组合子节点或一个 logic:ActionSchema 叶（以散文表述，与模块的定义域/值域约定一致）。"
+msgid "Relates a logic:Plan to the ROOT node of its program TREE — the structured-program form an interpreter walks, distinct from logic:planFlowEdge, which gathers the binary-edge FLOW-GRAPH form the Tarjan acyclicity certifier runs over. The root is normally a transaction-program combinator (logic:SerialConjunction, logic:Choice, logic:ConcurrentComposition, logic:Fallback, logic:Iteration, or logic:Loop), but a single-step plan roots directly at a logic:ActionSchema leaf — no synthetic wrapper combinator is required. Single-valued: a plan has one program root, from which the whole tree is reachable. In combinator form the relations are logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition. In list and formula form they are logic:loopBody / logic:serial / logic:then / logic:else, where a list relation continues at each member of its list; the tree also continues from a logic:ActionSchema through logic:conditionalStep and logic:nondeterministicOutcome, whose records lead on through logic:then and logic:compensation. A plan whose program tree carries a logic:Iteration loop is OUTSIDE the certified acyclic DAG fragment by construction — the loop is legitimate canonical program structure, not a well-formedness defect — so such a plan does NOT run logic:executedUnderContract the DAG-workflow profile. Domain logic:Plan, range a transaction-program combinator node OR a logic:ActionSchema leaf (stated in prose, matching the module's domain/range convention)."
+msgstr "将一个 logic:Plan 关联到其程序树的根节点 —— 解释器所游走的结构化程序形式，区别于 logic:planFlowEdge，后者汇集 Tarjan 无环性证明器所运行的二元边流图形式。根通常是一个事务程序组合子（logic:SerialConjunction、logic:Choice、logic:ConcurrentComposition、logic:Fallback、logic:Iteration 或 logic:Loop），但单步计划直接以一个 logic:ActionSchema 叶为根 —— 无需合成的包装组合子。单值：一个计划有一个程序根，整棵树从中可达。在组合子形式中，所经关系为 logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition。在列表与公式形式中，所经关系为 logic:loopBody / logic:serial / logic:then / logic:else，其中列表关系在其列表的每个成员处继续；树还从 logic:ActionSchema 经由 logic:conditionalStep 和 logic:nondeterministicOutcome 继续，其记录再经由 logic:then 和 logic:compensation 向下延伸。其程序树携带 logic:Iteration 循环的计划在构造上处于被认证的无环 DAG 片段之外 —— 该循环是合法的规范程序结构，而非良构缺陷 —— 故此类计划不 logic:executedUnderContract DAG 工作流配置。定义域 logic:Plan，值域一个事务程序组合子节点或一个 logic:ActionSchema 叶（以散文表述，与模块的定义域/值域约定一致）。"
 
 msgctxt "https://blackcatinformatics.ca/logic/planBranch|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a plan to one of its observation-conditioned branches. A plan that carries logic:planBranch branches whose choice depends on what an earlier action's logic:observation reveals is a POLICY — a reading of a plan, not a separate class (see logic:Plan). Domain a plan, range a branch (stated in prose)."
@@ -32546,3 +32546,451 @@ msgstr "该约束只读取模式记录本身。它检查所管辖的术语是否
 msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."
 msgstr "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "guard"
+msgstr "守卫"
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a guarded branch or a conditional step of a plan to the logic:Formula that decides whether its guarded steps apply. The formula is a condition evaluated against tracked state when the plan reaches that position; stating it as a guard never asserts it."
+msgstr "将计划中的受守卫分支或条件步骤关联到决定其受守卫步骤是否适用的 logic:Formula。该公式是计划到达该位置时针对被跟踪状态求值的条件；将其陈述为守卫绝不等于断言它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The guard edge owns its formula in the way logic:integrity owns the condition of a constraint, so the formula is not a top-level assertion of the program. The domain stays open because a branch and a conditional step are different plan records. A guard that names a situation type instead of a formula is recorded through logic:guardSituation."
+msgstr "守卫边拥有其公式，正如 logic:integrity 拥有约束的条件，因此该公式不是程序的顶层断言。定义域保持开放，因为分支与条件步骤是不同的计划记录。指明情境类型而非公式的守卫通过 logic:guardSituation 记录。"
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|http://www.w3.org/2004/02/skos/core#example"
+msgid "A treatment branch links through logic:guard to a formula stating that neither blood count is very low; the branch then selects administration or deferral."
+msgstr "某治疗分支通过 logic:guard 关联到一个公式，该公式陈述两项血细胞计数均非极低；随后该分支选择给药或推迟。"
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a plan position chooses its next steps by a condition that is written as a formula tree."
+msgstr "当计划中的某个位置依据写成公式树的条件选择后续步骤时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a law that must hold of the data, which is a logic:Constraint or a top-level formula, and for a goal or choice program guarded by a situation type."
+msgstr "不要用于数据必须满足的定律，那应是 logic:Constraint 或顶层公式；也不要用于由情境类型守卫的目标或选择程序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give the branch or step exactly one guard, declare the target and every sub-formula as logic:Formula, and state the steps the guard selects beside it."
+msgstr "为分支或步骤恰好给出一个守卫，将目标及每个子公式声明为 logic:Formula，并在其旁陈述该守卫所选择的步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tracked state in range"
+msgstr "被跟踪状态处于范围内"
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a tracked quantity of a plan's subject to a named range that contains its current value. It is the atom a plan guard tests, read at the moment the guard is evaluated."
+msgstr "将计划主体的被跟踪量关联到包含其当前值的具名范围。它是计划守卫所检验的原子，在守卫求值的时刻读取。"
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The range is named, not computed here: its bounds belong to the source that defines it. A tracked value older than its declared currency is stale, which settles neither the atom nor its negation."
+msgstr "该范围在此处被指名而非计算：其界限属于定义它的来源。早于所声明有效期的被跟踪值是过期的，它既不能确立该原子，也不能确立其否定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:plateletCount logic:trackedStateInRange ex:veryLow ."
+msgstr "ex:plateletCount logic:trackedStateInRange ex:veryLow ."
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the logic:relation of an atom in a plan guard that depends on which named range a tracked quantity falls in."
+msgstr "当计划守卫取决于被跟踪量落入哪个具名范围时，用作其中原子的 logic:relation。"
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for comparing two literal values, which is logic:termGreater, and avoid reading a missing or stale measurement as a value outside the range."
+msgstr "不要用于比较两个字面值，那应使用 logic:termGreater；也不要把缺失或过期的测量读作范围之外的值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give the atom two arguments: the tracked quantity at term index 0 and the named range at term index 1."
+msgstr "为该原子给出两个参数：词项索引 0 处为被跟踪量，词项索引 1 处为具名范围。"
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holds"
+msgstr "成立"
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States that a named condition is true of the situation in which it is read. As the relation of a guard atom it is a question put to that situation, not a claim that the condition is true."
+msgstr "陈述某个具名条件在读取它的情境中为真。作为守卫原子的关系，它是向该情境提出的问题，而不是断言该条件为真。"
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The condition is named by its own resource and carries no internal structure here. A situation type that obtains at a state along a path is recorded through logic:situationObtains, which relates the state to the type."
+msgstr "条件由其自身的资源命名，此处不带内部结构。在路径某状态上实现的情境类型通过 logic:situationObtains 记录，它将该状态关联到该类型。"
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|http://www.w3.org/2004/02/skos/core#example"
+msgid "A conditional step for high-risk patients is guarded by an atom whose logic:relation is logic:holds and whose only argument names the high-risk condition."
+msgstr "针对高风险患者的条件步骤由一个原子守卫，其 logic:relation 为 logic:holds，唯一的参数指明该高风险条件。"
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the logic:relation of a guard atom, or on a precondition node, when the test is whether one named condition is true."
+msgstr "当测试内容是某个具名条件是否为真时，用作守卫原子的 logic:relation，或用于前置条件节点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a condition that compares a tracked quantity with a range, which is logic:trackedStateInRange, and avoid reading an unknown condition as a false one."
+msgstr "不要用于将被跟踪量与范围作比较的条件，那应使用 logic:trackedStateInRange；也不要把未知的条件读作为假。"
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "In a guard atom give the condition as the single argument at term index 0; on a precondition node make the condition the object of the edge."
+msgstr "在守卫原子中，将该条件作为词项索引 0 处的唯一参数给出；在前置条件节点上，将该条件作为边的宾语。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tracked State"
+msgstr "被跟踪状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A quantity or condition of a plan's subject whose current value a plan guard reads and whose reading loses its authority with age. It is the thing that is measured, not a single measurement of it."
+msgstr "计划主体的某个量或条件，其当前值由计划守卫读取，且其读数随时间推移而失去权威性。它是被测量的事物，而不是对它的某一次测量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each tracked state states how old a reading may be through logic:currency. The measured values and their times belong to the record of the subject, outside the plan."
+msgstr "每个被跟踪状态通过 logic:currency 说明读数允许的最大时龄。测得的值及其时间属于主体的记录，位于计划之外。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:plateletCount a gmeow:TrackedState ."
+msgstr "ex:plateletCount a gmeow:TrackedState ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each quantity that a plan guard depends on and that must be recent to count."
+msgstr "用于计划守卫所依赖、且必须足够新近才有效的每个量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a state of the world along an execution path and for one dated observation of the quantity."
+msgstr "不要用于执行路径上的世界状态，也不要用于该量的某次带日期的观察。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the quantity as a tracked state, state its currency once, and name it as an argument of the guard atoms that read it."
+msgstr "将该量定型为被跟踪状态，只陈述一次其时效，并在读取它的守卫原子中将其作为参数指明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "currency"
+msgstr "时效"
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States the greatest age at which a reading of a tracked state still counts. It is a property of the tracked quantity, not of one precondition that relies on it."
+msgstr "陈述被跟踪状态的读数仍然有效的最大时龄。它是被跟踪量的属性，而不是依赖该量的某个前置条件的属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A guard on one precondition states its own age limit through logic:freshnessHorizon. Currency states the limit once for every guard that reads the quantity. A reading past its currency leaves the guard undetermined."
+msgstr "针对单个前置条件的守卫通过 logic:freshnessHorizon 陈述其自身的时龄上限。时效则为读取该量的所有守卫一次性陈述上限。超过时效的读数使守卫处于未定状态。"
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|http://www.w3.org/2004/02/skos/core#example"
+msgid "A neutrophil count that is usable for three days carries logic:currency with the duration P3D."
+msgstr "可在三天内使用的中性粒细胞计数带有 logic:currency，其时长为 P3D。"
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bound how old the reading behind a plan guard may be."
+msgstr "用于限定计划守卫所依据读数的最大时龄。"
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for money, for the interval between two loop passes, and for an absolute window in which a value is valid."
+msgstr "不要用于货币、两次循环之间的间隔，或某个值有效的绝对时间窗口。"
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each tracked state exactly one duration, in days, hours, minutes or seconds, so that ages compare without a calendar."
+msgstr "为每个被跟踪状态恰好给出一个以日、时、分或秒表示的时长，使时龄无需日历即可比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/body|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "body"
+msgstr "主体"
+
+msgctxt "https://blackcatinformatics.ca/logic/body|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Rule to a positive atom that must be derivable for the rule to fire. Quoting the atom in a rule states a premise; it does not assert the proposition."
+msgstr "将 logic:Rule 关联到规则触发所必须可推导的正原子。在规则中引用该原子是陈述一个前提，而不是断言该命题。"
+
+msgctxt "https://blackcatinformatics.ca/logic/body|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each atom is an RDF 1.2 reifier of a quoted triple term, as for logic:negatedBody. The range stays open because a reifier has no class of its own."
+msgstr "每个原子都是所引用三元组项的 RDF 1.2 具体化节点，与 logic:negatedBody 相同。值域保持开放，因为具体化节点没有自己的类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/body|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ruleKnows a logic:Rule ; logic:body [ rdf:reifies <<( ex:a ex:meets ex:b )>> ] ."
+msgstr "ex:ruleKnows a logic:Rule ; logic:body [ rdf:reifies <<( ex:a ex:meets ex:b )>> ] ."
+
+msgctxt "https://blackcatinformatics.ca/logic/body|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state each positive premise of a rule."
+msgstr "用于陈述规则的每个正前提。"
+
+msgctxt "https://blackcatinformatics.ca/logic/body|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a premise under negation as failure, which is logic:negatedBody, and for the program of a plan, which is logic:planBody."
+msgstr "不要用于失败即否定下的前提，那应使用 logic:negatedBody；也不要用于计划的程序，那应使用 logic:planBody。"
+
+msgctxt "https://blackcatinformatics.ca/logic/body|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State one edge for each positive atom and declare the subject as logic:Rule."
+msgstr "为每个正原子陈述一条边，并将主语声明为 logic:Rule。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Loop"
+msgstr "循环"
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A plan program that carries out its body a stated number of times. The count is fixed before the plan starts, so the program can be unrolled; it does not test a condition to decide whether to continue."
+msgstr "按所陈述的次数执行其循环体的计划程序。次数在计划开始之前即已确定，因此该程序可以展开；它不通过测试条件来决定是否继续。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A program that repeats while a situation obtains is a logic:Iteration. A guard inside the body may change what one pass does and leaves the number of passes unchanged."
+msgstr "在某情境成立期间重复执行的程序是 logic:Iteration。循环体内的守卫可以改变某一遍所做的事，而循环次数保持不变。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sixCycles a logic:Loop ; logic:loopCount 6 ."
+msgstr "ex:sixCycles a logic:Loop ; logic:loopCount 6 ."
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a protocol prescribes how many times a group of steps is carried out."
+msgstr "当方案规定一组步骤要执行多少次时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for repetition whose end depends on what is observed, and avoid reading the count as evidence that the passes took place."
+msgstr "不要用于结束与否取决于观察结果的重复；也不要把次数读作各遍已经发生的证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State one count and one body list, and add the period and the pass variable where the protocol gives them."
+msgstr "陈述一个次数和一个循环体列表，并在方案给出时补充周期与遍次变量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loop body"
+msgstr "循环体"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Loop to the RDF list of plans that one pass carries out in order. It is the repeated part, not the loop itself."
+msgstr "将 logic:Loop 关联到一遍循环按顺序执行的计划的 RDF 列表。它是被重复的部分，而不是循环本身。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The range stays open because the target is the head of an RDF list. The members are logic:Plan resources, each with its own logic:serial steps."
+msgstr "值域保持开放，因为目标是 RDF 列表的首节点。其成员为 logic:Plan 资源，各自具有自己的 logic:serial 步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sixCycles logic:loopBody ( ex:oneCycle ) ."
+msgstr "ex:sixCycles logic:loopBody ( ex:oneCycle ) ."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the plans that every pass of a fixed-count loop carries out."
+msgstr "用于指明固定次数循环的每一遍所执行的计划。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it on a loop governed by a condition, which takes logic:iterationBody."
+msgstr "不要用于由条件控制的循环，那应使用 logic:iterationBody。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give exactly one non-empty list and keep the plans in it free of any reference back to the enclosing plan."
+msgstr "恰好给出一个非空列表，且其中的计划不得回指外层计划。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loop count"
+msgstr "循环次数"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States how many times a logic:Loop carries out its body. It is a prescribed number, not a count of passes that have taken place."
+msgstr "陈述 logic:Loop 执行其循环体的次数。它是规定的数目，而不是已发生遍数的统计。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The number is at least one. A projection that unrolls the loop also applies its own upper limit and refuses a larger count."
+msgstr "该数目至少为一。展开循环的投影还会施加其自身的上限，并拒绝更大的次数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sixCycles logic:loopCount 6 ."
+msgstr "ex:sixCycles logic:loopCount 6 ."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every loop, since the bound is what makes the program finite."
+msgstr "用于每个循环，因为正是该界限使程序有限。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to record progress through a running plan or to estimate how many passes will be needed."
+msgstr "不要用于记录正在运行的计划的进度，也不要用于估计将需要多少遍。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write one positive integer literal on the loop."
+msgstr "在循环上写一个正整数字面值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loop period"
+msgstr "循环周期"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States the time from the start of one pass of a logic:Loop to the start of the next. It is the prescribed spacing of passes, not the length of time one pass takes."
+msgstr "陈述 logic:Loop 从一遍开始到下一遍开始之间的时间。它是规定的遍间间隔，而不是一遍所耗的时长。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A loop with no period leaves the spacing open and still runs its passes in order."
+msgstr "没有周期的循环不限定间隔，但仍按顺序执行各遍。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|http://www.w3.org/2004/02/skos/core#example"
+msgid "A chemotherapy loop that repeats every three weeks carries logic:loopPeriod with the duration P21D."
+msgstr "每三周重复一次的化疗循环带有 logic:loopPeriod，其时长为 P21D。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the protocol fixes the rhythm at which passes begin."
+msgstr "当方案规定各遍开始的节奏时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the total length of the plan and for the age limit of a reading, which is logic:currency."
+msgstr "不要用于计划的总时长，也不要用于读数的时龄上限，那应使用 logic:currency。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write at most one duration literal on the loop, in days, hours, minutes or seconds. Write a week as seven days, because an xsd:duration has no week designator."
+msgstr "在循环上至多写一个时长字面值，以日、时、分或秒表示。一周写作七日，因为 xsd:duration 没有周的标识符。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loop variable"
+msgstr "循环变量"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the variable that numbers the passes of a logic:Loop. It is a name used inside the plan, not a quantified variable of a formula."
+msgstr "指明为 logic:Loop 各遍编号的变量。它是计划内部使用的名称，而不是公式的量化变量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The name lets a reader or a projection speak of one pass. It binds no value by itself."
+msgstr "该名称使读者或投影能够指称某一遍。它自身不绑定任何值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|http://www.w3.org/2004/02/skos/core#example"
+msgid "A loop over treatment cycles carries logic:loopVar with the value cycle."
+msgstr "遍历治疗周期的循环带有 logic:loopVar，其值为 cycle。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when steps, reports or projections must say which pass they belong to."
+msgstr "当步骤、报告或投影必须说明其属于哪一遍时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for variables of a logic:Formula, which are declared through logic:quantifiedVariable."
+msgstr "不要用于 logic:Formula 的变量，那些变量通过 logic:quantifiedVariable 声明。"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write at most one short string on the loop and choose a name that no enclosing loop uses."
+msgstr "在循环上至多写一个简短字符串，并选择外层循环未使用的名称。"
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "serial"
+msgstr "串行"
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Plan to the RDF list of steps it carries out one after another. The list order is the order of execution, not a ranking of importance."
+msgstr "将 logic:Plan 关联到其逐一执行的步骤的 RDF 列表。列表顺序即执行顺序，而不是重要性排名。"
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The list form states a chain of any length. It says what nested logic:SerialConjunction nodes say with two operands each. A step is an action schema, a guarded branch or another plan, and the range stays open because the target is a list head."
+msgstr "列表形式可陈述任意长度的链，其含义与各带两个操作数的嵌套 logic:SerialConjunction 节点相同。步骤可以是动作模式、受守卫分支或另一个计划；值域保持开放，因为目标是列表首节点。"
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:oneCycle logic:serial ( ex:premedicate ex:checkFitness ex:observe ) ."
+msgstr "ex:oneCycle logic:serial ( ex:premedicate ex:checkFitness ex:observe ) ."
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a plan is a plain sequence and every step waits for the one before it."
+msgstr "当计划是简单序列且每个步骤都等待前一步骤时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for steps that may overlap, which is logic:ConcurrentComposition, and for the conjunction of formulas, which is logic:and."
+msgstr "不要用于可以重叠的步骤，那应使用 logic:ConcurrentComposition；也不要用于公式的合取，那应使用 logic:and。"
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give the plan exactly one non-empty list and place each branch at the position where its decision is made."
+msgstr "为计划恰好给出一个非空列表，并将每个分支放在作出其决定的位置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Guarded Branch"
+msgstr "受守卫分支"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A plan step that evaluates one logic:Formula and then carries out one of two alternatives. An evaluation that settles the guard takes exactly one alternative, and one that leaves it undetermined takes neither; it is not a pair of steps that may both run."
+msgstr "对一个 logic:Formula 求值，然后执行两个备选项之一的计划步骤。能够判定守卫条件的求值恰好选取一个备选项，无法判定的求值则不选取任何备选项；它不是可能同时运行的一对步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The condition is a formula read against tracked state. A choice between two programs that is guarded by a situation type is a logic:Choice. A guard that cannot be determined selects neither alternative."
+msgstr "其条件是针对被跟踪状态读取的公式。由情境类型守卫的两个程序之间的选择是 logic:Choice。无法判定的守卫不选取任何备选项。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:checkFitness a logic:GuardedBranch ; logic:then ex:administer ; logic:else ex:defer ."
+msgstr "ex:checkFitness a logic:GuardedBranch ; logic:then ex:administer ; logic:else ex:defer ."
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use where a plan must do one thing when a condition is met and another when it is not."
+msgstr "当计划在条件满足时做一件事、在不满足时做另一件事时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an optional addition that has no alternative, which is logic:conditionalStep, and for outcomes the planner does not control."
+msgstr "不要用于没有备选项的可选附加步骤，那应使用 logic:conditionalStep；也不要用于规划者无法控制的结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State one guard, one then target and one else target, and place the branch in the serial list of its plan."
+msgstr "陈述一个守卫、一个 then 目标和一个 else 目标，并将该分支放入其计划的串行列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/then|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "then"
+msgstr "则"
+
+msgctxt "https://blackcatinformatics.ca/logic/then|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a guarded branch, a conditional step or an outcome to what follows when its condition is met or its outcome is reached. It orders control flow and is not logical implication."
+msgstr "将受守卫分支、条件步骤或结果关联到其条件满足或其结果达成时随后发生的内容。它安排控制流，而不是逻辑蕴涵。"
+
+msgctxt "https://blackcatinformatics.ca/logic/then|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The domain stays open because three kinds of record use the edge. The target is one step or the head of an RDF list of steps; on an outcome it names one continuation."
+msgstr "定义域保持开放，因为有三种记录使用该边。目标是一个步骤或步骤 RDF 列表的首节点；在结果上，它指明一个后续。"
+
+msgctxt "https://blackcatinformatics.ca/logic/then|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:checkFitness logic:then ex:administer ."
+msgstr "ex:checkFitness logic:then ex:administer ."
+
+msgctxt "https://blackcatinformatics.ca/logic/then|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the steps selected by a satisfied guard, or the continuation of one outcome."
+msgstr "用于指明由满足的守卫所选取的步骤，或某一结果的后续。"
+
+msgctxt "https://blackcatinformatics.ca/logic/then|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the conclusion of a law, which is logic:consequent, and for plain sequence, which is logic:serial."
+msgstr "不要用于定律的结论，那应使用 logic:consequent；也不要用于简单序列，那应使用 logic:serial。"
+
+msgctxt "https://blackcatinformatics.ca/logic/then|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State one target for each branch, step or outcome, and use a list when several steps follow in order."
+msgstr "为每个分支、步骤或结果陈述一个目标；当有多个步骤依次执行时使用列表。"
+
+msgctxt "https://blackcatinformatics.ca/logic/else|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "else"
+msgstr "否则"
+
+msgctxt "https://blackcatinformatics.ca/logic/else|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:GuardedBranch to what it carries out when its guard is false. A guard whose truth is unknown does not select this alternative."
+msgstr "将 logic:GuardedBranch 关联到其守卫为假时所执行的内容。真值未知的守卫不会选取该备选项。"
+
+msgctxt "https://blackcatinformatics.ca/logic/else|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The target is one step or the head of an RDF list of steps, as for logic:then. Recovery from an action that has already run is logic:compensation."
+msgstr "目标是一个步骤或步骤 RDF 列表的首节点，与 logic:then 相同。对已执行动作的恢复是 logic:compensation。"
+
+msgctxt "https://blackcatinformatics.ca/logic/else|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:checkFitness logic:else ex:deferCycle ."
+msgstr "ex:checkFitness logic:else ex:deferCycle ."
+
+msgctxt "https://blackcatinformatics.ca/logic/else|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every guarded branch, so that the plan covers the case in which the condition fails."
+msgstr "用于每个受守卫分支，使计划涵盖条件不满足的情形。"
+
+msgctxt "https://blackcatinformatics.ca/logic/else|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as a handler for errors or missing measurements, and avoid adding it to a conditional step."
+msgstr "不要将其用作错误或缺失测量的处理方式，也不要将其添加到条件步骤。"
+
+msgctxt "https://blackcatinformatics.ca/logic/else|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State exactly one target; when nothing is to be done, name an action schema that records the deferral."
+msgstr "恰好陈述一个目标；当无事可做时，指明一个记录推迟的动作模式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conditional step"
+msgstr "条件步骤"
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ActionSchema to an addition that is carried out with it only when a guard is satisfied. The action itself runs in either case; the guard does not decide about the action."
+msgstr "将 logic:ActionSchema 关联到仅在守卫满足时随之执行的附加内容。动作本身在两种情况下都会执行；守卫不对该动作作出决定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The target is a record that carries one logic:guard and one logic:then. It has no alternative, which is what separates it from a logic:GuardedBranch."
+msgstr "目标是带有一个 logic:guard 和一个 logic:then 的记录。它没有备选项，这正是它与 logic:GuardedBranch 的区别。"
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:administer logic:conditionalStep ex:addAntibodyWhenHighRisk ."
+msgstr "ex:administer logic:conditionalStep ex:addAntibodyWhenHighRisk ."
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when some subjects receive extra steps together with an action that all of them receive."
+msgstr "当部分主体在所有主体都接受的动作之外还接受额外步骤时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a condition that must hold before the action applies, which is logic:precondition."
+msgstr "不要用于动作适用之前必须满足的条件，那应使用 logic:precondition。"
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add one edge for each independent addition and declare every added step as a logic:ActionSchema."
+msgstr "为每项独立的附加内容添加一条边，并将每个附加步骤声明为 logic:ActionSchema。"

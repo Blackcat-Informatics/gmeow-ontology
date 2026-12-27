@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:MetricSignatureDimensionShape: a four-dimensional
+# Counter-example for math:MetricSignatureDimensionConstraint: a four-dimensional
 # manifold declares math:lorentzianStructure and signature (3, 2), whose sum is 5.
 # These values disagree with the manifold dimension and with the Lorentzian
 # requirement p = 1 or q = 1. This fixture is not an isolated sum-check probe.

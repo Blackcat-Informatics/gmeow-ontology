@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:SetExtentShape: a math:Set carrying BOTH math:hasElement
+# Counter-example for math:SetExtentDisjointConstraint: a math:Set carrying BOTH math:hasElement
 # and math:memberCondition without a declared equality, so validation MUST emit
 # shacl.SPARQLConstraintComponent (and no other finding).
 # Bound by tests/example-conformance.ttl (ex:ecSetBothExtents).

@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:ChartDimensionShape: a well-framed chart whose target
+# Counter-example for math:ChartDimensionMatchConstraint: a well-framed chart whose target
 # coordinate space has dimension 3 while its manifold has dimension 2. Every property is
-# present (so math:ChartShape and math:FunctionFramingShape pass), isolating the SPARQL
+# present (so math:Chart-shape and math:Function-shape pass), isolating the SPARQL
 # dimension violation. Validation MUST emit shacl.SPARQLConstraintComponent
 # (math:DimensionMismatch). Bound by ex:ecChartDimensionMismatch.
 @prefix math: <https://blackcatinformatics.ca/math/> .

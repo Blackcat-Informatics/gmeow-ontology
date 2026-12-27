@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:CycleShape (derived from the min-1 qualified restriction on
+# Counter-example for math:Cycle-shape (derived from the min-1 qualified restriction on
 # math:Cycle's math:cycleOf): a math:Cycle naming no math:ChainComplex whose kernel of
 # the boundary operator it lies in. Validation MUST emit
 # shacl.QualifiedMinCountConstraintComponent (math:UngroundedCycle). math:Cycle also

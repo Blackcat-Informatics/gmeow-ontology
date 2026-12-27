@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:IllFramedPValueShape (Rule I1): the SAME math:PValue as
+# Counter-example for math:PValueFrameConstraint (Rule I1): the SAME math:PValue as
 # conformance-fixtures/pvalue-well-framed.ttl — a math:testStatistic, a
 # math:nullHypothesis, and a parameterized math:nullDistribution, with its magnitude a
 # framed math:ProbabilityValue — EXCEPT it omits BOTH math:tailDefinition AND
@@ -10,11 +10,11 @@
 # so the tail-or-sidedness arm of the SHACL-SPARQL frame gate fires —
 # shacl.SPARQLConstraintComponent (math:IllFramedPValue).
 # Single violation: the test, null-hypothesis, test-statistic, and null-distribution arms
-# are all satisfied so only the tail/sidedness arm bites; math:AlternativeSidednessValueShape
+# are all satisfied so only the tail/sidedness arm bites; math:PValue-shape
 # (the sh:in gate) is SATISFIED VACUOUSLY because math:alternativeSidedness is absent (no
 # value to check); the framed math:ProbabilityValue still satisfies
-# math:ProbabilityValueRangeShape, math:ProbabilityValueFramedShape,
-# math:ProbabilityScaleDisjointShape and math:RationalValueShape; and the well-formed null
+# math:ProbabilityValueRangeConstraint, math:ProbabilityValueFramedConstraint,
+# the probability-scale disjointness axiom and math:RationalValueDenominatorNonZeroConstraint; and the well-formed null
 # distribution keeps the P6a/P6b/P7 gates silent — EXACTLY ONE finding.
 # Back-reference: math:PValue / math:IllFramedPValue (slices/grounding/math/module.ttl).
 # Bound by tests/example-conformance.ttl (ex:ecPValueMissingSidednessBad).

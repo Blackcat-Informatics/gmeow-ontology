@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a derived dimension declaring an exponent cell that raises a base
-# dimension to an exact-rational power. Conforms to math:DerivedDimensionShape and
-# math:DimensionExponentShape. Bound by ex:ecDerivedDimensionStructured.
+# dimension to an exact-rational power. Conforms to math:DerivedDimension-shape and
+# math:DimensionExponent-shape. Bound by ex:ecDerivedDimensionStructured.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 
