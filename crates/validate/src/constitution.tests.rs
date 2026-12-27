@@ -465,8 +465,10 @@ fn stale_rust_symbol_only_in_comment_or_string_is_an_error() {
     assert!(!text.contains("'real_item' not found"), "{text}");
 }
 
-/// Build a temp repo with one workspace crate `foo` containing `real_test`
-/// (a `#[test]` calling `reached_fn`) and `lonely` (reached by nothing).
+/// Build a temp repo with one workspace crate `foo`. Its `#[test]` calls
+/// `reached_fn` directly, `aliased_fn` through a renamed `use`, `method_fn`
+/// through a method and `Run::new`. `lonely` is called only by `Idle::new`,
+/// which shares its name with `Run::new` and which nothing calls.
 fn write_binding_repo(tmp: &tempfile::TempDir, makefile: &str, manifest_ttl: &str) {
     fs::write(tmp.path().join("Makefile"), makefile).unwrap();
     let foo = tmp.path().join("crates/foo/src");
@@ -480,7 +482,13 @@ fn write_binding_repo(tmp: &tempfile::TempDir, makefile: &str, manifest_ttl: &st
             foo.join("lib.rs"),
             "pub fn reached_fn() {}\n\
              pub fn lonely() {}\n\
-             #[cfg(test)]\nmod t {\n    use super::*;\n    #[test]\n    fn real_test() { reached_fn(); }\n}\n",
+             pub fn method_fn() {}\n\
+             pub mod inner { pub fn aliased_fn() {} }\n\
+             pub struct Run;\n\
+             impl Run { pub fn new() -> Self { Run } pub fn go(&self) { method_fn(); } }\n\
+             pub struct Idle;\n\
+             impl Idle { pub fn new() -> Self { lonely(); Idle } }\n\
+             #[cfg(test)]\nmod t {\n    use super::*;\n    use super::inner as renamed;\n    #[test]\n    fn real_test() { reached_fn(); renamed::aliased_fn(); Run::new().go(); }\n}\n",
         )
         .unwrap();
     let prefixes = "@prefix meta: <https://blackcatinformatics.ca/gmeow/meta#> .\n\
@@ -497,10 +505,16 @@ fn write_binding_repo(tmp: &tempfile::TempDir, makefile: &str, manifest_ttl: &st
     .unwrap();
 }
 
-/// Recognize the exact producer dispatch form without crediting build, inspection, or echoed text.
+/// Recognize the developer CLI's route and producer dispatch forms, so a recipe
+/// run through either is never classified as running nothing, without crediting
+/// build, inspection, or echoed text: a quoted or commented `&&` list is no
+/// command, and an option that opens a continuation line stays an option.
 #[test]
-fn producer_launcher_binds_only_the_executed_cli_operation() {
+fn dispatch_forms_bind_only_the_executed_cli_operation() {
     for command in [
+        "scripts/gmeow-dev-route validate",
+        "env BUNDLE_DIGEST=abc scripts/gmeow-dev-route validate --strict",
+        "CACHE=\"/c\" DIGEST=\"$$(sha256sum x | cut -d ' ' -f1)\" scripts/gmeow-dev-route validate",
         "cargo xtask producer run -- validate",
         "env BUNDLE_DIGEST=abc cargo xtask producer run -- validate --strict",
     ] {
@@ -510,10 +524,17 @@ fn producer_launcher_binds_only_the_executed_cli_operation() {
             .collect::<Vec<_>>();
         assert_eq!(
             classify_command(&words),
-            ExecKind::Subcommand("validate".into())
+            ExecKind::Subcommand {
+                cli: "gmeow-dev-cli".into(),
+                name: "validate".into()
+            },
+            "{command}"
         );
     }
     for command in [
+        "scripts/gmeow-dev-route",
+        "scripts/gmeow-dev-route --help",
+        "echo scripts/gmeow-dev-route validate",
         "cargo xtask producer build",
         "cargo xtask producer recipe",
         "cargo xtask producer verify",
@@ -528,24 +549,131 @@ fn producer_launcher_binds_only_the_executed_cli_operation() {
             .collect::<Vec<_>>();
         assert_eq!(classify_command(&words), ExecKind::Opaque, "{command}");
     }
+
+    let recipes = makefile_recipes(
+        "say:\n\t@printf '%s\\n' \\\n\t  \"run 'make x && make check'\" >&2\n\
+         \t@# then make x && make check\n\
+         \techo '&& make check' # && make check\n\
+         run:\n\tcargo nextest run \\\n\t  -p foo && make check\n",
+    );
+    let said = &recipes["say"].commands;
+    assert_eq!(said.len(), 2, "{said:?}");
+    for command in said {
+        assert!(submake_targets(command).is_empty(), "{command:?}");
+        assert_eq!(classify_command(command), ExecKind::Opaque, "{command:?}");
+    }
+    let run = &recipes["run"].commands;
+    assert_eq!(
+        classify_command(&run[0]),
+        ExecKind::Nextest {
+            packages: Some(BTreeSet::from(["foo".to_string()])),
+            excludes: BTreeSet::new()
+        },
+        "{run:?}"
+    );
+    assert_eq!(submake_targets(&run[1]), ["check"], "{run:?}");
 }
 
+/// Every command of a repository recipe that mentions the developer CLI's route
+/// binds the subcommand it runs, so the recipes' own spelling (the route behind a
+/// make variable or `$(abspath …)`, quoted environment assignments, `&&` lists)
+/// cannot drift past the classifier.
+#[test]
+fn every_routed_repository_recipe_binds_its_subcommand() {
+    let makefile = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../Makefile"))
+        .expect("the repository Makefile is readable");
+    let routed: Vec<(String, Vec<String>)> = makefile_recipes(&makefile)
+        .into_iter()
+        .flat_map(|(target, recipe)| {
+            recipe
+                .commands
+                .into_iter()
+                .map(move |command| (target.clone(), command))
+        })
+        .filter(|(_, command)| command.iter().any(|word| word.contains("gmeow-dev-route")))
+        .collect();
+    for target in ["validate", "verify-test-fixtures", "nextest-docs-fixtures"] {
+        assert!(
+            routed.iter().any(|(routed, _)| routed == target),
+            "{target} is not seen to mention the route"
+        );
+    }
+    for (target, command) in routed {
+        assert!(
+            matches!(classify_command(&command), ExecKind::Subcommand { .. }),
+            "{target}: {command:?}"
+        );
+    }
+}
+
+/// A cited symbol is bound only along calls the target's entrypoint can make: a
+/// function reached solely through a same-named associated function of another
+/// type, only through another module's function of a name the caller's module
+/// also defines, or only through test-only code is reported, and one reached
+/// through a `pub use` re-export is bound. A cited fn of a package that cannot
+/// be indexed is reported, never passed over.
 #[test]
 fn unbound_symbol_fires_when_target_cannot_run_it() {
     let tmp = tempfile::tempdir().unwrap();
-    // `runit` runs the workspace test `real_test` (which reaches `reached_fn`
-    // but NOT `lonely`). Gate `reach` cites a symbol on that call path;
-    // gate `unreach` cites `lonely`, which nothing the target runs reaches.
     write_binding_repo(
         &tmp,
-        "runit: ## workflow\n\tcargo nextest run -p foo\n",
+        "runit: ## workflow\n\tcargo nextest run -p foo\n\
+         devit: ## workflow\n\tscripts/gmeow-dev-route check\n",
         "meta:reach a meta:Gate ;\n\
-             meta:artifact \"crates/foo/src/lib.rs\" ; meta:symbol \"reached_fn\" ; meta:makeTarget \"runit\" .\n\
+             meta:artifact \"crates/foo/src/lib.rs\" ; meta:symbol \"reached_fn\", \"aliased_fn\", \"method_fn\" ; meta:makeTarget \"runit\" .\n\
              meta:unreach a meta:Gate ;\n\
              meta:artifact \"crates/foo/src/lib.rs\" ; meta:symbol \"lonely\" ; meta:makeTarget \"runit\" .\n\
+             meta:cli a meta:Gate ;\n\
+             meta:artifact \"crates/foo/src/deep.rs\" ; meta:symbol \"reexported_fn\", \"via_renamed_module\" ; meta:makeTarget \"devit\" .\n\
+             meta:cliUnreach a meta:Gate ;\n\
+             meta:artifact \"crates/foo/src/other.rs\" ; meta:symbol \"other_record\", \"inline_test_only\", \"file_test_only\" ; meta:makeTarget \"devit\" .\n\
              meta:Principle1 a meta:Principle ; meta:number 1 ; meta:title \"Be good\" ;\n\
-             meta:enforcedBy meta:reach, meta:unreach .\n",
+             meta:enforcedBy meta:reach, meta:unreach, meta:cli, meta:cliUnreach .\n",
     );
+    let sources = [
+        (
+            "crates/foo/src/facade.rs",
+            "pub use crate::deep::reexported_fn;\npub use crate::deep as depths;\n",
+        ),
+        (
+            "crates/foo/src/deep.rs",
+            "pub fn reexported_fn() {}\npub fn via_renamed_module() {}\n",
+        ),
+        (
+            "crates/foo/src/phase.rs",
+            "pub fn phase() { record(); }\nfn record() {}\n\
+             #[cfg(test)]\nimpl crate::Run { pub fn lookup(&self) { crate::deep::inline_test_only(); } }\n\
+             #[cfg(test)]\n#[path = \"phase.probes.rs\"]\nmod probes;\n",
+        ),
+        (
+            "crates/foo/src/phase.probes.rs",
+            "impl crate::Run { pub fn probe(&self) { crate::deep::file_test_only(); } }\n",
+        ),
+        (
+            "crates/foo/src/other.rs",
+            "pub fn record() { other_record(); }\npub fn other_record() {}\n\
+             pub fn inline_test_only() {}\npub fn file_test_only() {}\n",
+        ),
+        (
+            "crates/gmeow-dev-cli/Cargo.toml",
+            "[package]\nname = \"gmeow-dev-cli\"\nversion = \"0.0.0\"\n\
+             [dependencies]\nfoo = { path = \"../foo\" }\n",
+        ),
+        (
+            "crates/gmeow-dev-cli/src/lib.rs",
+            "mod gates;\npub fn run(command: Commands) {\n    match command { Commands::Check => gates::check() }\n}\n",
+        ),
+        (
+            "crates/gmeow-dev-cli/src/gates.rs",
+            "use foo::facade::reexported_fn;\n\
+             pub fn check() {\n    reexported_fn();\n    foo::phase::phase();\n    foo::depths::via_renamed_module();\n    let run = foo::Run::new();\n    run.lookup();\n    run.probe();\n}\n",
+        ),
+    ];
+    for (relative, text) in sources {
+        let file = tmp.path().join(relative);
+        fs::create_dir_all(file.parent().expect("every fixture source has a parent")).unwrap();
+        fs::write(file, text).unwrap();
+    }
     let findings = constitution_full_report(
         &tmp.path().join("constitution.ttl"),
         &tmp.path().join("CONSTITUTION.md"),
@@ -557,8 +685,40 @@ fn unbound_symbol_fires_when_target_cannot_run_it() {
         text.contains("unreach: symbol 'lonely' has no static call path"),
         "{text}"
     );
-    // `reached_fn` is on the test's call path → bound, no finding.
-    assert!(!text.contains("reach: symbol 'reached_fn'"), "{text}");
+    // The subcommand runs none of these: a same-named function of its own module
+    // shadows the first, and only test-only methods call the others.
+    for symbol in ["other_record", "inline_test_only", "file_test_only"] {
+        assert!(
+            text.contains(&format!(
+                "cliUnreach: symbol '{symbol}' has no static call path"
+            )),
+            "{symbol}: {text}"
+        );
+    }
+    // Every symbol on a cited target's call path is bound.
+    for symbol in [
+        "reached_fn",
+        "aliased_fn",
+        "method_fn",
+        "reexported_fn",
+        "via_renamed_module",
+    ] {
+        assert!(!text.contains(&format!("symbol '{symbol}'")), "{text}");
+    }
+
+    fs::write(tmp.path().join("crates/foo/Cargo.toml"), "[package\n").unwrap();
+    let findings = constitution_full_report(
+        &tmp.path().join("constitution.ttl"),
+        &tmp.path().join("CONSTITUTION.md"),
+        tmp.path(),
+    );
+    let text: String = findings.iter().map(|f| f.message.clone() + "\n").collect();
+    for expected in [
+        "cannot index crates/foo/Cargo.toml",
+        "unreach: symbol 'lonely' is a fn in 'crates/foo/src/lib.rs'",
+    ] {
+        assert!(text.contains(expected), "{expected}: {text}");
+    }
 }
 
 #[test]

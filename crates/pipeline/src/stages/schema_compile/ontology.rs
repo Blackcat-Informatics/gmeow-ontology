@@ -313,28 +313,31 @@ pub(super) fn schema_ontology(
     }
     // Resolve both signature spellings. An absent domain admits every eligible class.
     for property in &properties {
-        let signature = view.named_property_signature(property)?;
+        // The reader refuses conflicting spellings and unsupported domain
+        // expressions. Its endpoints are alternatives, while several domain
+        // statements intersect, so the triples come from the authored values.
+        let _ = view.named_property_signature(property)?;
         let s = signatures.intern_iri(property)?;
-        for (predicate, canonical, endpoints) in [
-            (RDFS_DOMAIN, gmeow_ns::LOGIC_DOMAIN, signature.domain),
-            (RDFS_RANGE, gmeow_ns::LOGIC_RANGE, signature.range),
+        for (predicate, canonical) in [
+            (RDFS_DOMAIN, gmeow_ns::LOGIC_DOMAIN),
+            (RDFS_RANGE, gmeow_ns::LOGIC_RANGE),
         ] {
             let p = signatures.intern_iri(predicate)?;
-            for endpoint in endpoints {
-                let o = signatures.intern_iri(owl_class_iri(&endpoint))?;
+            let is_canonical = view.first_object(property, canonical).is_some();
+            let authored = if is_canonical { canonical } else { predicate };
+            for endpoint in view.objects_of(property, authored) {
+                let o = match &endpoint {
+                    DslTerm::Iri(iri) => signatures.intern_iri(owl_class_iri(iri))?,
+                    DslTerm::Blank { .. } if !is_canonical => {
+                        let head = modules.term_id_by_value(&endpoint).ok_or_else(|| {
+                            transform_err(format!("missing {predicate} expression on {property}"))
+                        })?;
+                        add_signature_expression(modules, &mut signatures, head)?
+                    }
+                    // The OWL projection carries the canonical anonymous expressions.
+                    _ => continue,
+                };
                 signatures.push_quad(s, p, o, None)?;
-            }
-            if view.first_object(property, canonical).is_some() {
-                continue;
-            }
-            for endpoint in view.objects_of(property, predicate) {
-                if matches!(endpoint, DslTerm::Blank { .. }) {
-                    let head = modules.term_id_by_value(&endpoint).ok_or_else(|| {
-                        transform_err(format!("missing {predicate} expression on {property}"))
-                    })?;
-                    let o = add_signature_expression(modules, &mut signatures, head)?;
-                    signatures.push_quad(s, p, o, None)?;
-                }
             }
         }
     }

@@ -462,8 +462,10 @@ fn equivalence_collapse_detects_disjoint_class_chain() {
     );
 }
 
-/// A param whose `fno:type` disagrees with its predicate's ontology `rdfs:range` is
-/// flagged; an agreeing one is clean; a predicate with no range is skipped.
+/// A param whose `fno:type` disagrees with its predicate's ontology range is flagged;
+/// an agreeing one is clean; a predicate with no range is skipped. A `logic:Individual`
+/// range admits a declared class and nothing else, and a specific range admits no
+/// other class.
 #[test]
 fn fno_type_mismatch_is_flagged_match_is_clean() {
     let onto_ds = ds("@prefix gm: <https://blackcatinformatics.ca/gmeow/> .\n\
@@ -497,6 +499,35 @@ fn fno_type_mismatch_is_flagged_match_is_clean() {
          @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\
          gm:pX a fno:Output ; fno:predicate gm:unranged ; fno:type xsd:string .\n");
     assert!(fno_type_mismatches(&onto, &DslView::new(&no_range_ds)).is_empty());
+
+    let classes_ds = ds("@prefix gm: <https://blackcatinformatics.ca/gmeow/> .\n\
+         @prefix logic: <https://blackcatinformatics.ca/logic/> .\n\
+         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\
+         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\
+         gm:result logic:range logic:Individual .\n\
+         gm:place rdfs:range gm:Place .\n\
+         gm:Amount a logic:Class .\n\
+         gm:Place a logic:Class .\n\
+         gm:Both a logic:Class, rdfs:Datatype .\n\
+         xsd:string a rdfs:Datatype .\n");
+    let classes = DslView::new(&classes_ds);
+    for (predicate, ftype, admitted) in [
+        ("gm:result", "gm:Amount", true),
+        ("gm:result", "xsd:string", false),
+        ("gm:result", "xsd:decimal", false),
+        ("gm:result", "gm:Undeclared", false),
+        ("gm:result", "gm:Both", false),
+        ("gm:place", "gm:Amount", false),
+    ] {
+        let fno_ds = ds(&format!(
+            "@prefix fno: <https://w3id.org/function/ontology#> .\n\
+             @prefix gm: <https://blackcatinformatics.ca/gmeow/> .\n\
+             @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\
+             gm:p a fno:Output ; fno:predicate {predicate} ; fno:type {ftype} .\n"
+        ));
+        let problems = fno_type_mismatches(&classes, &DslView::new(&fno_ds));
+        assert_eq!(problems.is_empty(), admitted, "{predicate} typed {ftype}");
+    }
 }
 
 /// An EDOAL cell transforming via an undefined `fn*` function is flagged; a `#`-separated

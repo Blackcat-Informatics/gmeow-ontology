@@ -477,13 +477,6 @@ gmeow:datePublished skos:closeMatch pav:authoredOn {|
     gmeow:comment "PAV authoredOn is content-authorship date; GMEOW datePublished is the manifestation release date."
 |} .
 
-gmeow:hasAuthor skos:closeMatch foaf:made {|
-    gmeow:sssomFile "gmeow-creative-works.sssom.tsv" ;
-    gmeow:justification semapv:ManualMappingCuration ;
-    gmeow:confidence 0.8 ;
-    gmeow:comment "linkage row declaring the foaf projection's made inverse (work-to-agent vs agent-to-work — close, deliberately not strong; the projection emits the inverse template, PROV activity alignment phase 3)"
-|} .
-
 # Term equivalences (authored in-slice; source of alignment linkage).
 
 gmeow:requires skos:closeMatch dcterms:requires {|
