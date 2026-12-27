@@ -17,9 +17,9 @@ gmeow:ReadingScope
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Reading Scope"@x-gmeow-english ;
     skos:definition "An attributed enumeration of the exact source records offered to a selected refiner, with their declared assertion-time chronology frame. It asserts no completeness of the surrounding store."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to enumerate exactly which source records a refiner was offered."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating the enumeration as everything the store holds."@x-gmeow-english ;
+    gmeow:howToUse "List each offered record with scopeRecord and name the chronology with scopeChronology."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:scope a gmeow:ReadingScope ."@x-gmeow-english .
 
 gmeow:scopeRecord
@@ -29,9 +29,9 @@ gmeow:scopeRecord
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "scope record"@x-gmeow-english ;
     skos:definition "A source record offered within a reading scope, including a record later reported unreadable. Members retain their actual RDF identities, including blank nodes or triple terms when supplied."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to include one source record among those offered to the refiner."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid leaving out a record only because it later proved unreadable."@x-gmeow-english ;
+    gmeow:howToUse "State it once per offered record with its actual identity, blank node or triple term included."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:scope gmeow:scopeRecord ex:record ."@x-gmeow-english .
 
 gmeow:scopeChronology
@@ -41,9 +41,9 @@ gmeow:scopeChronology
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "scope chronology"@x-gmeow-english ;
     skos:definition "The temporal frame in which source assertion times are interpreted for this scope’s chronology. The selected reading must respect original precision and unresolved ties; this relation does not manufacture an order."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say in which temporal frame a scope’s assertion times are compared."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the frame as resolving ties or ordering values of insufficient precision."@x-gmeow-english ;
+    gmeow:howToUse "Name one TemporalFrame on the ReadingScope."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:scope gmeow:scopeChronology gmeow:temporalFrameUTCGregorian ."@x-gmeow-english .
 
 gmeow:readingScope
@@ -53,9 +53,9 @@ gmeow:readingScope
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reading scope"@x-gmeow-english ;
     skos:definition "The explicit source-record scope of a finding or reading-limit aggregate. This relation does not turn its subject into an Observation or claim global source coverage."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to tie a finding or aggregate to the set of records that was offered for it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring that the subject is an Observation, or that the scope covers every source."@x-gmeow-english ;
+    gmeow:howToUse "Name the ReadingScope resource; readings of the same offered set can share it."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:finding gmeow:readingScope ex:scope ."@x-gmeow-english .
 
 gmeow:FirstOccurrence
@@ -65,9 +65,9 @@ gmeow:FirstOccurrence
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "First Occurrence"@x-gmeow-english ;
     skos:definition "A selected refiner’s reading of an earliest source record for one relation and referent among the records explicitly offered in its reading scope, under the declared source assertion-time chronology. It is not a global first or the subject’s assertion."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the reading that picks the earliest offered record of a relation to a referent."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid announcing it as the first time in the world; earlier records may lie outside the scope."@x-gmeow-english ;
+    gmeow:howToUse "Give the scope, vantage, source record, predicate, vault and assertion time, and name the referent by IRI or source name."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:first a gmeow:FirstOccurrence ."@x-gmeow-english .
 
 gmeow:RelationOccasion
@@ -77,9 +77,9 @@ gmeow:RelationOccasion
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Relation Occasion"@x-gmeow-english ;
     skos:definition "A selected refiner’s reading of one occasion of a relation to a resource or source-named referent in its declared records-read scope. It records source evidence rather than an independent world event."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the reading of one occasion on which the records relate something to a referent."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating the reading as an independent event in the world, or as the earliest occasion."@x-gmeow-english ;
+    gmeow:howToUse "Give the scope, vantage, source record, predicate, vault and assertion time, with relatedThing or relatedName for the referent."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:occasion a gmeow:RelationOccasion ."@x-gmeow-english .
 
 gmeow:relationPredicate
@@ -89,9 +89,9 @@ gmeow:relationPredicate
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "relation predicate"@x-gmeow-english ;
     skos:definition "The actual predicate IRI by which the source records relate to the referent. It names the source relation without asserting a new edge or evaluating a query."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify which predicate connects the source records to the referent."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid writing it as a new edge to the referent, or supplying a label in place of the IRI."@x-gmeow-english ;
+    gmeow:howToUse "Supply the source predicate’s actual IRI as the value."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:finding gmeow:relationPredicate gmeow:hasParticipant ."@x-gmeow-english .
 
 gmeow:relationVault
@@ -101,9 +101,9 @@ gmeow:relationVault
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "relation vault"@x-gmeow-english ;
     skos:definition "The source store containing the records for this relation reading or reading-limit aggregate. Naming the store supplies neither access authority nor a claim that every store record was read."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the store that holds the records behind a relation reading or limit aggregate."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the named store as granting access, or as having been read in full."@x-gmeow-english ;
+    gmeow:howToUse "Name one store on the reading or aggregate."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:finding gmeow:relationVault ex:archive ."@x-gmeow-english .
 
 gmeow:relatedThing
@@ -113,9 +113,9 @@ gmeow:relatedThing
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "related thing"@x-gmeow-english ;
     skos:definition "The referent identified by its actual IRI in the source relation. The IRI is retained without inferring identity from a name or minting a replacement for an unshareable source term."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source relation identifies the referent by an IRI."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid replacing an unshareable or nameless term with a stand-in IRI."@x-gmeow-english ;
+    gmeow:howToUse "Copy the source’s own IRI; a string or blank node is not admitted."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:finding gmeow:relatedThing ex:person ."@x-gmeow-english .
 
 gmeow:relatedName
@@ -125,9 +125,9 @@ gmeow:relatedName
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "related name"@x-gmeow-english ;
     skos:definition "The exact source-supplied name when a relation names its referent only by a literal. Language and base direction are retained when supplied; the name alone does not establish an IRI identity."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source relation gives the referent only as a name literal."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid minting an IRI from the name, or treating equal names as one referent."@x-gmeow-english ;
+    gmeow:howToUse "Copy the literal exactly, keeping any supplied language and base direction."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:finding gmeow:relatedName \"Visitor\"@en ."@x-gmeow-english .
 
 gmeow:relationAt
@@ -137,9 +137,9 @@ gmeow:relationAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "relation assertion time"@x-gmeow-english ;
     skos:definition "The original assertion-time value supplied by the source record, retained at its actual precision. It is neither the refiner’s observation clock nor the record’s transaction time; a date, month or year invents no instant or timezone."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the time at which the source record says the relation was asserted."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid padding a date, month or year into an instant, or using the record’s transaction time."@x-gmeow-english ;
+    gmeow:howToUse "Copy the value as xsd:dateTime, xsd:date, xsd:gYearMonth or xsd:gYear, at its supplied precision."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:finding gmeow:relationAt \"2026-10\"^^xsd:gYearMonth ."@x-gmeow-english .
 
 gmeow:relationIn
@@ -149,9 +149,9 @@ gmeow:relationIn
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "relation source occasion"@x-gmeow-english ;
     skos:definition "The source occasion or context in which the relation was found, such as a conversation. This is distinct from the refiner’s execution and from its derived RelationOccasion reading."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say in which conversation or other context the source relation was found."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming the refiner’s run or the derived RelationOccasion as the context."@x-gmeow-english ;
+    gmeow:howToUse "Name the source occasion itself when one is known."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:finding gmeow:relationIn ex:conversation ."@x-gmeow-english .
 
 gmeow:findingSummary
@@ -161,9 +161,9 @@ gmeow:findingSummary
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "finding summary"@x-gmeow-english ;
     skos:definition "A language-bearing one-line account of what the refiner found under its own vantage. The wording retains its language and any base direction and does not become the source subject’s claim."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a one-line wording of what the refiner found, in a stated language."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid quoting it as the source subject’s words or dropping its language tag."@x-gmeow-english ;
+    gmeow:howToUse "Supply a language-tagged or directional literal; a plain string is outside the range."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:finding gmeow:findingSummary \"Earliest in the supplied archive excerpt.\"@en ."@x-gmeow-english .
 
 gmeow:Milestone
@@ -173,9 +173,9 @@ gmeow:Milestone
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Milestone"@x-gmeow-english ;
     skos:definition "An attributed information annotation in which a teller reads a source record as marking a milestone. It is distinct from the underlying life event and never automatically the subject’s own claim."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when a teller marks a source record as a milestone in the teller’s own account."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid merging the annotation with the life event, or presenting it as the subject’s own claim."@x-gmeow-english ;
+    gmeow:howToUse "Cite the record with milestoneOf, classify it with milestoneKind and attribute the annotation to its teller."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:annotation a gmeow:Milestone ."@x-gmeow-english .
 
 gmeow:MilestoneKind
@@ -185,9 +185,9 @@ gmeow:MilestoneKind
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Milestone Kind"@x-gmeow-english ;
     skos:definition "An open quality-value vocabulary of teller-defined milestone classifications. Consumers mint their own individuals; no classification is a diagnosis or an event type inferred from the source."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a teller-defined value saying what sort of milestone is meant."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating a kind as a diagnosis or as the event type of the underlying source."@x-gmeow-english ;
+    gmeow:howToUse "Mint an individual in the consumer’s own namespace and select it through milestoneKind."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:localKind a gmeow:MilestoneKind ."@x-gmeow-english .
 
 gmeow:milestoneKind
@@ -197,9 +197,9 @@ gmeow:milestoneKind
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "milestone kind"@x-gmeow-english ;
     skos:definition "The teller’s classification of a milestone annotation, drawn from the open MilestoneKind vocabulary."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which teller-defined sort of milestone an annotation marks."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid supplying free text or the source record’s event class as the kind."@x-gmeow-english ;
+    gmeow:howToUse "Point the Milestone at a MilestoneKind individual."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:annotation gmeow:milestoneKind ex:localKind ."@x-gmeow-english .
 
 gmeow:milestoneOf
@@ -209,9 +209,9 @@ gmeow:milestoneOf
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "milestone source"@x-gmeow-english ;
     skos:definition "The original record on which the teller’s milestone annotation rests. This link identifies evidence rather than declaring that the record itself is a life event."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to cite the source record on which a milestone annotation rests."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the target as itself being a life event because it was marked."@x-gmeow-english ;
+    gmeow:howToUse "Point from the Milestone to the original record, keeping its identity."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:annotation gmeow:milestoneOf ex:record ."@x-gmeow-english .
 
 gmeow:ReadingLimit
@@ -221,9 +221,9 @@ gmeow:ReadingLimit
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Reading Limit"@x-gmeow-english ;
     skos:definition "An attributed QueryLossLedger grouping records the selected refiner could not read for one relation, store, source scope and reason. Its reported count may be zero; actual excluded records retain separate QueryLoss identities through ledgerLoss."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to report records that the refiner could not read, grouped by one reason within one relation, store and scope."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading a zero count as proof that the whole store was read."@x-gmeow-english ;
+    gmeow:howToUse "Supply reason, count, scope, predicate, vault and attribution, and keep each excluded record as a separate ledgerLoss member."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:limit a gmeow:ReadingLimit ."@x-gmeow-english .
 
 gmeow:ReadingLimitReason
@@ -233,9 +233,9 @@ gmeow:ReadingLimitReason
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Reading Limit Reason"@x-gmeow-english ;
     skos:definition "An open specialization of QueryLossCause for limitations of a selected refiner and input scope. A reason describes that operation’s capability boundary, never an RDF 1.2 prohibition."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a value naming why a selected refiner could not read some records."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid phrasing a refiner’s limitation as something that RDF 1.2 forbids."@x-gmeow-english ;
+    gmeow:howToUse "Reuse a seeded limit reason or declare one, and state it on both the aggregate and each actual loss."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:localReason a gmeow:ReadingLimitReason ."@x-gmeow-english .
 
 gmeow:limitReason
@@ -245,9 +245,9 @@ gmeow:limitReason
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "limit reason"@x-gmeow-english ;
     skos:definition "The selected refiner limitation grouping this aggregate’s excluded records. Each referenced actual loss retains this same reason through lossCause."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the single limitation under which an aggregate groups its excluded records."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid mixing losses with different causes under one aggregate."@x-gmeow-english ;
+    gmeow:howToUse "Assign one ReadingLimitReason, and give each member loss the same value through lossCause."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:limit gmeow:limitReason gmeow:limitNoAssertionTime ."@x-gmeow-english .
 
 gmeow:limitCount
@@ -257,9 +257,9 @@ gmeow:limitCount
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "limit count"@x-gmeow-english ;
     skos:definition "The reported number of distinct source records excluded for this aggregate’s single reason and scope. Zero records no actual loss; the count is a source report whose exact arithmetic is not certified by the ontology."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an explicitly scoped, attributed reading."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for how many distinct source records one reading-limit aggregate excluded."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reporting a positive number while retaining no loss evidence."@x-gmeow-english ;
+    gmeow:howToUse "Supply one xsd:nonNegativeInteger; with zero, attach no ledgerLoss member."@x-gmeow-english ;
     skos:example "Retain this scoped report: ex:limit gmeow:limitCount \"0\"^^xsd:nonNegativeInteger ."@x-gmeow-english .
 
 gmeow:limitNoAssertionTime
@@ -554,9 +554,9 @@ gmeow:OpenItemReading
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Open Item Reading"@x-gmeow-english ;
     skos:definition "A versioned process’s reading of a request or question awaiting an agent, limited to explicitly offered records. An open reading reports no linked settling act in that scope, never that the matter is unsettled in reality."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use for a refiner’s reading that a request or question awaits an agent, within the offered records."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading an open state as proof that the matter is unsettled beyond the offered records."@x-gmeow-english ;
+    gmeow:howToUse "Supply kind, state, awaited agent and opening time; when the state is settled, cite the settling record with settledBy."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading a gmeow:OpenItemReading ."@x-gmeow-english .
 
 gmeow:OpenItemKind
@@ -566,9 +566,9 @@ gmeow:OpenItemKind
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Open Item Kind"@x-gmeow-english ;
     skos:definition "An open vocabulary classifying the source item read as awaiting an agent. Request and question are seeded values, not subclasses or assertions that a request lifecycle was executed."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use for a value classifying the item awaiting an agent, such as a request or a question."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid modelling a kind as a subclass of OpenItemReading, or reading it as proof that a request lifecycle ran."@x-gmeow-english ;
+    gmeow:howToUse "Reuse the seeded request or question value, or declare a further individual, and assign it through openItemKind."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:kind a gmeow:OpenItemKind ."@x-gmeow-english .
 
 gmeow:OpenItemState
@@ -578,9 +578,9 @@ gmeow:OpenItemState
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Open Item State"@x-gmeow-english ;
     skos:definition "An open vocabulary for the refiner’s scoped reading of an item’s linked response or settlement. Missing state remains unknown; changing state creates a new reading rather than editing its source."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use for a value saying where an awaited item stands in a reading, such as open, replied, settled or let go."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring a state from silence or elapsed time, or editing the source when the state changes."@x-gmeow-english ;
+    gmeow:howToUse "Assign one value through openItemState; only the settled state carries settledBy evidence among the four seeded ones."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:state a gmeow:OpenItemState ."@x-gmeow-english .
 
 gmeow:openItemRequest
@@ -657,9 +657,9 @@ gmeow:openItemKind
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "open item kind"@x-gmeow-english ;
     skos:definition "The attributed classification of the item’s source as a request, question or another explicitly declared kind."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to say what sort of item a reading reports as awaiting action."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting a progress state here; open, replied and settled belong to openItemState."@x-gmeow-english ;
+    gmeow:howToUse "Assign one OpenItemKind individual to the reading."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:openItemKind ex:value ."@x-gmeow-english .
 
 gmeow:openItemState
@@ -670,9 +670,9 @@ gmeow:openItemState
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "open item state"@x-gmeow-english ;
     skos:definition "The explicitly reported state of this scoped reading. No state is inferred from an absent value, a clock or a missing reply."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to report where the item stands according to this particular reading."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid overwriting an earlier reading’s state; a change calls for a new reading."@x-gmeow-english ;
+    gmeow:howToUse "Assign one OpenItemState individual, giving settledBy for settled and no settledBy for open, replied or let go."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:openItemState ex:value ."@x-gmeow-english .
 
 gmeow:openItemAgent
@@ -683,9 +683,9 @@ gmeow:openItemAgent
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "awaited item agent"@x-gmeow-english ;
     skos:definition "The Agent whose action the source item is read as awaiting, distinct from the versioned refiner named by vantage."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to name who is read as owing the next action on an open item."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting the refiner here, or naming the requester merely for having asked; the value is the agent being waited on."@x-gmeow-english ;
+    gmeow:howToUse "Name one Agent on the OpenItemReading."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:openItemAgent ex:value ."@x-gmeow-english .
 
 gmeow:settledBy
@@ -696,9 +696,9 @@ gmeow:settledBy
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "item settling record"@x-gmeow-english ;
     skos:definition "The original record of an act read as settling this item. It is source evidence for the reading, not an unqualified assertion of real-world settlement."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to cite the record of the act that a reading takes to have settled an open item."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attaching it to a reading marked open, replied or let go."@x-gmeow-english ;
+    gmeow:howToUse "On a settled reading, name at least one settling record from the offered scope."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:settledBy ex:value ."@x-gmeow-english .
 
 gmeow:recurrenceMember
@@ -709,9 +709,9 @@ gmeow:recurrenceMember
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "recurrence member"@x-gmeow-english ;
     skos:definition "An exact source record counted in this recurrence reading. Each retained identity contributes once to the membership set; a count carries no information about motive."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to list each source record that a recurrence reading counts."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding a record from outside the scope, or listing one record again to raise the count."@x-gmeow-english ;
+    gmeow:howToUse "State it once per distinct record, keeping that record’s identity."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:recurrenceMember ex:value ."@x-gmeow-english .
 
 gmeow:recurrenceSettledBy
@@ -722,9 +722,9 @@ gmeow:recurrenceSettledBy
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "recurrence settling boundary"@x-gmeow-english ;
     skos:definition "The source record of the settling act used as the boundary beginning this recurrence segment. An absent boundary means none was supplied, not that settlement never occurred."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use when a supplied settling act marks where the counted recurrence segment begins."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid manufacturing a boundary when none was supplied."@x-gmeow-english ;
+    gmeow:howToUse "Name at most one settling record, taken from the reading’s scope."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:recurrenceSettledBy ex:value ."@x-gmeow-english .
 
 gmeow:habitActivity
@@ -735,9 +735,9 @@ gmeow:habitActivity
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "habit activity designation"@x-gmeow-english ;
     skos:definition "The source-identified activity or activity description being counted. This designation does not turn an activity category into an individual Activity occurrence."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which activity, or activity description, a habit figure counts."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming one counted occurrence here; individual acts belong in habitMember."@x-gmeow-english ;
+    gmeow:howToUse "Name the source-identified activity or description once on the figure."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:habitActivity ex:value ."@x-gmeow-english .
 
 gmeow:habitDayPart
@@ -748,9 +748,9 @@ gmeow:habitDayPart
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "habit day part"@x-gmeow-english ;
     skos:definition "The DayPart used by the figure’s explicitly bound holder within its temporal frame. The value supplies no universal hour boundaries."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to fix which part of the holder’s day the figure’s counts concern."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid translating the day-part into universal clock hours."@x-gmeow-english ;
+    gmeow:howToUse "Name one DayPart on the figure and read it together with habitHolder and habitTemporalFrame."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:habitDayPart ex:value ."@x-gmeow-english .
 
 gmeow:awaitingHabitDayPart
@@ -789,9 +789,9 @@ gmeow:habitMember
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "habit counted act"@x-gmeow-english ;
     skos:definition "An actual Activity occurrence retained as evidence for this figure. Membership does not identify a preferred activity or define how occasions were grouped into counts."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep an actual Activity occurrence among the evidence for a habit figure."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid assuming that the number of members equals the chosen or situation count."@x-gmeow-english ;
+    gmeow:howToUse "State it once per retained act, and include each act in the figure’s reading scope."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:habitMember ex:value ."@x-gmeow-english .
 
 gmeow:habitHolder
@@ -802,9 +802,9 @@ gmeow:habitHolder
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "day-part reckoning holder"@x-gmeow-english ;
     skos:definition "The Agent whose reckoning supplies this figure’s day-part boundaries, distinct from the refiner’s vantage and without privileging a universal schedule."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the agent whose way of dividing the day the figure follows."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid assuming that the holder is the refiner named by vantage."@x-gmeow-english ;
+    gmeow:howToUse "Name one Agent on the figure, even when the refiner reports under another identity."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:habitHolder ex:value ."@x-gmeow-english .
 
 gmeow:habitTemporalFrame
@@ -815,9 +815,9 @@ gmeow:habitTemporalFrame
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "habit temporal frame"@x-gmeow-english ;
     skos:definition "The actual TemporalFrame in which the holder’s day-part reckoning is interpreted for this figure. It inherits the reference-frame spine without assigning fixed hours to a DayPart."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to say in which temporal frame the holder’s day-part is to be interpreted."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid taking the frame as fixing the hours at which a day-part begins or ends."@x-gmeow-english ;
+    gmeow:howToUse "Name one TemporalFrame on the figure together with its habitDayPart."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:habitTemporalFrame ex:value ."@x-gmeow-english .
 
 gmeow:openItemAt
@@ -828,9 +828,9 @@ gmeow:openItemAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source opening time"@x-gmeow-english ;
     skos:definition "The original holder-supplied date-time of the record that opened this item. It is not the refiner’s observation clock and supplies no invented timezone or precision."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to record when the source says the item was opened."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid substituting the time of the refiner’s run or adding a timezone the source did not give."@x-gmeow-english ;
+    gmeow:howToUse "Copy the holder’s date-time from the opening record as one xsd:dateTime."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:openItemAt \"2026-10-01T09:00:00Z\"^^xsd:dateTime ."@x-gmeow-english .
 
 gmeow:RecurrenceReading
@@ -840,9 +840,9 @@ gmeow:RecurrenceReading
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Recurrence Reading"@x-gmeow-english ;
     skos:definition "A versioned process’s reading of repeated appearances of one related resource within offered records and an optional supplied settling boundary. It asserts no motive, preference or global absence of settlement."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use for a refiner’s reading that one related resource keeps appearing in the offered records."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading repetition as motive or preference, or a missing settling boundary as proof that nothing was ever settled."@x-gmeow-english ;
+    gmeow:howToUse "Name the recurring resource with relatedThing, its counted records with recurrenceMember and any supplied boundary with recurrenceSettledBy."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading a gmeow:RecurrenceReading ."@x-gmeow-english .
 
 gmeow:HabitFigure
@@ -852,9 +852,9 @@ gmeow:HabitFigure
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Habit Figure"@x-gmeow-english ;
     skos:definition "A versioned process’s reported activity counts over offered acts, under a named holder’s day-part reckoning and temporal frame. The figure is neither a preference judgment nor a diagnosis of habit."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use to report counts about an activity over explicitly offered acts, read under a named holder’s day-part reckoning."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating the figure as a preference, a diagnosis of habit or a rate with an implied denominator."@x-gmeow-english ;
+    gmeow:howToUse "Supply the activity, day-part, holder, temporal frame and both chosen and situation counts, and keep counted acts in habitMember within the scope."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading a gmeow:HabitFigure ."@x-gmeow-english .
 
 gmeow:habitChosenCount
@@ -865,9 +865,9 @@ gmeow:habitChosenCount
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reported chosen count"@x-gmeow-english ;
     skos:definition "The source-reported nonnegative count of choices for the selected activity in this figure’s scope. Its denominator and grouping belong to the consumer’s declared reporting method, not to an implicit inequality."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use for the reported number of times the figure’s activity was chosen."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for presence or offer counts, which habitPresenceCount and habitOfferedCount carry."@x-gmeow-english ;
+    gmeow:howToUse "Supply how many times the source reports the activity as chosen, as an xsd:nonNegativeInteger, without recomputing it from habitMember."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:habitChosenCount \"0\"^^xsd:nonNegativeInteger ."@x-gmeow-english .
 
 gmeow:habitSituationCount
@@ -878,9 +878,9 @@ gmeow:habitSituationCount
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reported situation count"@x-gmeow-english ;
     skos:definition "The source-reported nonnegative count of situations considered for this figure. It does not define a denominator relationship to habitChosenCount or imply which situations were eligible."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
-    gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;
+    gmeow:useWhen "Use for the reported number of situations that the figure considered."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid presenting it as the denominator of habitChosenCount unless the declared method establishes that."@x-gmeow-english ;
+    gmeow:howToUse "Supply the number of situations that the source reports having considered, as an xsd:nonNegativeInteger, without deriving it from habitChosenCount."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:reading gmeow:habitSituationCount \"0\"^^xsd:nonNegativeInteger ."@x-gmeow-english .
 
 # State readings inherit observations and specialize actual evidence/frame spines.
@@ -1669,8 +1669,8 @@ gmeow:frictionAttemptCount
     skos:definition "The source-reported count of distinct attempts the teller groups with the earlier attempt in this episode and input scope under its selected rule."@x-gmeow-english ;
     skos:scopeNote "This optional role has at most one Quantity. A supplied count is at least two because its declared population includes the required witnesses; it is an annotation, never confidence or a graph-node count."@x-gmeow-english ;
     skos:example "A reading retains its supplied count and declared population without recomputing it from receipt membership."@x-gmeow-english ;
-    gmeow:useWhen "Use only for an actual reported count over this reading’s declared attempt population."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing a missing value, zero, population, confidence or equality with the number of receipts or ToolCall nodes."@x-gmeow-english ;
+    gmeow:useWhen "Use for a reported count of the distinct attempts in a correction episode, the earlier attempt included."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid deriving it from the number of receipts or toolcall nodes, or supplying a value below two."@x-gmeow-english ;
     gmeow:howToUse "Link an actual math:Quantity retaining original xsd:nonNegativeInteger magnitudes, one numeric value, math:dimensionless and one complete actual counting frame. Preserve role, episode, witnesses, tool, argument grouping, scope, rule and outcome interpretation; enforce the witness minimum of two without synthesizing it."@x-gmeow-english ;
     logic:domain gmeow:HighFrictionCorrection ;
     logic:range math:Quantity .
@@ -1683,8 +1683,8 @@ gmeow:frictionUnsucceededCount
     skos:definition "The source-reported count of unsuccessful attempts in this reading’s same declared attempt population under the selected outcome interpretation."@x-gmeow-english ;
     skos:scopeNote "This optional role has at most one Quantity. A supplied count is at least one because its declared population includes the required witnesses; it is an annotation, never confidence or a graph-node count."@x-gmeow-english ;
     skos:example "A reading retains its supplied count and declared population without recomputing it from receipt membership."@x-gmeow-english ;
-    gmeow:useWhen "Use only for an actual reported count over this reading’s declared attempt population."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing a missing value, zero, population, confidence or equality with the number of receipts or ToolCall nodes."@x-gmeow-english ;
+    gmeow:useWhen "Use for a reported count of those attempts that did not succeed under the selected outcome interpretation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid counting attempts outside the attempt population, or supplying a value below one; omit the count when none was reported."@x-gmeow-english ;
     gmeow:howToUse "Link an actual math:Quantity retaining original xsd:nonNegativeInteger magnitudes, one numeric value, math:dimensionless and one complete actual counting frame. Preserve role, episode, witnesses, tool, argument grouping, scope, rule and outcome interpretation; enforce the witness minimum of one without synthesizing it."@x-gmeow-english ;
     logic:domain gmeow:HighFrictionCorrection ;
     logic:range math:Quantity .
