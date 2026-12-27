@@ -1983,8 +1983,8 @@ gmeow:sourceRegionY0
     skos:scopeNote "Exactly one Quantity fills this source slot. Its finite numeric literal keeps its original datatype and spelling; the role asserts no axis origin, direction, unit, sign restriction, corner convention or coordinate conversion."@x-gmeow-english ;
     skos:example "A source’s y0 numeric term remains unchanged on its Quantity rather than being copied into a raw rectangle string."@x-gmeow-english ;
     gmeow:useWhen "Use for the actual numeric value supplied for the y0 slot."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not take y0 from a horizontal slot or assume that it marks the top or the bottom: supplying y0 states no vertical axis direction. Leave a missing y0 missing instead of writing zero, and do not recast a supplied one as a pixel, fraction or rational."@x-gmeow-english ;
-    gmeow:howToUse "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from a horizontal coordinate, in the same frame as the region."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not take y0 from an x slot or assume that it marks the top or the bottom: supplying y0 states no vertical axis direction. Leave a missing y0 missing instead of writing zero, and do not recast a supplied one as a pixel, fraction or rational."@x-gmeow-english ;
+    gmeow:howToUse "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from an x coordinate, in the same frame as the region."@x-gmeow-english ;
     logic:domain gmeow:SourceRegion ;
     logic:range math:Quantity .
 

@@ -1900,12 +1900,12 @@ msgid "Use for the actual numeric value supplied for the y0 slot."
 msgstr "Utiliser pour la valeur numérique réelle fournie pour la coordonnée y0."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not take y0 from a horizontal slot or assume that it marks the top or the bottom: supplying y0 states no vertical axis direction. Leave a missing y0 missing instead of writing zero, and do not recast a supplied one as a pixel, fraction or rational."
-msgstr "Ne pas tirer y0 d’un emplacement horizontal ni supposer qu’elle marque le haut ou le bas : fournir y0 n’énonce aucun sens de l’axe vertical. Laisser absent un y0 manquant au lieu d’écrire zéro, et ne pas refondre une valeur fournie en pixels, en fraction ou en rationnel."
+msgid "Do not take y0 from an x slot or assume that it marks the top or the bottom: supplying y0 states no vertical axis direction. Leave a missing y0 missing instead of writing zero, and do not recast a supplied one as a pixel, fraction or rational."
+msgstr "Ne pas tirer y0 d’un emplacement x ni supposer qu’elle marque le haut ou le bas : fournir y0 n’énonce aucun sens de l’axe vertical. Laisser absent un y0 manquant au lieu d’écrire zéro, et ne pas refondre une valeur fournie en pixels, en fraction ou en rationnel."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from a horizontal coordinate, in the same frame as the region."
-msgstr "Remplir l’emplacement y qui fait paire avec y1 à partir du nombre y0 propre à la source, jamais à partir de l’un des emplacements x. Lui donner une math:Quantity dont math:quantityValue garde la grandeur d’origine et dont la dimension est celle que cette Quantity hérite réellement, non empruntée à une coordonnée horizontale, dans le même référentiel que la région."
+msgid "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from an x coordinate, in the same frame as the region."
+msgstr "Remplir l’emplacement y qui fait paire avec y1 à partir du nombre y0 propre à la source, jamais à partir de l’un des emplacements x. Lui donner une math:Quantity dont math:quantityValue garde la grandeur d’origine et dont la dimension est celle que cette Quantity hérite réellement, non empruntée à une coordonnée x, dans le même référentiel que la région."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region x1"
