@@ -570,8 +570,8 @@ msgid "An open, consumer-minted value for a listening-audience ring within one A
 msgstr "由使用方创建的、某 AudienceRingScheme 内听众圈层的开放值。其等级仅在该方案内适用，最内层在先；它不分类某个人与行动者的关系。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AudienceRing|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain the audience context responsible for a persona restriction."
-msgstr "用于保留导致人格面貌限制的听众上下文。"
+msgid "Use to retain the audience context responsible for a persona restriction, or to name the audience ring a register Persona serves."
+msgstr "用于保留导致人格面貌限制的听众上下文，或指明语域 Persona 所服务的听众圈层。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AudienceRing|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid treating ring rank as a universal scale of intimacy or a person identifier."
@@ -680,6 +680,46 @@ msgstr "引用使用方的方案作用域 AudienceRing；保留多个有依据�
 msgctxt "https://blackcatinformatics.ca/gmeow/transitionRing|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:change0 gmeow:transitionRing ex:studioAudience ."
 msgstr "ex:change0 gmeow:transitionRing ex:studioAudience ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaAudienceRing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "persona audience ring"
+msgstr "人格面貌听众圈层"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaAudienceRing|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An audience ring that this Persona is the register for: the listening audience this expression policy is meant to address, within that ring’s AudienceRingScheme."
+msgstr "以此 Persona 作为语域的听众圈层：在该圈层的 AudienceRingScheme 内，此表达策略旨在面向的听众。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaAudienceRing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state which audience ring a register Persona serves, and to find the Personas that are registers for a ring."
+msgstr "用于说明语域 Persona 服务于哪个听众圈层，并查找作为某圈层语域的 Persona。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaAudienceRing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this link to record the register of a particular record, to report that an audience is present, or to activate the Persona."
+msgstr "避免用此链接记录某条特定记录的语域、报告听众在场，或激活该 Persona。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaAudienceRing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the Persona to each consumer-minted AudienceRing it is the register for. The register that applies to an agent for a ring is the Persona that names the ring and whose personaBearer is that agent."
+msgstr "将 Persona 链接到以其作为语域的每个由使用方创建的 AudienceRing。某行动者针对某圈层适用的语域，是指向该圈层且 personaBearer 为该行动者的 Persona。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaAudienceRing|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Deliberately nonfunctional: one Persona may be the register for several rings, and several Personas may be registers for one ring, with none preferred. A ring that no Persona names has no register; none is inherited from a neighbouring rank."
+msgstr "刻意设为非函数属性：一个 Persona 可以是多个圈层的语域，多个 Persona 也可以是同一圈层的语域，彼此无优先之分。没有任何 Persona 指向的圈层没有语域；也不从相邻等级继承语域。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/personaAudienceRing|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:formalPersona gmeow:personaAudienceRing ex:studioAudience ."
+msgstr "ex:formalPersona gmeow:personaAudienceRing ex:studioAudience ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/persona-context/tests/cqRegisterForRing|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Which register applies to an agent for a ring is answered by the agent's Persona that names the ring, and the register of another ring is not returned."
+msgstr "某行动者针对某圈层适用哪个语域，由该行动者指向该圈层的 Persona 回答，且不返回其他圈层的语域。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/persona-context/tests/cqRegistersByRing|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Each ring of a scheme is paired with its own register, and a ring that no Persona names gives no row."
+msgstr "方案中的每个圈层与其自身的语域配对，没有任何 Persona 指向的圈层不产生结果行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/persona-context/tests/cqRingWithoutRegister|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A ranked ring of the scheme that no Persona names is returned as having no register, and no ring that has one is returned."
+msgstr "方案中没有任何 Persona 指向的已排级圈层作为无语域圈层返回，且不返回任何已有语域的圈层。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/persona-context|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "persona context"

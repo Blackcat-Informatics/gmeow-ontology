@@ -60,8 +60,8 @@ license the contributed material.
 Contributions to gmeow-gts are accepted under Apache-2.0 OR MIT and, under the
 project CLA, under terms that permit separate proprietary/commercial licensing.
 
-A Contributor License Agreement may be required before substantial contributions
-are merged.
+Every pull request into `main` must pass CLA Assistant’s `license/cla` check.
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the agreement and signing instructions.
 
 ## Copyright notice
 
