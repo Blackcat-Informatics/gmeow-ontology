@@ -28,8 +28,8 @@ gmeow:RecallScope
     logic:subClassOf gmeow:InformationObject ;
     rdfs:label "Recall Scope"@x-gmeow-english ;
     skos:definition "An open information-bearing specification of which records a recall operation requests under declared context bindings. Explicit attention-slot anchoring is the SlotBoundRecallScope profile."@x-gmeow-english ;
-    gmeow:useWhen "Use to record Recall Scope within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from RecallScope alone."@x-gmeow-english ;
+    gmeow:useWhen "Use for a specification of which records a recall operation asks for, to be shared or bound to particular attention slots."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating a scope specification as the set of records returned or as an access grant over the records it selects."@x-gmeow-english ;
     gmeow:howToUse "Retain the selected specification and its source/request identity. Use SlotBoundRecallScope with actual scopeSlot anchors for the bound profile; shared parameterized scopes require their actual per-call state, packet or conversation/configuration inputs."@x-gmeow-english ;
     skos:example "The record names gmeow:RecallScope explicitly."@x-gmeow-english .
 
@@ -40,9 +40,9 @@ gmeow:RecallDepth
     logic:subClassOf logic:QualityValue ;
     rdfs:label "Recall Depth"@x-gmeow-english ;
     skos:definition "An open vocabulary of explicitly selected retrieval capability profiles. Selecting a depth requires its declared capabilities; absence never selects a weaker profile."@x-gmeow-english ;
-    gmeow:useWhen "Use to record Recall Depth within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from RecallDepth alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit RecallDepth value with its source, scope and record identity."@x-gmeow-english ;
+    gmeow:useWhen "Use for a named retrieval capability profile that an operation can require or an answer can report."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading a depth as a ranking of results, a count of records or permission to fall back to a lighter profile."@x-gmeow-english ;
+    gmeow:howToUse "Name a seeded value such as recallDepthDeep, or declare a further profile together with the capabilities it requires."@x-gmeow-english ;
     skos:example "The record names gmeow:RecallDepth explicitly."@x-gmeow-english .
 
 gmeow:recallDepthQuick
@@ -85,9 +85,9 @@ gmeow:RecollectionForm
     logic:subClassOf logic:QualityValue ;
     rdfs:label "Recollection Form"@x-gmeow-english ;
     skos:definition "An open vocabulary describing how recalled material is presented, independently of retrieval depth and confidence."@x-gmeow-english ;
-    gmeow:useWhen "Use to record Recollection Form within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from RecollectionForm alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit RecollectionForm value with its source, scope and record identity."@x-gmeow-english ;
+    gmeow:useWhen "Use for a named way of presenting recalled material, such as verbatim text, a summary with a handle or a one-line gist."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using a form to express how thorough retrieval was or how confident anyone is in the material."@x-gmeow-english ;
+    gmeow:howToUse "Reuse a seeded form, or declare a new individual describing the requested presentation, not an artifact already produced."@x-gmeow-english ;
     skos:example "The record names gmeow:RecollectionForm explicitly."@x-gmeow-english .
 
 gmeow:recollectionFormVerbatim
@@ -191,9 +191,9 @@ gmeow:RecallOutcome
     logic:subClassOf logic:QualityValue ;
     rdfs:label "Recall Outcome"@x-gmeow-english ;
     skos:definition "An open vocabulary of reported recall outcomes, separate from the asker’s judgement and the truth of recalled content."@x-gmeow-english ;
-    gmeow:useWhen "Use to record Recall Outcome within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from RecallOutcome alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit RecallOutcome value with its source, scope and record identity."@x-gmeow-english ;
+    gmeow:useWhen "Use for a named kind of result a recall activity can report, such as records returned, an empty complete search or a deadline."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using an outcome to grade the answer or to state that the recalled content is correct; grading is a RecallVerdictValue."@x-gmeow-english ;
+    gmeow:howToUse "Select the seeded individual the source reports, or add an outcome to this open vocabulary without redefining the completeness flag."@x-gmeow-english ;
     skos:example "The record names gmeow:RecallOutcome explicitly."@x-gmeow-english .
 
 gmeow:recallOutcomeRecollections
@@ -247,9 +247,9 @@ gmeow:RecallVerdict
     logic:subClassOf gmeow:InformationObject ;
     rdfs:label "Recall Verdict"@x-gmeow-english ;
     skos:definition "The asker’s attributed judgement of one recall answer, preserving its exact words independently of search completeness."@x-gmeow-english ;
-    gmeow:useWhen "Use to record Recall Verdict within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from RecallVerdict alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit RecallVerdict value with its source, scope and record identity."@x-gmeow-english ;
+    gmeow:useWhen "Use for the record of an asker’s own judgement of one particular recall answer, in the words given."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid recording another agent’s assessment as the asker’s verdict, or carrying a verdict over to a different answer with the same question wording."@x-gmeow-english ;
+    gmeow:howToUse "Create one verdict node with verdictOn, recallVerdict, verdictWords and the asker in wasAttributedTo."@x-gmeow-english ;
     skos:example "The record names gmeow:RecallVerdict explicitly."@x-gmeow-english .
 
 gmeow:RecallVerdictValue
@@ -329,8 +329,8 @@ gmeow:recallScope
     logic:range gmeow:RecallScope ;
     rdfs:label "recall scope"@x-gmeow-english ;
     skos:definition "The explicit record-selection specification requested by a recall schema, either a shared context-parameterized scope or an explicitly slot-bound specification."@x-gmeow-english ;
-    gmeow:useWhen "Use to record recall scope within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from recallScope alone."@x-gmeow-english ;
+    gmeow:useWhen "Use on a recall action schema to name the selection specification the operation runs over."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid linking returned records here, or dropping the scope so that the operation searches everything."@x-gmeow-english ;
     gmeow:howToUse "Link the actual schema to its selected RecallScope. Preserve the required scope and other operation parameters; retain real anchors for SlotBoundRecallScope and actual context inputs for shared selectors without fallback or invented bindings."@x-gmeow-english ;
     skos:example "The record names gmeow:recallScope explicitly."@x-gmeow-english .
 
@@ -342,9 +342,9 @@ gmeow:recallDepth
     logic:range gmeow:RecallDepth ;
     rdfs:label "recall depth"@x-gmeow-english ;
     skos:definition "The selected capability profile required by this recall operation, not evidence that those capabilities ran."@x-gmeow-english ;
-    gmeow:useWhen "Use to record recall depth within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from recallDepth alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit recallDepth value with its source, scope and record identity."@x-gmeow-english ;
+    gmeow:useWhen "Use on a recall action schema to say which capability profile the operation requires."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for the depth an answer actually reports, which is answerDepth on the RecallAnswer."@x-gmeow-english ;
+    gmeow:howToUse "Point the schema at one RecallDepth value; each RecallOperation must carry exactly one."@x-gmeow-english ;
     skos:example "The record names gmeow:recallDepth explicitly."@x-gmeow-english .
 
 gmeow:recollectionForm
@@ -355,9 +355,9 @@ gmeow:recollectionForm
     logic:range gmeow:RecollectionForm ;
     rdfs:label "recollection form"@x-gmeow-english ;
     skos:definition "The presentation form requested for records found by this operation."@x-gmeow-english ;
-    gmeow:useWhen "Use to record recollection form within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from recollectionForm alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit recollectionForm value with its source, scope and record identity."@x-gmeow-english ;
+    gmeow:useWhen "Use on a recall action schema to request how the records it finds are to be presented."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the requested form as evidence that a summary or gist was actually generated."@x-gmeow-english ;
+    gmeow:howToUse "Link one RecollectionForm value; a RecallOperation must name exactly one even when the choice is verbatim."@x-gmeow-english ;
     skos:example "The record names gmeow:recollectionForm explicitly."@x-gmeow-english .
 
 gmeow:recallLatest
@@ -550,9 +550,9 @@ gmeow:recallOutcome
     logic:range gmeow:RecallOutcome ;
     rdfs:label "recall outcome"@x-gmeow-english ;
     skos:definition "The source-reported outcome of this recall activity; complete-empty and interrupted search remain distinct."@x-gmeow-english ;
-    gmeow:useWhen "Use to record recall outcome within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from recallOutcome alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit recallOutcome value with its source, scope and record identity."@x-gmeow-english ;
+    gmeow:useWhen "Use on a RecallAnswer to report how that recall activity ended."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring it from the number of recalled records or from recallComplete alone."@x-gmeow-english ;
+    gmeow:howToUse "Give each answer one RecallOutcome value from its source and state recallComplete separately as a boolean."@x-gmeow-english ;
     skos:example "The record names gmeow:recallOutcome explicitly."@x-gmeow-english .
 
 gmeow:recallComplete
@@ -640,9 +640,9 @@ gmeow:recallVerdict
     logic:range gmeow:RecallVerdictValue ;
     rdfs:label "recall verdict"@x-gmeow-english ;
     skos:definition "The asker’s reported verdict value for this answer, separate from retrieval completeness and objective truth."@x-gmeow-english ;
-    gmeow:useWhen "Use to record recall verdict within an attributed recall context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring successful execution, access permission or a preferred claim from recallVerdict alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit recallVerdict value with its source, scope and record identity."@x-gmeow-english ;
+    gmeow:useWhen "Use to state which coded judgement an asker’s verdict record gives: found, partly, not found or wrong."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid deriving it from the search outcome, or placing it directly on the RecallAnswer."@x-gmeow-english ;
+    gmeow:howToUse "Put one RecallVerdictValue on the RecallVerdict node and keep the asker’s exact wording in verdictWords."@x-gmeow-english ;
     skos:example "The record names gmeow:recallVerdict explicitly."@x-gmeow-english .
 
 gmeow:verdictWords

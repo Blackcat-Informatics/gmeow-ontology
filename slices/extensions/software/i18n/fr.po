@@ -559,7 +559,7 @@ msgstr "L’éviter lorsque seul l’ensemble des parents est connu, et ne pas l
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Give each roster one commit and list each parent through parentOccurrence as its own reified parentCommit assertion carrying a zero-based entryOrdinal, with no ordinal used twice."
-msgstr "Donner à chaque liste un seul commit et y inscrire chaque parent par parentOccurrence, comme une assertion parentCommit réifiée qui lui est propre et porte un entryOrdinal à base zéro, aucun ordinal n’étant employé deux fois."
+msgstr "Donner à chaque liste un seul commit et y inscrire chaque parent par parentOccurrence, comme une assertion parentCommit réifiée qui lui est propre et porte un entryOrdinal compté à partir de zéro, aucun ordinal n’étant employé deux fois."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|https://blackcatinformatics.ca/gmeow/useWhen"

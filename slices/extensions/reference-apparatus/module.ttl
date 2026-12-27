@@ -17,9 +17,9 @@ gmeow:TableCell
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Documentary Table Cell"@x-gmeow-english ;
     skos:definition "A source cell located by one table, row and column under that table's explicit index origin. It is an InformationObject, not a scalar MatrixEntry."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for one cell of a source table when its position and content need to be addressed separately."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating a documentary cell as a matrix entry or merging cells of different tables that share coordinates."@x-gmeow-english ;
+    gmeow:howToUse "Give the cell one cellOf table, one cellRow and one cellColumn, and declare tableIndexOrigin on that table."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record a gmeow:TableCell ."@x-gmeow-english .
 
 gmeow:FormalBlockKind
@@ -29,9 +29,9 @@ gmeow:FormalBlockKind
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Printed Formal Block Kind"@x-gmeow-english ;
     skos:definition "An open quality-value vocabulary for the source's printed exposition role. A theorem, proof or algorithm label records document apparatus, never successful verification."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the printed role a source gives a block, such as theorem, proof, algorithm, exercise or note."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using a printed role as a mathematical statement’s theory-scoped status, or counting a proof label as a checked proof."@x-gmeow-english ;
+    gmeow:howToUse "Pick or declare the individual matching the source’s own heading and attach it to the block with formalKind."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record a gmeow:FormalBlockKind ."@x-gmeow-english .
 
 gmeow:speaker
@@ -42,9 +42,9 @@ gmeow:speaker
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source speaker"@x-gmeow-english ;
     skos:definition "The Entity explicitly identified as speaking this source block. A fictional character may be the speaker without becoming a Person."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source identifies who utters a block, including a fictional character."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for the author of the work or inferring a speaker from typography or proximity."@x-gmeow-english ;
+    gmeow:howToUse "Link the block to the identified Entity, without typing a character as a Person."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:speaker ex:target ."@x-gmeow-english .
 
 gmeow:programmingLanguageAsRecorded
@@ -55,9 +55,9 @@ gmeow:programmingLanguageAsRecorded
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "programming language as recorded"@x-gmeow-english ;
     skos:definition "The source's exact programming-language name or code for a listing. It is an opaque string, not the software slice's Project-to-Language relation."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the programming-language name a source attaches to a code listing, exactly as it spelled it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using programmingLanguage, which relates a Project to a Language, or expanding a short code into another name."@x-gmeow-english ;
+    gmeow:howToUse "Put the recorded name or code on the listing block and keep any resolved language identity as a separate statement."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:programmingLanguageAsRecorded \"source wording\" ."@x-gmeow-english .
 
 gmeow:equationSource
@@ -68,9 +68,9 @@ gmeow:equationSource
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "equation source text"@x-gmeow-english ;
     skos:definition "The exact source spelling of a mathematical display, before parsing, normalization or notation conversion. A matching retained language surface preserves that spelling; the string itself is not a computable expression AST."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the exact characters in which a source wrote a displayed equation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the notation or treating this string as a parsed expression that can be computed."@x-gmeow-english ;
+    gmeow:howToUse "Put the string on the block and retain a blockSurface whose text is exactly the same."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:equationSource \"source wording\" ."@x-gmeow-english .
 
 gmeow:sourceNotation
@@ -81,9 +81,9 @@ gmeow:sourceNotation
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "notation as recorded"@x-gmeow-english ;
     skos:definition "The source's exact notation name or code. The spelling alone neither identifies a MathematicalNotation convention nor proves a rendering preserves meaning."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the notation name or code a source declares for a block, such as the markup it says a formula uses."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid resolving the name to a MathematicalNotation convention from the spelling alone, or inferring from it that a rendering preserves meaning."@x-gmeow-english ;
+    gmeow:howToUse "Record the declared string on the ContentBlock as supplied, leaving notation identity to a separate attributed link."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:sourceNotation \"source wording\" ."@x-gmeow-english .
 
 gmeow:cell
@@ -94,9 +94,9 @@ gmeow:cell
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source table cell"@x-gmeow-english ;
     skos:definition "A retained documentary cell of this table block. Row and column identities are scoped by this exact table, not shared globally across tables."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use from a table block to enumerate the documentary cells retained for it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attaching cells to a block not classified as a table, or taking the listed cells for a complete grid."@x-gmeow-english ;
+    gmeow:howToUse "Point the table ContentBlock at each TableCell; cellOf states the same link from the cell’s side."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:cell ex:target ."@x-gmeow-english .
 
 gmeow:cellOf
@@ -109,9 +109,9 @@ gmeow:cellOf
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "cell of source table"@x-gmeow-english ;
     skos:definition "The exact table block containing this documentary cell. It is the inverse of cell and supplies the coordinate scope."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use from a cell to name the one table block that sets its coordinate scope."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing to the enclosing chapter or other ancestor, or giving one cell two tables."@x-gmeow-english ;
+    gmeow:howToUse "State exactly one table ContentBlock on every TableCell; partOf follows from it."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:cellOf ex:target ."@x-gmeow-english .
 
 gmeow:cellRow
@@ -122,9 +122,9 @@ gmeow:cellRow
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source cell row"@x-gmeow-english ;
     skos:definition "The source row index of a documentary cell under its table's explicit tableIndexOrigin. It is not a matrix coordinate or an implicit zero-based conversion."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the row number the source’s table gives a cell."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading it as a matrix subscript or renumbering rows after header lines are skipped."@x-gmeow-english ;
+    gmeow:howToUse "Set a single xsd:integer on the TableCell, counted from the origin its table declares."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:cellRow 0 ."@x-gmeow-english .
 
 gmeow:cellColumn
@@ -135,9 +135,9 @@ gmeow:cellColumn
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source cell column"@x-gmeow-english ;
     skos:definition "The source column index of a documentary cell under its table's explicit tableIndexOrigin. Identical indices in distinct tables do not identify the same cell."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the column number the source’s table gives a cell."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid swapping it with the row index or shifting it to a zero base the table did not declare."@x-gmeow-english ;
+    gmeow:howToUse "Give one xsd:integer no smaller than the table’s tableIndexOrigin; with cellRow it must be unique in that table."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:cellColumn 0 ."@x-gmeow-english .
 
 gmeow:tableIndexOrigin
@@ -148,9 +148,9 @@ gmeow:tableIndexOrigin
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source table index origin"@x-gmeow-english ;
     skos:definition "The explicit integer origin shared by this source table's row and column indices. Missing origin stays missing; consumers must not silently assume zero or one."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use on a table block to declare the integer from which its row and column indices start."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid assuming zero or one when the source states no origin, or giving rows and columns different bases."@x-gmeow-english ;
+    gmeow:howToUse "Set one xsd:integer on the table; it is needed as soon as cells with coordinates are recorded."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:tableIndexOrigin 0 ."@x-gmeow-english .
 
 gmeow:cellText
@@ -161,9 +161,9 @@ gmeow:cellText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source cell text"@x-gmeow-english ;
     skos:definition "The original textual content of a documentary cell, including an explicitly empty string. Preserve language and direction when supplied; absence is not an invented empty value."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the textual content printed in a cell, including a cell the source shows as empty text."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid writing an empty string when the content was simply not captured, or converting the text to a number."@x-gmeow-english ;
+    gmeow:howToUse "Put the original string on the TableCell, with its language and direction when the source gives them."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:cellText \"source wording\"@en ."@x-gmeow-english .
 
 gmeow:altText
@@ -174,9 +174,9 @@ gmeow:altText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source alternative text"@x-gmeow-english ;
     skos:definition "The source's alternative description for perceiving a block's content. It is distinct from a displayed caption and does not type a figure block as a media file."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the alternative description the source offers so a block’s content can be perceived another way."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting a visible caption or your own newly written description here as if the source had supplied it."@x-gmeow-english ;
+    gmeow:howToUse "Attach the source’s wording to the ContentBlock as a plain or language-tagged string, preserving direction."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:altText \"source wording\"@en ."@x-gmeow-english .
 
 gmeow:formalKind
@@ -187,9 +187,9 @@ gmeow:formalKind
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "printed formal kind"@x-gmeow-english ;
     skos:definition "The source-attributed printed role of a block, drawn from FormalBlockKind. It is distinct from theory-scoped mathematical statement roles and formal proof status."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which printed apparatus role the source gives a particular block."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid assigning a kind from your own reading of the mathematics when the source printed no such role."@x-gmeow-english ;
+    gmeow:howToUse "Link the block to a FormalBlockKind value; a block classified as formal exposition needs at least one."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:formalKind ex:target ."@x-gmeow-english .
 
 gmeow:formalLabel
@@ -200,9 +200,9 @@ gmeow:formalLabel
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "formal label as recorded"@x-gmeow-english ;
     skos:definition "The source's original identifier or heading for formal apparatus, such as a numbered theorem label. It names the printed item without certifying its conclusion."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the number or heading by which the source itself calls a theorem, algorithm or similar item."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid minting your own numbering here or treating equal labels as naming the same result."@x-gmeow-english ;
+    gmeow:howToUse "Copy the printed identifier or heading onto the block as a string, with any language and direction supplied."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:formalLabel \"source wording\"@en ."@x-gmeow-english .
 
 gmeow:defines
@@ -213,9 +213,9 @@ gmeow:defines
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source definition target"@x-gmeow-english ;
     skos:definition "The Concept this block explicitly presents as defined in the source. A documentary definition does not automatically create a MathematicalDefinition or a formal equivalence."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when a block presents itself in the source as the definition of a concept."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for a mere mention or deriving a MathematicalDefinition or equivalence from it."@x-gmeow-english ;
+    gmeow:howToUse "Link the defining ContentBlock to the Concept, keeping the statement attributed to its source."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:defines ex:target ."@x-gmeow-english .
 
 gmeow:proves
@@ -226,9 +226,9 @@ gmeow:proves
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "source proof target"@x-gmeow-english ;
     skos:definition "The exact target for which this block presents a source-reported argument or proof. The target may be a documentary item or supplied mathematical statement; this link is not math:provesStatement and certifies no formal proof."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source presents a block as the argument or proof for a specific item or statement."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it to relate a math:Proof to the statement it establishes, which is math:provesStatement, or reading the link as a checked proof."@x-gmeow-english ;
+    gmeow:howToUse "Link the argument block to its printed target; reach any actual math:Proof through blockRendering and then lang:renderedContent."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:proves ex:target ."@x-gmeow-english .
 
 gmeow:blockSurface
@@ -239,9 +239,9 @@ gmeow:blockSurface
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "retained block surface"@x-gmeow-english ;
     skos:definition "An actual language SurfaceForm retained for this block, with its sign system, encoding and anchoring contracts. It preserves a supplied surface rather than inventing an analysis from a language name."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep the actual written or encoded form of a block as a language surface with its sign system and encoding."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid manufacturing a parsed analysis or guessing a sign system from a language name alone."@x-gmeow-english ;
+    gmeow:howToUse "Link each lang:SurfaceForm supplied for the block, including the one that carries an equationSource spelling verbatim."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:blockSurface ex:target ."@x-gmeow-english .
 
 gmeow:blockRendering
@@ -252,9 +252,9 @@ gmeow:blockRendering
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "supplied block rendering"@x-gmeow-english ;
     skos:definition "An explicit language Rendering whose form is retained by this block. Follow renderedContent to the actual supplied mathematical expression, statement, proof or other content; the block itself is not coerced into that content's sort."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when a block is known to be the rendered form of a particular expression, statement, proof or other content."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid typing the block itself as the expression or proof it displays."@x-gmeow-english ;
+    gmeow:howToUse "Link a lang:Rendering whose renderedContent names the content and whose form is also retained as a blockSurface."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:blockRendering ex:target ."@x-gmeow-english .
 
 gmeow:formalKindDefinition

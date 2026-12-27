@@ -18,16 +18,16 @@ msgid "The lasting identity of a standing memory body rewritten over time. Its r
 msgstr "随时间改写的常设记忆主体的持久身份。各修订是通过 versionOf 关联的 MemoryItem；库身份本身不承载修订文本。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/MemoryBank|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for the lasting identity of a memory body that is rewritten over time, so that successive revisions can point back to one thing."
+msgstr "用于一个随时间被反复改写的记忆主体的持久身份，使先后各次修订能够指回同一事物。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/MemoryBank|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid putting memory, summary or appraisal text on the bank, or using it for a single revision: a revision is a MemoryItem."
+msgstr "避免把记忆、摘要或评议文本放在记忆库上，也不要用它表示单个修订：修订是 MemoryItem。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/MemoryBank|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Mint one bank node per standing body and link each MemoryItem revision to it with versionOf; a label may name the bank without giving it text."
+msgstr "为每个常设记忆主体建立一个记忆库节点，并用 versionOf 将每个 MemoryItem 修订链接到它；标签可以为记忆库命名，但不赋予它文本。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/MemoryBank|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record a gmeow:MemoryBank ."
@@ -42,16 +42,16 @@ msgid "An open audience vocabulary for memory revisions and claims made of them,
 msgstr "用于记忆修订及相关声明的开放受众词汇，特化自 ProjectionContext。它指明投影的接收者，独立于 DisclosurePolicy 披露姿态，且不认证访问控制执行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankTier|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for a value naming who may receive a projection of a memory revision or of a claim made about one."
+msgstr "用于指明谁可以接收某一记忆修订或关于它的某项主张之投射的取值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankTier|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid reading a tier as a DisclosurePolicy posture or as proof that access to anyone outside it is blocked."
+msgstr "避免把层级理解为 DisclosurePolicy 的姿态，或理解为层级之外者的访问已被阻止的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankTier|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "The vocabulary is open: declare an audience as a BankTier individual and supply it as the object of bankTier."
+msgstr "该词表是开放的：将某类受众声明为 BankTier 个体，并作为 bankTier 的宾语提供。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankTier|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record a gmeow:BankTier ."
@@ -66,16 +66,16 @@ msgid "An Activity in which an agent reviews one exact memory-bank revision and 
 msgstr "代理审阅某个确切记忆库修订并记录是否读完及所作决定的 Activity。处理决定仅记录决策，不证明后续修改或发布已经发生。 其 eventTime 是所记录的审阅决策时刻，包括部分阅读或推迟的情况，而非阅读持续时长。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankReview|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for one occasion on which an agent reviews one exact bank revision and records its reading and decisions."
+msgstr "用于某一次审阅事件：一个代理审阅记忆库的某个确切修订，并记录其阅读情况与决定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankReview|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid treating a review as the replacement, clearing or release it may decide on, or its eventTime as the time spent reading."
+msgstr "避免把审阅当作其可能决定的替换、清空或发布本身，也不要把它的 eventTime 当作阅读所花的时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankReview|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Record one reviewedRevision, one readToEnd value, each reviewDisposition decided, the reviewer through wasAssociatedWith and the decision instant as eventTime."
+msgstr "记录一个 reviewedRevision、一个 readToEnd 值、所作出的每个 reviewDisposition、通过 wasAssociatedWith 记录审阅者，并以 eventTime 记录决定时刻。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankReview|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record a gmeow:BankReview ."
@@ -90,16 +90,16 @@ msgid "An open vocabulary of decisions recorded during a bank review. Decisions 
 msgstr "用于记忆库审阅所记录决定的开放词汇。各决定可共存；读完证据或决定缺失，绝不表示已完整阅读或保持修订不变。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankReviewDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for a kind of decision a bank review can record, such as keeping, replacing or appending to the reviewed revision."
+msgstr "用于记忆库审阅可记录的决定种类，例如保留、替换或追加所审阅的修订。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankReviewDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid using a decision value as the status of the bank itself or as a receipt that the decided change was carried out."
+msgstr "避免把决定取值当作记忆库本身的状态，或当作所决定的更改已经执行的回执。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankReviewDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Name a seeded disposition, or declare a further individual of this open vocabulary, as the object of reviewDisposition on the review."
+msgstr "在审阅记录上，以某个预置处置或本开放词表中另行声明的个体作为 reviewDisposition 的宾语。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BankReviewDisposition|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record a gmeow:BankReviewDisposition ."
@@ -114,16 +114,16 @@ msgid "An agent’s appraisal in its own words kept on its behalf by its runtime
 msgstr "运行时代表代理保留、以代理自身措辞表达并在运行时立场下提供的评价。它区别于代理主动选择保留的笔记，也不会自动成为代理的自我声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BodyDistillation|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for an appraisal in the agent’s own words that its runtime kept on its behalf and offers under the runtime’s standpoint."
+msgstr "用于运行时代表代理保存、并以运行时立场提供的、以代理自身措辞写成的评议。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BodyDistillation|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid using it for a note the agent chose to keep, or presenting it as what the agent asserts about itself."
+msgstr "避免用它表示代理自己选择保存的笔记，也不要把它呈现为代理关于自身的断言。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BodyDistillation|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Attach the words with distilledText, name the beneficiary with distillationFor, and record the runtime in wasAttributedTo and accordingTo plus the wasDerivedFrom source."
+msgstr "用 distilledText 附上文字，用 distillationFor 指明受益代理，并在 wasAttributedTo 和 accordingTo 中记录运行时，另记录 wasDerivedFrom 来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/BodyDistillation|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record a gmeow:BodyDistillation ."
@@ -138,16 +138,16 @@ msgid "A historical curation act described by original external source evidence,
 msgstr "由原始外部来源证据描述的历史整理行为，依据清单从前序账本写出后继账本并保留归档制品。其证据留在迁移后受治理存储之外；它既非擦除墓碑，也非受治理删除回执。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CurationEpoch|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for a past curation act, known from external source evidence, that wrote a successor ledger from a predecessor and kept an archive."
+msgstr "用于依外部来源证据得知的一次历史整理行为：它由前一账本写出后继账本并保留了归档。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CurationEpoch|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid using it to order or prove a new deletion, repair or store transition; it only describes history."
+msgstr "避免用它下令或证明新的删除、修复或存储转换；它只描述历史。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CurationEpoch|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Name one manifest, predecessor, archive and successor, plus the evidence artifacts, with the three epoch digest fields matching their artifacts’ contentDigest values."
+msgstr "分别指明一个清单、前驱、归档和后继以及证据制品，并使三个时期摘要字段与各自制品的 contentDigest 值一致。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CurationEpoch|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record a gmeow:CurationEpoch ."
@@ -378,16 +378,16 @@ msgid "The memory item’s verbatim prose as written by the remembering agent, r
 msgstr "记忆代理所写的记忆事项原文，保留语言及基方向。它既非摘要，也非主动选择的笔记。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/memoryText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for the remembering agent’s own verbatim prose held by a memory item, with its language and base direction."
+msgstr "用于记忆条目所持有的、记忆代理本人的逐字原文，并保留其语言与基本书写方向。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/memoryText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid placing a summary, a chosen note or a runtime-kept appraisal here; each has its own carrier."
+msgstr "避免在此放置摘要、主动保存的笔记或由运行时保存的评议；它们各有自己的载体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/memoryText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Put a language-tagged literal on the MemoryItem; a revision that versions a MemoryBank must carry it, never the bank node."
+msgstr "在 MemoryItem 上放置带语言标签的字面量；作为某个 MemoryBank 版本的修订必须带有它，记忆库节点本身则决不可带。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/memoryText|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:memoryText \"Words retained.\"@en ."
@@ -402,16 +402,16 @@ msgid "The audience classification of a revision or a statement about one. State
 msgstr "修订或其相关陈述的受众分类。陈述注释保留各声明特有的受众范围；该值独立于披露姿态，也不认证执行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/bankTier|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to classify the audience of a revision, or of one particular statement about it through an annotation."
+msgstr "用于对某个修订的受众分级，或通过标注对关于它的某一特定陈述的受众分级。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/bankTier|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid assuming that the tier of a revision replaces a claim’s own annotated tier, or that setting it enforces access."
+msgstr "避免认为修订的层级会取代某项主张自身标注的层级，或认为设置它即可强制访问控制。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/bankTier|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "State a BankTier value on the revision, or on the reified statement when one claim has a narrower or different audience."
+msgstr "在修订上给出 BankTier 值；当某项主张的受众更窄或不同时，则在具体化的陈述上给出。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/bankTier|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:bankTier ex:value ."
@@ -426,16 +426,16 @@ msgid "The exact MemoryItem revision read during this review, with a versionOf l
 msgstr "本次审阅阅读的确切 MemoryItem 修订，通过 versionOf 关联其持久 MemoryBank。它默认不是记忆库的最新修订。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reviewedRevision|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to pin a bank review to the exact MemoryItem revision the reviewer read."
+msgstr "用于将记忆库审阅固定到审阅者实际阅读的那个确切 MemoryItem 修订。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reviewedRevision|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid pointing at the MemoryBank identity or substituting the latest revision when the bank changed during the review."
+msgstr "避免指向 MemoryBank 身份，也不要在审阅期间记忆库发生变化时改用最新修订。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reviewedRevision|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Supply exactly one revision per review and make sure that revision links to its bank with versionOf."
+msgstr "每次审阅提供且仅提供一个修订，并确保该修订通过 versionOf 链接到其记忆库。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reviewedRevision|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:reviewedRevision ex:value ."
@@ -450,16 +450,16 @@ msgid "The reported boolean of whether this exact revision was read to its end d
 msgstr "报告本次审阅是否将该确切修订读至末尾的布尔值。false 显式表示部分阅读；缺失不默认成任一值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/readToEnd|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to report whether the review reached the end of the exact revision it examined."
+msgstr "用于报告审阅是否读到了所审阅确切修订的末尾。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/readToEnd|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid deriving it from a disposition, or writing false merely because nothing was reported."
+msgstr "避免从处置决定推导该值，也不要仅因没有报告就写 false。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/readToEnd|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Give one xsd:boolean on the BankReview: true for a complete reading, false for an explicitly partial one."
+msgstr "在 BankReview 上给出一个 xsd:boolean：true 表示读完，false 表示明确只读了部分。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/readToEnd|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:readToEnd false ."
@@ -474,16 +474,16 @@ msgid "A decision explicitly recorded by the review. Several decisions may coexi
 msgstr "审阅显式记录的决定。多个决定可共存；任何单个决定都不独自证明完整阅读、记忆库未变或已执行所提议修改。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reviewDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to link a bank review to each decision the reviewer recorded about the revision."
+msgstr "用于将记忆库审阅链接到审阅者就该修订记录的每一项决定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reviewDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid forcing a single winning decision or taking the link as execution of the proposed change."
+msgstr "避免强行只保留一个胜出的决定，也不要把该链接当作所提更改已经执行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reviewDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Repeat the property for each coexisting decision, using BankReviewDisposition values such as bankReviewKeep or bankReviewAppend."
+msgstr "对每个并存的决定重复使用该属性，取值为 BankReviewDisposition，例如 bankReviewKeep 或 bankReviewAppend。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reviewDisposition|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:reviewDisposition ex:value ."
@@ -498,16 +498,16 @@ msgid "The summary’s words verbatim as supplied by its summarizer, retaining l
 msgstr "摘要生成者提供的摘要原文，保留语言及基方向。原始来源通过 wasDerivedFrom 保持独立。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/summaryText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for the words of a summary as its summarizer supplied them."
+msgstr "用于摘要作者所提供的摘要原文。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/summaryText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid putting the summarized source’s own words or a paraphrase anchor here."
+msgstr "避免在此放置被摘要来源的原话或转述锚点。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/summaryText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Attach a language-tagged literal to the Summary and keep the source separately through wasDerivedFrom."
+msgstr "将带语言标签的字面量附到 Summary 上，并通过 wasDerivedFrom 另行保留来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/summaryText|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:summaryText \"Words retained.\"@en ."
@@ -522,16 +522,16 @@ msgid "A passage in the summarizer’s own wording identifying material it drew 
 msgstr "摘要生成者以自身措辞指出所依据材料的段落。它是释义锚点，不是来源原文引文，也不归于来源作者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/summaryAnchor|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for the summarizer’s own phrasing that points to a passage of the material the summary drew on."
+msgstr "用于摘要作者以自己的措辞指向摘要所依据材料中某一段落的说法。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/summaryAnchor|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid quoting it as the source author’s words or using it to hold the whole summary."
+msgstr "避免把它当作来源作者的原话引用，也不要用它承载整个摘要。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/summaryAnchor|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Add each anchor as a language-tagged literal on the Summary, which must also name its source with wasDerivedFrom."
+msgstr "将每个锚点作为带语言标签的字面量添加到 Summary 上，且该 Summary 还须用 wasDerivedFrom 指明来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/summaryAnchor|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:summaryAnchor \"Words retained.\"@en ."
@@ -546,16 +546,16 @@ msgid "The original appraisal words preserved by the runtime, with language and 
 msgstr "运行时保留的原始评价措辞，附带语言及基方向。保留或提供这些措辞不会编造代理主动撰写的笔记或认可。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/distilledText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use for the appraisal words the runtime preserved on a BodyDistillation."
+msgstr "用于运行时在 BodyDistillation 上保存的评议文字。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/distilledText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid copying these words into memoryText or a note as though the agent had authored them there."
+msgstr "避免把这些文字复制到 memoryText 或笔记中，仿佛是代理在那里撰写的。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/distilledText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Keep the original wording on the distillation itself as a language-tagged literal; an untagged string does not satisfy it."
+msgstr "将原始措辞作为带语言标签的字面量保存在该评议记录本身上；不带语言标签的字符串不符合要求。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/distilledText|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:distilledText \"Words retained.\"@en ."
@@ -570,16 +570,16 @@ msgid "The Agent on whose behalf the runtime kept the appraisal. This role does 
 msgstr "运行时代其保留评价的 Agent。此角色不使该代理成为保留者、运行时立场或认可该文本的作者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/distillationFor|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to name the agent on whose behalf the runtime kept an appraisal."
+msgstr "用于指明运行时代表哪一个代理保存了评议。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/distillationFor|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid reading the named agent as keeper, endorser or author of the appraisal, or as the runtime whose standpoint offers it."
+msgstr "避免把所指代理视为评议的保管者、认可者或作者，或视为以其立场提供评议的运行时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/distillationFor|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Link each BodyDistillation to exactly one beneficiary Agent, and record the keeping runtime separately in wasAttributedTo."
+msgstr "将每个 BodyDistillation 链接到恰好一个受益 Agent，并在 wasAttributedTo 中另行记录负责保存的运行时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/distillationFor|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:distillationFor ex:value ."
@@ -594,16 +594,16 @@ msgid "The exact original manifest artifact governing the historically described
 msgstr "支配所述历史整理的确切原始清单制品，带有自身 contentDigest。此引用不授权新操作。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/curationManifest|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to name the manifest artifact under which a historical curation was described as carried out."
+msgstr "用于指明历史整理行为据述所依据的清单制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/curationManifest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid treating the manifest as a standing authorization for another curation, or as the evidence that describes the act."
+msgstr "避免把清单当作再次整理的长期授权，或当作描述该行为的证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/curationManifest|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Point the epoch to one InformationObject for the original manifest and give that artifact its own contentDigest."
+msgstr "让该时期指向代表原始清单的一个 InformationObject，并为该制品给出其自身的 contentDigest。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/curationManifest|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:curationManifest ex:value ."
@@ -618,16 +618,16 @@ msgid "The exact predecessor ledger artifact named by the external curation evid
 msgstr "外部整理证据指定的确切前序账本制品。其字节及摘要与后继账本保持独立。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochPredecessor|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to name the ledger artifact that the historical curation started from."
+msgstr "用于指明历史整理行为所依据的起始账本制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochPredecessor|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid pointing to the rewritten ledger or to a mutable path instead of the exact earlier bytes."
+msgstr "避免指向改写后的账本或可变路径，而应指向确切的原先字节内容。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochPredecessor|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Link one InformationObject with its own contentDigest; the successor records wasDerivedFrom this artifact."
+msgstr "链接一个带有自身 contentDigest 的 InformationObject；后继账本以 wasDerivedFrom 指向该制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochPredecessor|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:epochPredecessor ex:value ."
@@ -642,16 +642,16 @@ msgid "The exact archive artifact retained by the historical curation, including
 msgstr "历史整理保留的确切归档制品，包括在来源如此报告时显式为空的归档。归档不是受治理擦除墓碑。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochArchive|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to name the archive artifact the curation retained, even when the source reports it as empty."
+msgstr "用于指明整理行为保留的归档制品，即使来源报告它为空。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochArchive|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid reading archived content as erased or tombstoned by a governed process."
+msgstr "避免把归档内容理解为已被受治理流程擦除或立了墓碑标记。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochArchive|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Link one InformationObject for the archive with its contentDigest; represent a reported empty archive as that artifact rather than omitting it."
+msgstr "链接一个带 contentDigest 的归档 InformationObject；据报告为空的归档也用该制品表示，而不是省略。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochArchive|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:epochArchive ex:value ."
@@ -666,16 +666,16 @@ msgid "The successor ledger artifact described by the original external evidence
 msgstr "原始外部证据描述的后继账本制品，带有自身摘要。此引用记录历史证据，不认证受治理存储转换。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochSuccessor|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to name the new ledger artifact that the historical curation wrote."
+msgstr "用于指明历史整理行为写出的新账本制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochSuccessor|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid treating this link as certification that a governed store moved to the new ledger."
+msgstr "避免把该链接当作受治理存储已切换到新账本的认证。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochSuccessor|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Link one InformationObject with its contentDigest, and state on it wasGeneratedBy the epoch and wasDerivedFrom the predecessor."
+msgstr "链接一个带 contentDigest 的 InformationObject，并在其上声明 wasGeneratedBy 指向该时期、wasDerivedFrom 指向前驱账本。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochSuccessor|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:epochSuccessor ex:value ."
@@ -690,16 +690,16 @@ msgid "The original external source artifact describing this historical curation
 msgstr "描述此历史整理的原始外部来源制品。它留在迁移后受治理存储之外，不被转换为受治理删除或修复回执。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to name the outside source artifact that tells us the historical curation happened."
+msgstr "用于指明告诉我们该历史整理行为确曾发生的外部来源制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid converting the evidence into a governed deletion or repair receipt, or saying it generated the act it describes."
+msgstr "避免把证据转成受治理的删除或修复回执，也不要说它生成了它所描述的行为。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Link each evidence InformationObject, kept outside migrated governed stores, and give it the contentDigest of its bytes."
+msgstr "链接每个保留在已迁移受治理存储之外的证据 InformationObject，并为其给出自身字节的 contentDigest。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochEvidence|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:record gmeow:epochEvidence ex:value ."
@@ -714,16 +714,16 @@ msgid "The supplied byte digest of the original manifest artifact recorded by ex
 msgstr "外部整理证据记录的原始清单制品的所提供字节摘要。其完整 BLAKE3-256、SHA-256 或 MD5 类型化字面量匹配该制品的 contentDigest，而非时期描述的哈希。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/curationManifestDigest|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to record on the epoch the byte digest that external evidence reports for its curation manifest."
+msgstr "用于在时期记录上记录外部证据所报告的整理清单的字节摘要。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/curationManifestDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid supplying a hash of the epoch description or of another epoch artifact in place of the manifest’s."
+msgstr "避免用时期描述或时期的其他制品的哈希代替清单的哈希。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/curationManifestDigest|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Give a BLAKE3-256, SHA-256 or MD5 typed literal in bare lowercase hex, and repeat it as contentDigest on the curationManifest artifact."
+msgstr "给出 BLAKE3-256、SHA-256 或 MD5 类型的字面量（纯小写十六进制），并在 curationManifest 制品上以 contentDigest 重复给出。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/curationManifestDigest|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:epoch gmeow:curationManifestDigest \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"^^gmeow:sha256Digest ."
@@ -738,16 +738,16 @@ msgid "The supplied byte digest of the original predecessor ledger artifact reco
 msgstr "外部整理证据记录的原始前驱账本制品的所提供字节摘要。其完整 BLAKE3-256、SHA-256 或 MD5 类型化字面量匹配该制品的 contentDigest，而非时期描述的哈希。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochPredecessorDigest|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to record on the epoch the byte digest reported for the ledger the curation started from."
+msgstr "用于在时期记录上记录整理行为起始账本的所报告字节摘要。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochPredecessorDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid computing it from the successor ledger or from a re-serialized copy of the predecessor."
+msgstr "避免从后继账本或前驱的重新序列化副本计算该摘要。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochPredecessorDigest|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Copy the digest of the original predecessor bytes as a typed literal that equals a contentDigest on the epochPredecessor artifact."
+msgstr "将原始前驱字节的摘要作为类型化字面量抄录，使其等于 epochPredecessor 制品上的某个 contentDigest。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochPredecessorDigest|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:epoch gmeow:epochPredecessorDigest \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"^^gmeow:sha256Digest ."
@@ -762,16 +762,16 @@ msgid "The supplied byte digest of the original archive artifact recorded by ext
 msgstr "外部整理证据记录的原始归档制品的所提供字节摘要。其完整 BLAKE3-256、SHA-256 或 MD5 类型化字面量匹配该制品的 contentDigest，而非时期描述的哈希。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochArchiveDigest|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an attributed memory record or its exact source evidence."
-msgstr "用于保留有归属记忆记录的此部分或其确切来源证据。"
+msgid "Use to record on the epoch the byte digest reported for its retained archive."
+msgstr "用于在时期记录上记录其所保留归档的所报告字节摘要。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochArchiveDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."
-msgstr "避免仅从记录推断认可、策略执行、完整阅读或受治理存储转换。"
+msgid "Avoid omitting it for an archive reported as empty, or treating it as proof that the archived content can be recovered."
+msgstr "避免对据报告为空的归档省略该值，也不要把它当作归档内容可恢复的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochArchiveDigest|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."
-msgstr "保留确切身份、原始措辞及归属范围；显式记录证据缺失，不编造默认值。"
+msgid "Supply the algorithm-typed hex literal for the archive bytes and keep the same value as contentDigest on the epochArchive artifact."
+msgstr "为归档字节提供按算法定型的十六进制字面量，并在 epochArchive 制品上以 contentDigest 保留同一值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/epochArchiveDigest|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:epoch gmeow:epochArchiveDigest \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"^^gmeow:sha256Digest ."

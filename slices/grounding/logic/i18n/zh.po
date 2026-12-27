@@ -587,7 +587,7 @@ msgstr "用于枚举实现某个规格说明的各特定对象。"
 
 msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not expect a concretization of a schema to carry down to that schema’s further determinations: a unit that realizes the ancestor does not thereby realize a refinement. Where isConcretizationOf is stated, this direction follows and need not be written."
-msgstr "不要指望某图式的具体化向下传到该图式的进一步限定上：实现了祖先图式的单元并不因此实现其细化。当 isConcretizationOf 已陈述时，此方向随之成立，无须写出。"
+msgstr "不要指望某图式的具体化向下传到对该图式的进一步确定上：实现了祖先图式的单元并不因此实现其细化。当 isConcretizationOf 已陈述时，此方向随之成立，无须写出。"
 
 msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Query it to list the distinct units that share a model."
@@ -22246,7 +22246,7 @@ msgstr "当所选有限时序表达式需要“直接有限后继”时使用。
 
 msgctxt "https://blackcatinformatics.ca/logic/finiteNext|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not use it to reach a planned state beyond the committed head or to change world or standpoint; it steps one observed position within the same context coordinates."
-msgstr "不要用它到达已提交头部之后的计划状态，或改变世界与立场；它在相同语境坐标内前进一个观察到的位置。"
+msgstr "不要用它到达已提交的日志头之后的计划状态，或改变世界与立场；它在相同语境坐标内前进一个观察到的位置。"
 
 msgctxt "https://blackcatinformatics.ca/logic/finiteNext|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind logic:finiteNext to its typed target and evaluate it under the selected context and explicit finite boundary."
@@ -23487,7 +23487,7 @@ msgstr "用于承载观察背后的完整回执，包括摘要字段未显示的
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not replace the receipt with a prose summary, and never truncate it: a receipt over one MiB is refused, not shortened. Its presence shows what was observed, not that the source is consistent."
-msgstr "不要用叙述性摘要替代回执，也绝不截断回执：超过一 MiB 的回执会被拒绝，而不是缩短。回执的存在表明观察到了什么，而非来源是一致的。"
+msgstr "不要用叙述性摘要替代回执，也绝不截断回执：超过 1 MiB 的回执会被拒绝，而不会被缩短。回执的存在只表明观察到了什么，并不表明来源是一致的。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Encode the terminal receipt as xsd:hexBinary CBOR under gmeow-source-admission-observation-v1, within one MiB."

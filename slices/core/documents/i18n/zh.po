@@ -1900,12 +1900,12 @@ msgid "Use for the actual numeric value supplied for the y0 slot."
 msgstr "用于来源实际提供的 y0 槽数值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not take y0 from a horizontal slot or assume that it marks the top or the bottom: supplying y0 states no vertical axis direction. Leave a missing y0 missing instead of writing zero, and do not recast a supplied one as a pixel, fraction or rational."
-msgstr "不要从水平槽取得 y0，也不要假定它标示顶部或底部：提供 y0 并未陈述垂直轴方向。缺失的 y0 应保持缺失而非写零，已提供的值也不要改写为像素、比例或有理数。"
+msgid "Do not take y0 from an x slot or assume that it marks the top or the bottom: supplying y0 states no vertical axis direction. Leave a missing y0 missing instead of writing zero, and do not recast a supplied one as a pixel, fraction or rational."
+msgstr "不要从 x 槽取得 y0，也不要假定它标示顶部或底部：提供 y0 并未陈述垂直轴方向。缺失的 y0 应保持缺失而非写零，已提供的值也不要改写为像素、比例或有理数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from a horizontal coordinate, in the same frame as the region."
-msgstr "与 y1 配对的这个 y 槽位应由来源自身的 y0 数值填入，绝不取自任一 x 槽位。为其提供一个 math:Quantity，以 math:quantityValue 保留原始量值，量纲取该 Quantity 实际继承的量纲，而不是借自水平坐标，并与区域处于同一参照系。"
+msgid "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from an x coordinate, in the same frame as the region."
+msgstr "与 y1 配对的这个 y 槽位应由来源自身的 y0 数值填入，绝不取自任一 x 槽位。为其提供一个 math:Quantity，以 math:quantityValue 保留原始量值，量纲取该 Quantity 实际继承的量纲，而不是借自 x 坐标，并与区域处于同一参照系。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region x1"
