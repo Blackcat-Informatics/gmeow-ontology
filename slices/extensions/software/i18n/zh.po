@@ -2250,3 +2250,79 @@ msgstr "不要用于能力请求，它陈述的是请求；也不要用它陈述
 msgctxt "https://blackcatinformatics.ca/gmeow/grantedToBinding|gmeow:howToUse"
 msgid "Assert from the gmeow:Permission to the gmeow:HostedApplicationBinding. A rebinding does not move the grant: the grant keeps naming the binding it was decided for."
 msgstr "从 gmeow:Permission 指向 gmeow:HostedApplicationBinding。重新绑定不会移动授权：授权仍指向为其作出决定的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "blob at path"
+msgstr "路径处的 blob"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Blob whose bytes are the content standing at this exact path in a Git view: a committed TreePathOccurrence, including one read from a bare repository, or an observed WorkingTreeEntry. At most one blob per path occurrence or working entry. On a committed path it is the Blob that the terminal TreeEntry names through treeEntryObject, and one Blob may stand at many paths."
+msgstr "其字节构成 Git 视图中此确切路径处内容的 Blob：路径可以是已提交的 TreePathOccurrence（包括从裸仓库读取的），也可以是观察到的 WorkingTreeEntry。每个路径出现或工作条目至多一个 blob。在已提交路径上，它就是末端 TreeEntry 通过 treeEntryObject 指定的 Blob，同一个 Blob 可以位于多个路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the blob standing at a path when projecting the files of a committed view or a checkout, so that a full-text hit on a blob leads back to every path it stands at."
+msgstr "在投影已提交视图或检出中的文件时，用于指明某路径处的 blob，使针对某个 blob 的全文检索命中能够回溯到它所在的每个路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a directory or gitlink path, which has no blob, for a dirty or untracked working entry whose bytes were not recorded as a blob, and for a committed TreeEntry, which names its target with gmeow:treeEntryObject."
+msgstr "不要用于没有 blob 的目录或 gitlink 路径，不要用于其字节未被记录为 blob 的已修改或未跟踪工作条目，也不要用于已提交的 TreeEntry，后者以 gmeow:treeEntryObject 指定其目标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:pathBlob from the TreePathOccurrence or WorkingTreeEntry to its gmeow:Blob; on a committed path it names the same Blob as the gmeow:treeEntryObject of its gmeow:pathEntry."
+msgstr "从 TreePathOccurrence 或 WorkingTreeEntry 向其 gmeow:Blob 断言一条 gmeow:pathBlob；在已提交路径上，它指定的 Blob 与其 gmeow:pathEntry 的 gmeow:treeEntryObject 相同。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pathReadme gmeow:pathBlob ex:readmeBlob ."
+msgstr "ex:pathReadme gmeow:pathBlob ex:readmeBlob ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Git mode at path"
+msgstr "路径处的 Git 模式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Git's recorded octal mode string of the entry standing at this exact path in a Git view, preserving its spelling and leading zeroes. At most one mode per path occurrence or working entry. On a committed path it carries the same octal spelling as the treeEntryMode of the terminal TreeEntry."
+msgstr "Git 为 Git 视图中此确切路径处的条目记录的八进制模式字符串，保留其写法和前导零。每个路径出现或工作条目至多一个模式。在已提交路径上，它与末端 TreeEntry 的 treeEntryMode 具有相同的八进制写法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to keep the regular-file, executable or symbolic-link mode with a path when projecting the files of a committed view or a checkout."
+msgstr "在投影已提交视图或检出中的文件时，用于随路径保留普通文件、可执行文件或符号链接的模式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a committed TreeEntry, which carries gmeow:treeEntryMode, and avoid inferring host file permissions from the mode string."
+msgstr "不要用于带有 gmeow:treeEntryMode 的已提交 TreeEntry，也不要根据模式字符串推断主机上的文件权限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:pathMode literal on the TreePathOccurrence or WorkingTreeEntry, copied from Git without parsing or normalizing it."
+msgstr "在 TreePathOccurrence 或 WorkingTreeEntry 上断言一个 gmeow:pathMode 字面量，按 Git 原样复制，不解析也不规范化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|http://www.w3.org/2004/02/skos/core#example"
+msgid "The README path occurrence records mode 100644 with gmeow:pathMode."
+msgstr "README 路径出现以 gmeow:pathMode 记录模式 100644。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "blob text"
+msgstr "blob 文本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact characters of a Blob whose whole content is valid UTF-8 text, with no normalization of line endings, Unicode form or whitespace. At most one text per blob. A Blob whose bytes are not valid UTF-8 has no value, and the absence asserts nothing about the blob."
+msgstr "全部内容为有效 UTF-8 文本的 Blob 的确切字符，不对行尾、Unicode 形式或空白做任何规范化。每个 blob 至多一段文本。字节不是有效 UTF-8 的 Blob 没有取值，而这种缺失对该 blob 不作任何断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the text of a source or document blob for reading and full-text search, keyed by the blob so the text is held once however many paths it stands at."
+msgstr "用于承载源代码或文档 blob 的文本，供阅读和全文检索；以 blob 为键，因此无论它位于多少个路径，文本都只保存一次。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a blob that is not valid UTF-8, which is left without a value rather than given a lossy decoding, and for a path, an entry or a commit message."
+msgstr "不要用于非有效 UTF-8 的 blob，这类 blob 不给取值，而不是做有损解码；也不要用于路径、条目或提交信息。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:blobText on the gmeow:Blob with its decoded characters, and reach the paths at which it stands through gmeow:pathBlob."
+msgstr "在 gmeow:Blob 上以其解码后的字符断言 gmeow:blobText，并通过 gmeow:pathBlob 找到它所在的路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|http://www.w3.org/2004/02/skos/core#example"
+msgid "The README blob of the read-in-place scene carries its text with gmeow:blobText."
+msgstr "就地读取场景中的 README blob 以 gmeow:blobText 承载其文本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/read-in-place/tests/cqTextAtPath|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A committed path and a checkout path each name the blob standing there and its mode, and the text is read once from the blob. A blob that carries no text answers no row, so the paths at which it stands are not returned."
+msgstr "已提交路径和检出路径各自指明位于其处的 blob 及其模式，文本则从该 blob 读取一次。没有文本的 blob 不产生任何行，因此不会返回它所在的路径。"

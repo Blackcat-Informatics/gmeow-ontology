@@ -12431,9 +12431,13 @@ schema:validThrough a gmeow:CreativeWork ;
     gmeow:sourceLocation "https://www.w3.org/TR/annotation-vocab/" .
 
 <https://www.w3.org/TR/did-core/> a gmeow:CreativeWork ;
-    rdfs:label "www.w3.org/TR/did-core"@en ;
+    dc:type "standard" ;
+    dc:creator "Manu Sporny\nDave Longley\nMarkus Sabadello\nDrummond Reed\nOrie Steele\nChristopher Allen" ;
+    dcterms:issued "2022-07-19" ;
+    dc:source "W3C Recommendation, 19 July 2022" ;
     gmeow:bibliographicCitation "W3C (2022) Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 19 July 2022." ;
-    gmeow:sourceLocation "https://www.w3.org/TR/did-core/" .
+    rdfs:label "Decentralized Identifiers (DIDs) v1.0"@en ;
+    gmeow:sourceLocation "https://www.w3.org/TR/did-core/" , "https://www.w3.org/TR/2022/REC-did-core-20220719/" .
 
 <https://www.w3.org/TR/odrl-model/> a gmeow:CreativeWork ;
     rdfs:label "www.w3.org/TR/odrl-model"@en ;
@@ -18249,3 +18253,55 @@ repo:README.md a gmeow:CreativeWork ;
 <https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-atproto-lexicons> a gmeow:Selector ;
     gmeow:locusHref "https://github.com/bluesky-social/atproto/tree/348394af9110f42261299c8d15267286eaa716ee/lexicons" ;
     gmeow:selectorLocator "com/atproto/repo/strongRef.json and com/atproto/label/defs.json" .
+
+<https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/mappings/equivalences.ttl> a gmeow:CreativeWork ;
+    rdfs:label "slices/core/accounts/mappings/equivalences.ttl"@en ;
+    gmeow:sourceLocation "slices/core/accounts/mappings/equivalences.ttl" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-did-core-services> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/mappings/equivalences.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://www.w3.org/TR/did-core/> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/mappings/equivalences.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-did-core-services> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-did-core-services> a gmeow:Selector ;
+    gmeow:locusHref "https://www.w3.org/TR/did-core/#services" ;
+    gmeow:selectorLocator "Section 5.4 Services, serviceEndpoint" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-did-core-also-known-as> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/mappings/equivalences.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://www.w3.org/TR/did-core/> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/mappings/equivalences.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-did-core-also-known-as> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-did-core-also-known-as> a gmeow:Selector ;
+    gmeow:locusHref "https://www.w3.org/TR/did-core/#also-known-as" ;
+    gmeow:selectorLocator "Section 5.1.3 Also Known As" .
+
+<https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/docs.md> a gmeow:CreativeWork ;
+    rdfs:label "Accounts — online accounts, centralized and decentralized, as peers"@en ;
+    gmeow:sourceLocation "slices/core/accounts/docs.md" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-docs-did-core-services> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/docs.md"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://www.w3.org/TR/did-core/> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/docs.md> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-docs-did-core-services> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-docs-did-core-services> a gmeow:Selector ;
+    gmeow:locusHref "https://www.w3.org/TR/did-core/#services" ;
+    gmeow:selectorLocator "Section 5.4 Services, serviceEndpoint" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-docs-did-core-also-known-as> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/docs.md"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://www.w3.org/TR/did-core/> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/docs.md> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-docs-did-core-also-known-as> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-docs-did-core-also-known-as> a gmeow:Selector ;
+    gmeow:locusHref "https://www.w3.org/TR/did-core/#also-known-as" ;
+    gmeow:selectorLocator "Section 5.1.3 Also Known As" .

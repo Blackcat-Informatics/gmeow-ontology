@@ -2250,3 +2250,79 @@ msgstr "À éviter sur une demande de capacité, qui énonce une demande, et à 
 msgctxt "https://blackcatinformatics.ca/gmeow/grantedToBinding|gmeow:howToUse"
 msgid "Assert from the gmeow:Permission to the gmeow:HostedApplicationBinding. A rebinding does not move the grant: the grant keeps naming the binding it was decided for."
 msgstr "Affirmer depuis la gmeow:Permission vers la gmeow:HostedApplicationBinding. Une nouvelle liaison ne déplace pas la subvention : elle continue de nommer la liaison pour laquelle elle a été décidée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "blob at path"
+msgstr "blob au chemin"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Blob whose bytes are the content standing at this exact path in a Git view: a committed TreePathOccurrence, including one read from a bare repository, or an observed WorkingTreeEntry. At most one blob per path occurrence or working entry. On a committed path it is the Blob that the terminal TreeEntry names through treeEntryObject, and one Blob may stand at many paths."
+msgstr "Le Blob dont les octets forment le contenu présent à ce chemin exact dans une vue Git : une TreePathOccurrence validée, y compris lue dans un dépôt nu, ou une WorkingTreeEntry observée. Au plus un blob par occurrence de chemin ou entrée de travail. Sur un chemin validé, c’est le Blob que l’entrée TreeEntry terminale nomme par treeEntryObject, et un même Blob peut se trouver à plusieurs chemins."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the blob standing at a path when projecting the files of a committed view or a checkout, so that a full-text hit on a blob leads back to every path it stands at."
+msgstr "À utiliser pour nommer le blob présent à un chemin lors de la projection des fichiers d’une vue validée ou d’une extraction, afin qu’un résultat de recherche plein texte sur un blob ramène à chaque chemin où il se trouve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a directory or gitlink path, which has no blob, for a dirty or untracked working entry whose bytes were not recorded as a blob, and for a committed TreeEntry, which names its target with gmeow:treeEntryObject."
+msgstr "À éviter pour un chemin de répertoire ou de lien Git, qui n’a pas de blob, pour une entrée de travail modifiée ou non suivie dont les octets n’ont pas été consignés comme blob, et pour une TreeEntry validée, qui nomme sa cible avec gmeow:treeEntryObject."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:pathBlob from the TreePathOccurrence or WorkingTreeEntry to its gmeow:Blob; on a committed path it names the same Blob as the gmeow:treeEntryObject of its gmeow:pathEntry."
+msgstr "Affirmer un seul gmeow:pathBlob depuis la TreePathOccurrence ou la WorkingTreeEntry vers son gmeow:Blob ; sur un chemin validé, il nomme le même Blob que le gmeow:treeEntryObject de son gmeow:pathEntry."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathBlob|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pathReadme gmeow:pathBlob ex:readmeBlob ."
+msgstr "ex:pathReadme gmeow:pathBlob ex:readmeBlob ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Git mode at path"
+msgstr "mode Git au chemin"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Git's recorded octal mode string of the entry standing at this exact path in a Git view, preserving its spelling and leading zeroes. At most one mode per path occurrence or working entry. On a committed path it carries the same octal spelling as the treeEntryMode of the terminal TreeEntry."
+msgstr "La chaîne de mode octal consignée par Git pour l’entrée présente à ce chemin exact dans une vue Git, avec sa graphie et ses zéros initiaux. Au plus un mode par occurrence de chemin ou entrée de travail. Sur un chemin validé, elle porte la même graphie octale que le treeEntryMode de l’entrée TreeEntry terminale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to keep the regular-file, executable or symbolic-link mode with a path when projecting the files of a committed view or a checkout."
+msgstr "À utiliser pour conserver avec un chemin le mode de fichier ordinaire, d’exécutable ou de lien symbolique lors de la projection des fichiers d’une vue validée ou d’une extraction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a committed TreeEntry, which carries gmeow:treeEntryMode, and avoid inferring host file permissions from the mode string."
+msgstr "À éviter pour une TreeEntry validée, qui porte gmeow:treeEntryMode, et ne pas déduire les permissions de fichier d’un hôte à partir de la chaîne de mode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:pathMode literal on the TreePathOccurrence or WorkingTreeEntry, copied from Git without parsing or normalizing it."
+msgstr "Affirmer un seul littéral gmeow:pathMode sur la TreePathOccurrence ou la WorkingTreeEntry, recopié de Git sans l’analyser ni le normaliser."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pathMode|http://www.w3.org/2004/02/skos/core#example"
+msgid "The README path occurrence records mode 100644 with gmeow:pathMode."
+msgstr "L’occurrence de chemin README consigne le mode 100644 avec gmeow:pathMode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "blob text"
+msgstr "texte du blob"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact characters of a Blob whose whole content is valid UTF-8 text, with no normalization of line endings, Unicode form or whitespace. At most one text per blob. A Blob whose bytes are not valid UTF-8 has no value, and the absence asserts nothing about the blob."
+msgstr "Les caractères exacts d’un Blob dont tout le contenu est un texte UTF-8 valide, sans normalisation des fins de ligne, de la forme Unicode ni des espaces. Au plus un texte par blob. Un Blob dont les octets ne sont pas de l’UTF-8 valide n’a pas de valeur, et cette absence n’affirme rien au sujet du blob."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to carry the text of a source or document blob for reading and full-text search, keyed by the blob so the text is held once however many paths it stands at."
+msgstr "À utiliser pour porter le texte d’un blob de source ou de document, pour la lecture et la recherche plein texte, rattaché au blob afin que le texte soit conservé une seule fois, quel que soit le nombre de chemins où il se trouve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a blob that is not valid UTF-8, which is left without a value rather than given a lossy decoding, and for a path, an entry or a commit message."
+msgstr "À éviter pour un blob qui n’est pas de l’UTF-8 valide, laissé sans valeur plutôt que décodé avec perte, ainsi que pour un chemin, une entrée ou un message de commit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:blobText on the gmeow:Blob with its decoded characters, and reach the paths at which it stands through gmeow:pathBlob."
+msgstr "Affirmer gmeow:blobText sur le gmeow:Blob avec ses caractères décodés, et atteindre les chemins où il se trouve par gmeow:pathBlob."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/blobText|http://www.w3.org/2004/02/skos/core#example"
+msgid "The README blob of the read-in-place scene carries its text with gmeow:blobText."
+msgstr "Le blob README de la scène de lecture sur place porte son texte avec gmeow:blobText."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/read-in-place/tests/cqTextAtPath|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A committed path and a checkout path each name the blob standing there and its mode, and the text is read once from the blob. A blob that carries no text answers no row, so the paths at which it stands are not returned."
+msgstr "Un chemin validé et un chemin d’extraction nomment chacun le blob qui s’y trouve et son mode, et le texte se lit une seule fois sur le blob. Un blob sans texte ne donne aucune ligne, de sorte que les chemins où il se trouve ne sont pas renvoyés."

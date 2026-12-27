@@ -161,6 +161,21 @@ or digest. The explicit `untracked` flag is optional: absence is unknown, and
 false does not assert a clean file or committed-tree membership. Provenance and
 recording time scope these reports without turning observations into new commits.
 
+The files of a view are read from its paths. `pathBlob` names the `Blob` standing at a
+path and `pathMode` its recorded Git mode string. Both apply to a `TreePathOccurrence` or a
+`WorkingTreeEntry`, and each of those classes admits at most one value of each. A bare repository has no checkout, so its
+paths are `TreePathOccurrence` records alone and carry both terms without a working-entry
+type. On a committed path, `pathBlob` names the same `Blob` as the `treeEntryObject` of
+the occurrence's `pathEntry`, and `pathMode` carries the same octal spelling as that entry's `treeEntryMode`: the path
+terms repeat at the path what the tree entry states in its containing tree, so a reader of
+paths needs no tree walk. `treeEntryObject` stays the only carrier on a `TreeEntry`, which
+is disjoint from `WorkingTreeEntry`. A directory or gitlink path has no `pathBlob`, and a
+dirty or untracked working entry has one only when its bytes were recorded as a blob.
+`blobText` gives the exact characters of a `Blob` whose whole content is valid UTF-8, held
+once on the blob however many paths it stands at; a full-text hit names the blob, and its
+paths follow from `pathBlob`. A blob that is not valid UTF-8 has no `blobText`, and the
+absence asserts nothing about it.
+
 `holdsObject` records that a repository holds a Blob, SourceTree, Commit or
 AnnotatedTag in the reporting scope. It is nonfunctional, allowing forks and
 mirrors to hold the same object. It is not the inverse of the existing functional
