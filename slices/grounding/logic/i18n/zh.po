@@ -32888,8 +32888,8 @@ msgid "Guarded Branch"
 msgstr "受守卫分支"
 
 msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A plan step that evaluates one logic:Formula and then carries out one of two alternatives. Exactly one alternative is taken for each evaluation; it is not a pair of steps that may both run."
-msgstr "对一个 logic:Formula 求值，然后执行两个备选项之一的计划步骤。每次求值恰好选取一个备选项；它不是可能同时运行的一对步骤。"
+msgid "A plan step that evaluates one logic:Formula and then carries out one of two alternatives. An evaluation that settles the guard takes exactly one alternative, and one that leaves it undetermined takes neither; it is not a pair of steps that may both run."
+msgstr "对一个 logic:Formula 求值，然后执行两个备选项之一的计划步骤。能够判定守卫条件的求值恰好选取一个备选项，无法判定的求值则不选取任何备选项；它不是可能同时运行的一对步骤。"
 
 msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The condition is a formula read against tracked state. A choice between two programs that is guarded by a situation type is a logic:Choice. A guard that cannot be determined selects neither alternative."

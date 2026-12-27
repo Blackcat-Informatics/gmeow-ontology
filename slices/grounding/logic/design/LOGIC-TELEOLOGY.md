@@ -284,8 +284,9 @@ form. `logic:serial` lists the steps that nested `logic:SerialConjunction` nodes
 before each pass; a fixed count is what permits a finite unrolling. A `logic:GuardedBranch` selects
 `logic:then` or `logic:else` by the formula its `logic:guard` owns, where a `logic:Choice` selects an operand by a
 situation type. A `logic:conditionalStep` adds steps to an action when its guard is satisfied and has no
-alternative. The bounded plan projection reads the list and formula form; the path evaluator reads the
-combinators.
+alternative. The bounded plan projection reads the list and formula form only, and requires the plan body to
+be a `logic:Loop` whose body lists plans that state their steps through `logic:serial`; it refuses a plan
+rooted at a combinator. The path evaluator reads the combinators.
 
 Because an action schema may have a nondeterministic outcome set, plan success is quantified over
 those outcomes rather than left to the bare executional-success reading of the transaction layer,

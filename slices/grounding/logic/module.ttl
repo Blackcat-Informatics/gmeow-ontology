@@ -2605,7 +2605,7 @@ logic:GuardedBranch
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "Guarded Branch"@x-gmeow-english ;
-    skos:definition "A plan step that evaluates one logic:Formula and then carries out one of two alternatives. Exactly one alternative is taken for each evaluation; it is not a pair of steps that may both run."@x-gmeow-english ;
+    skos:definition "A plan step that evaluates one logic:Formula and then carries out one of two alternatives. An evaluation that settles the guard takes exactly one alternative, and one that leaves it undetermined takes neither; it is not a pair of steps that may both run."@x-gmeow-english ;
     skos:scopeNote "The condition is a formula read against tracked state. A choice between two programs that is guarded by a situation type is a logic:Choice. A guard that cannot be determined selects neither alternative."@x-gmeow-english ;
     skos:example "ex:checkFitness a logic:GuardedBranch ; logic:then ex:administer ; logic:else ex:defer ."@x-gmeow-english ;
     gmeow:useWhen "Use where a plan must do one thing when a condition is met and another when it is not."@x-gmeow-english ;

@@ -32888,8 +32888,8 @@ msgid "Guarded Branch"
 msgstr "Branche gardée"
 
 msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A plan step that evaluates one logic:Formula and then carries out one of two alternatives. Exactly one alternative is taken for each evaluation; it is not a pair of steps that may both run."
-msgstr "Étape de plan qui évalue une logic:Formula puis exécute l’une de deux options. Exactement une option est prise à chaque évaluation ; ce n’est pas une paire d’étapes qui pourraient s’exécuter toutes deux."
+msgid "A plan step that evaluates one logic:Formula and then carries out one of two alternatives. An evaluation that settles the guard takes exactly one alternative, and one that leaves it undetermined takes neither; it is not a pair of steps that may both run."
+msgstr "Étape de plan qui évalue une logic:Formula puis exécute l’une de deux options. Une évaluation qui tranche la garde prend exactement une option, et une évaluation qui la laisse indéterminée n’en prend aucune ; ce n’est pas une paire d’étapes qui pourraient s’exécuter toutes deux."
 
 msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The condition is a formula read against tracked state. A choice between two programs that is guarded by a situation type is a logic:Choice. A guard that cannot be determined selects neither alternative."
