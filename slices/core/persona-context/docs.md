@@ -113,7 +113,8 @@ scheme-scoped member, not universal facts about a person’s intimacy or importa
 
 The [ordinary conversation scene](examples/persona-changes.ttl) retains a
 clock rollback, a forced switch, a resumed hold and a continuing producer stream
-across activities. The [design rationale](design/PERSONA-CONTEXT.md) records the
+across activities, with register Personas for two ranked rings and a third ring
+that has none. The [design rationale](design/PERSONA-CONTEXT.md) records the
 canonical obligations and the boundaries of these assertions.
 
 ## Audience register
@@ -122,3 +123,35 @@ personaMode records the Persona register in which a record was made for its
 audience. wornModality independently records the persona worn. A record may name
 different personas through these two relations, with attribution on each claim.
 Neither relation selects a primary persona or implies the other.
+
+`personaAudienceRing` links a register `Persona` to an `AudienceRing` it is the
+register for. The register that applies to an agent for a ring is the Persona
+that names the ring and whose `personaBearer` is that agent. A ring alone does
+not select it: agents that share a ring scheme each have their own Personas for
+its rings. The relation is not functional in either direction: one Persona may
+serve several rings, including rings of different schemes, and several Personas
+may serve one ring, with none preferred. An agent whose Personas do not name a
+ring has no register for it, and none is inherited from a neighbouring rank.
+
+`personaRegister` relates a Persona to a `Register`, a style it expresses in,
+while `personaAudienceRing` relates it to an audience ring it serves.
+
+This relation describes the Persona, while `personaMode` describes a particular
+record; neither is inferred from the other. It also differs from `activatedIn`,
+which names a condition or situation type that activates a Persona. An
+`AudienceRing` is neither, and being the register for a ring does not activate
+the Persona.
+
+## Namespaces for consumer values
+
+A consumer mints its Personas, audience rings and audience-ring schemes in a
+namespace it controls, never under `gmeow:`:
+
+- A `Persona` has a bearer, so it is data about one agent.
+- This slice prescribes no ring members. A scheme, its rings and their ranks are
+  a consumer's own convention.
+- A `gmeow:` name denotes a term declared in exactly one slice. A consumer-minted
+  individual under that namespace would be an undeclared term.
+
+Consumers that need to agree on these values share one consumer vocabulary: one
+of them defines the IRIs and the others refer to them.

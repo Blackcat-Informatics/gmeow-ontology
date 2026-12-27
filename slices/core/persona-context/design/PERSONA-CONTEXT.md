@@ -50,6 +50,7 @@ separately.
 | Automatic boundary | Realized guarded-existence formula requires a boundary when that cause is attributed. |
 | Audience-forced change | Realized guarded-existence formula requires an audience ring when that cause is attributed. |
 | Audience member | Required scheme reference and nonnegative rank with intrinsic singular fields; no closed value list. |
+| `personaAudienceRing` | `Persona` domain and `AudienceRing` range, deliberately nonfunctional; no required path, so a ring may have no register. |
 
 Required paths use `logic:allValuesFrom` with explicit class/property closure
 entries. The functionality records set the separate at-most-one bounds. The
@@ -67,6 +68,13 @@ slice consumes them by reference rather than restating their definitions.
 `activatedIn` describes the condition or situation type that activates a persona.
 It is not the inverse of record attribution. No axiom bridges it to
 `wornModality` or infers a transition from an activating condition alone.
+
+An `AudienceRing` is a ranked value describing who could listen, not a condition
+or a situation type, so `activatedIn` does not name the ring a register Persona
+serves. `personaAudienceRing` states that link without activating the Persona. It
+has no property-characteristic record: a Persona may serve rings of several
+schemes, and several Personas may serve one ring, without any being preferred
+(Principle 9).
 
 `transitionAt` is a producer-clock observation of the change; `recordedAt` is
 creation time of a record at supplied precision. Duration is the source-reported
