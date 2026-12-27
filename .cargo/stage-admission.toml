@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# What the largest compiler process of a build needs, for a host whose cargo wrapper
+# admits builds by memory. A host without that wrapper ignores this file.
+#
+# The producer build compiles the developer CLI under the `pipeline` profile, whose
+# one optimized unit is far larger than the build's per-job average.
+
+[[build]]
+command = "build"
+package = "gmeow-dev-cli"
+profile = "pipeline"
+largest_unit_gib = 10
