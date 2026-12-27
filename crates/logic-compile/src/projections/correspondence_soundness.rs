@@ -26,7 +26,8 @@
 //!
 //! * [`fno_type_mismatches`] — an `fno:Parameter`/`fno:Output` whose `fno:predicate` is a
 //!   GMEOW property must use its projected source-range carrier, including the
-//!   explicitly disclosed Literal carrier for supported anonymous datatype unions.
+//!   explicitly disclosed Literal carrier for supported anonymous datatype unions. A
+//!   range of `logic:Individual` alone admits any declared class.
 //! * [`fno_reference_integrity`] — every FnO function an EDOAL cell invokes via
 //!   `edoal:transformation` must be a defined `fno:Function`.
 //!
@@ -142,12 +143,11 @@ const GMEOW_PREFIX: &str = "gmeow:";
 
 /// The grounding namespace, checked alongside `gmeow:`.
 ///
-/// When a domain term is superseded by a grounding term, its alignment cells are
-/// RE-KEYED onto the grounding spine rather than dropped. Scoping the direction check to
-/// `gmeow:` subjects would silently stop checking those cells at exactly the moment they
-/// moved — the alignment would still ship, and nothing would verify its direction again.
-/// The `is_property` guard below still applies, so this admits only cells whose subject is
-/// a declared property.
+/// A grounding term that stands in for a domain term carries its alignment cells on the
+/// grounding spine. A direction check scoped to `gmeow:` subjects alone would leave those
+/// cells unchecked: the alignment would ship with nothing verifying its direction. The
+/// `is_property` guard below still applies, so this admits only cells whose subject is a
+/// declared property.
 const LOGIC_PREFIX: &str = "logic:";
 
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
@@ -158,6 +158,9 @@ const RDFS_SEE_ALSO: &str = "http://www.w3.org/2000/01/rdf-schema#seeAlso";
 const OWL_OBJECT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#ObjectProperty";
 const OWL_DATATYPE_PROPERTY: &str = "http://www.w3.org/2002/07/owl#DatatypeProperty";
 const OWL_CLASS: &str = "http://www.w3.org/2002/07/owl#Class";
+const RDFS_DATATYPE: &str = "http://www.w3.org/2000/01/rdf-schema#Datatype";
+const LOGIC_DATARANGE: &str = "https://blackcatinformatics.ca/logic/Datarange";
+const LOGIC_INDIVIDUAL: &str = "https://blackcatinformatics.ca/logic/Individual";
 const OWL_SYMMETRIC_PROPERTY: &str = "http://www.w3.org/2002/07/owl#SymmetricProperty";
 /// The remaining OWL 2 object-property subtypes: a term typed with ANY of these (or
 /// `OWL_SYMMETRIC_PROPERTY` above), without a co-asserted `owl:ObjectProperty`, is still
@@ -1483,7 +1486,24 @@ fn target_inverses(graph: &DslView<'_>, term: &str) -> Vec<String> {
 
 // ── FnO back-end soundness: fno:type ↔ rdfs:range ─────────────────────────────
 
+/// Whether the ontology declares `iri` as a class. A datatype is not one: it is
+/// either undeclared here or typed as a datatype.
+fn is_declared_class(onto: &DslView<'_>, iri: &str) -> bool {
+    let kinds: Vec<String> = objects_iri(onto, iri, RDF_TYPE)
+        .iter()
+        .map(|kind| crate::typing_vocab::to_owl_view(kind))
+        .collect();
+    kinds.iter().any(|kind| kind == OWL_CLASS)
+        && !kinds
+            .iter()
+            .any(|kind| kind == RDFS_DATATYPE || kind == LOGIC_DATARANGE)
+}
+
 /// FnO parameter/output types that disagree with the declared source-range projection.
+///
+/// A type agrees when it is one of the projected range IRIs. Where the only range is
+/// `logic:Individual`, the top of individuals, a declared class also agrees: its
+/// instances are individuals, and no subclass edge states that.
 pub fn fno_type_mismatches(onto: &DslView<'_>, fno: &DslView<'_>) -> Vec<ProjectionDiagnostic> {
     let mut params: BTreeSet<String> = BTreeSet::new();
     params.extend(fno.subjects_of_type(FNO_PARAMETER));
@@ -1513,7 +1533,8 @@ pub fn fno_type_mismatches(onto: &DslView<'_>, fno: &DslView<'_>) -> Vec<Project
         }
         ranges.sort();
         ranges.dedup();
-        if !ranges.contains(&ftype) {
+        let narrows_top = ranges == [LOGIC_INDIVIDUAL] && is_declared_class(onto, &ftype);
+        if !ranges.contains(&ftype) && !narrows_top {
             problems.push(ProjectionDiagnostic::error(
                 "fno-type",
                 format!(
