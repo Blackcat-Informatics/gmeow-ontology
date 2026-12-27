@@ -290,7 +290,7 @@ gmeow:AudienceRing
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Audience Ring"@x-gmeow-english ;
     skos:definition "An open, consumer-minted value for a listening-audience ring within one AudienceRingScheme. Its rank is local to that scheme, innermost first; it does not classify one person’s relationship to the agent."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain the audience context responsible for a persona restriction."@x-gmeow-english ;
+    gmeow:useWhen "Use to retain the audience context responsible for a persona restriction, or to name the audience ring a register Persona serves."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid treating ring rank as a universal scale of intimacy or a person identifier."@x-gmeow-english ;
     gmeow:howToUse "Mint ring members in a consumer scheme, link audienceRingScheme and supply audienceRingRank; no fixed ring members are prescribed."@x-gmeow-english ;
     skos:example "ex:studioAudience a gmeow:AudienceRing ; gmeow:audienceRingScheme ex:audienceScheme ; gmeow:audienceRingRank \"1\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
@@ -345,6 +345,20 @@ gmeow:transitionRing
     gmeow:howToUse "Reference the consumer’s scheme-scoped AudienceRing; preserve multiple supported audience explanations."@x-gmeow-english ;
     skos:example "ex:change0 gmeow:transitionRing ex:studioAudience ."@x-gmeow-english ;
     logic:domain gmeow:ModeTransition ;
+    logic:range gmeow:AudienceRing .
+
+gmeow:personaAudienceRing
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/persona-context> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "persona audience ring"@x-gmeow-english ;
+    skos:definition "An audience ring that this Persona is the register for: the listening audience this expression policy is meant to address, within that ring’s AudienceRingScheme."@x-gmeow-english ;
+    gmeow:useWhen "Use to state which audience ring a register Persona serves, and to find the Personas that are registers for a ring."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using this link to record the register of a particular record, to report that an audience is present, or to activate the Persona."@x-gmeow-english ;
+    gmeow:howToUse "Link the Persona to each consumer-minted AudienceRing it is the register for. The register that applies to an agent for a ring is the Persona that names the ring and whose personaBearer is that agent."@x-gmeow-english ;
+    skos:scopeNote "Deliberately nonfunctional: one Persona may be the register for several rings, and several Personas may be registers for one ring, with none preferred. A ring that no Persona names has no register; none is inherited from a neighbouring rank."@x-gmeow-english ;
+    skos:example "ex:formalPersona gmeow:personaAudienceRing ex:studioAudience ."@x-gmeow-english ;
+    logic:domain gmeow:Persona ;
     logic:range gmeow:AudienceRing .
 
 # Source-record fields and their required-path policies.

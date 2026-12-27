@@ -77,6 +77,8 @@ dual-licensed work, the right for Blackcat Informatics® to relicense it under t
 separate proprietary terms described in [LICENSING.md](LICENSING.md). It does not
 require you to provide support, updates, or future contributions.
 
+Contributors are responsible for the provenance and licensing of everything they submit, regardless of the tools, methods or assistance used in its creation.
+
 The project also accepts Developer Certificate of Origin style sign-off trailers
 as additional contribution evidence, but DCO sign-off does not replace the CLA
 Assistant check when that check is required:
