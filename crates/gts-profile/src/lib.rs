@@ -373,10 +373,12 @@ impl From<BlobRow> for GmeowGtsBlob<'_> {
 /// accepted prefix is never published after a selected input failed. The exact
 /// ingestion receipt is returned beside the bytes.
 ///
-/// The writer emits the blob frames before materializing the owned snapshot
-/// payload. The builder's canonical tables are released before the writer
-/// encodes and compresses that payload. The explicit transform makes a second
-/// payload serialization for size-dependent codec selection unnecessary.
+/// The writer emits the blob frames before the snapshot payload exists. The
+/// builder is then consumed into the canonical payload bytes: its row tables are
+/// released as their canonical replacements are made, its term dictionary when
+/// the bytes are complete, and no payload value tree is built. The writer
+/// compresses those bytes under the mandatory transform, for which it treats
+/// canonical bytes and the payload tree they encode as the same frame.
 ///
 /// # Errors
 /// Refuses a poisoned builder, a medium outside the mandatory level-12 profile,
@@ -399,13 +401,8 @@ pub fn emit_gmeow_gts(
         )));
     }
     let ingestion = builder.ingest_totals();
-    let build_payload = move || {
-        let payload = builder.snapshot_payload();
-        drop(builder);
-        payload
-    };
     let bytes = emit_snapshot_payload_with_medium(
-        build_payload,
+        move || builder.into_snapshot_canonical_bytes(),
         archive_blobs,
         report_blobs,
         signing,
@@ -436,8 +433,10 @@ fn selected_dictionary<'a>(
     }
 }
 
+/// Write the whole bundle around one canonical CBOR snapshot payload, which
+/// `build_payload` yields after every blob frame is written.
 fn emit_snapshot_payload_with_medium(
-    build_payload: impl FnOnce() -> Value,
+    build_payload: impl FnOnce() -> Vec<u8>,
     archive_blobs: Vec<GmeowGtsBlob<'_>>,
     report_blobs: Vec<GmeowGtsBlob<'_>>,
     signing: Option<GmeowGtsSigning>,
@@ -519,7 +518,7 @@ fn emit_snapshot_payload_with_medium(
         .add_frame_with_options(
             "snapshot",
             FrameOptions {
-                payload: Some(payload),
+                raw: Some(payload),
                 transform: vec![GMEOW_GTS_FRAME_TRANSFORM.to_string()],
                 zstd_level: medium.zstd_level,
                 dict: dictionary.map(str::to_string),
@@ -540,7 +539,7 @@ fn emit_snapshot_payload_with_medium(
 /// Refuses incomplete or unrepresentable native input, or any failure of the
 /// mandatory snapshot profile. The typed ingestion cause remains on the diagnostic.
 pub fn view_to_gmeow_gts<
-    D: purrdf::FallibleDatasetView<ReadError: purrdf::error::StructuredError>,
+    D: purrdf::FallibleDatasetView<ReadError: thin_rust_error::StructuredError>,
 >(
     view: &D,
 ) -> gmeow_errors::Result<GmeowGtsEmission> {
@@ -599,7 +598,7 @@ impl GmeowGtsWriter {
     /// # Errors
     /// Incomplete ingestion, omitted graph declarations, or frame encoding failure.
     pub fn finish_view_scoped<
-        D: purrdf::FallibleDatasetView<ReadError: purrdf::error::StructuredError>,
+        D: purrdf::FallibleDatasetView<ReadError: thin_rust_error::StructuredError>,
     >(
         mut self,
         view: &D,
@@ -619,9 +618,7 @@ impl GmeowGtsWriter {
                 receipt.declarations_omitted
             )));
         }
-        let payload = builder.snapshot_payload();
-        drop(builder);
-        self.add_mandated_frame("snapshot", payload)?;
+        self.add_mandated_frame("snapshot", builder.into_snapshot_canonical_bytes())?;
         Ok(GmeowGtsEmission {
             bytes: self.into_bytes(),
             ingestion: receipt,
@@ -683,7 +680,7 @@ impl GmeowGtsWriter {
             &shifted
         };
         let payload = Value::Array(terms.iter().map(term_to_wire).collect());
-        self.add_mandated_frame("terms", payload)
+        self.add_mandated_frame("terms", purrdf::gts::wire::canonical(&payload))
     }
 
     /// Append a `quads` frame under the mandated transform profile, returning the
@@ -705,7 +702,7 @@ impl GmeowGtsWriter {
             }
             rows.push(Value::Array(row));
         }
-        self.add_mandated_frame("quads", Value::Array(rows))
+        self.add_mandated_frame("quads", purrdf::gts::wire::canonical(&Value::Array(rows)))
     }
 
     /// Append complete inline bytes through the native blob writer, with the
@@ -742,13 +739,16 @@ impl GmeowGtsWriter {
         self.term_base
     }
 
+    /// Author one frame over a canonical CBOR payload. The mandated transform is
+    /// what makes the bytes the payload itself: an untransformed raw frame would
+    /// wrap them in a CBOR byte string.
     fn add_mandated_frame(
         &mut self,
         frame_type: &str,
-        payload: Value,
+        canonical_payload: Vec<u8>,
     ) -> gmeow_errors::Result<Vec<u8>> {
         let options = FrameOptions {
-            payload: Some(payload),
+            raw: Some(canonical_payload),
             transform: vec![GMEOW_GTS_FRAME_TRANSFORM.to_string()],
             zstd_level: Some(GMEOW_GTS_ZSTD_LEVEL),
             dict: self.dict.clone(),

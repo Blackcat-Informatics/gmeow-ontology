@@ -1994,10 +1994,10 @@ fn write_gts_profile_crate(root: &Path) {
         // gmeow-test-input: synthetic-only
         "pub fn emit_gmeow_gts(builder: SnapshotBuilder, medium: MediumPlan) -> Result<GmeowGtsEmission> {\n\
              if builder.poison().is_some() { return Err(refusal()); }\n\
-             let ingestion = builder.ingest_totals(); let payload = builder.snapshot_payload();\n\
+             let ingestion = builder.ingest_totals(); let payload = builder.into_snapshot_canonical_bytes();\n\
              let bytes = emit_snapshot_payload_with_medium(payload, medium)?;\n\
              Ok(GmeowGtsEmission { bytes, ingestion, source_receipts: Vec::new() })\n}\n\
-             fn emit_snapshot_payload_with_medium(payload: Value, medium: MediumPlan) -> Result<Vec<u8>> {\n\
+             fn emit_snapshot_payload_with_medium(payload: Vec<u8>, medium: MediumPlan) -> Result<Vec<u8>> {\n\
              let writer = purrdf::gts::writer::Writer::with_options(\"dist\", options); finish(writer, payload)\n}\n",
     );
 }

@@ -530,6 +530,7 @@ pub fn run_full_scoped_with_progress(
     let mut ctx = RunContext::open_producer(root, jobs, ready_order)?;
     if mode == RunMode::Update {
         ctx.fanout_paths = authored_pipeline().fanout_paths.clone();
+        ctx.fanout_package = Some(crate::stages::pydantic::PACKAGE_DISK_PREFIX);
     }
     let gmn_observation_key = (
         "stage-conformance".to_owned(),
@@ -888,7 +889,9 @@ pub fn run_full_scoped_with_progress(
                 // gitignored `dist/*` projections) as the pipeline's only disk output.
                 // Paths OUTSIDE `generated/` (e.g. the
                 // root OASIS catalog) are out of the superset law's scope (§5 governs
-                // `generated/`), so their producing stage still writes them directly.
+                // `generated/`), so this loop writes them from the stage product. The
+                // Python package's files expire with their last reader instead, and
+                // fanout writes them from the bundle's package archive.
                 if !path.starts_with("generated/") {
                     if write_artifact(root, path, bytes)? {
                         written += 1;
@@ -965,9 +968,10 @@ pub fn run_full_scoped_with_progress(
 
     // ── Fanout (PIPELINE_SPINE §6): the separate post-pipeline projection phase. ──
     // The pipeline has now written `gmeow.gts`; project every committed `generated/`
-    // file back out of it (pure reconstruction, no compute). This is the only writer
-    // of the `generated/` tree — the stages contributed to the carrier, the terminal
-    // presented it, and fanout unpacks it. Check mode does NOT fan out: the superset
+    // file, and every released Python package file, back out of it (pure
+    // reconstruction, no compute). This is the only writer of the `generated/` tree:
+    // the stages contributed to the carrier, the terminal presented it, and fanout
+    // unpacks it. Check mode does NOT fan out: the superset
     // gate above already proved every committed path is reconstructible.
     if mode == RunMode::Update {
         let fanout_started = Instant::now();

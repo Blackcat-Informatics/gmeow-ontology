@@ -6,7 +6,10 @@
 //! Fanout is a separate phase that runs AFTER the pipeline ends (PIPELINE_SPINE §6).
 //! It is pure projection — it reads the shipped `generated/dist/gmeow.gts` and writes
 //! every other committed file under `generated/`, performing NO computation, reasoning,
-//! or assembly. Each committed output is reconstructed by
+//! or assembly. After an update run it also writes the Python package files whose stage
+//! bytes the run released, from the bundle's package archive.
+//!
+//! Each committed output under `generated/` is reconstructed by
 //! [`crate::stages::superset::project_bundle`] — the single reconstruction authority the
 //! superset gate uses to byte-compare — so fanout WRITES exactly what the gate proves
 //! is reconstructible. An output that cannot be produced by projection alone is a §5
@@ -23,22 +26,26 @@
 //! The write set is a pure function of the bundle, so the produced tree and the
 //! `FanoutReport` counters are identical regardless of `jobs`.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
+use bytes::Bytes;
 use gmeow_action_cache::{bytes_digest, executable::sha256_file};
 use rayon::prelude::*;
 
 use crate::run::{GTS_PATH, write_artifact};
+use crate::stages::pydantic::PACKAGE_DISK_PREFIX;
 use crate::stages::superset::{
-    BundleProjection, SupersetReport, project_bundle, sweep_against_materialized,
+    BundleProjection, SupersetReport, decode_projection_source, project_bundle,
+    project_decoded_bundle, project_python_package, sweep_against_materialized,
 };
 
 /// The outcome of one fanout run: how many committed files the bundle projected and
 /// how many the write reconciler actually rewrote (vs. left unchanged).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct FanoutReport {
-    /// Committed `generated/` files reconstructed from the bundle.
+    /// Committed files reconstructed from the bundle: the `generated/` tree, and in an
+    /// update run the released Python package files.
     pub produced: usize,
     /// Files whose on-disk bytes changed and were rewritten.
     pub written: usize,
@@ -59,7 +66,7 @@ pub struct FanoutReport {
 /// touching the global pool (mirroring [`crate::scheduler`]).
 pub fn fanout(root: &Path, jobs: usize) -> Result<FanoutReport, gmeow_errors::Diag> {
     let projection = project_bundle(&read_shipped_bundle(root)?)?;
-    write_projection(root, jobs, &projection)
+    write_projection(root, jobs, &projection, &BTreeMap::new())
 }
 
 /// The reconstructed outputs and exact input identity from update-mode fanout.
@@ -97,6 +104,11 @@ impl FanoutProjection {
     }
 }
 
+/// Write the bundle's projection after an update run that released `released_paths`.
+///
+/// Every released path must have a representative in the bundle: a `generated/` file in
+/// the projection, or a Python package file in the package archive. An absent one is an
+/// error raised before any file is written or removed.
 pub(crate) fn fanout_for_update(
     root: &Path,
     jobs: usize,
@@ -104,11 +116,26 @@ pub(crate) fn fanout_for_update(
 ) -> gmeow_errors::Result<(FanoutReport, FanoutProjection)> {
     let gts = read_shipped_bundle(root)?;
     let input_sha256 = bytes_digest(&gts);
-    let projection = project_bundle(&gts)?;
+    let source = decode_projection_source(&gts)?;
     drop(gts);
+    let projection = project_decoded_bundle(&source)?;
+    let released_package: BTreeSet<&str> = released_paths
+        .iter()
+        .map(String::as_str)
+        .filter(|path| path.starts_with(PACKAGE_DISK_PREFIX))
+        .collect();
+    let mut package = if released_package.is_empty() {
+        BTreeMap::new()
+    } else {
+        project_python_package(&source)?
+    };
+    drop(source);
+    package.retain(|path, _| released_package.contains(path.as_str()));
     if let Some(path) = released_paths
         .iter()
-        .filter(|path| !projection.files.contains_key(path.as_str()))
+        .filter(|path| {
+            !projection.files.contains_key(path.as_str()) && !package.contains_key(path.as_str())
+        })
         .min()
     {
         return Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -117,7 +144,8 @@ pub(crate) fn fanout_for_update(
             message: format!("gmeow.gts has no reconstruction for released output {path}"),
         }));
     }
-    let report = write_projection(root, jobs, &projection)?;
+    let report = write_projection(root, jobs, &projection, &package)?;
+    drop(package);
     Ok((
         report,
         FanoutProjection {
@@ -146,6 +174,7 @@ fn write_projection(
     root: &Path,
     jobs: usize,
     projection: &BundleProjection,
+    package: &BTreeMap<String, Bytes>,
 ) -> gmeow_errors::Result<FanoutReport> {
     // Collect to a Vec of borrows so the parallel iterator is over a slice (no reliance
     // on `BTreeMap`'s parallel-iterator support). Order is irrelevant: writes are
@@ -153,6 +182,7 @@ fn write_projection(
     let items: Vec<_> = projection
         .files
         .iter()
+        .chain(package)
         .map(|(path, bytes)| (path, bytes.as_ref()))
         .collect();
 
@@ -183,9 +213,9 @@ fn write_projection(
     expected.extend(crate::stages::superset::EXCLUDED.map(str::to_string));
     let removed = remove_stale_generated(root, &expected)?;
     Ok(FanoutReport {
-        produced: projection.files.len(),
+        produced: items.len(),
         written,
-        skipped: projection.files.len() - written,
+        skipped: items.len() - written,
         removed,
     })
 }

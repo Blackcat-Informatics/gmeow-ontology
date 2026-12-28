@@ -25,6 +25,9 @@ pub const MAX_NATIVE_CODEBOOK_BYTES: usize = 8 * 1024 * 1024;
 
 const MAGIC: &[u8; 8] = b"GMNCBK01";
 const HEADER_BYTES: usize = MAGIC.len() + 32;
+/// Nesting admitted in the payload: 32 containers above one scalar leaf, which the
+/// decoder counts as a level of its own.
+const CBOR_LIMITS: purrdf_lex::cbor::Limits = purrdf_lex::cbor::Limits { max_depth: 33 };
 const PROFILE: &str = "gmn-native-dictionary-v1";
 type Binding = (String, String, Option<String>, Option<u32>, String);
 
@@ -166,11 +169,8 @@ pub fn decode(bytes: &[u8], expected_source_blake3: &str) -> gmeow_errors::Resul
     if Sha256::digest(&bytes[HEADER_BYTES..])[..] != bytes[MAGIC.len()..HEADER_BYTES] {
         return Err(fail("native codebook payload checksum mismatch"));
     }
-    let value = purrdf_lex::cbor::decode(
-        &bytes[HEADER_BYTES..],
-        purrdf_lex::cbor::Limits { max_depth: 32 },
-    )
-    .map_err(|error| fail_with_source(format!("decode native codebook: {error}"), error))?;
+    let value = purrdf_lex::cbor::decode(&bytes[HEADER_BYTES..], CBOR_LIMITS)
+        .map_err(|error| fail_with_source(format!("decode native codebook: {error}"), error))?;
     let wire = wire::Wire::from_value(value)?;
     if wire.schema_version != 1
         || wire.profile != PROFILE

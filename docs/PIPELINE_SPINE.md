@@ -425,6 +425,20 @@ payloads with no declared reader before hashing the dataset. Whole-carrier
 reads, keyed handle reads and explicit retention keep their payloads available.
 The full commitments remain in the product identity and receipt.
 
+The snapshot product identity is derived, under the domain `snapshot-product-v1`,
+from values the stage computes while it certifies the carrier, so publication does
+not canonicalize the whole carrier again. It binds the bundle hash of the composition
+the coherence certificate covers, the complete certificate text, the sorted IRIs of
+the named graphs, the graph, reifier and predicate of every ordinary statement about a
+reifier, and every typed handle commitment. The named graphs and the ordinary
+statements are bound separately because the flat canonical document has no line for an
+empty graph and spells annotations and reifier bindings as ordinary quads. A bundle
+that carries a sidecar, or a carrier with a graph name or statement role the identity
+cannot bind, is refused with `pipeline.carrier.digest`. The identity enters action
+keys, receipts, the run's combined digest and the pass-one receipt; no published byte
+carries it.
+[Snapshot identity](../crates/pipeline/src/snapshot_identity.rs)
+
 The release is invisible: it never changes a produced byte, and the run's
 order-independent `combined_digest` is identical with or without it. A stage that
 reaches for a carrier through an artifact-only edge, or an out-of-band whole-run
@@ -612,6 +626,12 @@ verification. Reconciliation counts each released path occurrence and includes
 it in the output inventory. Fanout verifies that the terminal bundle
 reconstructs those paths before writing or pruning files. Check mode keeps
 the stage bytes for drift comparison.
+
+The generated Python package is written outside `generated/`, under
+`packages/python/`, and the bundle carries the same bytes in its `models-python`
+archive. During update its files are released after their last reader in the same
+way, and fanout writes the released files from that archive. A released package
+file that the archive lacks stops fanout before any file is written.
 
 Fanout is built on the existing bundle-introspection surface — the `gmeow export`
 consumer views, and the GTS structural verbs (`fold` for named graphs, `extract`

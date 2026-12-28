@@ -9,9 +9,10 @@
 //! authorized commit but never mints a new authorized generation).
 
 use gmeow_logic_compile::ir::{LogicProgram, ReasoningContract};
+use purrdf::ir::PageSummaryError;
 use purrdf::{
-    FallibleDatasetView, PagedDataset, PagedQueryError, PagedQueryEvidence, PagedQueryLimits,
-    RdfDataset, RdfDatasetBuilder, RdfQuad, RdfTerm, ViewOperationStatus,
+    FallibleDatasetView, PageFaultKind, PagedDataset, PagedQueryError, PagedQueryEvidence,
+    PagedQueryLimits, RdfDataset, RdfDatasetBuilder, RdfQuad, RdfTerm, ViewOperationStatus,
 };
 // `PagedQueryError` surfaces at the `purrdf` root, but its `StopCause` — the shared
 // cancellation/deadline vocabulary of the governor merge — is re-exported by the umbrella
@@ -855,16 +856,29 @@ fn classify_via_full_probe(
 /// Map a typed paged-source failure onto an operation outcome.
 ///
 /// Every operational page-source failure (cancellation, deadline, page/byte budget,
-/// stale generation, provider fault) is [`OperationOutcome::Incomplete`] with the
-/// precise cause; only a data-corruption failure is a genuine
-/// [`OperationOutcome::EngineFailure`]. The mapping is typed off the
-/// [`PagedQueryError`] variants — never a string match.
+/// stale generation, provider fault, refused storage) is
+/// [`OperationOutcome::Incomplete`] with the precise cause; a data-corruption
+/// failure, or a request outside the source's own page table, is a genuine
+/// [`OperationOutcome::EngineFailure`]. A failure one source of a stack reports is
+/// classified by that source's original fault. The mapping is typed off the
+/// [`PagedQueryError`] and [`PageFaultKind`] variants — never a string match.
 fn map_paged_error(error: &PagedQueryError) -> OperationOutcome {
     let incomplete = |cause| OperationOutcome::Incomplete {
         status: BudgetStatus::Partial,
         cause,
     };
     match error {
+        PagedQueryError::SourceSnapshot { error, .. } => map_paged_error(error),
+        PagedQueryError::SourcePage(fault) | PagedQueryError::OutOfRange(fault) => {
+            match incomplete_page_cause(&fault.kind) {
+                Some(cause) => incomplete(cause),
+                None => invalid_paged_data(error),
+            }
+        }
+        PagedQueryError::Summary { cause, .. } => match summary_storage_cause(cause) {
+            Some(cause) => incomplete(cause),
+            None => invalid_paged_data(error),
+        },
         // The governor merge unified cancellation and deadlines into one host-supplied stop
         // primitive; the reported `StopCause` is what distinguishes them, so the two former
         // arms collapse into one that dispatches on the cause — preserving the exact outcome.
@@ -875,12 +889,15 @@ fn map_paged_error(error: &PagedQueryError) -> OperationOutcome {
         PagedQueryError::PageBudgetExceeded { .. }
         | PagedQueryError::ByteBudgetExceeded { .. }
         | PagedQueryError::StaleGeneration { .. }
-        | PagedQueryError::Provider { .. } => incomplete(IncompleteCause::SourceBudgetExhausted),
-        PagedQueryError::InvalidData { .. } => OperationOutcome::EngineFailure {
-            diagnostic: gmeow_errors::Diag::of_kind(crate::error::Engine {
-                detail: format!("open_paged: paged source delivered invalid data: {error}"),
-            }),
-        },
+        | PagedQueryError::Provider { .. }
+        | PagedQueryError::ProviderRead { .. }
+        | PagedQueryError::RangeStorage(_)
+        | PagedQueryError::SourceStorage { .. } => {
+            incomplete(IncompleteCause::SourceBudgetExhausted)
+        }
+        PagedQueryError::InvalidData { .. } | PagedQueryError::PageCountMismatch { .. } => {
+            invalid_paged_data(error)
+        }
         // `PagedQueryError` is `#[non_exhaustive]` upstream, so a new variant can arrive
         // in a routine dependency bump. Classifying an UNRECOGNIZED failure as
         // `Incomplete` would be a silent degradation: it would report a partial result
@@ -897,6 +914,46 @@ fn map_paged_error(error: &PagedQueryError) -> OperationOutcome {
             }),
         },
     }
+}
+
+/// The engine failure for a paged source that broke its own contract.
+fn invalid_paged_data(error: &PagedQueryError) -> OperationOutcome {
+    OperationOutcome::EngineFailure {
+        diagnostic: gmeow_errors::Diag::of_kind(crate::error::Engine {
+            detail: format!("open_paged: paged source delivered invalid data: {error}"),
+        }),
+    }
+}
+
+/// The incompleteness cause of an operational page fault; `None` when the fault is
+/// corrupt data or a page request outside the source's table.
+fn incomplete_page_cause(kind: &PageFaultKind) -> Option<IncompleteCause> {
+    match kind {
+        PageFaultKind::SourcePage { cause, .. } => match cause {
+            Ok(fault) => incomplete_page_cause(&fault.kind),
+            Err(_storage_refused) => Some(IncompleteCause::SourceBudgetExhausted),
+        },
+        PageFaultKind::Stopped(StopCause::Cancelled) => Some(IncompleteCause::Cancelled),
+        PageFaultKind::Stopped(StopCause::Deadline) => Some(IncompleteCause::Deadline),
+        PageFaultKind::Provider
+        | PageFaultKind::ProviderRead(_)
+        | PageFaultKind::StaleGeneration { .. } => Some(IncompleteCause::SourceBudgetExhausted),
+        PageFaultKind::Summary(cause) => summary_storage_cause(cause),
+        PageFaultKind::InvalidNative(_)
+        | PageFaultKind::InvalidData
+        | PageFaultKind::Drift(_)
+        | PageFaultKind::OutOfRange { .. } => None,
+    }
+}
+
+/// The incompleteness cause of a page summary refused for storage; `None` when the
+/// page itself cannot be summarized.
+fn summary_storage_cause(cause: &PageSummaryError) -> Option<IncompleteCause> {
+    matches!(
+        cause,
+        PageSummaryError::Storage(_) | PageSummaryError::IdentityStorage(_)
+    )
+    .then_some(IncompleteCause::SourceBudgetExhausted)
 }
 
 #[path = "facade.tests.rs"]

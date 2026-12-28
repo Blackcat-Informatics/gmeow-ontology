@@ -112,6 +112,7 @@ dependencies = [
  "purrdf-hash",
  "purrdf-lex",
  "purrdf-zstd",
+ "thin-rust-error",
 ]
 
 [[package]]
@@ -190,8 +191,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-columnar",
  "purrdf-core",
@@ -204,12 +205,8 @@ dependencies = [
  "purrdf-hash",
  "purrdf-hnsw",
  "purrdf-iri",
- "purrdf-json",
+ "purrdf-layout",
  "purrdf-lex",
- "purrdf-markdown",
- "purrdf-mime",
- "purrdf-model",
- "purrdf-org",
  "purrdf-rdf",
  "purrdf-regex",
  "purrdf-retrieval",
@@ -220,49 +217,51 @@ dependencies = [
  "purrdf-sparql-eval",
  "purrdf-sparql-results",
  "purrdf-text",
- "purrdf-toml",
  "purrdf-validate",
  "purrdf-xsd",
  "purrdf-yaml",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-aes"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-ed25519",
  "purrdf-hash",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-cdt"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-events",
- "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-columnar"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-deflate",
  "purrdf-hash",
  "purrdf-lex",
  "purrdf-zstd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-core"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-cdt",
  "purrdf-deflate",
@@ -273,39 +272,43 @@ dependencies = [
  "purrdf-regex",
  "purrdf-stack",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-datalog"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
  "purrdf-lex",
  "purrdf-par",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-deflate"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-hash",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-ed25519"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-hash",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-entail"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-datalog",
@@ -313,20 +316,21 @@ dependencies = [
  "purrdf-iri",
  "purrdf-lex",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-events"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
- "purrdf-hash",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-geo"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-geo-kernel",
  "purrdf-sparql-eval",
@@ -334,31 +338,33 @@ dependencies = [
 
 [[package]]
 name = "purrdf-geo-kernel"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-glob"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-gts"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-aes",
  "purrdf-core",
@@ -367,21 +373,26 @@ dependencies = [
  "purrdf-events",
  "purrdf-hash",
  "purrdf-iri",
+ "purrdf-layout",
  "purrdf-lex",
  "purrdf-par",
  "purrdf-xsd",
  "purrdf-zstd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-hash"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
+dependencies = [
+ "thin-rust-error",
+]
 
 [[package]]
 name = "purrdf-hnsw"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -389,98 +400,50 @@ dependencies = [
  "purrdf-par",
  "purrdf-sparql-eval",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-iri"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
- "purrdf-hash",
  "purrdf-lex",
+ "thin-rust-error",
 ]
 
 [[package]]
-name = "purrdf-json"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+name = "purrdf-layout"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
- "purrdf-core",
  "purrdf-hash",
  "purrdf-lex",
+ "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-lex"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-hash",
-]
-
-[[package]]
-name = "purrdf-markdown"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
-dependencies = [
- "purrdf-core",
- "purrdf-hash",
- "purrdf-lex",
-]
-
-[[package]]
-name = "purrdf-mime"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
-dependencies = [
- "purrdf-core",
- "purrdf-hash",
- "purrdf-lex",
- "purrdf-xsd",
-]
-
-[[package]]
-name = "purrdf-model"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
-dependencies = [
- "purrdf-hash",
- "purrdf-lex",
- "purrdf-model-derive",
-]
-
-[[package]]
-name = "purrdf-model-derive"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
-dependencies = [
- "purrdf-hash",
-]
-
-[[package]]
-name = "purrdf-org"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
-dependencies = [
- "purrdf-core",
- "purrdf-hash",
- "purrdf-lex",
- "purrdf-regex",
- "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-par"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
- "purrdf-hash",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-rdf"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-ed25519",
@@ -489,26 +452,27 @@ dependencies = [
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
- "purrdf-model",
  "purrdf-par",
  "purrdf-regex",
  "purrdf-sparql-algebra",
  "purrdf-sparql-eval",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-regex"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-hash",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-retrieval"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -517,12 +481,13 @@ dependencies = [
  "purrdf-sparql-eval",
  "purrdf-text",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-shapes"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-datalog",
@@ -538,25 +503,26 @@ dependencies = [
  "purrdf-sparql-eval",
  "purrdf-stack",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-shex"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
- "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
  "purrdf-stack",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-slice"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-gts",
@@ -567,24 +533,26 @@ dependencies = [
  "purrdf-rdf",
  "purrdf-regex",
  "purrdf-sparql-algebra",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-sparql-algebra"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-cdt",
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-sparql-eval"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "getrandom",
  "purrdf-cdt",
@@ -598,57 +566,48 @@ dependencies = [
  "purrdf-sparql-results",
  "purrdf-stack",
  "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-sparql-results"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-stack"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "libc",
- "purrdf-hash",
+ "thin-rust-error",
  "windows-sys",
 ]
 
 [[package]]
 name = "purrdf-text"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
  "purrdf-lex",
  "purrdf-sparql-eval",
  "purrdf-xsd",
-]
-
-[[package]]
-name = "purrdf-toml"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
-dependencies = [
- "purrdf-core",
- "purrdf-hash",
- "purrdf-lex",
- "purrdf-model",
- "purrdf-xsd",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-validate"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-datalog",
@@ -660,38 +619,42 @@ dependencies = [
  "purrdf-lex",
  "purrdf-rdf",
  "purrdf-shapes",
+ "purrdf-sparql-algebra",
  "purrdf-sparql-eval",
  "purrdf-sparql-results",
  "purrdf-xsd",
  "purrdf-yaml",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-xsd"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-hash",
  "purrdf-lex",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-yaml"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
  "purrdf-lex",
+ "thin-rust-error",
 ]
 
 [[package]]
 name = "purrdf-zstd"
-version = "5.1.2"
-source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+version = "6.0.0"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8"
 dependencies = [
  "purrdf-hash",
- "purrdf-lex",
+ "thin-rust-error",
 ]
 
 [[package]]
@@ -779,6 +742,12 @@ dependencies = [
  "quote",
  "unicode-ident",
 ]
+
+[[package]]
+name = "thin-rust-error"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "95150ff6ccb431f48904717b4c12e031aa370882f40e3995a3e9411289df9a7e"
 
 [[package]]
 name = "typenum"

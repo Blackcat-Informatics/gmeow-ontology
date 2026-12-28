@@ -23,6 +23,7 @@ use crate::node::{
     CachePolicy, SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct,
     StageRunTiming,
 };
+use crate::snapshot_identity::{CertifiedContent, SnapshotPreparation};
 use gmeow_gts_profile::GmeowGtsBlob;
 use purrdf::RdfDatasetBuilder;
 #[cfg(test)]
@@ -1189,7 +1190,7 @@ fn check_projection_report(
 
 fn assemble_carrier(
     upstream: &BTreeMap<String, StageProduct>,
-) -> Result<std::sync::Arc<purrdf::RdfDataset>, gmeow_errors::Diag> {
+) -> Result<(std::sync::Arc<purrdf::RdfDataset>, CertifiedContent), gmeow_errors::Diag> {
     // ── the self-description graphs ride in from stage-source-load's carrier ────
     // The presenter no longer loads or canonicalizes any source: the authored default,
     // imports, metadata, alignments, slice-analysis, and provenance
@@ -1626,10 +1627,13 @@ const COHERENCE_ISSUED_AT: &str = "1970-01-01T00:00:00Z";
 /// artifact (no-optionality / fail-closed). A certificate or the strictly-weaker
 /// attestation folds as `graph/attestations` — always present, so the consumer read tool
 /// never needs a recompute path.
+///
+/// The bundle hash and the certificate text together identify the certified carrier's
+/// content; they are returned with it for the product identity.
 fn fold_coherence_certificate(
     mut parts: CarrierParts<'_>,
     upstream: &BTreeMap<String, StageProduct>,
-) -> Result<std::sync::Arc<purrdf::RdfDataset>, gmeow_errors::Diag> {
+) -> Result<(std::sync::Arc<purrdf::RdfDataset>, CertifiedContent), gmeow_errors::Diag> {
     // Reuse stage-reason's single reasoning pass (the typed Reasoning handle), never a
     // second reason over the carrier — the razor (PIPELINE_SPINE §3.2): reason once.
     let reason = upstream
@@ -1669,7 +1673,7 @@ fn fold_coherence_certificate(
             crate::stages::release::build_coherence_outcome(
                 &composed,
                 result.as_ref(),
-                bundle_hash,
+                bundle_hash.clone(),
                 COHERENCE_ISSUED_AT,
             )
         })?;
@@ -1691,6 +1695,7 @@ fn fold_coherence_certificate(
             "coherence certificate: a non-refused outcome projected no quads (internal invariant)",
         ));
     }
+    let content = CertifiedContent::new(bundle_hash, &nquads);
     let cert = parse_dataset(nquads.as_bytes(), "application/n-quads", None)
         .map_err(|e| stage_err(&format!("parse coherence certificate quads: {e}")))?;
     // The certificate joins the same ordered composition it certifies. Release the
@@ -1704,7 +1709,7 @@ fn fold_coherence_certificate(
     )?;
     log_carrier_size("materialize-certified-carrier", &certified);
     log_carrier_graph_table(&certified);
-    Ok(certified)
+    Ok((certified, content))
 }
 
 /// Borrow the remaining committed RDF artifacts through snapshot parsing.
@@ -2337,7 +2342,9 @@ fn flat_rdfc_digest<D: purrdf::FallibleDatasetView<Error = std::convert::Infalli
 mod stratum_canonical_tests;
 
 /// Refuse ordinary rows that the RDFC overlay decoder would reinterpret.
-fn require_native_stratum_roles(dataset: &purrdf::RdfDataset) -> Result<(), gmeow_errors::Diag> {
+pub(crate) fn require_native_stratum_roles(
+    dataset: &purrdf::RdfDataset,
+) -> Result<(), gmeow_errors::Diag> {
     use purrdf::{DatasetView, GraphMatch};
 
     let overlay_reifies = dataset.term_id_by_iri("urn:purrdf:rdfc:reifies");
@@ -3657,7 +3664,7 @@ impl Stage for SnapshotStage {
     }
     /// Bind the complete snapshot contract, including required canon admission evidence.
     fn impl_version(&self) -> &str {
-        "snapshot.v43-reuse-rooted-documentation"
+        "snapshot.v44-derived-product-identity"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
         let mut files = Vec::new();
@@ -3683,13 +3690,14 @@ impl Stage for SnapshotStage {
         // reads off this product's bundle. NOTHING is serialized here: GTS is exit-only,
         // presented as bytes by the sole terminal writer (`gts_sink::GtsSinkStage`),
         // never by this stage — the snapshot product carries the carrier, no byte lane.
-        let bundle = self.prepare_snapshot_before_digest(input)?;
+        let prepared = self.prepare_snapshot_before_digest(input)?;
         // Return free pages from assembly before hashing and from hashing before publication.
         crate::memory_record::keep(crate::scheduler::reclaim_allocator_slack(
             self.id(),
             Some("publish-native-handles"),
         ));
-        let product = StageProduct::from_bundle(self.id(), bundle)?;
+        let product =
+            StageProduct::from_snapshot(self.id(), prepared, &std::collections::BTreeSet::new())?;
         crate::memory_record::keep(crate::scheduler::reclaim_allocator_slack(
             self.id(),
             Some("digest-stage-product"),
@@ -3700,15 +3708,18 @@ impl Stage for SnapshotStage {
     fn prepare_snapshot_before_digest(
         &self,
         input: StageInput<'_>,
-    ) -> gmeow_errors::Result<std::sync::Arc<purrdf::PipelineBundle<crate::bundle::PipelineHandle>>>
-    {
-        let carrier = crate::node::measure_stage_phase(self.id(), "assemble-carrier", || {
-            assemble_carrier(input.upstream)
-        })?;
+    ) -> gmeow_errors::Result<SnapshotPreparation> {
+        let (carrier, content) =
+            crate::node::measure_stage_phase(self.id(), "assemble-carrier", || {
+                assemble_carrier(input.upstream)
+            })?;
         let bundle = crate::node::measure_stage_phase(self.id(), "publish-native-handles", || {
             build_snapshot_bundle(carrier, input.upstream)
         })?;
-        Ok(std::sync::Arc::new(bundle))
+        Ok(SnapshotPreparation {
+            bundle: std::sync::Arc::new(bundle),
+            content,
+        })
     }
 }
 
@@ -3736,9 +3747,10 @@ pub(crate) fn compiled_logic_program(
 /// their own handles; diagnostics share both original producers' final reports.
 ///
 /// Each handle's payload is taken from its upstream product's handle (never
-/// re-compiled / re-run); the backing graph is re-derived from the SAME projection the
-/// snapshot folded, so each pinned digest is a pure function of that projection alone.
-/// A missing handle or a digest mismatch HARD-fails (no-optionality, fail-closed).
+/// re-compiled / re-run). Each pin is the canonical digest of the handle's backing graph
+/// in the assembled carrier, computed here. It is not compared with the pin the producer
+/// published. A missing or wrongly typed handle, or a graph that refuses
+/// canonicalization, HARD-fails (no-optionality, fail-closed).
 fn build_snapshot_bundle(
     carrier: std::sync::Arc<purrdf::RdfDataset>,
     upstream: &BTreeMap<String, StageProduct>,
@@ -3791,7 +3803,7 @@ fn build_snapshot_bundle(
     // The bundle's dataset IS the assembled snapshot carrier (the whole snapshot, the same
     // value serialized to gmeow.gts) — never a second, partial assembly. The carried
     // graph/logic + relational-core + correspondence + reasoning are already folded into
-    // it, so each typed handle re-pins to ITS graph in the carrier (digest hard-checked).
+    // it, so each typed handle is pinned to the digest of ITS graph in the carrier.
     // The snapshot product carries the carrier ALONE — no byte artifacts (only the
     // terminal `gts_sink` emits bytes), so the artifact map is empty by construction.
     let mut bundle = crate::bundle::bundle_from_artifacts_over(
