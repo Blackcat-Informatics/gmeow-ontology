@@ -47,6 +47,7 @@ fn gmeow() -> Command {
 
 // ── version / describe (test_cli.py) ─────────────────────────────────────────
 
+/// Both version entry points print one version line.
 #[test]
 fn version_prints_the_package_version() {
     gmeow()
@@ -54,6 +55,11 @@ fn version_prints_the_package_version() {
         .assert()
         .success()
         .stdout(predicate::str::contains(env!("CARGO_PKG_VERSION")));
+    gmeow().arg("--version").assert().success().stdout(concat!(
+        "gmeow ",
+        env!("CARGO_PKG_VERSION"),
+        "\n"
+    ));
 }
 
 #[test]
@@ -557,12 +563,12 @@ fn gts_verify_rejects_a_truncated_file_with_a_named_reason() {
 #[test]
 fn gts_unknown_verb_is_a_usage_error() {
     // Protects the closed verb set: anything outside it (including the verbs the old
-    // external CLI offered) is rejected by clap with the usage exit code, never forwarded.
+    // external CLI offered) is rejected by the argument parser with the usage exit code, never forwarded.
     gmeow()
         .args(["gts", "to-sqlite"])
         .assert()
         .code(2)
-        .stderr(predicate::str::contains("unrecognized subcommand"));
+        .stderr(predicate::str::contains("no subcommand is named"));
 }
 
 #[test]
@@ -731,8 +737,8 @@ fn affect_intensity_missing_source_is_a_runtime_error() {
 }
 
 #[test]
-fn affect_intensity_to_without_observation_is_a_clap_usage_error() {
-    // `--to` declares `requires = "observation"` at the clap layer, so omitting
+fn affect_intensity_to_without_observation_is_a_usage_error() {
+    // `--to` declares `requires = "observation"` during argument parsing, so omitting
     // `--observation` fails fast with a usage error (exit 2) before the source is
     // ever read — no runtime `Error:` fallback.
     gmeow()

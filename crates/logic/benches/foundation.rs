@@ -16,9 +16,10 @@
 
 use std::fs;
 
-use criterion::{Criterion, criterion_group, criterion_main};
 use gmeow_logic::foundation::{AntiRigidityPolicy, evaluate};
 use gmeow_logic::store::WorldStore;
+use thin_rust_testkit::bench::Bench;
+use thin_rust_testkit::{bench_group, bench_main};
 
 /// The conformance cases benchmarked here, as `(group, name)` pairs under
 /// `conformance/logic/cases/<group>/`. The holonic discipline corpus lives under
@@ -122,7 +123,7 @@ fn generate_large_synthetic(
     buf
 }
 
-fn bench_foundation(c: &mut Criterion) {
+fn bench_foundation(c: &mut Bench) {
     let inputs: Vec<(&str, String)> = CASES
         .iter()
         .map(|(group, name)| (*name, load_case(group, name)))
@@ -143,7 +144,7 @@ fn bench_foundation(c: &mut Criterion) {
     group.finish();
 }
 
-fn bench_foundation_large(c: &mut Criterion) {
+fn bench_foundation_large(c: &mut Bench) {
     // 40 worlds × (8 Kinds + 24 Roles + 16 Phases) + 40×8×(3+2+1)×4 instances
     // ≈ 40×(8+24+16) + 40×8×24 = 40×48 + 7680 = 1920 + 7680 = 9600 quads.
     // Chase over ~9600 facts in 40 independent worlds → several-ms runtime.
@@ -166,5 +167,5 @@ fn bench_foundation_large(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, bench_foundation, bench_foundation_large);
-criterion_main!(benches);
+bench_group!(benches, bench_foundation, bench_foundation_large);
+bench_main!(benches);

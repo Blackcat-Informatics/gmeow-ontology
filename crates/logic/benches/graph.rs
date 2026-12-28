@@ -16,10 +16,11 @@
 
 use std::collections::BTreeMap;
 
-use criterion::{Criterion, criterion_group, criterion_main};
 use gmeow_logic::certify::tarjan_scc;
 use gmeow_logic::entrenchment::{Entrenchment, OVERRIDES};
 use gmeow_logic::store::WorldStore;
+use thin_rust_testkit::bench::Bench;
+use thin_rust_testkit::{bench_group, bench_main};
 
 /// Build a synthetic dependency graph: `chains` disjoint chains of `chain_len`
 /// nodes each (each node depends on the next), with a back-edge closing every
@@ -67,7 +68,7 @@ fn build_overrides_nquads(layers: usize, width: usize, fanout: usize) -> String 
     buf
 }
 
-fn bench_tarjan(c: &mut Criterion) {
+fn bench_tarjan(c: &mut Bench) {
     // 2000 chains × 5 nodes = 10 000 nodes; every 7th chain is a 5-node cycle.
     let graph = build_scc_graph(2000, 5, 7);
     let node_count = graph.len();
@@ -81,7 +82,7 @@ fn bench_tarjan(c: &mut Criterion) {
     group.finish();
 }
 
-fn bench_closure(c: &mut Criterion) {
+fn bench_closure(c: &mut Bench) {
     // 30 layers × 40 wide × fanout 4 → a dense layered DAG; transitive closure
     // from upper layers reaches the whole downstream cone.
     let nq = build_overrides_nquads(30, 40, 4);
@@ -103,5 +104,5 @@ fn bench_closure(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, bench_tarjan, bench_closure);
-criterion_main!(benches);
+bench_group!(benches, bench_tarjan, bench_closure);
+bench_main!(benches);

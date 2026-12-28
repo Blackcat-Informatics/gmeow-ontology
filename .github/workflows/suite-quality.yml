@@ -128,7 +128,7 @@ jobs:
           test -n "$version" || { echo "ERROR: Cargo.lock names no gungraun-runner release"; exit 1; }
           cargo install --locked --version "$version" gungraun-runner
           command -v gungraun-runner
-      - name: Run criterion and instruction-count benchmarks
+      - name: Run wall-clock and instruction-count benchmarks
         # Callgrind attributes counts by symbol. The committed bench profile strips
         # symbols, so they are kept for this invocation only, exactly as
         # `make maint-bench-instructions` does.
@@ -147,7 +147,7 @@ jobs:
           name: bench-results
           path: |
             bench/baseline.json
-            target/criterion/
+            target/thin-rust-bench/
           if-no-files-found: warn
 
   rust-heavy:

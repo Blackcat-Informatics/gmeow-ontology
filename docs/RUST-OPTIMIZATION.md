@@ -51,8 +51,8 @@ or confuse incomplete provider access with semantic absence.
 Useful lanes:
 
 ```bash
-make bench           # criterion hot-path benchmark suite, report-only
-make bench-compare   # live criterion run compared to bench/baseline.json
+make bench           # wall-clock hot-path benchmark suite, report-only
+make bench-compare   # live wall-clock run compared to bench/baseline.json
 make rust-test       # always-on Rust correctness gate
 make check           # synchronize outputs, then run the local gate DAG (every task)
 make heavy           # CI-ONLY breadth lane (wasm parity, transpile acceptance, golden soak)

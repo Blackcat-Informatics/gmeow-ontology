@@ -141,10 +141,8 @@ serde_json.workspace = true
 # crates/conformance harness owns cross-engine corpus parity). Pinned to match
 # crates/docs. `json` feature drives `assert_json_snapshot!` where used.
 insta = { workspace = true, features = ["json"] }
-# Acceleration-program baselines (Phase 0). Light feature set: criterion's
-# plotters/rayon defaults are off so `make bench` builds fast; the cargo-bench
-# stdout summary is all the baseline needs.
-criterion = { workspace = true, features = ["cargo_bench_support"] }
+# Native wall-clock benchmark harness.
+thin-rust-testkit.workspace = true
 # Harness-only allocator accounting for the OWL-RL oracle scan. This dependency
 # installs no allocator itself; the dedicated bench binary opts in explicitly.
 gmeow-cost-measure = { path = "../cost-measure" }
@@ -193,7 +191,7 @@ harness = false
 
 # Advisory-only wall-clock baseline for the verified PURREMB retrieval scan. The on-gate
 # correctness gates live in tests/purremb_perf.rs (counting-allocator memory-shape proofs);
-# this Criterion harness is never part of `make check`.
+# this benchmark is never part of `make check`.
 [[bench]]
 name = "purremb_retrieval"
 harness = false

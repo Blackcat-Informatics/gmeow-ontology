@@ -6,10 +6,11 @@
 //! exact partial products between branches as it computes the marginal of a
 //! goal that any true fact entails.
 
-use criterion::{Criterion, criterion_group, criterion_main};
 use gmeow_logic::probabilistic::evaluate;
 use gmeow_logic::query_ir::parse_query_program;
 use gmeow_logic::store::WorldStore;
+use thin_rust_testkit::bench::Bench;
+use thin_rust_testkit::{bench_group, bench_main};
 
 const PROFILE: &str = "https://blackcatinformatics.ca/logic/ProbabilisticProfile";
 const WORLD: &str = "https://example.org/prob/world";
@@ -38,7 +39,7 @@ fn build_program_src(n: usize) -> String {
     src
 }
 
-fn bench_evaluate(c: &mut Criterion) {
+fn bench_evaluate(c: &mut Bench) {
     // 17 independent facts → 2^17 = 131_072 total choices.
     let n = 17usize;
     let src = build_program_src(n);
@@ -58,5 +59,5 @@ fn bench_evaluate(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, bench_evaluate);
-criterion_main!(benches);
+bench_group!(benches, bench_evaluate);
+bench_main!(benches);

@@ -115,7 +115,7 @@ serde_json.workspace = true
 # Ed25519 signing material for deterministic GTS signature tests: the substrate's key type.
 purrdf-ed25519.workspace = true
 # Acceleration-program baselines (Phase 0); light feature set, see crates/logic.
-criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
+thin-rust-testkit.workspace = true
 # Hermetic temp slices trees for the S6a merged-SHACL Merkle key integration test.
 tempfile.workspace = true
 # Snapshot goldens for the constitution parity regression test.

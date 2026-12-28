@@ -67,15 +67,13 @@ fn cost_ledger_rejects_incoherent_rule_parallel_evidence() {
     );
 }
 
-/// Write a minimal criterion `new/estimates.json` for `<group>/<bench>`.
+/// Write a minimal timing `new/estimates.json` for `<group>/<bench>`.
 fn write_estimate(root: &Path, group: &str, bench: &str, mean: f64, median: f64) {
     let dir = root.join(group).join(bench).join("new");
     fs::create_dir_all(&dir).unwrap();
-    let json = format!(
-        "{{\"mean\":{{\"point_estimate\":{mean}}},\"median\":{{\"point_estimate\":{median}}}}}"
-    );
+    let json = format!("{{\"schema\":1,\"unit\":\"ns\",\"samples\":[{mean}],\"median\":{median}}}");
     fs::write(dir.join("estimates.json"), &json).unwrap();
-    // criterion also writes a `base/` snapshot — it must be ignored.
+    // A saved baseline must be ignored.
     let base = root.join(group).join(bench).join("base");
     fs::create_dir_all(&base).unwrap();
     fs::write(base.join("estimates.json"), &json).unwrap();
@@ -136,7 +134,7 @@ fn compare_refuses_malformed_baseline() {
 }
 
 #[test]
-fn compare_refuses_missing_criterion_root() {
+fn compare_refuses_missing_bench_root() {
     let dir = tempdir().unwrap();
     let root = dir.path().join("does-not-exist");
     let baseline = r#"{"g/a":{"mean_ns":100,"median_ns":100}}"#;

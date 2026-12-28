@@ -16,9 +16,10 @@
 use std::collections::{BTreeSet, HashSet};
 use std::path::PathBuf;
 
-use criterion::{Criterion, criterion_group, criterion_main};
 use gmeow_validate::lint::LintConfig;
 use gmeow_validate::validate_all::{ValidateOptions, ValidationRun};
+use thin_rust_testkit::bench::Bench;
+use thin_rust_testkit::{bench_group, bench_main};
 
 const NS: &str = "https://blackcatinformatics.ca/gmeow#";
 const ONT: &str = "https://blackcatinformatics.ca/gmeow";
@@ -89,7 +90,7 @@ fn write_bench_files(count: usize, triples_per_file: usize) -> (tempfile::TempDi
     (dir, paths)
 }
 
-fn bench_validate_all(c: &mut Criterion) {
+fn bench_validate_all(c: &mut Bench) {
     // 8 files × 50 triples each — representative of a small-to-medium slice
     // set (the real GMEOW core currently has ~20 source files).
     //
@@ -116,5 +117,5 @@ fn bench_validate_all(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, bench_validate_all);
-criterion_main!(benches);
+bench_group!(benches, bench_validate_all);
+bench_main!(benches);

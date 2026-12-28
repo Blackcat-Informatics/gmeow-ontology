@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-use clap::Parser;
-
 use super::*;
 
 /// Classify source-bound operations without executing them or constructing a corpus.

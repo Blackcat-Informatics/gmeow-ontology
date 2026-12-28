@@ -21,7 +21,6 @@ path = "src/main.rs"
 same-file.workspace = true
 rustix.workspace = true
 gmeow-cli-core = { path = "../cli-core" }
-clap = { workspace = true, features = ["derive"] }
 gmeow-errors = { path = "../errors" }
 gmeow-gts-profile = { path = "../gts-profile" }
 # The registered term namespaces and the ONE definition of a subsumption edge.

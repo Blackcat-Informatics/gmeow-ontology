@@ -11,9 +11,10 @@
 
 use std::collections::{BTreeSet, HashSet};
 
-use criterion::{Criterion, criterion_group, criterion_main};
 use gmeow_validate::lint::{LintConfig, collect_typed_terms_dataset, structural_lint_dataset};
 use gmeow_validate::store::dataset_from_nt;
+use thin_rust_testkit::bench::Bench;
+use thin_rust_testkit::{bench_group, bench_main};
 
 const NS: &str = "https://blackcatinformatics.ca/gmeow#";
 const ONT: &str = "https://blackcatinformatics.ca/gmeow";
@@ -56,7 +57,7 @@ fn synthetic_nt(n: usize) -> String {
     s
 }
 
-fn bench_lint(c: &mut Criterion) {
+fn bench_lint(c: &mut Bench) {
     let nt = synthetic_nt(2000);
     let dataset = dataset_from_nt(&nt).expect("build dataset from synthetic NT");
     let config = cfg();
@@ -71,5 +72,5 @@ fn bench_lint(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, bench_lint);
-criterion_main!(benches);
+bench_group!(benches, bench_lint);
+bench_main!(benches);

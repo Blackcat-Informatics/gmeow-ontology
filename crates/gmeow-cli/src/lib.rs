@@ -14,7 +14,7 @@
 //! already-native backend (`gmeow_docs`, `gmeow_validate`, `gmeow_pipeline`,
 //! `gmeow_music`, `purrdf`). The console convention is the shared one from
 //! [`gmeow_cli_core`]: product results → stdout, errors/diagnostics → stderr,
-//! exit `0` on success, `1` on a handled failure, `2` for clap usage errors,
+//! exit `0` on success, `1` on a handled failure, `2` for usage errors,
 //! `3` for an undecided or unsupported operation, and
 //! `music` / `affect` / `math` engine exits.
 
@@ -29,7 +29,6 @@ pub use gmn::{DecodeFormat, DigestFormat};
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
-use clap::{Parser, Subcommand};
 use gmeow_cli_core::ConsoleMode;
 
 /// The canonical GMEOW snapshot every command defaults to: the whole ontology and
@@ -87,18 +86,20 @@ pub const GMN_CODEBOOK: &[u8] = include_bytes!(env!("GMEOW_CODEBOOK_PATH"));
 /// The GMEOW IRI namespace the discipline checks and term catalog key on.
 pub(crate) const NAMESPACE: &str = "https://blackcatinformatics.ca/gmeow/";
 
-/// The `describe` output serialization — the clap surface for
+gmeow_cli_core::cli_choices! {
+/// The `describe` output serialization — the CLI spelling of
 /// [`gmeow_docs::card::CardFormat`].
-#[derive(Debug, Clone, Copy, Default, clap::ValueEnum)]
+#[derive(Debug, Clone, Copy, Default)]
 pub enum DescribeFormat {
     /// Human-facing Markdown prose (the default).
     #[default]
-    Prose,
+    Prose = "prose",
     /// Pretty JSON of the term card (the `card.json` shape).
-    Json,
+    Json = "json",
     /// TOON (Token-Oriented Object Notation) — compact, token-efficient output for
     /// LLM/agent consumers.
-    Toon,
+    Toon = "toon",
+}
 }
 
 impl From<DescribeFormat> for gmeow_docs::card::CardFormat {
@@ -111,6 +112,7 @@ impl From<DescribeFormat> for gmeow_docs::card::CardFormat {
     }
 }
 
+gmeow_cli_core::cli_choices! {
 /// The output serialization every structured `gmeow logic` reader shares
 /// (`fragments`, `frontier`, `explain`, `refine`, `saga`).
 ///
@@ -118,321 +120,264 @@ impl From<DescribeFormat> for gmeow_docs::card::CardFormat {
 /// read back into a graph is the same kind of product as the decidability manifest,
 /// and giving each verb its own flag name would make the machine-readable surface
 /// discoverable only verb by verb.
-#[derive(Debug, Clone, Copy, Default, clap::ValueEnum)]
+#[derive(Debug, Clone, Copy, Default)]
 pub enum OutputFormat {
     /// Deterministic, greppable human-readable text (the default).
     #[default]
-    Text,
+    Text = "text",
     /// Pretty JSON carrying the FULL derived content — every row with its
     /// provenance split, every witness, and the run's outcome — so a derived
     /// result can flow back into a graph instead of ending at a terminal.
-    Json,
+    Json = "json",
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// The `gmeow` consumer CLI.
-#[derive(Debug, Parser)]
-#[command(name = "gmeow", version, about = "The GMEOW ontology consumer CLI.")]
+#[derive(Debug)]
 pub struct Cli {
     /// The console output surface (flag > `GMEOW_CONSOLE` env > auto).
-    #[arg(long, global = true, value_enum)]
-    pub console: Option<ConsoleMode>,
+    pub console: Option<ConsoleMode> => ["console"; global()],
 
     /// Language(s) for emitted labels and definitions: a BCP-47 tag (`en`, `zh`,
     /// `fr`) or an internal tag (`x-gmeow-english`). Comma-separated for multiple.
     /// Overrides `GMEOW_LANG`; an empty value (`--lang ''`) selects the default
     /// English carrier.
-    #[arg(long, global = true)]
-    pub lang: Option<String>,
-
-    #[command(subcommand)]
-    pub command: Commands,
+    pub lang: Option<String> => ["lang"; global()],
+}
+@subcommand pub command: Commands;
 }
 
+gmeow_cli_core::cli_commands! {
 /// The consumer subcommands.
-///
-/// This is the top-level clap dispatch enum, constructed exactly once per
-/// process from parsed arguments. Variants with large argument sets carry a
-/// boxed `Args` struct so the enum stays small.
-///
-/// The derived `augment_subcommands` builds one clap `Command` per variant at
-/// startup, so its frame in an unoptimized build grows with the variant count.
-/// It runs once on the main thread, which has ample stack, and is not reachable
-/// from a recursive or worker path; the lint targets exactly that recursion
-/// hazard.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum Commands {
     /// Trace a claim's readings, arguments, measurements and evidence in each graph.
-    Trace {
+    Trace = "trace" {
         /// Full IRI of the subject to trace.
-        iri: String,
+        iri: String => [;],
         /// Read this snapshot instead of the embedded bundle.
-        #[arg(long)]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
         /// Render text or JSON.
-        #[arg(long, short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
-    /// Repository inspection and conversion commands.
-    #[command(flatten)]
+}
+@flatten {
     Core(CoreCommands),
-    /// Reasoning, domain-pack and conformance commands.
-    #[command(flatten)]
     Engine(EngineCommands),
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The inspection, validation and conversion subcommands.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum CoreCommands {
     /// Print the gmeow package version; `--verbose` adds the full build identity.
-    Version {
+    Version = "version" {
         /// Also report the source revision and tree state, the purrdf version, the
         /// SHA-256 and size of the embedded bundle and codebook, and the target,
         /// CPU baseline, target features, profile and compiler of this build.
-        #[arg(long)]
-        verbose: bool,
+        verbose: bool => ["verbose";],
         /// Serialization of the `--verbose` identity.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text, requires = "verbose")]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text"), requires(&["verbose"])],
     },
     /// Show a summary of a GMEOW ontology snapshot (default: the bundle).
-    Info {
+    Info = "info" {
         /// GTS snapshot to inspect (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
     },
     /// Inspect the MEDIUM axis of a GTS artifact: the declared media, the shipped
     /// zstd dictionaries, the envelopes, and the measured cost of each dictionary.
-    Medium {
-        #[command(subcommand)]
-        command: MediumCommands,
+    Medium = "medium" {
+        @subcommand command: MediumCommands;
     },
     /// Verify GTS signatures, the reasoned deep-semantic pass, and the source-free
     /// ontology-completeness checks, rendered as one proof-carrying report.
-    Verify {
+    Verify = "verify" {
         /// GTS snapshot to verify (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
         /// Out-of-band armored OpenPGP public key (overrides the embedded key).
-        #[arg(long = "trusted-key")]
-        trusted_key: Option<PathBuf>,
+        trusted_key: Option<PathBuf> => ["trusted-key";],
         /// Permit unsigned local snapshots.
-        #[arg(long = "allow-unsigned")]
-        allow_unsigned: bool,
+        allow_unsigned: bool => ["allow-unsigned";],
         /// Output for the unified report: `human`, `sarif`, or `json`.
-        #[arg(long = "format", short = 'f', default_value = "human")]
-        format: String,
+        format: String => ["format"; short('f'), default_value("human")],
         /// Opt-in Tier-2 native semantic pass (reasoning) over the bundle,
         /// mirroring `validate --deep`. Plain `verify` never reasons.
-        #[arg(long = "deep")]
-        deep: bool,
+        deep: bool => ["deep";],
     },
     /// Consumer verification of a signed release bundle.
-    #[command(name = "verify-release-bundle")]
-    VerifyReleaseBundle {
+    VerifyReleaseBundle = "verify-release-bundle" {
         /// Signed release bundle; its adjacent .ingestion.cbor companion is required.
-        #[arg(long = "bundle")]
-        bundle: PathBuf,
+        bundle: PathBuf => ["bundle";],
         /// Optional out-of-band trusted Ed25519 OpenPGP PUBLIC certificate.
-        #[arg(long = "public-key")]
-        public_key: Option<PathBuf>,
+        public_key: Option<PathBuf> => ["public-key";],
         /// Also require the bundle to carry dictionary evidence records (the strict form the
         /// pre-publish check uses). Without it only a positively stale record is refused, so
         /// this command verifies an authentic earlier release that predates the records.
         /// The `gmeow medium` readers of realization records do not: they require the
         /// evidence fields and refuse such a bundle.
-        #[arg(long = "require-dictionary-evidence")]
-        require_dictionary_evidence: bool,
+        require_dictionary_evidence: bool => ["require-dictionary-evidence";],
     },
     /// Report the substrate reconciliation from the embedded bundle (no repo): what
     /// engine produced this bundle, what it embeds, and whether the claim sites agree.
-    Substrate {
+    Substrate = "substrate" {
         /// Read from this `.gts` package instead of the embedded bundle.
-        #[arg(long = "gts")]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
         /// Only report this component (by canonical name, e.g. `purrdf`).
-        #[arg(long = "component")]
-        component: Option<String>,
+        component: Option<String> => ["component";],
         /// Only report this claim dimension (e.g. `CrateVersion`, `GitRev`).
-        #[arg(long = "dimension")]
-        dimension: Option<String>,
+        dimension: Option<String> => ["dimension";],
         /// Output serialization: `human` (default) or `json`.
-        #[arg(long = "format", short = 'f', default_value = "human")]
-        format: String,
+        format: String => ["format"; short('f'), default_value("human")],
     },
     /// Describe a GMEOW term as useful prose from a GTS snapshot.
-    Describe {
+    Describe = "describe" {
         /// A GMEOW term across any grounding namespace: a registered CURIE
         /// (`gmeow:Entity`, `logic:Formula`, `math:Function`, `lang:Denotation`),
         /// the full IRI, a bare local name, or a unique case-insensitive prefix. A
         /// bare local name that names terms in more than one namespace is reported
         /// as ambiguous (never silently resolved) — qualify it with its CURIE.
-        term: String,
+        term: String => [;],
         /// Describe from this `.gts` package instead of the bundle.
-        #[arg(long = "gts")]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
         /// Output serialization: `prose` (Markdown, default), `json`, or `toon`.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = DescribeFormat::Prose)]
-        format: DescribeFormat,
+        format: DescribeFormat => ["format"; short('f'), default_value("prose")],
     },
     /// Validate RDF data against the bundle, or a JSON/YAML instance against a schema.
-    Validate {
+    Validate = "validate" {
         /// RDF data or a JSON/YAML instance.
-        instance: PathBuf,
+        instance: PathBuf => [;],
         /// JSON Schema to validate against (forces JSON-Schema instance mode).
-        #[arg(long = "schema", short = 's')]
-        schema: Option<PathBuf>,
+        schema: Option<PathBuf> => ["schema"; short('s')],
         /// Output for RDF conformance: `human`, `sarif`, or `json`.
-        #[arg(long = "format", short = 'f', default_value = "human")]
-        format: String,
+        format: String => ["format"; short('f'), default_value("human")],
         /// Opt-in Tier-2 native semantic pass over your data merged with the bundle.
-        #[arg(long = "deep")]
-        deep: bool,
+        deep: bool => ["deep";],
     },
     /// Build derived serializations from a GTS snapshot.
-    Build {
+    Build = "build" {
         /// Output directory for derived serializations.
-        #[arg(long = "out", short = 'o', default_value = "dist/bundle")]
-        out: PathBuf,
+        out: PathBuf => ["out"; short('o'), default_value("dist/bundle")],
         /// GTS snapshot to serialize (default: bundled snapshot).
-        #[arg(long = "gts")]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
     },
     /// Project GMEOW to a pure schema.org / FOAF / vCard / … profile.
-    Project {
+    Project = "project" {
         /// A GMEOW data file (.ttl), a transpiled `.gts` to filter, or nothing
         /// for the bundled snapshot.
-        source: Option<PathBuf>,
+        source: Option<PathBuf> => [;],
         /// View/profile: `gmeow`, `all`, `maximal`, or a vocabulary profile.
-        #[arg(long = "profile", default_value = "gmeow")]
-        profile: String,
+        profile: String => ["profile"; default_value("gmeow")],
         /// Output directory.
-        #[arg(long = "out", short = 'o', default_value = "dist/project")]
-        out: PathBuf,
+        out: PathBuf => ["out"; short('o'), default_value("dist/project")],
         /// Output serialization: `turtle`, or `yaml-ld` for the bundled claim
         /// corpus's YAML-LD-star projection (the RDF 1.2 statement layer).
-        #[arg(long = "format", short = 'f', default_value = "turtle")]
-        format: String,
+        format: String => ["format"; short('f'), default_value("turtle")],
     },
     /// Transpile consumer RDF → pure GMEOW → MAXIMAL multi-vocab.
-    Transpile {
+    Transpile = "transpile" {
         /// A non-GMEOW source RDF file, an OKF bundle directory, or `-` for stdin.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Output directory (default `dist/transpile/<stem>/`).
-        #[arg(long = "out", short = 'o')]
-        out: Option<PathBuf>,
+        out: Option<PathBuf> => ["out"; short('o')],
         /// Projection profiles for the maximal pass: `all` or `name,…`.
-        #[arg(long = "profiles", default_value = "all")]
-        profiles: String,
+        profiles: String => ["profiles"; default_value("all")],
     },
     /// Export flat consumer views from a GTS snapshot.
-    Export {
+    Export = "export" {
         /// Output directory.
-        #[arg(long = "out", short = 'o', default_value = "dist/export")]
-        out: PathBuf,
+        out: PathBuf => ["out"; short('o'), default_value("dist/export")],
         /// GTS snapshot to export (default: bundled snapshot).
-        #[arg(long = "gts")]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
     },
     /// Transcode RDF 1.2 with loss records. Conforming GTS identity preserves every blob;
     /// nonconforming blob-bearing GTS refuses, while blob-free GTS can be re-emitted.
-    Convert {
+    Convert = "convert" {
         /// Input RDF document, or `-` to read from stdin.
-        source: String,
+        source: String => [;],
         /// Source codec.
-        #[arg(long = "from")]
-        from: String,
+        from: String => ["from";],
         /// Target codec.
-        #[arg(long = "to")]
-        to: String,
+        to: String => ["to";],
         /// Output path (default: stdout).
-        #[arg(long = "out", short = 'o')]
-        out: Option<PathBuf>,
+        out: Option<PathBuf> => ["out"; short('o')],
         /// Write the realized loss ledger (JSON) here (default: stderr summary).
-        #[arg(long = "loss-report")]
-        loss_report: Option<PathBuf>,
+        loss_report: Option<PathBuf> => ["loss-report";],
         /// Base IRI for relative-IRI resolution.
-        #[arg(long = "base")]
-        base: Option<String>,
+        base: Option<String> => ["base";],
     },
     /// Generate CrossRef DOI deposit XML from bundled self-description data.
-    Crossref {
+    Crossref = "crossref" {
         /// Output XML path.
-        #[arg(long = "out", short = 'o', default_value = "dist/crossref-deposit.xml")]
-        out: PathBuf,
+        out: PathBuf => ["out"; short('o'), default_value("dist/crossref-deposit.xml")],
         /// GTS snapshot with self-description metadata.
-        #[arg(long = "gts")]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
     },
     /// Explain a diagnostic witness by its stable fingerprint IRI (a finding) or
     /// anchor IRI (a cluster): print its provenance DAG plus the substrate algebra
     /// (gate verdict, minimal fatal cut, anchor cluster, and any Belnap gluts).
-    Explain {
+    Explain = "explain" {
         /// A finding fingerprint IRI or an anchor IRI from `graph/diagnostics`.
-        target_iri: String,
+        target_iri: String => [;],
         /// GTS snapshot to read diagnostics from (default: bundled gmeow.gts).
-        #[arg(long)]
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => ["file";],
     },
     /// Start the consumer-safe GMEOW MCP server (stdio transport).
-    Mcp,
+    Mcp = "mcp",
+}
 }
 
+gmeow_cli_core::cli_commands! {
 /// The reasoning, domain-pack and conformance subcommands.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum EngineCommands {
     /// GTS container tools, run in-process (no other program is started): `info`,
     /// `verify`, `heads`, `extract-key`, `ls`, `fold`. Each reads FILE, or the
     /// embedded bundle when none is given.
-    Gts {
-        #[command(subcommand)]
-        command: GtsCommands,
+    Gts = "gts" {
+        @subcommand command: GtsCommands;
     },
     /// GMEOW music-package projection tools.
-    Music {
-        #[command(subcommand)]
-        command: MusicCommands,
+    Music = "music" {
+        @subcommand command: MusicCommands;
     },
     /// GMEOW affect-intensity geometry tools.
-    Affect {
-        #[command(subcommand)]
-        command: AffectCommands,
+    Affect = "affect" {
+        @subcommand command: AffectCommands;
     },
     /// `math:` ingestion bridges: lift a REAL external mathematical artifact into the
     /// shipped `math:` codomain.
-    Math {
-        #[command(subcommand)]
-        command: MathCommands,
+    Math = "math" {
+        @subcommand command: MathCommands;
     },
     /// Exact financial calculations with authenticated recipes and native proof.
-    Finance {
-        #[command(subcommand)]
-        command: FinanceCommands,
+    Finance = "finance" {
+        @subcommand command: FinanceCommands;
     },
     /// Conjecture-and-refutation tools over the `logic:` engine.
-    Conjecture {
-        #[command(subcommand)]
-        command: ConjectureCommands,
+    Conjecture = "conjecture" {
+        @subcommand command: ConjectureCommands;
     },
     /// Authoring-candidate propose/verify seam: submit a verdict-gated candidate to the
     /// append-only candidate library, withdraw one, or list what has been admitted.
-    Candidate {
-        #[command(subcommand)]
-        command: CandidateCommands,
+    Candidate = "candidate" {
+        @subcommand command: CandidateCommands;
     },
     /// Decide whether a premise RDF graph ENTAILS a conclusion (`A ⊨ C`), natively,
     /// by refutation over the DL consistency calculus. Prints `entailed`,
     /// `not-entailed`, or an honest `gap:<shape>` when the conclusion is outside the
     /// soundly-refutable fragment. Syntax is inferred from each file's extension
     /// (`.ttl`, `.nt`, `.nq`, `.rdf`/`.owl`/`.xml`, `.trig`).
-    Entails {
+    Entails = "entails" {
         /// The premise RDF graph `A`.
-        premise: PathBuf,
+        premise: PathBuf => [;],
         /// The conclusion RDF graph `C`.
-        conclusion: PathBuf,
+        conclusion: PathBuf => [;],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
         /// Apply the typed gate-exit contract.
-        #[arg(long)]
-        gate: bool,
+        gate: bool => ["gate";],
     },
     /// Decide whether an ontology has a model (OWL 2 Direct-Semantics consistency),
     /// natively over the purrdf DL reasoner. The input is read in OWL/RDFS spelling
@@ -442,21 +387,18 @@ pub enum EngineCommands {
     /// cost, and every construct boundary the reverse mapping could not turn into a
     /// DL clause. Syntax is inferred from the file's extension (`.ttl`, `.nt`,
     /// `.nq`, `.rdf`/`.owl`/`.xml`, `.trig`).
-    Consistency {
+    Consistency = "consistency" {
         /// The ontology RDF graph to test for a model.
-        ontology: PathBuf,
+        ontology: PathBuf => [;],
         /// Narrow the per-decision tableau step cap (clamped to the reasoner's
         /// size-derived ceiling; it can only LOWER the budget, never raise it). Exposes the
         /// deterministic budget-exhausted path: a small cap makes the reasoner report the
         /// honest `unknown` verdict (exit 0) rather than a fabricated `true`/`false`.
-        #[arg(long = "step-cap")]
-        step_cap: Option<u64>,
+        step_cap: Option<u64> => ["step-cap";],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
         /// Apply the typed gate-exit contract.
-        #[arg(long)]
-        gate: bool,
+        gate: bool => ["gate";],
     },
     /// Prove a typed goal against the embedded canon, or decide the
     /// consistency of a supplied `logic:` source selection in-process.
@@ -474,57 +416,46 @@ pub enum EngineCommands {
     /// is reproduced by re-running on the same inputs; a native `inconsistent`
     /// carries its law and witness premises. No external program is run and no
     /// wall clock is read.
-    Prove {
+    Prove = "prove" {
         /// One JSON goal request for the embedded canon or RDF source documents to compose.
-        #[arg(required_unless_present = "dir")]
-        inputs: Vec<PathBuf>,
+        inputs: Vec<PathBuf> => [; required_unless("dir")],
         /// Recursively add `module.ttl` and `*.logic.ttl` below this corpus root.
-        #[arg(long)]
-        dir: Option<PathBuf>,
+        dir: Option<PathBuf> => ["dir";],
         /// Compose these explicit module IRIs, their actual imports and top-level obligations into one theory. Repeat for multiple roots.
-        #[arg(long = "module", action = clap::ArgAction::Append)]
-        modules: Vec<String>,
+        modules: Vec<String> => ["module";],
         /// Native derivation-step allowance. Reaching it yields `not-decided`.
-        #[arg(long = "max-steps", conflicts_with = "check_proof")]
-        max_steps: Option<u64>,
+        max_steps: Option<u64> => ["max-steps"; conflicts(&["check_proof"])],
         /// Narrow the tableau's per-decision step cap (it can only lower the
         /// size-derived ceiling). Reaching it leaves the OWL leg `not-decided`; the
         /// verdict still follows the native engine.
-        #[arg(long = "step-cap")]
-        step_cap: Option<u64>,
+        step_cap: Option<u64> => ["step-cap";],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
         /// Apply the evidence gate: native attestations exit 3, including decided
         /// verdicts. Malformed input exits 4 and execution failure exits 5.
-        #[arg(long, conflicts_with = "check_proof")]
-        gate: bool,
+        gate: bool => ["gate"; conflicts(&["check_proof"])],
         /// Write the complete machine-readable report regardless of stdout format.
-        #[arg(long = "evidence-out")]
-        evidence_out: Option<PathBuf>,
+        evidence_out: Option<PathBuf> => ["evidence-out";],
         /// Write the encoded OWL 2 DL tableau proof; the report carries its digest.
-        #[arg(long = "proof-out", conflicts_with = "check_proof")]
-        proof_out: Option<PathBuf>,
+        proof_out: Option<PathBuf> => ["proof-out"; conflicts(&["check_proof"])],
         /// Replay an OWL-leg proof written by `--proof-out` against the same inputs
         /// without a new solver decision, and print the claim it certifies (for
         /// example `owl-view-consistent`). Exit 0 when it replays, 1 when it is
         /// rejected. The native engine has no proof file: re-run `gmeow prove` on
         /// the same inputs to reproduce its verdict.
-        #[arg(long = "check-proof")]
-        check_proof: Option<PathBuf>,
+        check_proof: Option<PathBuf> => ["check-proof";],
         /// Export the TPTP FOF projection of the selection to this path. No prover
         /// is run; a blocked projection writes no file and lists its blockers.
-        #[arg(long, conflicts_with = "check_proof")]
-        out: Option<PathBuf>,
+        out: Option<PathBuf> => ["out"; conflicts(&["check_proof"])],
     },
     /// Certify an ontology against the OWL 2 profiles (EL, QL, RL, DL, Full),
     /// natively over the purrdf profile checker. Prints every profile the ontology
     /// is provably in and every structural violation blocking the others. A clean
     /// certification proves membership; a violation proves only that the cheap
     /// syntactic check failed. Syntax is inferred from the file's extension.
-    Profile {
+    Profile = "profile" {
         /// The ontology RDF graph to certify.
-        ontology: PathBuf,
+        ontology: PathBuf => [;],
     },
     /// Classify an ontology: print the subsumption hierarchy over its named classes,
     /// natively over the purrdf DL reasoner. Emits every established subsumption
@@ -534,15 +465,13 @@ pub enum EngineCommands {
     /// emitted only for a fully decided run; otherwise it is withheld with an
     /// `owl-directness-unavailable` diagnostic. Syntax is inferred from the file's
     /// extension.
-    Classify {
+    Classify = "classify" {
         /// The ontology RDF graph to classify.
-        ontology: PathBuf,
+        ontology: PathBuf => [;],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
         /// Apply the typed gate-exit contract.
-        #[arg(long)]
-        gate: bool,
+        gate: bool => ["gate";],
     },
     /// Realize an ontology: print the entailed types of its named individuals,
     /// natively over the purrdf DL reasoner. Emits every established type
@@ -550,64 +479,55 @@ pub enum EngineCommands {
     /// completeness + measured cost. Most-specific types are emitted only for a fully
     /// decided run; otherwise they are withheld with an `owl-directness-unavailable`
     /// diagnostic. Syntax is inferred from the file's extension.
-    Realize {
+    Realize = "realize" {
         /// The ontology RDF graph to realize.
-        ontology: PathBuf,
+        ontology: PathBuf => [;],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
         /// Apply the typed gate-exit contract.
-        #[arg(long)]
-        gate: bool,
+        gate: bool => ["gate";],
     },
     /// Extract the syntactic-locality module of an ontology for a seed signature,
     /// natively over the purrdf module extractor. Emits the method, the kept-axiom
     /// count, the signature the fixpoint closed to (`signature IRI`), and every
     /// triple kept conservatively rather than by exact locality
     /// (`conservative-keep S P`). Syntax is inferred from the file's extension.
-    Module {
+    Module = "module" {
         /// The ontology RDF graph to extract a module from.
-        ontology: PathBuf,
+        ontology: PathBuf => [;],
         /// A seed-signature IRI (repeat for several). The module closes over these.
-        #[arg(long = "seed", required = true)]
-        seed: Vec<String>,
+        seed: Vec<String> => ["seed"; required()],
         /// The locality notion: `bot` (⊥), `top` (⊤), or `star` (the smallest sound
         /// `⊥⊤*` module). Defaults to `star`.
-        #[arg(long = "method", default_value = "star")]
-        method: String,
+        method: String => ["method"; default_value("star")],
     },
     /// Native `logic:` reasoning-engine tools, driven directly over authored
     /// `logic:` cells (no repository or pipeline run required).
-    Logic {
-        #[command(subcommand)]
-        command: LogicCommands,
+    Logic = "logic" {
+        @subcommand command: LogicCommands;
     },
     /// Inspect and execute the canonical correspondence calculus from the embedded
     /// bundle, or check a finite presentation merge from caller-owned logic source.
-    Correspondence {
-        #[command(subcommand)]
-        command: CorrespondenceCommands,
+    Correspondence = "correspondence" {
+        @subcommand command: CorrespondenceCommands;
     },
     /// GMEOW slice-quality tools: score an external slice directory against the embedded bundle.
-    Slice {
-        #[command(subcommand)]
-        command: SliceCommands,
+    Slice = "slice" {
+        @subcommand command: SliceCommands;
     },
     /// External documentation distribution tools: the checkout-free consumer twin
     /// of the release-time docs distribution — dogfoods the distribution catalog
     /// and verifies the content-addressed distribution.
-    Docs {
-        #[command(subcommand)]
-        cmd: DocsCmd,
+    Docs = "docs" {
+        @subcommand cmd: DocsCmd;
     },
     /// GMN-1 conformance surface: the shipped, checkout-free twin of the GMN-1
     /// codec gates. `digest`/`encode`/`decode` expose the digest + codec legs, and
     /// `verify` is the conformance driver an independent GMN-1 implementation runs
     /// against the frozen vector corpus. Every subcommand HARD-FAILS (non-zero exit)
     /// on any codec / digest / pack-root mismatch.
-    Gmn {
-        #[command(subcommand)]
-        command: GmnCommands,
+    Gmn = "gmn" {
+        @subcommand command: GmnCommands;
     },
     /// Register an external relation provider and run a hybrid-retrieval query.
     ///
@@ -622,182 +542,171 @@ pub enum EngineCommands {
     /// request/response/status evidence — the observable proof that the
     /// query-scoped external-relation engine runs on the shipped `gmeow`
     /// binary, not only inside `crates/logic`'s own test binary.
-    #[command(name = "hybrid-query")]
-    HybridQuery(Box<HybridQueryInputs>),
+    HybridQuery = "hybrid-query" (Box<HybridQueryInputs>),
+}
 }
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow medium` nested subcommands — the consumer read of the MEDIUM axis.
 ///
 /// Every one answers from the ARTIFACT: the registry, the realizations, the envelopes
 /// and the measured two-part codes are graphs the bundle carries, so a consumer holding
 /// only `gmeow.gts` gets the same answers a repository checkout would give. There is no
 /// verb here that re-trains, re-measures, or re-derives any of it.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum MediumCommands {
     /// List the declared media, the shipped dictionaries (version, content digest,
     /// zstd Dictionary_ID, in-band size), the envelope count, and the per-rep
     /// assignment — read from the artifact alone.
-    List {
+    List = "list" {
         /// GTS artifact to inspect (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
     },
     /// Decode every payload frame, re-derive its in-band digest, open every medium
     /// envelope against the bytes at hand, and refuse on any opaque node or reader
     /// diagnostic. Exits non-zero with the named medium failure class on any breach.
-    Verify {
+    Verify = "verify" {
         /// GTS artifact to verify (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
         /// The bundle whose medium registry an artifact that carries none of its own
         /// (a runtime `~/.gmeow/*.gts` store) is resolved against. Defaults to the
         /// embedded gmeow.gts — the same bundle that primed the store.
-        #[arg(long = "registry")]
-        registry: Option<PathBuf>,
+        registry: Option<PathBuf> => ["registry";],
     },
     /// Explain one shipped dictionary: its corpus selectors, its strategy, the reps it
     /// primes, and its measured MDL contribution (two-part code, baseline, bounded gain).
-    Explain {
+    Explain = "explain" {
         /// The `gmeow:dictionaryId` to explain, e.g. `gmeow-core-v1`.
-        dictionary: String,
+        dictionary: String => [;],
         /// GTS artifact to read the declaration and measurement out of (default:
         /// bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow slice` nested subcommands.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum SliceCommands {
     /// Score an external slice directory against the embedded gmeow.gts bundle
     /// (no repo checkout required) and render its quality report.
-    Quality {
+    Quality = "quality" {
         /// Path to the external slice directory to score.
-        dir: PathBuf,
+        dir: PathBuf => [;],
         /// Output serialization: `human` (default), `json`, or `sarif`.
-        #[arg(long = "format", short = 'f', default_value = "human")]
-        format: String,
+        format: String => ["format"; short('f'), default_value("human")],
         /// Canonical corpus measurement profile; never inferred from missing inputs.
-        #[arg(long = "profile", default_value = "full")]
-        profile: String,
+        profile: String => ["profile"; default_value("full")],
     },
     /// Lint an external slice directory against the embedded gmeow.gts bundle (no
     /// repo checkout): PASS if the roll-up tier meets the slice's own declared
     /// gmeow:sliceQualityTier and any --min-tier bar; advisories are emitted as
     /// graded findings but never gate. Exit 0 = met, 1 = below bar, 2 = hard fail.
-    Lint {
+    Lint = "lint" {
         /// Path to the external slice directory to lint.
-        dir: PathBuf,
+        dir: PathBuf => [;],
         /// Also fail if the roll-up tier is below this rung (tier label or IRI local name).
-        #[arg(long = "min-tier")]
-        min_tier: Option<String>,
+        min_tier: Option<String> => ["min-tier";],
         /// Output serialization: `human` (default), `json`, or `sarif`.
-        #[arg(long = "format", short = 'f', default_value = "human")]
-        format: String,
+        format: String => ["format"; short('f'), default_value("human")],
     },
     /// Assemble and render a `gmeow:AuthoringPacket` authoring brief for a slice
     /// directory, computed over the slice's OWN sources (module.ttl, mappings/,
     /// i18n/) with the SINGLE canonical, SHACL-conformance-gated exemplar tiering. The
     /// committed `generated/briefs/authoring-packets.nt` is the canonical repo projection
     /// of this brief for in-repo slices; this command is its live, checkout-free twin.
-    Brief {
+    Brief = "brief" {
         /// Path to the slice directory to brief by LIVE re-assembly over the slice's own
         /// sources (needs a checkout with `generated/shapes/`). Mutually exclusive with
         /// `--from-bundle`; exactly one of the two must be given.
-        dir: Option<PathBuf>,
+        dir: Option<PathBuf> => [;],
         /// Serve the PRE-ASSEMBLED packet(s) for this slice (short-name `ai` or full slice
         /// IRI) straight from the embedded gmeow.gts bundle — checkout-free. Mutually
         /// exclusive with `dir`.
-        #[arg(long = "from-bundle")]
-        from_bundle: Option<String>,
+        from_bundle: Option<String> => ["from-bundle";],
         /// Restrict to the subdomain axis (defined-term local-name prefix; bundle default
         /// `whole`).
-        #[arg(long)]
-        axis: Option<String>,
+        axis: Option<String> => ["axis";],
         /// The zero-based batch index of the 25-term chunk to cover (out of range
         /// is a hard error). Omitted with no axis = the whole slice as one packet.
-        #[arg(long)]
-        batch: Option<u32>,
+        batch: Option<u32> => ["batch";],
         /// Output serialization: `human` (default), `json`, or `turtle`.
-        #[arg(long = "format", short = 'f', default_value = "human")]
-        format: String,
+        format: String => ["format"; short('f'), default_value("human")],
     },
     /// Show the committed projection-vocabulary ratchet — the guarded registry and the
     /// per-(slice, vocabulary) ceilings — straight from the embedded gmeow.gts bundle
     /// (the commitments view; projection-debt measures an explicitly supplied slice).
-    ProjectionCeilings {
+    ProjectionCeilings = "projection-ceilings" {
         /// Output serialization: `human` (default) or `tsv`.
-        #[arg(long = "format", short = 'f', default_value = "human")]
-        format: String,
+        format: String => ["format"; short('f'), default_value("human")],
     },
     /// Measure an external slice's authored projection debt against the embedded
     /// registry and ceilings, without a checkout or corpus production.
-    ProjectionDebt {
+    ProjectionDebt = "projection-debt" {
         /// Authored slice directory containing manifest.ttl and module.ttl.
-        dir: PathBuf,
+        dir: PathBuf => [;],
         /// Output serialization: human (default) or tsv.
-        #[arg(long = "format", short = 'f', default_value = "human")]
-        format: String,
+        format: String => ["format"; short('f'), default_value("human")],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow docs` nested subcommands.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum DocsCmd {
     /// Resolve the per-format consumer-need matrix by querying the meta-level
     /// distribution-catalog named graph shipped inside the embedded `gmeow.gts`
     /// bundle (AC2) — dogfooding the distribution-catalog ontology content, never a
     /// re-authored static table.
-    Matrix,
+    Matrix = "matrix",
     /// Verify a materialized documentation distribution's blake3 content digests
     /// against its DCAT manifest (`<dir>/manifest/docs-manifest.ttl`).
-    Verify {
+    Verify = "verify" {
         /// The materialized `dist/gmeow-docs/`-shaped documentation distribution root.
-        #[arg(long, default_value = "dist/gmeow-docs")]
-        dir: PathBuf,
+        dir: PathBuf => ["dir"; default_value("dist/gmeow-docs")],
         /// Restrict verification to a single distribution slug (default: every
         /// distribution the manifest declares).
-        #[arg(long)]
-        format: Option<String>,
+        format: Option<String> => ["format";],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow gmn` nested subcommands (the GMN-1 conformance surface over
 /// `gmeow_lang_bridge`'s digest / codec / witness / pack layer).
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum GmnCommands {
     /// Print the codebook Merkle root (`codebook_digest`) AND the input's content
     /// digest (`content_digest`, over its RDFC-1.0 canonical N-Quads).
-    Digest {
+    Digest = "digest" {
         /// The RDF (Turtle) input to digest.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Override the embedded bundle's `gmeow:gmnCodebookCurrent` + `gmeow:gmnDictV3` with a
         /// lang `module.ttl` file (default: the embedded `gmeow.gts` snapshot).
-        #[arg(long = "lang-module")]
-        lang_module: Option<PathBuf>,
+        lang_module: Option<PathBuf> => ["lang-module";],
         /// Output serialization: `text` (two labeled lines, default) or `json`.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = DigestFormat::Text)]
-        format: DigestFormat,
+        format: DigestFormat => ["format"; short('f'), default_value("text")],
     },
     /// Encode an RDF (Turtle) input to GMN-1 text on stdout (hard-fails with the
     /// typed `Gmn1Error` on any uncovered / out-of-domain construct).
-    Encode {
+    Encode = "encode" {
         /// The RDF (Turtle) input to encode.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Override the embedded bundle's codebook/dictionary with a lang `module.ttl` file
         /// (default: the embedded `gmeow.gts` snapshot).
-        #[arg(long = "lang-module")]
-        lang_module: Option<PathBuf>,
+        lang_module: Option<PathBuf> => ["lang-module";],
     },
     /// Decode GMN-1 text back to the reconstructed GMN-0 model on stdout.
-    Decode {
+    Decode = "decode" {
         /// The GMN-1 (`.gmn`) document to decode.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Override the embedded bundle's codebook/dictionary with a lang `module.ttl` file
         /// (default: the embedded `gmeow.gts` snapshot).
-        #[arg(long = "lang-module")]
-        lang_module: Option<PathBuf>,
+        lang_module: Option<PathBuf> => ["lang-module";],
         /// Output serialization: `nquads` (canonical, default) or `turtle`.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = DecodeFormat::Nquads)]
-        format: DecodeFormat,
+        format: DecodeFormat => ["format"; short('f'), default_value("nquads")],
     },
     /// The consume-path security-ring filter: canonicalize → SECURITY-RING FILTER →
     /// GMN-1 → token-budget fit. Filters a ring-tagged Turtle input to exactly the
@@ -805,385 +714,330 @@ pub enum GmnCommands {
     /// product-order, projects it to GMN-1 on stdout, and fits it to `--budget`
     /// tokens with the elided remainder disclosed. Hard-fails (`lang:GmnRingLeak`)
     /// on any leakage violation.
-    Project {
+    Project = "project" {
         /// The ring-tagged RDF (Turtle) input to filter and project.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// The TARGET security ring: a full IRI or a `gmeow:` local name
         /// (`gmnRingCore` / `gmnRingTrusted` / `gmnRingRestricted` / `gmnRingNato`).
-        #[arg(long = "ring")]
-        ring: String,
+        ring: String => ["ring";],
         /// An optional token budget: admitted claims beyond it are elided (whole-claim,
         /// disclosed on stderr), never silently truncated.
-        #[arg(long = "budget")]
-        budget: Option<u64>,
+        budget: Option<u64> => ["budget";],
         /// Override the embedded bundle's codebook/dictionary AND ring-lattice coordinates with a
         /// lang `module.ttl` file (default: the embedded `gmeow.gts` snapshot).
-        #[arg(long = "lang-module")]
-        lang_module: Option<PathBuf>,
+        lang_module: Option<PathBuf> => ["lang-module";],
     },
     /// The conformance driver: over a frozen vector corpus, prove every positive
     /// vector is byte-frozen + round-trips, every codec-tier negative raises its
     /// recorded class, and the recomputed codebook digest + pack root match the bundle's
     /// declarations. Exits non-zero on any failure.
-    Verify {
+    Verify = "verify" {
         /// The frozen vector corpus dir. Defaults to the in-repo corpus
         /// (`slices/grounding/lang/tests/gmn1-vectors`) when present; REQUIRED outside a checkout
         /// (the corpus is a test artifact, not shipped in the bundle).
-        #[arg(long = "vectors")]
-        vectors: Option<PathBuf>,
+        vectors: Option<PathBuf> => ["vectors";],
         /// Override the embedded bundle's codebook/dictionary with a lang `module.ttl` file
         /// (default: the embedded `gmeow.gts` snapshot).
-        #[arg(long = "lang-module")]
-        lang_module: Option<PathBuf>,
+        lang_module: Option<PathBuf> => ["lang-module";],
         /// Override the embedded bundle's grammar leaf with an authored GMN grammar file to hash
         /// (default: the `gmeow:gmnGrammarDigest` in the embedded `gmeow.gts` snapshot).
-        #[arg(long = "grammar")]
-        grammar: Option<PathBuf>,
+        grammar: Option<PathBuf> => ["grammar";],
         /// Override the embedded bundle's pack-root declaration with a conformance-pack projection
         /// file (default: the `gmeow:gmnPackRoot` in the embedded `gmeow.gts` snapshot).
-        #[arg(long = "pack")]
-        pack: Option<PathBuf>,
+        pack: Option<PathBuf> => ["pack";],
     },
     /// Re-emit a STORED GMN-1 document at a target dialect major across an authored
     /// inter-version correspondence (the version-migration executor's production entry
     /// point). Hard-fails with the named `lang:GmnUnbridgedGlyphDrop` class (exit 1) on an
     /// operator the target major drops with no covering rewrite — never a silent repair.
-    Migrate {
+    Migrate = "migrate" {
         /// The stored source-major GMN-1 (`.gmn`) document to migrate.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// The migration `logic:Correspondence` IRI (the `gmeow:gmnMigratesFrom` /
         /// `gmeow:gmnMigratesTo` leg to apply).
-        #[arg(long = "correspondence")]
-        correspondence: String,
+        correspondence: String => ["correspondence";],
         /// The Turtle file authoring the correspondence, its `gmeow:GmnMigrationRewrite`s, and the
         /// target major's `gmeow:gmnVersionDefinesOperator` native inventory.
-        #[arg(long = "migrations")]
-        migrations: PathBuf,
+        migrations: PathBuf => ["migrations";],
         /// Override the embedded bundle's codebook/dictionary + operator registry with a lang
         /// `module.ttl` file (default: the embedded `gmeow.gts` snapshot).
-        #[arg(long = "lang-module")]
-        lang_module: Option<PathBuf>,
+        lang_module: Option<PathBuf> => ["lang-module";],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow conjecture` nested subcommands (native `gmeow_pipeline` engine).
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum ConjectureCommands {
     /// Test a candidate `logic:` formula against a KB in an isolated, standpoint-scoped
     /// scenario world, print the engine verdict, and — unless `--dry-run` — APPEND it to the
     /// append-only conjecture library (`GMEOW_CONJECTURE_PATH`, else `~/.gmeow/conjectures.gts`).
-    Test {
+    Test = "test" {
         /// Required complete binary GTS evaluation artifact, also written for dry runs.
-        #[arg(long)]
-        out: PathBuf,
+        out: PathBuf => ["out";],
         /// A Turtle `logic:` document naming exactly one candidate formula.
-        #[arg(long = "formula")]
-        formula: PathBuf,
+        formula: PathBuf => ["formula";],
         /// A Turtle KB the candidate is tested against.
-        #[arg(long = "kb")]
-        kb: PathBuf,
+        kb: PathBuf => ["kb";],
         /// The REQUIRED reified standpoint scope IRI (Principle 9).
-        #[arg(long = "standpoint")]
-        standpoint: String,
+        standpoint: String => ["standpoint";],
         /// Optionally, the `math:Conjecture` twin IRI. When given, the statement is bridged to
         /// the runtime `logic:Conjecture` node via `math:conjectureUnderTest` (on every
         /// verdict), and a refutation's counterexample is additionally re-exposed via
         /// `math:hasCounterexample`.
-        #[arg(long = "math-conjecture")]
-        math_conjecture: Option<String>,
+        math_conjecture: Option<String> => ["math-conjecture";],
         /// Compute and print the verdict but WRITE NOTHING to the library.
-        #[arg(long = "dry-run")]
-        dry_run: bool,
+        dry_run: bool => ["dry-run";],
         /// Optional derived-closure-size ceiling on the isolated scenario evaluation: when the
         /// derived (non-EDB) closure exceeds this many steps the run is stamped BudgetExhausted
         /// → lifecycle open → discharge Unknown. Omitted = unbounded.
-        #[arg(long = "max-steps")]
-        max_steps: Option<u64>,
+        max_steps: Option<u64> => ["max-steps";],
         /// Optional derived-closure-size ceiling in answer bindings (the binding-count twin of
         /// `--max-steps`). Omitted = unbounded.
-        #[arg(long = "max-answers")]
-        max_answers: Option<usize>,
+        max_answers: Option<usize> => ["max-answers";],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow candidate` nested subcommands — the neurosymbolic propose/verify seam over the
 /// native `gmeow_pipeline` engine (the same shared cores the MCP `submit_candidate` /
 /// `withdraw_candidate` / `list_candidates` tools run: one implementation, not two).
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum CandidateCommands {
     /// Test a candidate `logic:` formula against a KB and — ONLY if the isolated-world verdict
     /// CORROBORATES it (admissible) — APPEND it to the append-only candidate library
     /// (`GMEOW_CANDIDATE_PATH`, else `~/.gmeow/candidates.gts`). A refuted or open candidate is
     /// never admitted to the library; its complete evaluation artifact is still written.
-    Submit {
+    Submit = "submit" {
         /// Required complete GTS evaluation artifact, including refused admission.
-        #[arg(long)]
-        out: PathBuf,
+        out: PathBuf => ["out";],
         /// A Turtle `logic:` document naming exactly one candidate formula.
-        #[arg(long = "formula")]
-        formula: PathBuf,
+        formula: PathBuf => ["formula";],
         /// A Turtle KB the candidate is tested against.
-        #[arg(long = "kb")]
-        kb: PathBuf,
+        kb: PathBuf => ["kb";],
         /// The REQUIRED reified standpoint scope IRI (Principle 9).
-        #[arg(long = "standpoint")]
-        standpoint: String,
+        standpoint: String => ["standpoint";],
         /// Optionally, the `math:Conjecture` twin IRI (as `gmeow conjecture test`).
-        #[arg(long = "math-conjecture")]
-        math_conjecture: Option<String>,
+        math_conjecture: Option<String> => ["math-conjecture";],
         /// Optional provenance: the slice IRI this candidate is proposed FOR.
-        #[arg(long = "for-slice")]
-        for_slice: Option<String>,
+        for_slice: Option<String> => ["for-slice";],
         /// Optional provenance: the `gmeow:AuthoringPacket` IRI this candidate answers.
-        #[arg(long = "for-packet")]
-        for_packet: Option<String>,
+        for_packet: Option<String> => ["for-packet";],
         /// Compute and print the verdict but WRITE NOTHING to the library.
-        #[arg(long = "dry-run")]
-        dry_run: bool,
+        dry_run: bool => ["dry-run";],
         /// Optional derived-closure-size ceiling (steps). Omitted = unbounded.
-        #[arg(long = "max-steps")]
-        max_steps: Option<u64>,
+        max_steps: Option<u64> => ["max-steps";],
         /// Optional derived-closure-size ceiling (answer bindings). Omitted = unbounded.
-        #[arg(long = "max-answers")]
-        max_answers: Option<usize>,
+        max_answers: Option<usize> => ["max-answers";],
     },
     /// Withdraw a persisted candidate (P10 supersession, never deletion): append a compensating
     /// "withdrawn" segment. An unknown or already-withdrawn id is a hard error.
-    Withdraw {
+    Withdraw = "withdraw" {
         /// The candidate node IRI to withdraw.
-        #[arg(long = "candidate-id")]
-        candidate_id: String,
+        candidate_id: String => ["candidate-id";],
         /// An optional author reason recorded with the withdrawal.
-        #[arg(long = "reason")]
-        reason: Option<String>,
+        reason: Option<String> => ["reason";],
         /// Witness the withdrawal but WRITE NOTHING.
-        #[arg(long = "dry-run")]
-        dry_run: bool,
+        dry_run: bool => ["dry-run";],
     },
     /// List every admitted candidate with its effective disposition (in-library | withdrawn) and
     /// target provenance. A missing library is an empty list.
-    List {
+    List = "list" {
         /// Filter by target-slice provenance (a slice IRI).
-        #[arg(long = "slice")]
-        slice: Option<String>,
+        slice: Option<String> => ["slice";],
         /// Filter by effective disposition: `in-library` or `withdrawn`.
-        #[arg(long = "disposition")]
-        disposition: Option<String>,
+        disposition: Option<String> => ["disposition";],
     },
 }
+}
 
+gmeow_cli_core::cli_fields! {
 /// Explicit location for the witness carried by a blood pressure projection.
-#[derive(Debug, clap::Args)]
-#[group(required = true, multiple = false)]
+#[derive(Debug)]
 pub struct WitnessLocation {
     /// Store or read the witness in the composition.
-    #[arg(long)]
-    embedded: bool,
+    embedded: bool => ["embedded";],
     /// Store or read the bound witness in this separate JSON file.
-    #[arg(long)]
-    sidecar: Option<PathBuf>,
+    sidecar: Option<PathBuf> => ["sidecar";],
+}
+groups vec![gmeow_cli_core::arguments::Group { ids: &["embedded", "sidecar"], required: true }];
 }
 
+gmeow_cli_core::cli_commands! {
 /// Operations on a Blutdruck composition and its RDF source.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum BloodPressureCommands {
     /// Project source Turtle into the supplied composition and write a witness.
-    Get {
+    Get = "get" {
         /// Original observation in Turtle.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Input composition in JSON.
-        prior: PathBuf,
+        prior: PathBuf => [;],
         /// Destination composition.
-        output: PathBuf,
-        #[command(flatten)]
-        witness: WitnessLocation,
+        output: PathBuf => [;],
+        @flatten witness: WitnessLocation;
     },
     /// Recover the source Turtle from the witnessed JSON composition.
-    Recover {
+    Recover = "recover" {
         /// Witnessed composition.
-        composition: PathBuf,
+        composition: PathBuf => [;],
         /// Destination Turtle.
-        output: PathBuf,
-        #[command(flatten)]
-        witness: WitnessLocation,
+        output: PathBuf => [;],
+        @flatten witness: WitnessLocation;
     },
     /// Apply permitted magnitude edits to the witnessed source.
-    Put {
+    Put = "put" {
         /// Prior observation in Turtle.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Original witnessed composition.
-        composition: PathBuf,
+        composition: PathBuf => [;],
         /// Edited JSON composition.
-        edited: PathBuf,
+        edited: PathBuf => [;],
         /// Destination Turtle.
-        output: PathBuf,
-        #[command(flatten)]
-        witness: WitnessLocation,
+        output: PathBuf => [;],
+        @flatten witness: WitnessLocation;
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow correspondence` repo-free calculus surface.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum CorrespondenceCommands {
     /// Project, recover or edit a typed openEHR blood pressure observation.
-    BloodPressure {
+    BloodPressure = "blood-pressure" {
         /// Operational template for the selected composition.
-        #[arg(long)]
-        template: PathBuf,
-        #[command(subcommand)]
-        operation: BloodPressureCommands,
+        template: PathBuf => ["template";],
+        @subcommand operation: BloodPressureCommands;
     },
     /// Acquire one mapping or lens view. Only executable inverses admit edits or recovery.
-    Cell {
+    Cell = "cell" {
         /// Exact correspondence IRI from correspondence inspect, including per-profile bindings.
-        correspondence: String,
+        correspondence: String => [;],
         /// Source RDF for acquisition.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Independent prior state for updates.
-        #[arg(long)]
-        prior: Option<PathBuf>,
+        prior: Option<PathBuf> => ["prior";],
         /// First edited view.
-        #[arg(long, requires = "prior")]
-        edit: Option<PathBuf>,
+        edit: Option<PathBuf> => ["edit"; requires(&["prior"])],
         /// Successive edited view for PutPut.
-        #[arg(long, requires = "edit")]
-        second_edit: Option<PathBuf>,
+        second_edit: Option<PathBuf> => ["second-edit"; requires(&["edit"])],
         /// Independently supplied residual for augmented recovery.
-        #[arg(long)]
-        complement: Option<PathBuf>,
+        complement: Option<PathBuf> => ["complement";],
         /// Read this snapshot instead of the embedded bundle.
-        #[arg(long)]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
         /// Render text or JSON, including each output dataset as TriG.
-        #[arg(long, short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Inspect the complete typed program and every certified physical plan.
-    Inspect {
+    Inspect = "inspect" {
         /// Read the correspondence program from this GTS snapshot instead of the embedded one.
-        #[arg(long = "gts")]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Select and independently verify one authored composition certificate.
-    Compose {
+    Compose = "compose" {
         /// Exact `logic:CorrespondenceComposition` IRI.
-        composition: String,
+        composition: String => [;],
         /// Read the correspondence program from this GTS snapshot instead of the embedded one.
-        #[arg(long = "gts")]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Execute one certified pure-read composition over caller-owned RDF data.
-    Execute {
+    Execute = "execute" {
         /// Exact `logic:CorrespondenceComposition` IRI.
-        composition: String,
+        composition: String => [;],
         /// RDF input to process; syntax is inferred from its extension.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Read the correspondence program from this GTS snapshot instead of the embedded one.
-        #[arg(long = "gts")]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Explain one composition's logical stages, checks, caveats, loss and selected plan.
-    Explain {
+    Explain = "explain" {
         /// Exact `logic:CorrespondenceComposition` IRI.
-        composition: String,
+        composition: String => [;],
         /// Read the correspondence program from this GTS snapshot instead of the embedded one.
-        #[arg(long = "gts")]
-        gts: Option<PathBuf>,
+        gts: Option<PathBuf> => ["gts";],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Execute checked finite-presentation pushouts authored in caller-owned logic source.
-    Merge {
+    Merge = "merge" {
         /// RDF source containing canonical presentation and merge declarations.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Require and display this exact merge IRI; all declarations are still checked.
-        #[arg(long = "merge")]
-        merge: Option<String>,
+        merge: Option<String> => ["merge";],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Project a caller-owned canonical plan to a certified prescriptive skeleton.
-    ProjectPlan {
+    ProjectPlan = "project-plan" {
         /// RDF source carrying the canonical `logic:Plan` and its action schemas.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Exact `logic:Plan` IRI.
-        #[arg(long = "plan")]
-        plan: String,
+        plan: String => ["plan";],
         /// Exact named graph containing the plan; omit only for a default-graph plan.
-        #[arg(long = "graph")]
-        graph: Option<String>,
+        graph: Option<String> => ["graph";],
         /// Maximum admitted fixed loop count. A larger authored count hard-fails.
-        #[arg(long = "max-unroll", default_value_t = 1024)]
-        max_unroll: usize,
+        max_unroll: usize => ["max-unroll"; default_value("1024")],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Recover a planned skeleton from occurrences carrying both in-band witnesses.
-    RecoverPlan {
+    RecoverPlan = "recover-plan" {
         /// RDF source carrying the canonical `logic:Plan` and its action schemas.
-        plan_source: PathBuf,
+        plan_source: PathBuf => [;],
         /// RDF record whose occurrences carry `instantiatesPlan` and `instantiatesSchema`.
-        observations: PathBuf,
+        observations: PathBuf => [;],
         /// Exact `logic:Plan` IRI.
-        #[arg(long = "plan")]
-        plan: String,
+        plan: String => ["plan";],
         /// Exact named graph containing the plan; omit only for a default-graph plan.
-        #[arg(long = "graph")]
-        graph: Option<String>,
+        graph: Option<String> => ["graph";],
         /// Maximum admitted fixed loop count. A larger authored count hard-fails.
-        #[arg(long = "max-unroll", default_value_t = 1024)]
-        max_unroll: usize,
+        max_unroll: usize => ["max-unroll"; default_value("1024")],
         /// Output serialization.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow logic` nested subcommands (native `gmeow_logic` engine).
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum LogicCommands {
     /// Evaluate all graph-local goal requests and print their evidence as JSON.
-    Goals {
+    Goals = "goals" {
         /// RDF containing goal expressions, requests and their observed paths.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Shared judgment budget. Incomplete execution returns a nonzero status.
-        #[arg(long)]
-        max_steps: Option<u64>,
+        max_steps: Option<u64> => ["max-steps";],
     },
     /// Project a protocol to one role and print the checked JSON report.
-    ProjectProtocol {
+    ProjectProtocol = "project-protocol" {
         /// RDF source with a protocol scope.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Exact protocol IRI.
-        protocol: String,
+        protocol: String => [;],
         /// Exact role IRI.
-        role: String,
+        role: String => [;],
     },
     /// Evaluate an attributed modal request in supplied RDF and emit its complete
     /// reasoning, proof, and diagnostic graphs as binary GTS on stdout. Redirect
     /// stdout to a .gts file. No checkout is required.
-    Evaluate {
+    Evaluate = "evaluate" {
         /// RDF containing a typed request, its contexts, and attributed evidence.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// The IRI of the ContextualEvaluationRequest to assess.
-        #[arg(long)]
-        request: String,
+        request: String => ["request";],
         /// Maximum committed formula/context judgments. An exhausted budget emits
         /// an incomplete result and returns a nonzero exit status.
-        #[arg(long)]
-        max_steps: Option<u64>,
+        max_steps: Option<u64> => ["max-steps";],
     },
     /// Print the actionable frontier for an enactment: one row per entry, its label, the
     /// SOURCE of that label, and the lifecycle-axis tuple behind it.
@@ -1205,38 +1059,34 @@ pub enum LogicCommands {
     /// audit run, so a rule cannot be credited with a conclusion it merely found already
     /// present. That is what makes `derived (input agrees)` a real statement about the
     /// author's label rather than a restatement of it.
-    Frontier {
+    Frontier = "frontier" {
         /// An RDF file carrying the frontier entries and their axis witnesses.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Explain why ONE action is not actionable, instead of listing the whole
         /// frontier: prints its derived label, the axis witnesses behind it, and any
         /// operational capability gap and proposal bound to the step. Every part of that
         /// answer already exists in the graph; this is the surfacing an operator needs
         /// to act without reading Turtle.
-        #[arg(long = "why-not")]
-        why_not: Option<String>,
+        why_not: Option<String> => ["why-not";],
         /// Output serialization: `text` (default) or `json`. The JSON carries every
         /// derived row with its provenance split, so an agent runtime can fold the
         /// frontier back into a graph rather than scraping a table.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Explain a recommended or blocked action: the proof it rests on, its evidence, the
     /// governing policy, the cost/risk/benefit criteria weighed, and any recorded dissent.
     ///
     /// Dissent is printed rather than averaged away. A recommendation that has quietly
     /// discarded the objection to it is not one an operator can properly weigh.
-    Explain {
+    Explain = "explain" {
         /// An RDF file carrying the frontier entries and their explanations.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// The action (or frontier entry) IRI to explain.
-        #[arg(long = "action")]
-        action: String,
+        action: String => ["action";],
         /// Output serialization: `text` (default) or `json`. The JSON carries all five
         /// R3.5 elements, the re-derived label verdict and every derived row, so a
         /// consumer never has to re-parse prose to find the dissent.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Run a BOUNDED means-end search over the authored logic:DecompositionMethod set
     /// and print the candidate decompositions with an honest completeness status.
@@ -1244,41 +1094,33 @@ pub enum LogicCommands {
     /// The status is the point. A closed roster, a roster cut short by the budget, and a
     /// method set outside the declared decidable fragment are three different answers,
     /// and only the first may be treated as exhaustive.
-    Refine {
+    Refine = "refine" {
         /// An RDF file carrying the logic:DecompositionMethod set.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// The task IRI to decompose.
-        #[arg(long = "task")]
-        task: String,
+        task: String => ["task";],
         /// Maximum method applications. Exhausting it yields an incomplete-by-budget
         /// result, never a silently truncated roster presented as closed.
-        #[arg(long = "budget", default_value_t = 1000)]
-        budget: u32,
+        budget: u32 => ["budget"; default_value("1000")],
         /// The declared logic:SearchFragment IRI. logic:FragmentBoundedDepth reads its
         /// maximum depth from a logic:fragmentMaxDepth on a logic:RefinementEpisode that
         /// logic:refinesStep the task, and refuses a method set that decomposes deeper.
-        #[arg(
-            long = "fragment",
-            default_value = "https://blackcatinformatics.ca/logic/FragmentAcyclicMethod"
-        )]
-        fragment: String,
+        fragment: String => ["fragment"; default_value("https://blackcatinformatics.ca/logic/FragmentAcyclicMethod")],
         /// Output serialization: `text` (default) or `json`. The JSON carries the
         /// completeness status, every candidate and typed rejection, and each one's
         /// chase witness (rule IRI, proof height, premises).
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Print the external-effect saga status for an enactment: what was intended, what
     /// was attempted, what came back, and — when an outcome is undetermined — what is
     /// owed before anything else may happen.
-    Saga {
+    Saga = "saga" {
         /// An RDF file carrying the enactment and its effect records.
-        input: PathBuf,
+        input: PathBuf => [;],
         /// Output serialization: `text` (default) or `json`. The JSON carries each
         /// attempt's outcome, what is owed, and every derived row with its
         /// provenance split.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
     /// Evaluate one or more authored `logic:ReasoningProgram` cells through the
     /// native proof-carrying SLG-WFS backward (goal-directed) engine
@@ -1291,16 +1133,14 @@ pub enum LogicCommands {
     /// order. Hard-fails (never a silent empty success) on a missing
     /// `--program-file`, a cell carrying zero `logic:ReasoningProgram`
     /// individuals, or a `--program-iri` naming no program in the cell.
-    Backward {
+    Backward = "backward" {
         /// A Turtle document naming one or more `logic:ReasoningProgram`
         /// individuals, e.g. `slices/grounding/logic/examples/reasoning-programs.ttl`.
-        #[arg(long = "program-file")]
-        program_file: PathBuf,
+        program_file: PathBuf => ["program-file";],
         /// Evaluate only the `logic:ReasoningProgram` with this exact IRI
         /// (default: evaluate every program the cell carries). A bare CURIE
         /// (`ex:peanoAdd`) is NOT accepted — pass the program's full IRI.
-        #[arg(long = "program-iri")]
-        program_iri: Option<String>,
+        program_iri: Option<String> => ["program-iri";],
         /// An additional Turtle document whose told class-subsumption edges seed
         /// the order-sorted unification lattice — read on EITHER spelling of the
         /// subsumption predicate (the canonical `logic:subClassOf` and its
@@ -1315,8 +1155,7 @@ pub enum LogicCommands {
         /// every source resolves to ZERO order-sorted answers for that
         /// obligation — a correct, honest gap, never a silent hardcoded
         /// fallback to some vocabulary's subsort tower.
-        #[arg(long = "subsort-source")]
-        subsort_source: Option<PathBuf>,
+        subsort_source: Option<PathBuf> => ["subsort-source";],
     },
     /// Drive the stable operational `gmeow_logic::runtime::ReasoningSession` façade
     /// over authored `logic:` programs and RDF EDBs: open a content-addressed
@@ -1325,9 +1164,8 @@ pub enum LogicCommands {
     /// content-addressed / identity-gated checkpoint to disk. This is the real
     /// production consumer of the façade — it drives AND surfaces the reasoning
     /// output, so the maintained closure is never a test-only surface.
-    Session {
-        #[command(subcommand)]
-        command: LogicSessionCommands,
+    Session = "session" {
+        @subcommand command: LogicSessionCommands;
     },
     /// Query the shipped fragment-certified decidability surface: list the construct
     /// families the native refutation kernel natively DECIDES (each with the
@@ -1340,19 +1178,19 @@ pub enum LogicCommands {
     /// the embedded `gmeow.gts` bundle by default, or a `--bundle` override (a `.gts`
     /// snapshot, or an RDF file such as the `logic` slice `module.ttl`, chosen by
     /// extension). Output is deterministic (sorted by fragment / boundary id).
-    Fragments {
+    Fragments = "fragments" {
         /// Query this graph source instead of the embedded bundle: a `.gts` snapshot,
         /// or an RDF file (`.ttl`/`.nt`/`.nq`/`.rdf`/`.owl`/`.xml`/`.trig`) carrying
         /// the `logic:DecidedFragment` / `logic:expressivenessBoundary` /
         /// `logic:SourceAdmissionContract` manifest.
-        #[arg(long = "bundle")]
-        bundle: Option<PathBuf>,
+        bundle: Option<PathBuf> => ["bundle";],
         /// Output serialization: `text` (default) or `json`.
-        #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
-        format: OutputFormat,
+        format: OutputFormat => ["format"; short('f'), default_value("text")],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow logic session` nested subcommands — the production consumer of the
 /// operational [`gmeow_logic::runtime::ReasoningSession`] façade.
 ///
@@ -1360,171 +1198,145 @@ pub enum LogicCommands {
 /// authorized RDF EDB (`--edb`, Turtle/N-Triples/N-Quads/TriG, re-homed into one
 /// named-graph world) through the SAME production loaders the rest of the CLI uses,
 /// then drives the real façade — never a re-implementation.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum LogicSessionCommands {
     /// Open a session over an authorized EDB + program and print the full
     /// seven-axis `SessionIdentity` (as N-Quads), the genesis journal head, and the
     /// fixed program's fragment disposition.
-    Open {
+    Open = "open" {
         /// The authorized RDF EDB (Turtle/N-Triples/N-Quads/TriG).
-        #[arg(long = "edb")]
-        edb: PathBuf,
+        edb: PathBuf => ["edb";],
         /// The authored `logic:`-vocabulary program Turtle.
-        #[arg(long = "program")]
-        program: PathBuf,
+        program: PathBuf => ["program";],
         /// The single named-graph world IRI the EDB is re-homed into (the façade
         /// maintains exactly one world). Default: the session world IRI.
-        #[arg(long = "world")]
-        world: Option<String>,
+        world: Option<String> => ["world";],
         /// Compose over a demand-paged world-source: page the authorized EDB back in
         /// through a `PagedDataset` and drive `ReasoningSession::open_paged`, then print
         /// the page-fault composition metrics. Implied by `--page-size`.
-        #[arg(long)]
-        paged: bool,
+        paged: bool => ["paged";],
         /// Chunk the paged world into pages of this many quads (implies `--paged`); a
         /// value `>=` the quad count (or omitted) pages the whole world as one page.
-        #[arg(long = "page-size")]
-        page_size: Option<usize>,
+        page_size: Option<usize> => ["page-size";],
     },
     /// Open a session, build a content-addressed `SessionDelta` (additions +
     /// optional retirements, anchored on the session's own data-generation and
     /// current head), apply it, and print the typed `OperationOutcome` variant with
     /// its evidence plus the advanced journal head.
-    Apply {
+    Apply = "apply" {
         /// The authorized RDF EDB.
-        #[arg(long = "edb")]
-        edb: PathBuf,
+        edb: PathBuf => ["edb";],
         /// The authored `logic:`-vocabulary program Turtle.
-        #[arg(long = "program")]
-        program: PathBuf,
+        program: PathBuf => ["program";],
         /// The facts to insert (RDF, re-homed into the session world).
-        #[arg(long = "additions")]
-        additions: PathBuf,
+        additions: PathBuf => ["additions";],
         /// Active state to retire/suppress (RDF, re-homed into the session world).
-        #[arg(long = "retract")]
-        retract: Option<PathBuf>,
+        retract: Option<PathBuf> => ["retract";],
         /// Optional committed-derivation step budget for the insertion.
-        #[arg(long = "max-steps")]
-        max_steps: Option<u64>,
+        max_steps: Option<u64> => ["max-steps";],
     },
     /// Read the incrementally-maintained derived closure back out — the production
     /// READER that makes the maintained answer set observable. Optionally applies a
     /// delta first (`--apply`), then prints the deterministic, diffable closure with
     /// per-fact proof provenance (firing rule, premises, signed Z-weight).
-    Facts {
+    Facts = "facts" {
         /// The authorized RDF EDB.
-        #[arg(long = "edb")]
-        edb: PathBuf,
+        edb: PathBuf => ["edb";],
         /// The authored `logic:`-vocabulary program Turtle.
-        #[arg(long = "program")]
-        program: PathBuf,
+        program: PathBuf => ["program";],
         /// Optionally apply this additions delta before reading the closure back.
-        #[arg(long = "apply")]
-        apply: Option<PathBuf>,
+        apply: Option<PathBuf> => ["apply";],
         /// Active state to retire/suppress before reading the closure back (RDF,
         /// re-homed into the session world exactly as `--apply` additions are, via the
         /// identical suppression path `checkpoint --retract` / `apply --retract` use).
         /// Folds a NON-EMPTY suppression into the applied delta, so the read-back
         /// closure and its per-fact proof heights reflect the retraction — e.g. a
         /// surviving fact's min-proof-height RISES when its shortest proof is retired.
-        #[arg(long = "retract")]
-        retract: Option<PathBuf>,
+        retract: Option<PathBuf> => ["retract";],
         /// Read the closure back over a demand-paged world-source
         /// (`ReasoningSession::open_paged`) instead of the resident open, and print the
         /// page-fault composition metrics. Implied by `--page-size`. The maintained
         /// closure read back is identical to the resident path.
-        #[arg(long)]
-        paged: bool,
+        paged: bool => ["paged";],
         /// Chunk the paged world into pages of this many quads (implies `--paged`); a
         /// value `>=` the quad count (or omitted) pages the whole world as one page.
-        #[arg(long = "page-size")]
-        page_size: Option<usize>,
+        page_size: Option<usize> => ["page-size";],
     },
     /// Open a session (optionally applying a delta first), mint a content-addressed
     /// checkpoint, and write it to disk as JSON (identity + EDB generation + journal
     /// head + content address).
-    Checkpoint {
+    Checkpoint = "checkpoint" {
         /// The authorized RDF EDB.
-        #[arg(long = "edb")]
-        edb: PathBuf,
+        edb: PathBuf => ["edb";],
         /// The authored `logic:`-vocabulary program Turtle.
-        #[arg(long = "program")]
-        program: PathBuf,
+        program: PathBuf => ["program";],
         /// Optionally apply this additions delta before checkpointing.
-        #[arg(long = "apply")]
-        apply: Option<PathBuf>,
+        apply: Option<PathBuf> => ["apply";],
         /// Active state to retire/suppress in the applied delta (RDF, re-homed into
         /// the session world exactly as the additions are). Folds a NON-EMPTY
         /// suppression into the committed delta the checkpoint persists and replays.
-        #[arg(long = "retract")]
-        retract: Option<PathBuf>,
+        retract: Option<PathBuf> => ["retract";],
         /// The path to write the checkpoint JSON to.
-        #[arg(long = "out", short = 'o')]
-        out: PathBuf,
+        out: PathBuf => ["out"; short('o')],
     },
     /// Load a checkpoint from disk and restore a session by deterministic
     /// re-materialization, printing the typed outcome — including the identity-gated
     /// `Invalid{IdentityMismatch}` rejection when the checkpoint does not match the
     /// current identity, and `Invalid{CorruptCheckpoint}` when the bytes were
     /// tampered with.
-    Restore {
+    Restore = "restore" {
         /// The checkpoint JSON to load.
-        #[arg(long = "in")]
-        input: PathBuf,
+        input: PathBuf => ["in";],
         /// The authorized RDF EDB to re-materialize from.
-        #[arg(long = "edb")]
-        edb: PathBuf,
+        edb: PathBuf => ["edb";],
         /// The authored `logic:`-vocabulary program Turtle.
-        #[arg(long = "program")]
-        program: PathBuf,
+        program: PathBuf => ["program";],
     },
     /// Restart from a checkpoint and resume at its durable journal head. If
     /// `--reapply` re-submits an already-committed delta (anchored on the stale
     /// pre-checkpoint head), print the `Invalid{PreconditionMismatch}` refusal — the
     /// structural no-double-apply guard surviving a persist→restore boundary.
-    Restart {
+    Restart = "restart" {
         /// The checkpoint JSON to load.
-        #[arg(long = "in")]
-        input: PathBuf,
+        input: PathBuf => ["in";],
         /// The authorized RDF EDB to re-materialize from.
-        #[arg(long = "edb")]
-        edb: PathBuf,
+        edb: PathBuf => ["edb";],
         /// The authored `logic:`-vocabulary program Turtle.
-        #[arg(long = "program")]
-        program: PathBuf,
+        program: PathBuf => ["program";],
         /// Re-submit this already-committed additions delta (anchored on the
         /// genesis head) to demonstrate the double-apply refusal after a restart.
-        #[arg(long = "reapply")]
-        reapply: Option<PathBuf>,
+        reapply: Option<PathBuf> => ["reapply";],
     },
 }
+}
 
+gmeow_cli_core::cli_choices! {
 /// The metric lens for `gmeow affect classify`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, clap::ValueEnum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ClassifyMetric {
     /// Rank by exact G-distance `(x − p)ᵀG(x − p)` — nearest INCLUDING intensity.
     #[default]
-    Distance,
+    Distance = "distance",
     /// Rank by G-cosine alignment `⟨x,p⟩_G/(‖x‖‖p‖)` — nearest QUALITY / direction.
-    Cosine,
+    Cosine = "cosine",
+}
 }
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow affect` nested subcommands (native `gmeow_affect` engine).
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum AffectCommands {
     /// Compute the affect-intensity geometry of derived-intensity observations
     /// in a GTS snapshot (metric-tensor norm √(xᵀGx), never a raw L²).
-    Intensity {
+    Intensity = "intensity" {
         /// Source `.gts` snapshot carrying the affect-intensity observation(s).
-        source: PathBuf,
+        source: PathBuf => [;],
         /// A single `gmeow:DerivedAffectIntensityObservation` IRI to compute
         /// (default: every derived-intensity observation in the snapshot).
-        #[arg(long)]
-        observation: Option<String>,
+        observation: Option<String> => ["observation";],
         /// A second observation IRI: report the metric distance and cosine
         /// between it and `--observation` (requires `--observation`).
-        #[arg(long, requires = "observation")]
-        to: Option<String>,
+        to: Option<String> => ["to"; requires(&["observation"])],
     },
     /// Classify a state affect vector to its nearest named-emotion prototype(s) under
     /// an EXPLICIT vantage metric (competency Q9: "is this vector a schadenfreude?").
@@ -1535,27 +1347,22 @@ pub enum AffectCommands {
     /// `gmeow:AffectPrototype` set; the empty set / a non-PD vantage / coincident
     /// prototypes / a zero-norm cosine vector are hard fails. Classification is a
     /// derived, vantage-relative view — never a stored label.
-    Classify {
+    Classify = "classify" {
         /// Source `.gts` snapshot carrying the state (+ optional explicit prototypes).
-        source: PathBuf,
+        source: PathBuf => [;],
         /// The state `gmeow:AffectVectorObservation` IRI to classify.
-        #[arg(long)]
-        observation: String,
+        observation: String => ["observation";],
         /// A candidate prototype observation IRI (repeatable). When omitted, classify
         /// against EVERY `gmeow:AffectPrototype` in the snapshot.
-        #[arg(long = "prototype")]
-        prototype: Vec<String>,
+        prototype: Vec<String> => ["prototype";],
         /// The metric lens: `distance` (G-distance, incl. intensity) or `cosine`
         /// (direction / quality). Default: `distance`.
-        #[arg(long, value_enum, default_value_t = ClassifyMetric::Distance)]
-        metric: ClassifyMetric,
+        metric: ClassifyMetric => ["metric"; default_value("distance")],
         /// The vantage `gmeow:AffectScaleProfile` IRI whose `gmeow:metricGram` is
         /// imposed on every vector. Default: the canonical `gmeow:coreAffectMetricPAD`.
-        #[arg(long = "metric-profile")]
-        metric_profile: Option<String>,
+        metric_profile: Option<String> => ["metric-profile";],
         /// Report only the top-`N` ranked prototypes (default: the full ranked list).
-        #[arg(long = "top-k")]
-        top_k: Option<usize>,
+        top_k: Option<usize> => ["top-k";],
     },
     /// Ingest a captured classifier output (JSON) into attributed GMEOW evidence
     /// Turtle: a gmeow:ModelInferenceRun + one gmeow:AffectClassifierOutput per
@@ -1563,39 +1370,40 @@ pub enum AffectCommands {
     /// Evidence, never inner-affect fact. Serves every registered adapter
     /// (GoEmotions / SST-2 / CardiffNLP / j-hartmann / zero-shot), dispatched by
     /// the capture's declared label set — no per-model subcommand.
-    Ingest {
+    Ingest = "ingest" {
         /// Captured run JSON — a `ClassifierRunCapture` envelope.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Output Turtle file (default: stdout).
-        #[arg(long = "out", short = 'o')]
-        out: Option<PathBuf>,
+        out: Option<PathBuf> => ["out"; short('o')],
     },
     /// Recover the captured run from attributed GMEOW evidence Turtle (the inverse
     /// of `ingest`) — the blind get leg of the losslessness round-trip. The label
     /// set is auto-detected from the evidence graph's emitted labels. Prints the
     /// reconstructed capture as JSON.
-    Recover {
+    Recover = "recover" {
         /// GMEOW evidence Turtle, as produced by `ingest`.
-        source: PathBuf,
+        source: PathBuf => [;],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// Financial computations admitted against authenticated installed owner contracts.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum FinanceCommands {
     /// Derive exact simple interest, holding-period return or unit-price totals from a complete financial contract.
-    Evaluate {
+    Evaluate = "evaluate" {
         /// User Turtle input; '-' reads standard input. No checkout is needed.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Named financial calculation with complete observation context.
-        #[arg(long)]
-        subject: String,
+        subject: String => ["subject";],
         /// Required complete binary GTS result, native receipt and RDF closure.
-        #[arg(long)]
-        out: PathBuf,
+        out: PathBuf => ["out";],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow math` nested subcommands (native `gmeow_math_lift` ingestion bridges).
 ///
 /// Each leaf is one of the three shipped `math:` ingestion bridges. Every one reads a REAL
@@ -1610,58 +1418,46 @@ pub enum FinanceCommands {
 /// structure emits no triples at all and fails with a typed `math.lift.*` diagnostic — a
 /// string-valued placeholder for an expression the bridge could not read would be a lie
 /// about what crossed the bridge.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum MathCommands {
     /// Evaluate an explicitly selected dimensionless expression with exact decimals and native proof.
-    Evaluate {
+    Evaluate = "evaluate" {
         /// Source Turtle file; '-' reads standard input. No repository is needed.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Named canonical ApplicationExpression or SymbolReference root.
-        #[arg(long)]
-        subject: String,
+        subject: String => ["subject";],
         /// Explicit MathematicalSymbol=Quantity binding, repeatable; duplicates fail.
-        #[arg(long = "bind")]
-        bindings: Vec<String>,
+        bindings: Vec<String> => ["bind";],
         /// Required complete binary GTS quantity, native receipt and RDF closure.
-        #[arg(long)]
-        out: PathBuf,
+        out: PathBuf => ["out";],
     },
     /// Project an explicitly selected canonical math source and write its mandatory loss ledger.
-    Project {
+    Project = "project" {
         /// Source RDF Turtle file; '-' reads standard input.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Named canonical expression-rendering, expression, quantity, model or matrix.
-        #[arg(long)]
-        subject: String,
+        subject: String => ["subject";],
         /// Target: mathml, openmath, data-cube, stato or qudt.
-        #[arg(long)]
-        to: String,
+        to: String => ["to";],
         /// Explicit symbol and classified-unit reference Turtle file.
-        #[arg(long)]
-        reference: PathBuf,
+        reference: PathBuf => ["reference";],
         /// Target artifact output path.
-        #[arg(long)]
-        out: PathBuf,
+        out: PathBuf => ["out";],
         /// Required canonical Turtle loss-ledger output path.
-        #[arg(long)]
-        ledger: PathBuf,
+        ledger: PathBuf => ["ledger";],
     },
     /// Lift a mathematical interchange artifact conservatively against explicit reference data.
-    Lift {
+    Lift = "lift" {
         /// External XML or RDF Turtle artifact; '-' reads standard input.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Target dialect of the artifact.
-        #[arg(long)]
-        from: String,
+        from: String => ["from";],
         /// Named RDF root; XML uses the document root.
-        #[arg(long)]
-        subject: String,
+        subject: String => ["subject";],
         /// Canonical symbol and classified-unit reference Turtle file.
-        #[arg(long)]
-        reference: PathBuf,
+        reference: PathBuf => ["reference";],
         /// Canonical mathematical draft output path.
-        #[arg(long)]
-        out: PathBuf,
+        out: PathBuf => ["out";],
     },
     /// Lift an R model/statistics script into `math:` structures: `math:ModelFormula` over
     /// indexed `math:ArgumentSlot`s, `math:FittedModel` (with both its formula and its
@@ -1672,13 +1468,11 @@ pub enum MathCommands {
     /// Identical normalized subexpressions intern to ONE node, so the fact count grows with
     /// distinct structure rather than textual repetition. A syntactically malformed script,
     /// or one whose content carries no statistical structure at all, is a hard failure.
-    #[command(name = "lift-r")]
-    LiftR {
+    LiftR = "lift-r" {
         /// The R source file; `-` reads standard input.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Output Turtle file (default: stdout).
-        #[arg(long = "out", short = 'o')]
-        out: Option<PathBuf>,
+        out: Option<PathBuf> => ["out"; short('o')],
     },
     /// Lift an ONNX model graph into `math:` structures: a `math:TensorComputationGraph`
     /// over its `math:computationNode`s, each node's operator grounded in the model's
@@ -1688,13 +1482,11 @@ pub enum MathCommands {
     /// lossy lens over a CRISP source. A byte stream that is not a well-formed protobuf
     /// `ModelProto`, or a model with no graph, no computation node, or no declared opset, is
     /// a hard failure.
-    #[command(name = "lift-onnx")]
-    LiftOnnx {
+    LiftOnnx = "lift-onnx" {
         /// The `.onnx` model file (BINARY protobuf); `-` reads standard input.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Output Turtle file (default: stdout).
-        #[arg(long = "out", short = 'o')]
-        out: Option<PathBuf>,
+        out: Option<PathBuf> => ["out"; short('o')],
     },
     /// Lift a TSTP derivation (a proof dependency DAG) into the `math:` proof layer:
     /// `math:ProofStep`s and `math:Axiom` leaves over their parent edges, each step's
@@ -1705,93 +1497,88 @@ pub enum MathCommands {
     /// its retained witness alone. That claim is what makes its refusals mandatory: any TSTP
     /// construct the reader does not structure is a hard failure rather than a silently
     /// dropped field, because dropping one would make the section claim false.
-    #[command(name = "lift-proof")]
-    LiftProof {
+    LiftProof = "lift-proof" {
         /// The TSTP derivation file; `-` reads standard input.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Output Turtle file (default: stdout).
-        #[arg(long = "out", short = 'o')]
-        out: Option<PathBuf>,
+        out: Option<PathBuf> => ["out"; short('o')],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow gts` verbs: a closed set implemented in-process on the linked
 /// `purrdf::gts` codec. Every verb reads FILE, or the embedded bundle when omitted.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum GtsCommands {
     /// Print the per-segment composition ledger (head, profile, row counts). Counts
     /// signature frames as present without checking them; use `verify` for that.
-    Info {
+    Info = "info" {
         /// GTS file to inspect (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
     },
     /// Check every signature and the frame-hash chain, and report what was checked.
     /// The exit status is the verification result of the GTS codec for the options given.
-    Verify {
+    Verify = "verify" {
         /// GTS file to verify (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
         /// Armored OpenPGP public key to verify against, instead of the embedded
         /// `gts:transportKey`.
-        #[arg(long = "key")]
-        key: Option<PathBuf>,
+        key: Option<PathBuf> => ["key";],
         /// Accept a file that carries no signatures (its frame chain is still checked).
-        #[arg(long = "allow-unsigned")]
-        allow_unsigned: bool,
+        allow_unsigned: bool => ["allow-unsigned";],
         /// Signer key id the deployment trusts; repeatable. When given, at least one
         /// valid signature from a named signer is required.
-        #[arg(long = "trusted-signer", value_name = "KID")]
-        trusted_signer: Vec<String>,
+        trusted_signer: Vec<String> => ["trusted-signer" @ "KID";],
     },
     /// Print the segment heads and their aggregate digest as `gts-replication-heads-v1` JSON.
-    Heads {
+    Heads = "heads" {
         /// GTS file to inspect (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
     },
     /// Print the embedded `gts:transportKey` as an armored OpenPGP public key.
-    #[command(name = "extract-key")]
-    ExtractKey {
+    ExtractKey = "extract-key" {
         /// GTS file to read the key from (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
         /// Write the key to this file instead of standard output.
-        #[arg(short = 'o', long = "out")]
-        out: Option<PathBuf>,
+        out: Option<PathBuf> => ["out"; short('o')],
     },
     /// List the content-addressed blobs: digest, decoded size and media type.
-    Ls {
+    Ls = "ls" {
         /// GTS file to list (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
     },
     /// Print the folded dataset as N-Quads with every named graph kept. Refuses a file
     /// that suppresses reifier bindings, which this fold does not apply, and omits
     /// compaction-provenance quads.
-    Fold {
+    Fold = "fold" {
         /// GTS file to fold (default: bundled gmeow.gts).
-        file: Option<PathBuf>,
+        file: Option<PathBuf> => [;],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// The `gmeow music` nested subcommands (native `gmeow_music` engine).
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum MusicCommands {
     /// Project a GTS music-package to a notation format.
-    Render {
+    Render = "render" {
         /// Source `.gts` music-package file.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Output format.
-        #[arg(long = "to")]
-        to: String,
+        to: String => ["to";],
         /// Output file.
-        #[arg(long = "out", short = 'o')]
-        out: PathBuf,
+        out: PathBuf => ["out"; short('o')],
     },
     /// Project a MusicXML file into a GTS music-package.
-    Import {
+    Import = "import" {
         /// Source MusicXML file.
-        source: PathBuf,
+        source: PathBuf => [;],
         /// Output `.gts` file.
-        #[arg(long = "out", short = 'o')]
-        out: PathBuf,
+        out: PathBuf => ["out"; short('o')],
     },
+}
 }
 
 /// Resolve the effective [`ConsoleMode`] from the flag, the `GMEOW_CONSOLE`
@@ -1816,9 +1603,29 @@ pub fn report_stage_memory_log_failure(error: &gmeow_cli_core::StageMemoryLogErr
 }
 
 /// Parse the arguments, dispatch to the wired backend, and return the process
-/// exit code. clap emits its own usage errors (exit `2`) before this returns.
+/// exit code. Invalid arguments exit with status 2.
 pub fn run() -> i32 {
-    let cli = Cli::parse();
+    let cli = match gmeow_cli_core::arguments::parse::<Cli>(
+        std::env::args_os().skip(1).collect(),
+        &gmeow_cli_core::arguments::Meta {
+            name: "gmeow",
+            version: env!("CARGO_PKG_VERSION"),
+            about: "The GMEOW ontology consumer CLI.",
+        },
+        &[],
+        &[],
+    ) {
+        Ok(cli) => cli,
+        Err(outcome) => {
+            return match gmeow_cli_core::arguments::write_outcome(&outcome) {
+                Ok(()) => outcome.exit_code(),
+                Err(error) => {
+                    let reporter = gmeow_cli_core::reporter_for(resolve_console(None));
+                    gmeow_cli_core::emit_and_exit(reporter.as_ref(), &error.into(), "gmeow")
+                }
+            };
+        }
+    };
     let console = resolve_console(cli.console);
     // One boxed reporter for the whole run, chosen from the resolved console mode:
     // human stderr text, NDJSON for agents, or a silent sink. Every command emits
@@ -2353,19 +2160,18 @@ fn run_engine(reporter: &dyn gmeow_cli_core::Reporter, command: EngineCommands) 
     }
 }
 
-/// Owned `hybrid-query` inputs, threaded from clap to the mode selector.
-#[derive(Debug, clap::Args)]
+gmeow_cli_core::cli_fields! {
+/// Owned `hybrid-query` inputs, threaded from argument parsing to the mode selector.
+#[derive(Debug)]
 pub struct HybridQueryInputs {
     /// RDF facts (Turtle `.ttl`/`.turtle` or N-Triples `.nt`/`.ntriples`)
     /// re-homed into an isolated query world and joined against the
     /// provider relation.
-    #[arg(long = "facts")]
-    facts: PathBuf,
+    facts: PathBuf => ["facts";],
     /// A Datalog query program (`:- prefix(...)` directives, rules, and a
     /// single `?-` goal) that references the registered provider relation
     /// IRI (`--relation`) plus any ordinary RDF predicates from `--facts`.
-    #[arg(long = "program")]
-    program: PathBuf,
+    program: PathBuf => ["program";],
     /// TABLE MODE. The external provider's candidate tuples: DERIVED QUERY
     /// INPUTS, never asserted ontology facts, so this is deliberately a plain
     /// line-oriented table, not RDF. One tuple per line:
@@ -2377,95 +2183,66 @@ pub struct HybridQueryInputs {
     /// own lexical rank key for the pushed-down ascending total order
     /// (ties break on canonical tuple order). Mutually exclusive with
     /// `--purremb`; exactly one mode must be selected.
-    #[arg(long = "candidates")]
-    candidates: Option<PathBuf>,
+    candidates: Option<PathBuf> => ["candidates";],
     /// PURREMB MODE. A `.purremb` artifact to open and fully verify
     /// (verify-once and source-pack certify), then expose as a query-scoped
     /// nearest-neighbour relation whose retrieved rows are RDF 1.2 identities.
     /// Requires `--source` and the full selection surface below; mutually
     /// exclusive with `--candidates`.
-    #[arg(long = "purremb")]
-    purremb: Option<PathBuf>,
+    purremb: Option<PathBuf> => ["purremb";],
     /// PURREMB MODE. The exact source pack the `--purremb` artifact is bound
     /// to (fully verified against exact bytes, RDF identity and ordinal hints).
-    #[arg(long = "source")]
-    source: Option<PathBuf>,
+    source: Option<PathBuf> => ["source";],
     /// PURREMB MODE. Target-set identity (64 hex characters).
-    #[arg(long = "target-set")]
-    target_set: Option<String>,
+    target_set: Option<String> => ["target-set";],
     /// PURREMB MODE. Embedding-family identity (64 hex characters).
-    #[arg(long = "family")]
-    family: Option<String>,
+    family: Option<String> => ["family";],
     /// PURREMB MODE. Effective vector-space identity (64 hex characters).
-    #[arg(long = "vector-space")]
-    vector_space: Option<String>,
+    vector_space: Option<String> => ["vector-space";],
     /// PURREMB MODE. Stored-matrix identity (64 hex characters).
-    #[arg(long = "matrix")]
-    matrix: Option<String>,
+    matrix: Option<String> => ["matrix";],
     /// PURREMB MODE. Effective-projection identity (64 hex characters);
     /// required only for the Matryoshka prefix-then-rerank policy.
-    #[arg(long = "projection")]
-    projection: Option<String>,
+    projection: Option<String> => ["projection";],
     /// PURREMB MODE. Declared distance metric: `cosine`, `negative-dot`, or
     /// `squared-euclidean`.
-    #[arg(long = "metric", default_value = "cosine")]
-    metric: String,
+    metric: String => ["metric"; default_value("cosine")],
     /// PURREMB MODE. Effective (leading-prefix) dimension scored against.
-    #[arg(long = "effective-dimension", default_value_t = 0)]
-    effective_dimension: u32,
+    effective_dimension: u32 => ["effective-dimension"; default_value("0")],
     /// PURREMB MODE. Declared stored scalar type: `f32` or `f64`.
-    #[arg(long = "dtype", default_value = "f32")]
-    dtype: String,
+    dtype: String => ["dtype"; default_value("f32")],
     /// PURREMB MODE. Effective-space prefix postprocessing: `none` or
     /// `deterministic-l2`.
-    #[arg(long = "postprocessing", default_value = "none")]
-    postprocessing: String,
+    postprocessing: String => ["postprocessing"; default_value("none")],
     /// PURREMB MODE. Selected retrieval branch: `exact-full-space` or
     /// `matryoshka-prefix-then-rerank`.
-    #[arg(long = "retrieval-policy", default_value = "exact-full-space")]
-    retrieval_policy: String,
+    retrieval_policy: String => ["retrieval-policy"; default_value("exact-full-space")],
     /// PURREMB MODE. RDF 1.2 term kind of the corpus target rows, applied to
     /// both the query and candidate columns: `iri` (default), `triple-term`,
     /// or `literal`. A `triple-term` corpus is queried with a `<<( s p o )>>`
     /// goal term and its candidates round-trip as quoted triples.
-    #[arg(long = "term-kind", default_value = "iri")]
-    term_kind: String,
+    term_kind: String => ["term-kind"; default_value("iri")],
     /// The provider relation IRI referenced by `--program` (fixed arity 2,
     /// both arguments IRIs). Table mode carries a
     /// `logic:SimilarityAnnotation`; PURREMB mode carries a
     /// `logic:DistanceAnnotation`.
-    #[arg(long = "relation")]
-    relation: String,
+    relation: String => ["relation";],
     /// Provider identity IRI (provenance only).
-    #[arg(
-        long = "provider-iri",
-        default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/provider"
-    )]
-    provider_iri: String,
+    provider_iri: String => ["provider-iri"; default_value("https://blackcatinformatics.ca/gmeow/hybrid-query/provider")],
     /// Model/algorithm identity IRI (provenance only).
-    #[arg(
-        long = "model-iri",
-        default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/model"
-    )]
-    model_iri: String,
+    model_iri: String => ["model-iri"; default_value("https://blackcatinformatics.ca/gmeow/hybrid-query/model")],
     /// Artifact-generation IRI. Table mode: the immutable generation the
     /// `--candidates` table is pinned to. PURREMB mode: the BASE IRI the
     /// pinned artifact root and the explicit selection (policy + source
     /// mode) are folded into, so a differing selection is never cache-aliased.
-    #[arg(
-        long = "artifact-generation",
-        default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/generation/1"
-    )]
-    artifact_generation: String,
+    artifact_generation: String => ["artifact-generation"; default_value("https://blackcatinformatics.ca/gmeow/hybrid-query/generation/1")],
     /// Ordered-prefix row limit pushed into the provider on each call.
-    #[arg(long = "per-call-limit", default_value_t = 64)]
-    per_call_limit: usize,
+    per_call_limit: usize => ["per-call-limit"; default_value("64")],
     /// Deterministic operation-wide provider call budget.
-    #[arg(long = "max-calls", default_value_t = 64)]
-    max_calls: u64,
+    max_calls: u64 => ["max-calls"; default_value("64")],
     /// Deterministic operation-wide provider row budget.
-    #[arg(long = "max-rows", default_value_t = 4096)]
-    max_rows: u64,
+    max_rows: u64 => ["max-rows"; default_value("4096")],
+}
 }
 
 /// Stable diagnostic code for a mis-specified `hybrid-query` mode selection.
@@ -2475,6 +2252,18 @@ const HYBRID_QUERY_MODE_DIAG: &str = "gmeow-cli.hybrid-query.mode";
 /// two modes are mutually exclusive and each is fully specified — a
 /// half-specified request is a hard usage failure, never a silent degradation to
 /// the other mode.
+impl gmeow_cli_core::arguments::Node for Box<HybridQueryInputs> {
+    fn args() -> Vec<gmeow_cli_core::arguments::Arg> {
+        HybridQueryInputs::args()
+    }
+
+    fn build(
+        parsed: &gmeow_cli_core::arguments::Parsed,
+    ) -> Result<Self, gmeow_cli_core::arguments::ArgError> {
+        HybridQueryInputs::build(parsed).map(Box::new)
+    }
+}
+
 fn dispatch_hybrid_query(
     reporter: &dyn gmeow_cli_core::Reporter,
     inputs: &HybridQueryInputs,
@@ -2535,7 +2324,7 @@ fn dispatch_hybrid_query(
                 }
             }
             // The effective (leading-prefix) dimension is a mandatory selection input; its
-            // clap default of 0 is not a valid scored space. Reject it here with a clear
+            // default of 0 is not a valid scored space. Reject it here with a clear
             // usage error rather than letting it fail deep inside `PurrembBinding::open`.
             if inputs.effective_dimension == 0 {
                 return commands::fail_code(

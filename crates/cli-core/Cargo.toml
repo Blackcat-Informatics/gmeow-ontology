@@ -8,16 +8,16 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-keywords = ["cli", "clap", "diagnostics", "reporter", "gmeow"]
+keywords = ["cli", "arguments", "diagnostics", "reporter", "gmeow"]
 
 [lib]
 path = "src/lib.rs"
 
 [dependencies]
 gmeow-errors = { path = "../errors" }
-clap = { version = "4", features = ["derive"] }
+thin-rust-args.workspace = true
 anstyle = "1"
-anstream = "0.6"
+anstream.workspace = true
 tracing.workspace = true
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 purrdf-lex.workspace = true
