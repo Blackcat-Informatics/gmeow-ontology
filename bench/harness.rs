@@ -22,7 +22,7 @@ macro_rules! benchmark_main {
             if status == ExitCode::SUCCESS
                 && !SELECTED.load(Ordering::Relaxed)
                 && let Ok(arguments) = Arguments::from_env()
-                && arguments.mode != Mode::Help
+                && matches!(arguments.mode, Mode::Benchmark | Mode::Test)
                 && !arguments.filters.is_empty()
             {
                 eprintln!("No benchmark matched the filter. Use --list to see benchmark names.");

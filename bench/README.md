@@ -13,10 +13,11 @@ baseline the report-only regression scoreboard compares a live run against.
 
 ## Selecting benchmarks
 
-Pass a literal substring after `--` to select benchmark names. Add `--exact`
-for a full name match, or use `--list` to list names. A filter that selects
-no benchmarks fails the invocation. `CLASS_EVIDENCE_FILTER` selects the
-class-evidence benchmarks by the same literal substring rule.
+Select one Cargo benchmark target with `--bench`, then pass a literal
+substring after `--` to select benchmark names. Add `--exact` for a full
+name match. Use `--list` to discover names. A filtered measurement or
+smoke run fails when the target has no matching benchmarks.
+`CLASS_EVIDENCE_FILTER` applies the same rule to the class-evidence target.
 
 ## Why integer nanoseconds
 
