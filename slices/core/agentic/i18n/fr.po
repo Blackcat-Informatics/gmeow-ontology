@@ -190,16 +190,16 @@ msgid "The request is an information object; acknowledgement and resolution are 
 msgstr "La demande est un objet informationnel ; accusé de réception et résolution sont des événements distincts."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionRequest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid updating the request with a status flag as it is handled; receipt and disposition are separate events pointing at it."
+msgstr "Évitez de mettre à jour la demande avec un indicateur d’état au fil de son traitement ; la réception et le traitement sont des événements distincts qui la désignent."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionRequest|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "Conserver la demande, sa description et sa source, ainsi que les acteurs, temps, justification et preuves des événements distincts."
+msgid "Create the request with its wording in attentionMessage, its source, its author and, only when known, attentionRequestedAt."
+msgstr "Créez la demande avec sa formulation dans attentionMessage, sa source, son auteur et, seulement s’il est connu, attentionRequestedAt."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionRequest|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use for the lasting record that something was asked to be attended to, for instance a concern raised by a dream report."
+msgstr "À employer pour l’enregistrement durable d’une demande d’attention, par exemple une préoccupation soulevée par un compte rendu de rêve."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionAcknowledgement|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Attention Acknowledgement"
@@ -218,16 +218,16 @@ msgid "Acknowledgement records receipt, not agreement, completion or resolution.
 msgstr "L’accusé de réception constate la réception, non l’accord, l’achèvement ou la résolution."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionAcknowledgement|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid using an acknowledgement to close a request or to signal agreement; a disposition is an AttentionResolution."
+msgstr "Évitez d’employer un accusé de réception pour clore une demande ou signifier un accord ; un traitement relève d’AttentionResolution."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionAcknowledgement|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "Conserver la demande, sa description et sa source, ainsi que les acteurs, temps, justification et preuves des événements distincts."
+msgid "Record a new event with acknowledges, the actor in wasAssociatedWith and a known instant in eventTime."
+msgstr "Consignez un nouvel événement avec acknowledges, l’acteur dans wasAssociatedWith et un instant connu dans eventTime."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionAcknowledgement|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use when an agent records that it has received an attention request, whether or not it will act on it."
+msgstr "À employer lorsqu’un agent consigne avoir reçu une demande d’attention, qu’il compte ou non y donner suite."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionResolution|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Attention Resolution"
@@ -246,16 +246,16 @@ msgid "Addressed, deferred and dismissed are explicit outcomes; none implies del
 msgstr "Traitée, différée et écartée sont des issues explicites ; aucune n’implique la suppression de la demande."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionResolution|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid editing an earlier resolution when the decision changes, or reading any resolution as proof the concern was solved."
+msgstr "Évitez de modifier une résolution antérieure lorsque la décision change, ou de lire une résolution comme la preuve que la préoccupation est réglée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionResolution|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "Conserver la demande, sa description et sa source, ainsi que les acteurs, temps, justification et preuves des événements distincts."
+msgid "Add a distinct event for each decision, with resolves, resolutionOutcome, a stated rationale and any offered evidence."
+msgstr "Ajoutez un événement distinct pour chaque décision, avec resolves, resolutionOutcome, une justification énoncée et les éléments de preuve proposés."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionResolution|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use when an agent records what it decided about an attention request: that attention was given, postponed or declined."
+msgstr "À employer lorsqu’un agent décide du sort d’une demande d’attention : satisfaite, reportée ou refusée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acknowledges|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "acknowledges"
@@ -274,16 +274,16 @@ msgid "Multiple acknowledgements may coexist with their own actors and times."
 msgstr "Plusieurs accusés de réception peuvent coexister avec leurs acteurs et temps propres."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acknowledges|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid using it from a resolution event or toward anything other than an AttentionRequest."
+msgstr "Évitez de l’employer depuis un événement de résolution ou vers autre chose qu’un AttentionRequest."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acknowledges|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "Conserver la demande, sa description et sa source, ainsi que les acteurs, temps, justification et preuves des événements distincts."
+msgid "State it from the AttentionAcknowledgement to the request; separate acknowledgements of one request each keep their own actor and time."
+msgstr "Énoncez-la de l’AttentionAcknowledgement vers la demande ; plusieurs accusés de réception d’une même demande gardent chacun leur acteur et leur heure."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acknowledges|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use to say which request an acknowledgement event is a receipt for."
+msgstr "À employer pour indiquer de quelle demande un événement d’accusé de réception atteste la réception."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolves|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "resolves"
@@ -302,16 +302,16 @@ msgid "Resolution does not imply that the requested work succeeded; inspect reso
 msgstr "La résolution n’implique pas la réussite du travail demandé ; consulter resolutionOutcome."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolves|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid reading the link as success of the requested work, or using it for mere receipt."
+msgstr "Évitez de lire ce lien comme la réussite du travail demandé, ou de l’employer pour une simple réception."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolves|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "Conserver la demande, sa description et sa source, ainsi que les acteurs, temps, justification et preuves des événements distincts."
+msgid "State it from the AttentionResolution to the request; a later decision is another event resolving the same request."
+msgstr "Énoncez-la de l’AttentionResolution vers la demande ; une décision ultérieure est un autre événement qui résout la même demande."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolves|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use to say which request a resolution event disposes of."
+msgstr "À employer pour indiquer de quelle demande un événement de résolution dispose."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ResolutionOutcome|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Resolution Outcome"
@@ -330,16 +330,16 @@ msgid "An open value vocabulary, distinct from a logical evaluation verdict or t
 msgstr "Un vocabulaire ouvert de valeurs, distinct d’un verdict logique ou d’un état d’exécution de tâche."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ResolutionOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid using these values as task execution results or logical evaluation verdicts, or as mutable states of the request."
+msgstr "Évitez d’employer ces valeurs comme résultats d’exécution de tâche, verdicts d’évaluation logique ou états modifiables de la demande."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ResolutionOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Use the value with resolutionOutcome on an attributed AttentionResolution event."
 msgstr "Employer la valeur avec resolutionOutcome sur un événement AttentionResolution attribué."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ResolutionOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use for a value naming how a resolution disposed of a request, such as addressed, deferred or dismissed."
+msgstr "À employer pour une valeur désignant la manière dont une résolution a traité une demande, comme traitée, reportée ou écartée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionAddressed|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "addressed"
@@ -442,16 +442,16 @@ msgid "The outcome belongs to the event; later decisions are new events, not ove
 msgstr "L’issue appartient à l’événement ; les décisions ultérieures sont de nouveaux événements, non des états écrasés."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid attaching the value to the request node or overwriting it when a later decision differs."
+msgstr "Évitez de rattacher la valeur au nœud de la demande ou de l’écraser lorsqu’une décision ultérieure diffère."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "Conserver la demande, sa description et sa source, ainsi que les acteurs, temps, justification et preuves des événements distincts."
+msgid "Put a ResolutionOutcome individual such as resolutionDismissed on the AttentionResolution event."
+msgstr "Placez un individu ResolutionOutcome, par exemple resolutionDismissed, sur l’événement AttentionResolution."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use to record which disposition one resolution event chose for its request."
+msgstr "À employer pour consigner quelle disposition un événement de résolution a retenue pour sa demande."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionRationale|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "resolution rationale"
@@ -470,16 +470,16 @@ msgid "Specializes statedRationale while retaining the AttentionResolution domai
 msgstr "Spécialise statedRationale en conservant le domaine AttentionResolution. La formulation source garde langue et direction ; la justification générale déduite n’est ni nouvelle assertion source ni cause vérifiée indépendamment."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionRationale|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid writing an inferred cause here or presenting the reason as independently confirmed."
+msgstr "Évitez d’y écrire une cause inférée ou de présenter le motif comme confirmé de façon indépendante."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionRationale|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "Conserver la demande, sa description et sa source, ainsi que les acteurs, temps, justification et preuves des événements distincts."
+msgid "Add the literal to the AttentionResolution with its language and direction; the general statedRationale follows from it."
+msgstr "Ajoutez le littéral à l’AttentionResolution avec sa langue et sa direction ; le statedRationale général en découle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionRationale|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use for the resolving agent’s own words explaining why it disposed of the request as it did."
+msgstr "À employer pour les mots de l’agent qui tranche expliquant pourquoi il a traité la demande de cette manière."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionEvidence|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "resolution evidence"
@@ -498,16 +498,16 @@ msgid "Evidence is offered by the resolving actor and does not become automatica
 msgstr "L’élément probant est proposé par l’acteur et ne devient pas automatiquement une autorité."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid treating offered evidence as verified, or using the property for the stated reason in words."
+msgstr "Évitez de traiter une preuve proposée comme vérifiée, ou d’employer la propriété pour le motif exprimé en mots."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "Conserver la demande, sa description et sa source, ainsi que les acteurs, temps, justification et preuves des événements distincts."
+msgid "Link each supporting entity from the AttentionResolution, keeping every item’s own source and attribution."
+msgstr "Liez chaque entité à l’appui depuis l’AttentionResolution, en conservant la source et l’attribution propres à chacune."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use to point from a resolution to the records or other entities the resolving agent offers in support of its decision."
+msgstr "À employer pour pointer d’une résolution vers les enregistrements ou autres entités que l’agent qui tranche propose à l’appui de sa décision."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attentionRequestedAt|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "attention requested at"
@@ -526,16 +526,16 @@ msgid "This is the request time, not the dream’s occurrence time or an acknowl
 msgstr "C’est le temps de la demande, non celui du rêve, de l’accusé de réception ou de la résolution."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attentionRequestedAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "Ne pas confondre accusé de réception, report, écartement et attention accordée dans un indicateur mutable de réussite."
+msgid "Avoid filling it with the time of the dream, of acknowledgement or of record entry, or padding a date into an instant."
+msgstr "Évitez d’y mettre l’heure du rêve, de l’accusé de réception ou de la saisie, ou de compléter une date en instant."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attentionRequestedAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "Conserver la demande, sa description et sa source, ainsi que les acteurs, temps, justification et preuves des événements distincts."
+msgid "Supply an xsd:dateTime on the AttentionRequest, and omit the property when only a vague or partial time is known."
+msgstr "Fournissez un xsd:dateTime sur l’AttentionRequest, et omettez la propriété lorsque seule une heure vague ou partielle est connue."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attentionRequestedAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "À employer pour enregistrer le cycle explicite d’une demande d’attention plutôt que le déduire du silence."
+msgid "Use for the instant at which the request itself was raised, when that instant is actually known."
+msgstr "À employer pour l’instant où la demande elle-même a été formulée, lorsqu’il est réellement connu."
 
 # Goals, attempts and source-faithful satisfaction evidence.
 
@@ -580,12 +580,12 @@ msgid "Use when the arguments payload needs a sanctioned structured RDF home or 
 msgstr "Utiliser lorsque la charge arguments nécessite une représentation RDF structurée reconnue ou des métadonnées de média propres à son rôle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArgumentsStructured|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid treating this payload description as a generated-output link or inferring equivalence with an opaque literal."
-msgstr "Éviter de traiter cette description de charge comme un lien de sortie produite ou d’en déduire l’équivalence avec un littéral opaque."
+msgid "Avoid treating the arguments occurrence as evidence that it matches a coexisting toolArguments literal or that the call generated it."
+msgstr "Évitez de traiter l’occurrence des arguments comme la preuve qu’elle concorde avec un littéral toolArguments coexistant ou que l’appel l’a produite."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArgumentsStructured|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link one payload occurrence; retain its native terms and structure. For opaque media, put the literal in structuredTerm and mediaType and charset on that occurrence."
-msgstr "Relier une occurrence de charge ; conserver ses termes natifs et sa structure. Pour un média opaque, placer le littéral dans structuredTerm et mediaType et charset sur cette occurrence."
+msgid "Link the call to a single StructuredValue for its input; for opaque input media set structuredTerm, mediaType and charset on that node."
+msgstr "Reliez l’appel à une seule StructuredValue pour son entrée ; pour un média d’entrée opaque, placez structuredTerm, mediaType et charset sur ce nœud."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArgumentsStructured|http://www.w3.org/2004/02/skos/core#example"
 msgid "The arguments payload can be an empty map, explicit null or a native directional literal without a JSON object literal."
@@ -604,12 +604,12 @@ msgid "Use when the result payload needs a sanctioned structured RDF home or rol
 msgstr "Utiliser lorsque la charge résultat nécessite une représentation RDF structurée reconnue ou des métadonnées de média propres à son rôle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResultStructured|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid treating this payload description as a generated-output link or inferring equivalence with an opaque literal."
-msgstr "Éviter de traiter cette description de charge comme un lien de sortie produite ou d’en déduire l’équivalence avec un littéral opaque."
+msgid "Avoid reading this result description as an entity the call created, or assuming it equals the opaque toolResult literal."
+msgstr "Évitez de lire cette description du résultat comme une entité créée par l’appel, ou de supposer qu’elle équivaut au littéral opaque toolResult."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResultStructured|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link one payload occurrence; retain its native terms and structure. For opaque media, put the literal in structuredTerm and mediaType and charset on that occurrence."
-msgstr "Relier une occurrence de charge ; conserver ses termes natifs et sa structure. Pour un média opaque, placer le littéral dans structuredTerm et mediaType et charset sur cette occurrence."
+msgid "Link the call to one StructuredValue for what came back, keeping explicit null and empty containers distinct from leaving the link out."
+msgstr "Reliez l’appel à une StructuredValue pour ce qui est revenu, en distinguant un null explicite et un conteneur vide de l’absence du lien."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResultStructured|http://www.w3.org/2004/02/skos/core#example"
 msgid "The result payload can be an empty map, explicit null or a native directional literal without a JSON object literal."
@@ -624,16 +624,16 @@ msgid "tool arguments"
 msgstr "arguments de l’outil"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArguments|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain an opaque payload supplied by the recording profile."
-msgstr "Utiliser pour conserver une charge opaque fournie par le profil d’enregistrement."
+msgid "Use to keep the input a tool call received as one opaque literal, or as a locator the recording profile defines."
+msgstr "À employer pour conserver l’entrée reçue par un appel d’outil sous forme d’un littéral opaque, ou d’un localisateur défini par le profil d’enregistrement."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArguments|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid requiring an opaque JSON literal when structured RDF is available or inferring a generated artifact from event content."
-msgstr "Éviter d’exiger un littéral JSON opaque lorsque le RDF structuré est disponible ou de déduire un artefact produit du contenu de l’événement."
+msgid "Avoid splitting the input across several literals or placing an RDF node here; structured input belongs in toolArgumentsStructured."
+msgstr "Évitez de répartir l’entrée sur plusieurs littéraux ou d’y placer un nœud RDF ; une entrée structurée relève de toolArgumentsStructured."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArguments|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the source literal and its declared profile. For role-specific media metadata, use the corresponding structured companion with structuredTerm, mediaType and charset on its payload occurrence."
-msgstr "Conserver le littéral source et son profil déclaré. Pour les métadonnées de média propres au rôle, utiliser le compagnon structuré correspondant avec structuredTerm, mediaType et charset sur son occurrence de charge."
+msgid "Put at most one literal on the ToolCall, holding what was sent exactly as the recording profile wrote it."
+msgstr "Placez au plus un littéral sur le ToolCall, contenant ce qui a été envoyé exactement comme le profil d’enregistrement l’a écrit."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArguments|http://www.w3.org/2004/02/skos/core#example"
 msgid "Opaque arguments and result media are described on separate role-bound payload occurrences."
@@ -648,16 +648,16 @@ msgid "tool result"
 msgstr "résultat de l’outil"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResult|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain an opaque payload supplied by the recording profile."
-msgstr "Utiliser pour conserver une charge opaque fournie par le profil d’enregistrement."
+msgid "Use to keep what a tool call returned as one opaque literal, or as a locator the recording profile defines."
+msgstr "À employer pour conserver ce qu’un appel d’outil a renvoyé sous forme d’un littéral opaque, ou d’un localisateur défini par le profil d’enregistrement."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid requiring an opaque JSON literal when structured RDF is available or inferring a generated artifact from event content."
-msgstr "Éviter d’exiger un littéral JSON opaque lorsque le RDF structuré est disponible ou de déduire un artefact produit du contenu de l’événement."
+msgid "Avoid using it to link a file or stored claim that the call produced; such an entity points back with wasGeneratedBy."
+msgstr "Évitez de l’employer pour relier un fichier ou une affirmation enregistrée que l’appel a produits ; une telle entité renvoie vers lui par wasGeneratedBy."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResult|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the source literal and its declared profile. For role-specific media metadata, use the corresponding structured companion with structuredTerm, mediaType and charset on its payload occurrence."
-msgstr "Conserver le littéral source et son profil déclaré. Pour les métadonnées de média propres au rôle, utiliser le compagnon structuré correspondant avec structuredTerm, mediaType et charset sur son occurrence de charge."
+msgid "Put at most one literal on the ToolCall with the returned payload verbatim; leave it out when no result was recorded."
+msgstr "Placez au plus un littéral sur le ToolCall avec la charge renvoyée telle quelle ; omettez-le lorsqu’aucun résultat n’a été enregistré."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResult|http://www.w3.org/2004/02/skos/core#example"
 msgid "Opaque arguments and result media are described on separate role-bound payload occurrences."

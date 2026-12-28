@@ -612,16 +612,16 @@ msgid "A count of items, not characters or hidden content; explicit zero differs
 msgstr "这是项目数，不是字符数或隐藏内容；明确的零不同于信息缺失。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/externalRedactionCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."
-msgstr "不要将原始提示、请求别名、实际模型和有归属的回答替换为一个无结构的调用字符串。"
+msgid "Do not read the figure as a number of characters or as a description of what was hidden, and do not write zero where no figure was reported: zero says that none were reported redacted, absence that the information was not supplied."
+msgstr "不要将该数字读作字符数或对被隐藏内容的描述；未报告数字时也不要写零：零表示报告的遮盖条目为零，缺省表示该信息未被提供。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/externalRedactionCount|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."
-msgstr "保留 hasPrompt、usedModel 以及输出的 wasGeneratedBy/wasAttributedTo 来源；通过 observationResult 获取回答内容。"
+msgid "Assert the reported number as xsd:nonNegativeInteger on the ModelInvocation itself, not on its answer. Omit the property when no number was reported; the count says how many items, not what they held."
+msgstr "将报告的数目以 xsd:nonNegativeInteger 断言在 ModelInvocation 本身上，而非其回答上。未报告数目时省略该属性；该计数只说明有多少条目，而非其内容。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/externalRedactionCount|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when preserving what was asked and answered without treating generated words as established facts."
-msgstr "用于保留所问与所答，同时不将生成文字视为已确立事实时。"
+msgid "Use when a consultation record reports how many answer items were redacted for a model invocation, including a report that none were."
+msgstr "用于咨询记录报告某次模型调用有多少回答条目被遮盖时，包括报告没有任何条目被遮盖的情形。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/promptText|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "prompt text"
@@ -640,16 +640,16 @@ msgid "Retain language and direction where supplied; a text rendering does not r
 msgstr "如有提供，应保留语言与方向；文本呈现不能替代精确字节的内容摘要。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/promptText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."
-msgstr "不要将原始提示、请求别名、实际模型和有归属的回答替换为一个无结构的调用字符串。"
+msgid "Avoid putting the wording on the ModelInvocation or taking it from a reusable PromptTemplate, and do not treat the text rendering as a substitute for the exact-byte contentDigest."
+msgstr "避免将措辞放在 ModelInvocation 上或取自可复用的 PromptTemplate，也不要将文本呈现当作精确字节 contentDigest 的替代。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/promptText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."
-msgstr "保留 hasPrompt、usedModel 以及输出的 wasGeneratedBy/wasAttributedTo 来源；通过 observationResult 获取回答内容。"
+msgid "Assert the literal on the Prompt with any supplied language and base direction, and link that Prompt to its invocation with hasPrompt; each prompt of a multi-turn call keeps its own words."
+msgstr "将该字面量连同所提供的语言和基本方向断言在 Prompt 上，并以 hasPrompt 将该 Prompt 链接到其调用；多轮调用中的每个提示各自保留其文字。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/promptText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when preserving what was asked and answered without treating generated words as established facts."
-msgstr "用于保留所问与所答，同时不将生成文字视为已确立事实时。"
+msgid "Use to retain what a model was actually asked: the original words of one concrete Prompt as they were presented."
+msgstr "用于保留实际向模型提出的内容：某个具体 Prompt 呈现时的原始文字。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/modelAlias|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "requested model alias"
@@ -668,16 +668,16 @@ msgid "The requested token is provenance; usedModel still names the actual model
 msgstr "请求词元属于来源信息；usedModel 仍指向实际使用的模型行动者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/modelAlias|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."
-msgstr "不要将原始提示、请求别名、实际模型和有归属的回答替换为一个无结构的调用字符串。"
+msgid "Avoid treating the requested name as the identity of the model that answered, or overwriting it with the resolved name: usedModel names the actual SoftwareAgent."
+msgstr "避免将所请求的名称当作实际作答模型的身份，或用解析后的名称覆盖它：实际的 SoftwareAgent 由 usedModel 指明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/modelAlias|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."
-msgstr "保留 hasPrompt、usedModel 以及输出的 wasGeneratedBy/wasAttributedTo 来源；通过 observationResult 获取回答内容。"
+msgid "Assert the name as an xsd:token on the ModelInvocation, spelled as the request spelled it, and state the resolved agent separately with usedModel, keeping both."
+msgstr "将名称按请求中的写法以 xsd:token 断言在 ModelInvocation 上，并以 usedModel 另行指明解析到的智能体，两者都保留。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/modelAlias|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when preserving what was asked and answered without treating generated words as established facts."
-msgstr "用于保留所问与所答，同时不将生成文字视为已确立事实时。"
+msgid "Use when the model name or alias sent to a provider belongs in the record, as requested before the provider resolved it to an actual model."
+msgstr "用于需要记录发给提供方的模型名称或别名时，即提供方将其解析为实际模型之前所请求的写法。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answerText|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "answer text"
@@ -696,16 +696,16 @@ msgid "Text is attributed content, not an asserted triple or proof of what it sa
 msgstr "文本是有归属的内容，不是断言的三元组，也不证明其所述内容；应保留语言与方向。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answerText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."
-msgstr "不要将原始提示、请求别名、实际模型和有归属的回答替换为一个无结构的调用字符串。"
+msgid "Avoid reading the words as asserted triples or as proof of what they say, and avoid putting the raw string on observationResult, which takes an individual such as the answer object."
+msgstr "避免将这些文字读作已断言的三元组或其内容的证明，也避免将原始字符串放在 observationResult 上，该属性取个体值，例如回答对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answerText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."
-msgstr "保留 hasPrompt、usedModel 以及输出的 wasGeneratedBy/wasAttributedTo 来源；通过 observationResult 获取回答内容。"
+msgid "Assert the literal with its supplied language and base direction on the answer object; link that object to the invocation with wasGeneratedBy and to the model with wasAttributedTo, and reach it from an observation of the consultation through observationResult."
+msgstr "将该字面量连同所提供的语言和基本方向断言在回答对象上；以 wasGeneratedBy 将该对象链接到调用，以 wasAttributedTo 链接到模型，并从对该咨询的观察经 observationResult 到达它。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answerText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when preserving what was asked and answered without treating generated words as established facts."
-msgstr "用于保留所问与所答，同时不将生成文字视为已确立事实时。"
+msgid "Use to retain the words of an answer as they were given, on the InformationObject that stands for that answer."
+msgstr "用于在代表某个回答的 InformationObject 上按原样保留该回答的文字。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/labelSetDecisionFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "labelSetDecision is functional"

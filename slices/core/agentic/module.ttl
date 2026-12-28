@@ -89,27 +89,27 @@ gmeow:sessionStoreSegment
 
 gmeow:toolArguments
     a logic:DatatypeProperty ;
-    rdfs:domain gmeow:ToolCall ;
+    logic:domain gmeow:ToolCall ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agentic> ;
     rdfs:label "tool arguments"@x-gmeow-english ;
-    rdfs:range rdfs:Literal ;
+    logic:range rdfs:Literal ;
     skos:definition "The opaque arguments literal recorded for a tool call, or a digest locator explicitly defined by its recording profile. This event payload is not a generated entity link. The generic contentDigest contract does not define prefixed locator strings. At most one value is admitted; structured RDF uses toolArgumentsStructured."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an opaque payload supplied by the recording profile."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid requiring an opaque JSON literal when structured RDF is available or inferring a generated artifact from event content."@x-gmeow-english ;
-    gmeow:howToUse "Keep the source literal and its declared profile. For role-specific media metadata, use the corresponding structured companion with structuredTerm, mediaType and charset on its payload occurrence."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep the input a tool call received as one opaque literal, or as a locator the recording profile defines."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid splitting the input across several literals or placing an RDF node here; structured input belongs in toolArgumentsStructured."@x-gmeow-english ;
+    gmeow:howToUse "Put at most one literal on the ToolCall, holding what was sent exactly as the recording profile wrote it."@x-gmeow-english ;
     skos:example "Opaque arguments and result media are described on separate role-bound payload occurrences."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 gmeow:toolResult
     a logic:DatatypeProperty ;
-    rdfs:domain gmeow:ToolCall ;
+    logic:domain gmeow:ToolCall ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agentic> ;
     rdfs:label "tool result"@x-gmeow-english ;
-    rdfs:range rdfs:Literal ;
+    logic:range rdfs:Literal ;
     skos:definition "The opaque result literal recorded for a tool call, or a digest locator explicitly defined by its recording profile. This event payload is not a generated entity link. The generic contentDigest contract does not define prefixed locator strings. At most one value is admitted; structured RDF uses toolResultStructured."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an opaque payload supplied by the recording profile."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid requiring an opaque JSON literal when structured RDF is available or inferring a generated artifact from event content."@x-gmeow-english ;
-    gmeow:howToUse "Keep the source literal and its declared profile. For role-specific media metadata, use the corresponding structured companion with structuredTerm, mediaType and charset on its payload occurrence."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep what a tool call returned as one opaque literal, or as a locator the recording profile defines."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it to link a file or stored claim that the call produced; such an entity points back with wasGeneratedBy."@x-gmeow-english ;
+    gmeow:howToUse "Put at most one literal on the ToolCall with the returned payload verbatim; leave it out when no result was recorded."@x-gmeow-english ;
     skos:example "Opaque arguments and result media are described on separate role-bound payload occurrences."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -271,9 +271,9 @@ gmeow:AttentionRequest
     skos:definition "A recorded request to attend to something, including one raised by a dream report."@x-gmeow-english ;
     skos:example "ex:request a gmeow:AttentionRequest ."@x-gmeow-english ;
     skos:scopeNote "The request is an information object; acknowledgement and resolution are separate events."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
-    gmeow:howToUse "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid updating the request with a status flag as it is handled; receipt and disposition are separate events pointing at it."@x-gmeow-english ;
+    gmeow:howToUse "Create the request with its wording in attentionMessage, its source, its author and, only when known, attentionRequestedAt."@x-gmeow-english ;
+    gmeow:useWhen "Use for the lasting record that something was asked to be attended to, for instance a concern raised by a dream report."@x-gmeow-english .
 
 gmeow:AttentionAcknowledgement
     a logic:Class, logic:Event ; logic:subClassOf gmeow:Activity ;
@@ -283,9 +283,9 @@ gmeow:AttentionAcknowledgement
     skos:definition "An event in which an agent acknowledges an attention request without necessarily resolving it."@x-gmeow-english ;
     skos:example "ex:ack a gmeow:AttentionAcknowledgement ; gmeow:acknowledges ex:request ."@x-gmeow-english ;
     skos:scopeNote "Acknowledgement records receipt, not agreement, completion or resolution."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
-    gmeow:howToUse "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid using an acknowledgement to close a request or to signal agreement; a disposition is an AttentionResolution."@x-gmeow-english ;
+    gmeow:howToUse "Record a new event with acknowledges, the actor in wasAssociatedWith and a known instant in eventTime."@x-gmeow-english ;
+    gmeow:useWhen "Use when an agent records that it has received an attention request, whether or not it will act on it."@x-gmeow-english .
 
 gmeow:AttentionResolution
     a logic:Class, logic:Event ; logic:subClassOf gmeow:Activity ;
@@ -295,9 +295,9 @@ gmeow:AttentionResolution
     skos:definition "An event recording how an agent disposed of an attention request, with rationale and supporting evidence."@x-gmeow-english ;
     skos:example "ex:resolution a gmeow:AttentionResolution ; gmeow:resolves ex:request ."@x-gmeow-english ;
     skos:scopeNote "Addressed, deferred and dismissed are explicit outcomes; none implies deletion of the request."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
-    gmeow:howToUse "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid editing an earlier resolution when the decision changes, or reading any resolution as proof the concern was solved."@x-gmeow-english ;
+    gmeow:howToUse "Add a distinct event for each decision, with resolves, resolutionOutcome, a stated rationale and any offered evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use when an agent records what it decided about an attention request: that attention was given, postponed or declined."@x-gmeow-english .
 
 gmeow:acknowledges
     a logic:ObjectProperty ; logic:domain gmeow:AttentionAcknowledgement ; logic:range gmeow:AttentionRequest ;
@@ -307,9 +307,9 @@ gmeow:acknowledges
     skos:definition "Relates an attention acknowledgement event to the request it acknowledges."@x-gmeow-english ;
     skos:example "ex:ack gmeow:acknowledges ex:request ."@x-gmeow-english ;
     skos:scopeNote "Multiple acknowledgements may coexist with their own actors and times."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
-    gmeow:howToUse "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid using it from a resolution event or toward anything other than an AttentionRequest."@x-gmeow-english ;
+    gmeow:howToUse "State it from the AttentionAcknowledgement to the request; separate acknowledgements of one request each keep their own actor and time."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which request an acknowledgement event is a receipt for."@x-gmeow-english .
 
 gmeow:resolves
     a logic:ObjectProperty ; logic:domain gmeow:AttentionResolution ; logic:range gmeow:AttentionRequest ;
@@ -319,9 +319,9 @@ gmeow:resolves
     skos:definition "Relates an attention resolution event to the request whose disposition it records."@x-gmeow-english ;
     skos:example "ex:resolution gmeow:resolves ex:request ."@x-gmeow-english ;
     skos:scopeNote "Resolution does not imply that the requested work succeeded; inspect resolutionOutcome."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
-    gmeow:howToUse "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid reading the link as success of the requested work, or using it for mere receipt."@x-gmeow-english ;
+    gmeow:howToUse "State it from the AttentionResolution to the request; a later decision is another event resolving the same request."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which request a resolution event disposes of."@x-gmeow-english .
 
 gmeow:ResolutionOutcome
     a logic:Class, logic:AbstractIndividualType ; logic:subClassOf logic:QualityValue ;
@@ -331,9 +331,9 @@ gmeow:ResolutionOutcome
     skos:definition "An attributed disposition value for an attention resolution event."@x-gmeow-english ;
     skos:example "gmeow:resolutionAddressed a gmeow:ResolutionOutcome ."@x-gmeow-english ;
     skos:scopeNote "An open value vocabulary, distinct from a logical evaluation verdict or task execution status."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using these values as task execution results or logical evaluation verdicts, or as mutable states of the request."@x-gmeow-english ;
     gmeow:howToUse "Use the value with resolutionOutcome on an attributed AttentionResolution event."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:useWhen "Use for a value naming how a resolution disposed of a request, such as addressed, deferred or dismissed."@x-gmeow-english .
 
 gmeow:resolutionAddressed
     a gmeow:ResolutionOutcome ;
@@ -379,9 +379,9 @@ gmeow:resolutionOutcome
     skos:definition "Relates an attention resolution event to its recorded disposition."@x-gmeow-english ;
     skos:example "ex:resolution gmeow:resolutionOutcome gmeow:resolutionDeferred ."@x-gmeow-english ;
     skos:scopeNote "The outcome belongs to the event; later decisions are new events, not overwritten request states."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
-    gmeow:howToUse "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid attaching the value to the request node or overwriting it when a later decision differs."@x-gmeow-english ;
+    gmeow:howToUse "Put a ResolutionOutcome individual such as resolutionDismissed on the AttentionResolution event."@x-gmeow-english ;
+    gmeow:useWhen "Use to record which disposition one resolution event chose for its request."@x-gmeow-english .
 
 gmeow:resolutionRationale
     a logic:DatatypeProperty ; logic:domain gmeow:AttentionResolution ; logic:range rdfs:Literal ;
@@ -392,9 +392,9 @@ gmeow:resolutionRationale
     skos:definition "The resolving agent’s stated reason for an attention request disposition."@x-gmeow-english ;
     skos:example "ex:resolution gmeow:resolutionRationale \"Return after the visit.\"@en ."@x-gmeow-english ;
     skos:scopeNote "Specializes statedRationale while retaining the AttentionResolution domain. Source wording keeps language and direction; the inferred general rationale is not a new source assertion or an independently verified cause."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
-    gmeow:howToUse "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid writing an inferred cause here or presenting the reason as independently confirmed."@x-gmeow-english ;
+    gmeow:howToUse "Add the literal to the AttentionResolution with its language and direction; the general statedRationale follows from it."@x-gmeow-english ;
+    gmeow:useWhen "Use for the resolving agent’s own words explaining why it disposed of the request as it did."@x-gmeow-english .
 
 gmeow:resolutionEvidence
     a logic:ObjectProperty ; logic:domain gmeow:AttentionResolution ; logic:range gmeow:Entity ;
@@ -404,9 +404,9 @@ gmeow:resolutionEvidence
     skos:definition "Relates an attention resolution to a record or entity offered as evidence for its disposition."@x-gmeow-english ;
     skos:example "ex:resolution gmeow:resolutionEvidence ex:receipt ."@x-gmeow-english ;
     skos:scopeNote "Evidence is offered by the resolving actor and does not become automatically authoritative."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
-    gmeow:howToUse "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid treating offered evidence as verified, or using the property for the stated reason in words."@x-gmeow-english ;
+    gmeow:howToUse "Link each supporting entity from the AttentionResolution, keeping every item’s own source and attribution."@x-gmeow-english ;
+    gmeow:useWhen "Use to point from a resolution to the records or other entities the resolving agent offers in support of its decision."@x-gmeow-english .
 
 gmeow:attentionRequestedAt
     a logic:DatatypeProperty ; logic:domain gmeow:AttentionRequest ; logic:range xsd:dateTime ;
@@ -416,9 +416,9 @@ gmeow:attentionRequestedAt
     skos:definition "The explicitly known instant at which an attention request was raised."@x-gmeow-english ;
     skos:example "ex:request gmeow:attentionRequestedAt \"2026-10-10T09:00:00Z\"^^xsd:dateTime ."@x-gmeow-english ;
     skos:scopeNote "This is the request time, not the dream’s occurrence time or an acknowledgement or resolution time."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."@x-gmeow-english ;
-    gmeow:howToUse "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid filling it with the time of the dream, of acknowledgement or of record entry, or padding a date into an instant."@x-gmeow-english ;
+    gmeow:howToUse "Supply an xsd:dateTime on the AttentionRequest, and omit the property when only a vague or partial time is known."@x-gmeow-english ;
+    gmeow:useWhen "Use for the instant at which the request itself was raised, when that instant is actually known."@x-gmeow-english .
 
 # Source-faithful goals, attempts and self-commitments (Principles 4, 9, 17).
 
@@ -447,8 +447,8 @@ gmeow:toolArgumentsStructured
     rdfs:label "tool arguments structured"@x-gmeow-english ;
     skos:definition "The optional single StructuredValue occurrence describing the tool call's arguments payload. It describes event content, not a generated entity; absence asserts neither null nor an empty container."@x-gmeow-english ;
     gmeow:useWhen "Use when the arguments payload needs a sanctioned structured RDF home or role-specific media metadata."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid treating this payload description as a generated-output link or inferring equivalence with an opaque literal."@x-gmeow-english ;
-    gmeow:howToUse "Link one payload occurrence; retain its native terms and structure. For opaque media, put the literal in structuredTerm and mediaType and charset on that occurrence."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating the arguments occurrence as evidence that it matches a coexisting toolArguments literal or that the call generated it."@x-gmeow-english ;
+    gmeow:howToUse "Link the call to a single StructuredValue for its input; for opaque input media set structuredTerm, mediaType and charset on that node."@x-gmeow-english ;
     skos:example "The arguments payload can be an empty map, explicit null or a native directional literal without a JSON object literal."@x-gmeow-english ;
     logic:domain gmeow:ToolCall ; logic:range gmeow:StructuredValue .
 
@@ -459,8 +459,8 @@ gmeow:toolResultStructured
     rdfs:label "tool result structured"@x-gmeow-english ;
     skos:definition "The optional single StructuredValue occurrence describing the tool call's result payload. It describes event content, not a generated entity; absence asserts neither null nor an empty container."@x-gmeow-english ;
     gmeow:useWhen "Use when the result payload needs a sanctioned structured RDF home or role-specific media metadata."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid treating this payload description as a generated-output link or inferring equivalence with an opaque literal."@x-gmeow-english ;
-    gmeow:howToUse "Link one payload occurrence; retain its native terms and structure. For opaque media, put the literal in structuredTerm and mediaType and charset on that occurrence."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading this result description as an entity the call created, or assuming it equals the opaque toolResult literal."@x-gmeow-english ;
+    gmeow:howToUse "Link the call to one StructuredValue for what came back, keeping explicit null and empty containers distinct from leaving the link out."@x-gmeow-english ;
     skos:example "The result payload can be an empty map, explicit null or a native directional literal without a JSON object literal."@x-gmeow-english ;
     logic:domain gmeow:ToolCall ; logic:range gmeow:StructuredValue .
 

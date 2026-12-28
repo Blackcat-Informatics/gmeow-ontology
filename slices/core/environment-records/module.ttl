@@ -16,9 +16,9 @@ gmeow:WorldObjectKind
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "World Object Kind"@x-gmeow-english ;
     skos:definition "An open value vocabulary for everyday kinds of represented world objects. Values classify objects within an attributed world description; they are neither Concept individuals nor per-kind object subclasses."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for an everyday kind of thing, such as a container, that objects in a described world are classified by."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid creating an object subclass per kind, or treating a kind as a Concept."@x-gmeow-english ;
+    gmeow:howToUse "Declare each kind as an individual and arrange narrower kinds with worldObjectKindBroader."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An open value vocabulary for everyday kinds of represented world objects. Values classify objects within an attributed world description; they are neither Concept individuals nor per-kind object subclasses."@x-gmeow-english .
 
 gmeow:WorldObjectRecord
@@ -28,9 +28,9 @@ gmeow:WorldObjectRecord
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "World Object Record"@x-gmeow-english ;
     skos:definition "An attributed provider record describing an entity or part in one simulated world. Object identity, provider program and world scope remain distinct; a provider handle alone is not a global identity."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for what one provider reports about one entity or part in one simulated world."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid equating records from different providers or worlds because their handles match."@x-gmeow-english ;
+    gmeow:howToUse "Give the recorded object, provider program, provider world, attribution and source."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An attributed provider record describing an entity or part in one simulated world. Object identity, provider program and world scope remain distinct; a provider handle alone is not a global identity."@x-gmeow-english .
 
 gmeow:WorldObjectStateClaim
@@ -40,9 +40,9 @@ gmeow:WorldObjectStateClaim
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "World Object State Claim"@x-gmeow-english ;
     skos:definition "An attributed claim of an object's meaningful-state digest under a named canonical encoding profile. Causal replacement follows supersedes, not clocks; concurrent unsuperseded claims may coexist."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for one claim of what an object’s meaningful state is, identified by a digest under a named encoding."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid ranking claims by clock time; only an explicit supersedes link replaces one."@x-gmeow-english ;
+    gmeow:howToUse "Besides the record fields, give worldObjectState, stateContent and stateEncodingProfile, with digest and artifact in agreement."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An attributed claim of an object's meaningful-state digest under a named canonical encoding profile. Causal replacement follows supersedes, not clocks; concurrent unsuperseded claims may coexist."@x-gmeow-english .
 
 gmeow:WorldStateView
@@ -52,9 +52,9 @@ gmeow:WorldStateView
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "World State View"@x-gmeow-english ;
     skos:definition "An explicitly bounded inventory of state claims for one object, provider, world and encoding profile. Its current heads are exactly inventory members with no superseding member, never a certificate of global completeness."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to gather a declared set of state claims for one object and compute which of them remain unsuperseded."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the view as knowing every claim that exists about the object."@x-gmeow-english ;
+    gmeow:howToUse "Attribute the view, fix one object, provider, world and encoding profile, list members and name every unsuperseded one as current."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An explicitly bounded inventory of state claims for one object, provider, world and encoding profile. Its current heads are exactly inventory members with no superseding member, never a certificate of global completeness."@x-gmeow-english .
 
 gmeow:WorldObjectRequest
@@ -64,9 +64,9 @@ gmeow:WorldObjectRequest
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "World Object Request"@x-gmeow-english ;
     skos:definition "An exact source revision requesting that an object be provided in a simulated world. It is distinct from an attention request, an agent's Desire and any act that acknowledges or fulfills it."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for one exact revision of a request that something be provided in a simulated world."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid merging it with the Desire behind it, or with an attention request."@x-gmeow-english ;
+    gmeow:howToUse "Attribute the revision and give its contentDigest; link conditions, desire and responses from it."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An exact source revision requesting that an object be provided in a simulated world. It is distinct from an attention request, an agent's Desire and any act that acknowledges or fulfills it."@x-gmeow-english .
 
 gmeow:RequestTransition
@@ -76,9 +76,9 @@ gmeow:RequestTransition
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Request Transition Record"@x-gmeow-english ;
     skos:definition "An attributed record of a request-state transition for an exact request revision. It preserves source evidence and time without asserting an unrecorded act or replacing history with a mutable success flag."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to record that a source reported a request revision entering a state at a given time."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid updating an earlier transition in place; keep a new record for each reported change."@x-gmeow-english ;
+    gmeow:howToUse "Give the revision, state, time, attribution and source; a fulfilled state also needs a fulfillment report."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An attributed record of a request-state transition for an exact request revision. It preserves source evidence and time without asserting an unrecorded act or replacing history with a mutable success flag."@x-gmeow-english .
 
 gmeow:RequestResponse
@@ -88,9 +88,9 @@ gmeow:RequestResponse
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Object Request Response Record"@x-gmeow-english ;
     skos:definition "An attributed reply record tied to the exact object-request revision it answers. Recording a response does not itself establish fulfillment or acceptance."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a reply to a request revision that may only acknowledge or comment on it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using a reply as a fulfillment report or as the record of a state change."@x-gmeow-english ;
+    gmeow:howToUse "Name the answered revision, attribute the reply and retain its source document."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An attributed reply record tied to the exact object-request revision it answers. Recording a response does not itself establish fulfillment or acceptance."@x-gmeow-english .
 
 gmeow:RequestFulfillment
@@ -100,9 +100,9 @@ gmeow:RequestFulfillment
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Object Request Fulfillment Record"@x-gmeow-english ;
     skos:definition "An attributed report identifying the provided object, exact request revision, cited work and condition evaluations. Fulfillment and the agent's later acceptance are separate claims; validation does not execute criteria."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a report that an object has been provided for one request revision and meets its stated conditions."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the report as the requester’s acceptance, or omitting a stated condition from it."@x-gmeow-english ;
+    gmeow:howToUse "Give the revision and digest, object, cited work, every condition met with its evaluation, attribution and source."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An attributed report identifying the provided object, exact request revision, cited work and condition evaluations. Fulfillment and the agent's later acceptance are separate claims; validation does not execute criteria."@x-gmeow-english .
 
 gmeow:RequestCorrection
@@ -112,9 +112,9 @@ gmeow:RequestCorrection
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Object Request Correction Record"@x-gmeow-english ;
     skos:definition "An evidence-backed correction of a recorded response or transition for one request revision. It retains the original record and source rather than erasing history or denying that a real event occurred."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when evidence shows that a recorded response or state transition was wrong."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid deleting the corrected record or reading the correction as denying that anything happened."@x-gmeow-english ;
+    gmeow:howToUse "Target at least one record with correctsTransition or defeatsResponse, on the same revision, with attribution and source."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An evidence-backed correction of a recorded response or transition for one request revision. It retains the original record and source rather than erasing history or denying that a real event occurred."@x-gmeow-english .
 
 gmeow:ObjectAcceptance
@@ -124,9 +124,9 @@ gmeow:ObjectAcceptance
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Object Acceptance"@x-gmeow-english ;
     skos:definition "An agent's recorded acceptance act for an exact fulfillment and request revision. Agent, original acceptance words, source evidence and acceptance time are explicit; fulfillment alone does not imply acceptance."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when an agent actually accepted what a fulfillment report offered for one request revision."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid creating one from a fulfillment report, a state transition or silence."@x-gmeow-english ;
+    gmeow:howToUse "Record the accepter, time, original words, evidence, accepted fulfillment, request revision and its digest."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An agent's recorded acceptance act for an exact fulfillment and request revision. Agent, original acceptance words, source evidence and acceptance time are explicit; fulfillment alone does not imply acceptance."@x-gmeow-english .
 
 gmeow:CitedWorkEvidence
@@ -136,9 +136,9 @@ gmeow:CitedWorkEvidence
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Cited Work Evidence"@x-gmeow-english ;
     skos:definition "A source artifact in the role of work cited as done. Its recorded reference kind and verification status remain source-attributed; citation alone is not execution, verification or satisfaction of a condition."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a source artifact that is being cited as work done toward a request."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating the citation as an activity occurrence or as proof that the work was verified."@x-gmeow-english ;
+    gmeow:howToUse "State the reported workReferenceKind and workVerifiedStatus, and link the artifact from the report with citesWork."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A source artifact in the role of work cited as done. Its recorded reference kind and verification status remain source-attributed; citation alone is not execution, verification or satisfaction of a condition."@x-gmeow-english .
 
 gmeow:WorkReferenceKind
@@ -148,9 +148,9 @@ gmeow:WorkReferenceKind
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Work Reference Kind"@x-gmeow-english ;
     skos:definition "An open vocabulary classifying cited work references. Consumers supply their own kinds without conflating documentary references with activity occurrences."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a value saying what sort of reference a cited work is."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid encoding a verification result or an activity class as a reference kind."@x-gmeow-english ;
+    gmeow:howToUse "Declare a kind in the consumer’s vocabulary and assign it through workReferenceKind."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An open vocabulary classifying cited work references. Consumers supply their own kinds without conflating documentary references with activity occurrences."@x-gmeow-english .
 
 gmeow:WorkVerifiedStatus
@@ -160,9 +160,9 @@ gmeow:WorkVerifiedStatus
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Work Verification Status"@x-gmeow-english ;
     skos:definition "An open vocabulary for a source's reported verification status of cited work. Missing status remains unknown and a value is not a native verification certificate."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a value naming what a source says about whether cited work was checked."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating any status value as a certificate issued by this vocabulary."@x-gmeow-english ;
+    gmeow:howToUse "Declare a status value and assign the source’s report through workVerifiedStatus."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An open vocabulary for a source's reported verification status of cited work. Missing status remains unknown and a value is not a native verification certificate."@x-gmeow-english .
 
 gmeow:RequestState
@@ -172,9 +172,9 @@ gmeow:RequestState
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Object Request State"@x-gmeow-english ;
     skos:definition "An open vocabulary of attributed object-request lifecycle states. Requested, acknowledged, planned, fulfilled, withdrawn, declined and superseded remain distinct from attention-resolution outcomes."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a value naming where an object request stands in its lifecycle, such as planned or declined."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reusing an attention-resolution outcome as a request state."@x-gmeow-english ;
+    gmeow:howToUse "Choose a seeded state or declare a further one, and record it with requestState on an attributed claim."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An open vocabulary of attributed object-request lifecycle states. Requested, acknowledged, planned, fulfilled, withdrawn, declined and superseded remain distinct from attention-resolution outcomes."@x-gmeow-english .
 
 gmeow:DisclosureCircle
@@ -184,9 +184,9 @@ gmeow:DisclosureCircle
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Disclosure Circle"@x-gmeow-english ;
     skos:definition "A named informal circle of agents maintained by an explicit owner. Its actual member agents are distinct from a ProjectionContext audience value and it need not be an Organization."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for an informal named set of agents that an owner keeps for deciding disclosure."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid modelling it as an Organization, or using it in place of the audience value that represents it."@x-gmeow-english ;
+    gmeow:howToUse "Name its maintainer with circleOwner and each explicitly recorded member with circleMember."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A named informal circle of agents maintained by an explicit owner. Its actual member agents are distinct from a ProjectionContext audience value and it need not be an Organization."@x-gmeow-english .
 
 gmeow:CircleAudience
@@ -196,9 +196,9 @@ gmeow:CircleAudience
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Circle Audience"@x-gmeow-english ;
     skos:definition "An open audience-value vocabulary identifying projection audiences backed by named disclosure circles. The value describes who may receive a projection; it is not itself the member Group or a disclosure posture."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for an audience value that stands for one named disclosure circle when a projection is targeted."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid listing members on the audience value or reading it as a disclosure posture."@x-gmeow-english ;
+    gmeow:howToUse "Declare one value per circle and point it to that DisclosureCircle with audienceCircle."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An open audience-value vocabulary identifying projection audiences backed by named disclosure circles. The value describes who may receive a projection; it is not itself the member Group or a disclosure posture."@x-gmeow-english .
 
 gmeow:worldObjectKindCup
@@ -617,9 +617,9 @@ gmeow:worldObjectKind
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "world object kind"@x-gmeow-english ;
     skos:definition "The attributed everyday kind of an entity in a represented world. Broader-kind inheritance supplies broader classifications without creating object subclasses."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to classify a represented entity by the everyday kind a source gives it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading an inferred broader kind as something the source itself asserted."@x-gmeow-english ;
+    gmeow:howToUse "State the most specific known WorldObjectKind; broader kinds follow from the hierarchy."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The attributed everyday kind of an entity in a represented world. Broader-kind inheritance supplies broader classifications without creating object subclasses."@x-gmeow-english .
 
 gmeow:worldObjectKindBroader
@@ -630,9 +630,9 @@ gmeow:worldObjectKindBroader
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "broader world object kind"@x-gmeow-english ;
     skos:definition "A directly broader everyday kind. This typed value hierarchy is distinct from Concept.subsumes and permits multiple broader classifications."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to place one everyday kind directly under a more general one."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid linking a kind back to itself through any chain of broader kinds."@x-gmeow-english ;
+    gmeow:howToUse "State each direct parent from the narrower kind; several parents are allowed."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A directly broader everyday kind. This typed value hierarchy is distinct from Concept.subsumes and permits multiple broader classifications."@x-gmeow-english .
 
 gmeow:recordedWorldObject
@@ -642,9 +642,9 @@ gmeow:recordedWorldObject
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "recorded world object"@x-gmeow-english ;
     skos:definition "The exact represented entity or part described by this provider record, bounded state view or contextual condition evaluation."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which entity or part a provider record, view or evaluation is about."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing at the record itself or at the provider’s handle string."@x-gmeow-english ;
+    gmeow:howToUse "Name the represented entity, keeping all members of one view on that same entity."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The exact represented entity or part described by this provider record, bounded state view or contextual condition evaluation."@x-gmeow-english .
 
 gmeow:providerProgram
@@ -654,9 +654,9 @@ gmeow:providerProgram
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provider program"@x-gmeow-english ;
     skos:definition "The actual providing SoftwareAgent, separate from a provider handle, record author or audience."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the software that reports an object or whose claims a view gathers."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid substituting the record’s author or the audience for the providing software."@x-gmeow-english ;
+    gmeow:howToUse "Name one SoftwareAgent on each object record and state view."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The actual providing SoftwareAgent, separate from a provider handle, record author or audience."@x-gmeow-english .
 
 gmeow:providerWorld
@@ -666,9 +666,9 @@ gmeow:providerWorld
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provider world"@x-gmeow-english ;
     skos:definition "The exact source world or environment identity within which provider handles and state claims are interpreted."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to fix the world in which a provider’s handles and state claims are to be read."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid merging histories from two worlds because one provider served both."@x-gmeow-english ;
+    gmeow:howToUse "Name the source’s own world resource once on each record and view."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The exact source world or environment identity within which provider handles and state claims are interpreted."@x-gmeow-english .
 
 gmeow:stateContent
@@ -679,9 +679,9 @@ gmeow:stateContent
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "canonical state content"@x-gmeow-english ;
     skos:definition "The artifact containing the selected meaningful state under its canonical encoding. Its contentDigest identifies those bytes, not the enclosing claim record."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to point from a state claim to the artifact that holds the encoded state."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing at the claim record itself or at the encoding profile."@x-gmeow-english ;
+    gmeow:howToUse "Name one InformationObject whose contentDigest equals the claim’s worldObjectState."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The artifact containing the selected meaningful state under its canonical encoding. Its contentDigest identifies those bytes, not the enclosing claim record."@x-gmeow-english .
 
 gmeow:stateEncodingProfile
@@ -691,9 +691,9 @@ gmeow:stateEncodingProfile
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "state encoding profile"@x-gmeow-english ;
     skos:definition "The explicit source artifact defining canonical encoding and meaningful-field selection, including kind, placement, label, appearance and parts as selected by the provider."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say under which encoding rules a state claim or view was produced."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid comparing digests made under different profiles as if they encoded the same fields."@x-gmeow-english ;
+    gmeow:howToUse "Name one profile artifact, carrying its own digest, on the claim and on any view that holds it."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The explicit source artifact defining canonical encoding and meaningful-field selection, including kind, placement, label, appearance and parts as selected by the provider."@x-gmeow-english .
 
 gmeow:stateViewMember
@@ -704,9 +704,9 @@ gmeow:stateViewMember
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "state view member"@x-gmeow-english ;
     skos:definition "A retained state claim in this explicitly bounded inventory. Membership asserts no global coverage beyond the declared view."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to include a state claim in the inventory that a view is computed over."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid mixing claims about another object, provider, world or profile into the view."@x-gmeow-english ;
+    gmeow:howToUse "State it for each retained claim, superseded ones included."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A retained state claim in this explicitly bounded inventory. Membership asserts no global coverage beyond the declared view."@x-gmeow-english .
 
 gmeow:currentStateClaim
@@ -717,9 +717,9 @@ gmeow:currentStateClaim
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "current state claim"@x-gmeow-english ;
     skos:definition "A state-view member with no superseding member in that same inventory. All concurrent heads are retained; time values do not rank or choose among them."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to mark the claims in a view that nothing else in that view supersedes."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid picking a single winner among concurrent claims by time or order."@x-gmeow-english ;
+    gmeow:howToUse "State it for exactly the members that have no superseding member, listing each of them."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A state-view member with no superseding member in that same inventory. All concurrent heads are retained; time values do not rank or choose among them."@x-gmeow-english .
 
 gmeow:answersRequestRevision
@@ -729,9 +729,9 @@ gmeow:answersRequestRevision
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "answers request revision"@x-gmeow-english ;
     skos:definition "The exact request revision answered by a transition, response, fulfillment, correction, acceptance, offered object or contextual condition evaluation. No domain forces every bearer into a record class."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to bind a record, offered object or evaluation to the request revision it concerns."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing at the request as a general topic when a particular revision was answered."@x-gmeow-english ;
+    gmeow:howToUse "Name the WorldObjectRequest revision itself, and keep every binding of one record on that same revision."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The exact request revision answered by a transition, response, fulfillment, correction, acceptance, offered object or contextual condition evaluation. No domain forces every bearer into a record class."@x-gmeow-english .
 
 gmeow:fulfilledObject
@@ -742,9 +742,9 @@ gmeow:fulfilledObject
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provided object"@x-gmeow-english ;
     skos:definition "The actual entity identified by a fulfillment report, without implying that the agent accepted it."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the thing that a fulfillment report says was provided."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the link as the agent having accepted or even seen the object."@x-gmeow-english ;
+    gmeow:howToUse "Name one provided Entity on the report; its condition evaluations must concern that same entity."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The actual entity identified by a fulfillment report, without implying that the agent accepted it."@x-gmeow-english .
 
 gmeow:fulfillmentEvaluation
@@ -755,9 +755,9 @@ gmeow:fulfillmentEvaluation
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "fulfillment condition evaluation"@x-gmeow-english ;
     skos:definition "A ConditionEvaluation offered for this fulfillment's provided object and exact request revision. Its functional observed feature remains the Condition, never the object."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to attach to a fulfillment report the evaluation that backs one of its condition claims."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reusing an evaluation made for another object or request revision."@x-gmeow-english ;
+    gmeow:howToUse "Supply an evaluation of a stated condition bound to the report’s object and revision; one backing a met condition also needs a held verdict, an evaluator and a source."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A ConditionEvaluation offered for this fulfillment's provided object and exact request revision. Its functional observed feature remains the Condition, never the object."@x-gmeow-english .
 
 gmeow:requestCondition
@@ -768,9 +768,9 @@ gmeow:requestCondition
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "request condition"@x-gmeow-english ;
     skos:definition "A source-stated Condition of this exact request revision, retaining the canonical conditionText prose. Unknown criteria are not silently invented."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to attach an acceptance criterion that the source itself stated for a request."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding criteria that the source did not state, since a fulfillment must answer each one."@x-gmeow-english ;
+    gmeow:howToUse "Link the revision to a Condition carrying the source’s prose in conditionText."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A source-stated Condition of this exact request revision, retaining the canonical conditionText prose. Unknown criteria are not silently invented."@x-gmeow-english .
 
 gmeow:requestDesire
@@ -781,9 +781,9 @@ gmeow:requestDesire
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "requesting desire"@x-gmeow-english ;
     skos:definition "The actual Desire associated with an object request. Request record and intrinsic intentional mode remain distinct."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to connect a request record with the wanting that it expresses."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid typing the request itself as a Desire."@x-gmeow-english ;
+    gmeow:howToUse "Point from the request revision to the agent’s actual Desire."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The actual Desire associated with an object request. Request record and intrinsic intentional mode remain distinct."@x-gmeow-english .
 
 gmeow:acceptedFulfillment
@@ -794,9 +794,9 @@ gmeow:acceptedFulfillment
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "accepted fulfillment"@x-gmeow-english ;
     skos:definition "The exact fulfillment report to which this acceptance act responds."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which fulfillment report an acceptance responds to."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing at the provided object or a report on another request revision."@x-gmeow-english ;
+    gmeow:howToUse "Name one RequestFulfillment whose answered revision matches that of the acceptance."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The exact fulfillment report to which this acceptance act responds."@x-gmeow-english .
 
 gmeow:circleOwner
@@ -807,9 +807,9 @@ gmeow:circleOwner
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "circle owner"@x-gmeow-english ;
     skos:definition "The Agent maintaining this named informal disclosure circle, without making it a formally acting Organization."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the agent who keeps a disclosure circle."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring membership, or an organisation’s legal agency, from ownership."@x-gmeow-english ;
+    gmeow:howToUse "Name one owning Agent on the circle."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The Agent maintaining this named informal disclosure circle, without making it a formally acting Organization."@x-gmeow-english .
 
 gmeow:circleMember
@@ -820,9 +820,9 @@ gmeow:circleMember
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "circle member"@x-gmeow-english ;
     skos:definition "An explicitly recorded member Agent of an informal disclosure circle. It is not Organization.hasMember and supplies no implicit membership from ownership."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to record that an agent belongs to a disclosure circle."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding the owner as a member without a record, or using Organization.hasMember."@x-gmeow-english ;
+    gmeow:howToUse "State it from the circle once for each explicitly recorded member."@x-gmeow-english ;
     skos:example "Retain this documented meaning: An explicitly recorded member Agent of an informal disclosure circle. It is not Organization.hasMember and supplies no implicit membership from ownership."@x-gmeow-english .
 
 gmeow:disclosureOwner
@@ -832,9 +832,9 @@ gmeow:disclosureOwner
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "disclosure owner"@x-gmeow-english ;
     skos:definition "The explicit Agent whose own agency or owned circle bounds a claim's disclosure posture."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name whose agency or circle bounds how far a claim may be disclosed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid filling it from the recorder or provider when the source names no owner."@x-gmeow-english ;
+    gmeow:howToUse "State the Agent on agent-internal claims, and the circle’s owner on named-circle claims."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The explicit Agent whose own agency or owned circle bounds a claim's disclosure posture."@x-gmeow-english .
 
 gmeow:disclosureCircle
@@ -844,9 +844,9 @@ gmeow:disclosureCircle
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "disclosure circle"@x-gmeow-english ;
     skos:definition "The actual named circle selected for this claim's named-circle disclosure posture, separate from an audience quality value."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which circle a claim restricted to a named circle may be disclosed within."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting an audience value here in place of the circle."@x-gmeow-english ;
+    gmeow:howToUse "Name each intended DisclosureCircle on the claim, together with disclosureOwner for that circle’s owner."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The actual named circle selected for this claim's named-circle disclosure posture, separate from an audience quality value."@x-gmeow-english .
 
 gmeow:audienceCircle
@@ -857,9 +857,9 @@ gmeow:audienceCircle
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "audience circle"@x-gmeow-english ;
     skos:definition "The actual informal Group represented by this audience value. This bridge does not identify the quality value with the Group."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to connect a circle audience value to the group of agents it stands for."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid equating the audience value with the circle through identity."@x-gmeow-english ;
+    gmeow:howToUse "State one DisclosureCircle on each CircleAudience value."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The actual informal Group represented by this audience value. This bridge does not identify the quality value with the Group."@x-gmeow-english .
 
 gmeow:worldObjectState
@@ -870,9 +870,9 @@ gmeow:worldObjectState
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "meaningful object state digest"@x-gmeow-english ;
     skos:definition "The supplied byte digest of the selected meaningful-state artifact encoded under an explicit canonical profile. The digest datatype identifies BLAKE3-256, SHA-256 or MD5; its lexical form is bare lowercase hexadecimal. The claim record's own bytes are distinct from the selected artifact."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the digest that names the object state a claim is asserting."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid supplying the digest of the claim record, or an untyped hexadecimal string."@x-gmeow-english ;
+    gmeow:howToUse "Supply one BLAKE3-256, SHA-256 or MD5 typed literal in bare lowercase hexadecimal, matching the state artifact."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The algorithm-tagged digest of meaningful state encoded under an explicit canonical profile. The claim record is an InformationObject; its own bytes are distinct from the selected state artifact."@x-gmeow-english .
 
 gmeow:providerHandle
@@ -882,9 +882,9 @@ gmeow:providerHandle
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provider handle"@x-gmeow-english ;
     skos:definition "The exact opaque handle supplied by a provider for an object or part. Preserve it verbatim within explicit provider/world scope; identical handles in other scopes imply no identity."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep the token by which a provider refers to an object or part."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating the handle as a global identifier or normalising its characters."@x-gmeow-english ;
+    gmeow:howToUse "Copy it verbatim as the supplied xsd:string or xsd:token, within a record naming provider and world."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. This declaration does not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The exact opaque handle supplied by a provider for an object or part. Preserve it verbatim within explicit provider/world scope; identical handles in other scopes imply no identity."@x-gmeow-english .
 
@@ -895,9 +895,9 @@ gmeow:worldObjectCapability
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provider capability code"@x-gmeow-english ;
     skos:definition "A capability offered for the object under its provider's original code, retained verbatim. A code is neither an access grant nor a proof of present usability."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to list something that a provider says an object can do, in the provider’s own code."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating the code as permission to act or as a test that it works now."@x-gmeow-english ;
+    gmeow:howToUse "State one verbatim code per capability, as the supplied xsd:string or xsd:token."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A capability offered for the object under its provider's original code, retained verbatim. A code is neither an access grant nor a proof of present usability."@x-gmeow-english .
 
 gmeow:firstSeenAt
@@ -907,9 +907,9 @@ gmeow:firstSeenAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provider first-seen time"@x-gmeow-english ;
     skos:definition "The original date-time at which the environment reports first seeing the object. It is not a global first or a supersession ordering key."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for when the environment says it first saw an object."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it to decide which state claim replaces another, or as a global first sighting."@x-gmeow-english ;
+    gmeow:howToUse "Keep the xsd:dateTime the provider reported, unchanged, on that provider’s object record."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The original date-time at which the environment reports first seeing the object. It is not a global first or a supersession ordering key."@x-gmeow-english .
 
 gmeow:semanticTypeAsRecorded
@@ -919,9 +919,9 @@ gmeow:semanticTypeAsRecorded
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "semantic type as recorded"@x-gmeow-english ;
     skos:definition "The provider's original semantic-type code for which no WorldObjectKind was supplied. Keep the code unchanged rather than inventing a kind or identity."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep a provider’s type code when no everyday kind was supplied for it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid guessing a WorldObjectKind from the code’s spelling."@x-gmeow-english ;
+    gmeow:howToUse "Record the type code where a worldObjectKind would otherwise classify the object, keeping the supplied xsd:string or xsd:token unchanged."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The provider's original semantic-type code for which no WorldObjectKind was supplied. Keep the code unchanged rather than inventing a kind or identity."@x-gmeow-english .
 
 gmeow:worldIdentifier
@@ -931,9 +931,9 @@ gmeow:worldIdentifier
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "created world identifier"@x-gmeow-english ;
     skos:definition "The source's exact identifier of the environment brought into being by a reported creation event. The code is provider-scoped and does not certify event execution."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep the code a source gives the environment that a creation event brought into being."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the code as proof that the creation ran, or as unique across providers."@x-gmeow-english ;
+    gmeow:howToUse "Supply the creation report’s own environment code as an xsd:string or xsd:token, read within that provider’s scope."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. This declaration does not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The source's exact identifier of the environment brought into being by a reported creation event. The code is provider-scoped and does not certify event execution."@x-gmeow-english .
 
@@ -945,9 +945,9 @@ gmeow:missingCapability
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "missing capability wording"@x-gmeow-english ;
     skos:definition "The agent's original words describing what it says the environment lacks, retaining language and direction when supplied."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep what the agent said was lacking when it made the request."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid converting the wording into a capability code or a verified defect of the environment."@x-gmeow-english ;
+    gmeow:howToUse "Quote the agent’s sentence on the request revision, retaining any language and direction."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The agent's original words describing what it says the environment lacks, retaining language and direction when supplied."@x-gmeow-english .
 
 gmeow:dreamEpisodeAsRecorded
@@ -958,9 +958,9 @@ gmeow:dreamEpisodeAsRecorded
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "dream episode as recorded"@x-gmeow-english ;
     skos:definition "The exact source episode code or wording retained as request-origin evidence, without inventing a dream episode entity or asserting an unrecorded event."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use as origin evidence when the source ties a request to a particular dream episode."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid minting a dream episode entity from the recorded code."@x-gmeow-english ;
+    gmeow:howToUse "Record the episode code or wording as a literal on the request revision, keeping any supplied language and direction."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The exact source episode code or wording retained as request-origin evidence, without inventing a dream episode entity or asserting an unrecorded event."@x-gmeow-english .
 
 gmeow:dreamPhaseAsRecorded
@@ -971,9 +971,9 @@ gmeow:dreamPhaseAsRecorded
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "dream phase as recorded"@x-gmeow-english ;
     skos:definition "The exact phase code or wording from the source dream-origin record, without inferring a phase taxonomy or universal clock."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use as origin evidence when a dream-origin record says in which phase a request arose."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid mapping the label onto a sleep-phase classification or a clock time."@x-gmeow-english ;
+    gmeow:howToUse "Copy the phase designation from the dream-origin record onto the request revision without normalising its spelling or spacing."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The exact phase code or wording from the source dream-origin record, without inferring a phase taxonomy or universal clock."@x-gmeow-english .
 
 gmeow:workReferenceKind
@@ -984,9 +984,9 @@ gmeow:workReferenceKind
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "work reference kind"@x-gmeow-english ;
     skos:definition "The source-attributed kind of a cited work reference, distinct from the activity that may have produced it."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say what sort of reference a particular cited work is, according to the source."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid deriving the kind from the activity that may have produced the artifact."@x-gmeow-english ;
+    gmeow:howToUse "On the CitedWorkEvidence, name the WorkReferenceKind value that expresses the source’s own classification of the reference."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The source-attributed kind of a cited work reference, distinct from the activity that may have produced it."@x-gmeow-english .
 
 gmeow:workVerifiedStatus
@@ -997,9 +997,9 @@ gmeow:workVerifiedStatus
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "work verification status"@x-gmeow-english ;
     skos:definition "The source-reported verification status of cited work, without substituting a native verification certificate or inferring fulfillment."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to record what the source reports about the checking of a particular cited work."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading a verified report as showing that the request was fulfilled."@x-gmeow-english ;
+    gmeow:howToUse "On the CitedWorkEvidence, name the WorkVerifiedStatus matching what the source reported, without replacing it with the result of a later check."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The source-reported verification status of cited work, without substituting a native verification certificate or inferring fulfillment."@x-gmeow-english .
 
 gmeow:acceptanceText
@@ -1010,9 +1010,9 @@ gmeow:acceptanceText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "acceptance words"@x-gmeow-english ;
     skos:definition "The accepting agent's original words, retaining language and direction when supplied. The statement is evidence of acceptance, not wording fabricated from fulfillment."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep the words with which the agent accepted."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid composing a sentence of acceptance on the agent’s behalf or translating theirs."@x-gmeow-english ;
+    gmeow:howToUse "Quote the agent’s own wording, with its language and direction when the source supplies them."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The accepting agent's original words, retaining language and direction when supplied. The statement is evidence of acceptance, not wording fabricated from fulfillment."@x-gmeow-english .
 
 gmeow:inspectedAt
@@ -1023,9 +1023,9 @@ gmeow:inspectedAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "recorded inspection time"@x-gmeow-english ;
     skos:definition "The source-supplied date-time of inspection recorded in a fulfillment report, distinct from acceptance time and provider first-seen time."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for when the provided object was inspected, as the fulfillment report records it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating inspection as acceptance or as the moment the object was first seen."@x-gmeow-english ;
+    gmeow:howToUse "Add the inspection xsd:dateTime to the RequestFulfillment only when the source gives one."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The source-supplied date-time of inspection recorded in a fulfillment report, distinct from acceptance time and provider first-seen time."@x-gmeow-english .
 
 gmeow:acceptedAt
@@ -1036,9 +1036,9 @@ gmeow:acceptedAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "object acceptance time"@x-gmeow-english ;
     skos:definition "The recorded instant of the acceptance act, distinct from a document's dateAccepted and from the source record's transaction time."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the instant at which the agent performed the acceptance."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid copying the inspection time, the document date or the storage time into it."@x-gmeow-english ;
+    gmeow:howToUse "Supply on the ObjectAcceptance the xsd:dateTime of the act itself, even if the record was stored later."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The recorded instant of the acceptance act, distinct from a document's dateAccepted and from the source record's transaction time."@x-gmeow-english .
 
 gmeow:requestRevisionDigest
@@ -1048,9 +1048,9 @@ gmeow:requestRevisionDigest
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "answered request revision digest"@x-gmeow-english ;
     skos:definition "The supplied byte digest of the exact request revision an offer, fulfillment or acceptance answers. The complete algorithm-typed literal must also be a contentDigest of that revision; it does not hash the response."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to record which bytes of a request an offer, fulfillment or acceptance was answering."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid hashing the response itself, or stating the digest without naming the answered revision."@x-gmeow-english ;
+    gmeow:howToUse "Copy the revision’s contentDigest as the same algorithm-typed, lowercase hexadecimal literal."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The algorithm-tagged digest of the exact request revision an offer, fulfillment or acceptance answers. It must agree with that revision's own contentDigest, not hash the response."@x-gmeow-english .
 
 gmeow:requestTransitionAt
@@ -1061,9 +1061,9 @@ gmeow:requestTransitionAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "recorded request transition time"@x-gmeow-english ;
     skos:definition "The original date-time reported for a request transition. It neither orders causal replacement nor proves an act occurred without source evidence."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the time a source gives for a request’s change of state."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid ordering replacements by this time or treating it as proof of the change."@x-gmeow-english ;
+    gmeow:howToUse "Supply on the RequestTransition the xsd:dateTime exactly as the source reports it, even when it disagrees with the order of other records."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The original date-time reported for a request transition. It neither orders causal replacement nor proves an act occurred without source evidence."@x-gmeow-english .
 
 gmeow:requestState
@@ -1073,9 +1073,9 @@ gmeow:requestState
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "request state"@x-gmeow-english ;
     skos:definition "The explicitly recorded state of an object request or its transition claim. Missing state is unknown; differing reports retain separate attributed records."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which lifecycle state a source reports for a request or in a transition."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid overwriting one source’s state with another’s, or assuming a state when none is reported."@x-gmeow-english ;
+    gmeow:howToUse "Name a RequestState on the request or on a transition, which takes at most one; keep differing reports as separate attributed records."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The explicitly recorded state of an object request or its transition claim. Missing state is unknown; differing reports retain separate attributed records."@x-gmeow-english .
 
 gmeow:originFocus
@@ -1086,9 +1086,9 @@ gmeow:originFocus
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "request origin focus"@x-gmeow-english ;
     skos:definition "The actual entity on which the agent's attention was focused when the request originated."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name what the agent was attending to when the request arose."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid taking the focused entity to be the object that is requested."@x-gmeow-english ;
+    gmeow:howToUse "Link the request revision to that Entity when the source identifies it."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The actual entity on which the agent's attention was focused when the request originated."@x-gmeow-english .
 
 gmeow:preferredLocation
@@ -1099,9 +1099,9 @@ gmeow:preferredLocation
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "desired object location"@x-gmeow-english ;
     skos:definition "The Location where a Desire's bearer would welcome the object, not a claim that it is actually there or a cast of the request into an intentional mode."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say where the one who wants the object would like to have it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading it as where the object is, or stating it on the request record."@x-gmeow-english ;
+    gmeow:howToUse "State it on the Desire, naming the welcomed Location."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The Location where a Desire's bearer would welcome the object, not a claim that it is actually there or a cast of the request into an intentional mode."@x-gmeow-english .
 
 gmeow:recordsResponse
@@ -1112,9 +1112,9 @@ gmeow:recordsResponse
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "records response"@x-gmeow-english ;
     skos:definition "A response record retained for this exact request revision. The link does not imply that acknowledgement fulfilled or settled it."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep with a request revision the replies it received, none of which by itself fulfills it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attaching a reply that answered an earlier or later revision."@x-gmeow-english ;
+    gmeow:howToUse "Link the revision to each RequestResponse that names it as the answered revision."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A response record retained for this exact request revision. The link does not imply that acknowledgement fulfilled or settled it."@x-gmeow-english .
 
 gmeow:defeatsResponse
@@ -1125,9 +1125,9 @@ gmeow:defeatsResponse
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "corrects response evidence"@x-gmeow-english ;
     skos:definition "The original response record challenged by this correction, retained as evidence rather than erased or treated as an event that never happened."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to mark which reply a correction disputes, while that reply stays on record as having been sent."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the challenged reply as never having been sent."@x-gmeow-english ;
+    gmeow:howToUse "Point from the RequestCorrection to the original RequestResponse, leaving that record intact."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The original response record challenged by this correction, retained as evidence rather than erased or treated as an event that never happened."@x-gmeow-english .
 
 gmeow:correctsTransition
@@ -1138,9 +1138,9 @@ gmeow:correctsTransition
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "corrects transition evidence"@x-gmeow-english ;
     skos:definition "The original transition record corrected by this source-backed correction, without rewriting the original history."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to mark which recorded change of state a correction says was mistaken, while the original history stays as written."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for a mistaken reply, which defeatsResponse targets."@x-gmeow-english ;
+    gmeow:howToUse "Point from the RequestCorrection to the original RequestTransition of the same revision."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The original transition record corrected by this source-backed correction, without rewriting the original history."@x-gmeow-english .
 
 gmeow:citesWork
@@ -1150,9 +1150,9 @@ gmeow:citesWork
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "cites work evidence"@x-gmeow-english ;
     skos:definition "The exact source work artifact cited as done. Citation is distinct from genealogical derivation and does not itself verify the work."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to point from a fulfillment report to the work it cites as done."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it to say that one artifact was derived from another."@x-gmeow-english ;
+    gmeow:howToUse "Link the report to each CitedWorkEvidence artifact it relies on."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The exact source work artifact cited as done. Citation is distinct from genealogical derivation and does not itself verify the work."@x-gmeow-english .
 
 gmeow:recordsFulfillment
@@ -1163,9 +1163,9 @@ gmeow:recordsFulfillment
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "records fulfillment"@x-gmeow-english ;
     skos:definition "A retained fulfillment report for this exact request revision, distinct from the agent's acceptance."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep with a request revision the reports that something was provided for it, ahead of any acceptance."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid taking the presence of a report to mean that the requester was satisfied."@x-gmeow-english ;
+    gmeow:howToUse "Add one link per RequestFulfillment answering that very revision, and record any acceptance separately."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A retained fulfillment report for this exact request revision, distinct from the agent's acceptance."@x-gmeow-english .
 
 gmeow:meetsCondition
@@ -1176,9 +1176,9 @@ gmeow:meetsCondition
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reported met condition"@x-gmeow-english ;
     skos:definition "A source-stated Condition this fulfillment claims was met, backed by a separately attributed ConditionEvaluation for the same offered object and request revision."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to claim that the provided object satisfies a condition stated on the request."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid claiming a condition the revision never stated, or one with no evaluation behind it."@x-gmeow-english ;
+    gmeow:howToUse "State it on the report once for every condition of the answered revision, each with a held evaluation."@x-gmeow-english ;
     skos:example "Retain this documented meaning: A source-stated Condition this fulfillment claims was met, backed by a separately attributed ConditionEvaluation for the same offered object and request revision."@x-gmeow-english .
 
 gmeow:acceptedBy
@@ -1189,9 +1189,9 @@ gmeow:acceptedBy
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "object accepted by"@x-gmeow-english ;
     skos:definition "The Agent performing this acceptance act, distinct from the provider, inspector or author of the fulfillment report."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the agent who did the accepting."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming the provider, the inspector or the fulfillment author unless that agent accepted."@x-gmeow-english ;
+    gmeow:howToUse "Point from the ObjectAcceptance to the accepting Agent."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The Agent performing this acceptance act, distinct from the provider, inspector or author of the fulfillment report."@x-gmeow-english .
 
 gmeow:acceptanceEvidence
@@ -1202,9 +1202,9 @@ gmeow:acceptanceEvidence
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "acceptance source evidence"@x-gmeow-english ;
     skos:definition "The original documentary artifact supporting this acceptance act. Evidence describes the act without asserting that a later document generated the earlier event."@x-gmeow-english ;
-    gmeow:useWhen "Use for an explicitly attributed environment record with exact source identities."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to cite the document that shows an acceptance act took place."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid stating that the evidence document generated the acceptance it describes."@x-gmeow-english ;
+    gmeow:howToUse "Link each ObjectAcceptance to the original InformationObject that records it."@x-gmeow-english ;
     skos:example "Retain this documented meaning: The original documentary artifact supporting this acceptance act. Evidence describes the act without asserting that a later document generated the earlier event."@x-gmeow-english .
 
 # Structural contracts and real canonical bridges.

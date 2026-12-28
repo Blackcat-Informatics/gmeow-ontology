@@ -2272,16 +2272,16 @@ msgid "An immutable rule retains the actual supplied token without normalizing t
 msgstr "不可变规则保留实际提供的词元，不规范化原始回执字段或结果。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionToolField|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the reviewed rule actually supplies this parameter."
-msgstr "在经过审阅的规则实际提供此参数时使用。"
+msgid "Use to say where in a receipt a correction reader finds the identity of the called tool under a rule release."
+msgstr "用于说明在某规则版本下，纠正读取器从回执的何处获得被调用工具的身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionToolField|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid guessing missing labels or outcomes, retyping source strings, interpreting labels as JSON paths or predicate IRIs, or choosing the first duplicate field silently."
-msgstr "避免猜测缺失标签或结果、改变来源字符串类型、将标签解释为 JSON 路径或谓词 IRI，或静默选择首个重复字段。"
+msgid "Avoid writing the tool’s own name here, or silently taking the first of repeated fields with that label."
+msgstr "避免在此填写工具本身的名称，也避免在标签重复时默默取第一个字段。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionToolField|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the exact supplied xsd:token on the actual immutable ReadingRule. Preserve source receipt occurrences, original payload types and the declared interpretation separately; changed parameters require a new release and this declaration executes no lookup or outcome classifier."
-msgstr "在实际不可变 ReadingRule 上保留来源提供的完整 xsd:token。来源回执发生实例、原始载荷类型及声明解释单独保留；参数改变须产生新版本，此声明不执行查找或结果分类。"
+msgid "Copy the supplied tool field label as one xsd:token on the release; a release selected through frictionRule needs it with the other three friction parameters."
+msgstr "把所提供的工具字段标签抄录为版本上的一个 xsd:token；经 frictionRule 选用的版本须同时具备它和另外三个摩擦参数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionArgumentsField|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "correction arguments field"
@@ -2300,16 +2300,16 @@ msgid "An immutable rule retains the actual supplied token without normalizing t
 msgstr "不可变规则保留实际提供的词元，不规范化原始回执字段或结果。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionArgumentsField|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the reviewed rule actually supplies this parameter."
-msgstr "在经过审阅的规则实际提供此参数时使用。"
+msgid "Use to say which labelled part of a receipt holds a call’s arguments, so that a correction reader can find them."
+msgstr "用于说明回执中哪个带标签的部分保存调用参数，以便纠正读取器找到它们。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionArgumentsField|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid guessing missing labels or outcomes, retyping source strings, interpreting labels as JSON paths or predicate IRIs, or choosing the first duplicate field silently."
-msgstr "避免猜测缺失标签或结果、改变来源字符串类型、将标签解释为 JSON 路径或谓词 IRI，或静默选择首个重复字段。"
+msgid "Avoid reading the label as a JSON path, or comparing arguments on the strength of the label alone."
+msgstr "避免把该标签理解为 JSON 路径，或仅凭标签就比较参数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionArgumentsField|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the exact supplied xsd:token on the actual immutable ReadingRule. Preserve source receipt occurrences, original payload types and the declared interpretation separately; changed parameters require a new release and this declaration executes no lookup or outcome classifier."
-msgstr "在实际不可变 ReadingRule 上保留来源提供的完整 xsd:token。来源回执发生实例、原始载荷类型及声明解释单独保留；参数改变须产生新版本，此声明不执行查找或结果分类。"
+msgid "Supply the label exactly as the receipts spell their argument field, as one xsd:token on the ReadingRule release."
+msgstr "按回执对参数字段的原有写法给出该标签，作为 ReadingRule 版本上的一个 xsd:token。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionOutcomeField|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "correction outcome field"
@@ -2328,16 +2328,16 @@ msgid "An immutable rule retains the actual supplied token without normalizing t
 msgstr "不可变规则保留实际提供的词元，不规范化原始回执字段或结果。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionOutcomeField|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the reviewed rule actually supplies this parameter."
-msgstr "在经过审阅的规则实际提供此参数时使用。"
+msgid "Use to declare where a receipt records how an attempt ended, for comparison with frictionUnsucceededOutcome."
+msgstr "用于声明回执在何处记录尝试的结果，以便与 frictionUnsucceededOutcome 比对。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionOutcomeField|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid guessing missing labels or outcomes, retyping source strings, interpreting labels as JSON paths or predicate IRIs, or choosing the first duplicate field silently."
-msgstr "避免猜测缺失标签或结果、改变来源字符串类型、将标签解释为 JSON 路径或谓词 IRI，或静默选择首个重复字段。"
+msgid "Avoid putting a failure code here, or treating a missing or unreadable field as a failed attempt."
+msgstr "避免在此填入失败代码，也避免把缺失或无法读取的字段当作尝试失败。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionOutcomeField|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the exact supplied xsd:token on the actual immutable ReadingRule. Preserve source receipt occurrences, original payload types and the declared interpretation separately; changed parameters require a new release and this declaration executes no lookup or outcome classifier."
-msgstr "在实际不可变 ReadingRule 上保留来源提供的完整 xsd:token。来源回执发生实例、原始载荷类型及声明解释单独保留；参数改变须产生新版本，此声明不执行查找或结果分类。"
+msgid "Copy the supplied outcome field label as one xsd:token on the release, separately from the failure code."
+msgstr "把结果字段标签抄录为版本上的一个 xsd:token，与失败代码分开记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionUnsucceededOutcome|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "correction unsuccessful outcome"
@@ -2356,13 +2356,85 @@ msgid "An immutable rule retains the actual supplied token without normalizing t
 msgstr "不可变规则保留实际提供的词元，不规范化原始回执字段或结果。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionUnsucceededOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the reviewed rule actually supplies this parameter."
-msgstr "在经过审阅的规则实际提供此参数时使用。"
+msgid "Use to declare which outcome token the reader takes to mean that an attempt did not succeed."
+msgstr "用于声明读取器把哪个结果记号理解为尝试未成功。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionUnsucceededOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid guessing missing labels or outcomes, retyping source strings, interpreting labels as JSON paths or predicate IRIs, or choosing the first duplicate field silently."
-msgstr "避免猜测缺失标签或结果、改变来源字符串类型、将标签解释为 JSON 路径或谓词 IRI，或静默选择首个重复字段。"
+msgid "Avoid assuming a universal failure code, or counting the absence of a success code as this outcome."
+msgstr "避免假定存在通用失败代码，或把缺少成功代码算作该结果。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionUnsucceededOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the exact supplied xsd:token on the actual immutable ReadingRule. Preserve source receipt occurrences, original payload types and the declared interpretation separately; changed parameters require a new release and this declaration executes no lookup or outcome classifier."
-msgstr "在实际不可变 ReadingRule 上保留来源提供的完整 xsd:token。来源回执发生实例、原始载荷类型及声明解释单独保留；参数改变须产生新版本，此声明不执行查找或结果分类。"
+msgid "Copy the source’s exact code as one xsd:token on the release; it is matched against the outcome field."
+msgstr "把来源的准确代码抄录为版本上的一个 xsd:token；读取器将其与结果字段的值比对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/minimumRun|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a reading rule requires a match to cover an unbroken span of words and its least length is to be stated."
+msgstr "当某解读规则要求匹配覆盖一段连续的词语、且需要声明其最小长度时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/minimumRun|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading the run length as a share of the text, or assuming a length when the rule states none."
+msgstr "避免把连续长度理解为占文本的比例，也避免在规则未声明时自行假定长度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/minimumRun|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one xsd:positiveInteger on the immutable rule release; a different length calls for a new release."
+msgstr "在不可变的规则版本上给出一个 xsd:positiveInteger；长度不同则需发布新版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/minimumShare|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a reading rule requires a match to reach a proportion and the least accepted value is to be stated."
+msgstr "当某解读规则要求匹配达到一定比例、且需要声明可接受的最小值时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/minimumShare|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid supplying zero, a percentage above one or a measured share from a particular match."
+msgstr "避免填零、大于一的百分数，或某次匹配实测得到的比例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/minimumShare|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one xsd:decimal greater than zero and at most one on the rule release."
+msgstr "在规则版本上给出一个大于零且不超过一的 xsd:decimal。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/restatementMinimumRun|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to set how many consecutive source words a text must repeat before a restatement rule counts it."
+msgstr "用于设定文本须重复多少个连续来源词，复述规则才予以认定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/restatementMinimumRun|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid omitting it from a RestatementRule, or confusing it with the uncommon-word count for short sources."
+msgstr "避免在 RestatementRule 中省略它，也避免把它与短来源所需的罕见词数混淆。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/restatementMinimumRun|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one xsd:positiveInteger on each RestatementRule release; it serves as that rule’s minimumRun."
+msgstr "在每个 RestatementRule 版本上给出一个 xsd:positiveInteger；它即该规则的 minimumRun。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/restatementMinimumUncommonWords|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to set how many uncommon words a source shorter than the minimum run needs for its whole repetition to count."
+msgstr "用于设定短于最小连续长度的来源须含多少个罕见词，其整体重复才予以认定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/restatementMinimumUncommonWords|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading zero as an unset value; it is a deliberate threshold."
+msgstr "避免把零理解为未设置；它是有意设定的阈值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/restatementMinimumUncommonWords|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one xsd:nonNegativeInteger on the release, alongside the rule’s declared common-word inventory."
+msgstr "在版本上给出一个 xsd:nonNegativeInteger，并配合规则声明的常用词清单。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cueCounterExample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to document a boundary for a judge: an invented text that lacks the cue and must not be taken to carry it."
+msgstr "用于向评判者标明一条边界：一段不含该线索、也不得视为带有该线索的虚构文本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cueCounterExample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a counterexample as evidence against the reading that the cue names."
+msgstr "避免把反例当作反对线索所指解读的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cueCounterExample|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "On the Cue, write a synthetic, language-tagged text from which the cue is absent."
+msgstr "在 Cue 上编写一段带语言标签、不含该线索的合成文本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cueExample|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to help a judge understand the cue through an invented text that does express it."
+msgstr "用于借一段确实表达该线索的虚构文本帮助评判者理解线索。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cueExample|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording a real speaker’s matched words here, which belongs to a CueMatch."
+msgstr "避免在此记录真实说话者被匹配到的话语，那属于 CueMatch。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cueExample|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "On the Cue, write a synthetic, language-tagged text in which the cue occurs."
+msgstr "在 Cue 上编写一段带语言标签、出现该线索的合成文本。"

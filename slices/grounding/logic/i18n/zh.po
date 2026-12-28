@@ -538,8 +538,8 @@ msgid "Use to enumerate the specifications that refine a given one."
 msgstr "用于枚举细化某个给定规格说明的各个规格说明。"
 
 msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid asserting it alongside its inverse; assert one direction and read the other."
-msgstr "不要与其逆关系同时断言；断言一个方向，读取另一个方向。"
+msgid "Do not use it for a later revision that drops an essential commitment, or to relate a class to its subclass; where isDeterminationOf already records the link, this direction follows and adds nothing to assert."
+msgstr "不要用于丢弃了某项本质承诺的后续修订，也不要用来关联类与其子类；当 isDeterminationOf 已记录该联系时，此方向随之成立，无须另行断言。"
 
 msgctxt "https://blackcatinformatics.ca/logic/hasDetermination|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Read it as the inverse view of logic:isDeterminationOf when walking from a general specification to its refinements."
@@ -586,8 +586,8 @@ msgid "Use to enumerate the particulars that realize a specification."
 msgstr "用于枚举实现某个规格说明的各特定对象。"
 
 msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid asserting it alongside its inverse; assert one direction and read the other."
-msgstr "不要与其逆关系同时断言；断言一个方向，读取另一个方向。"
+msgid "Do not expect a concretization of a schema to carry down to that schema’s further determinations: a unit that realizes the ancestor does not thereby realize a refinement. Where isConcretizationOf is stated, this direction follows and need not be written."
+msgstr "不要指望某图式的具体化向下传到对该图式的进一步确定上：实现了祖先图式的单元并不因此实现其细化。当 isConcretizationOf 已陈述时，此方向随之成立，无须写出。"
 
 msgctxt "https://blackcatinformatics.ca/logic/hasConcretization|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Query it to list the distinct units that share a model."
@@ -22105,8 +22105,8 @@ msgid "Use when the selected finite temporal expression requires strong next."
 msgstr "当所选有限时序表达式需要“强下一步”时使用。"
 
 msgctxt "https://blackcatinformatics.ca/logic/next|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."
-msgstr "不得将有限条件解释为无限轨迹保证，也不得把缺失证据转换为反对证据。"
+msgid "Do not read it as eventually or as a weak next that holds vacuously at the end: at a finalized last position it is opposed, and at an open frontier it is undetermined."
+msgstr "不要将其读作 eventually，或读作在末端空真的弱 next：在已终结的最后位置它为反对，在开放前沿它为未定。"
 
 msgctxt "https://blackcatinformatics.ca/logic/next|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind logic:next to its typed target and evaluate it under the selected context and explicit finite boundary."
@@ -22133,8 +22133,8 @@ msgid "Use when the selected finite temporal expression requires finite eventual
 msgstr "当所选有限时序表达式需要“有限轨迹上的最终”时使用。"
 
 msgctxt "https://blackcatinformatics.ca/logic/eventually|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."
-msgstr "不得将有限条件解释为无限轨迹保证，也不得把缺失证据转换为反对证据。"
+msgid "Do not call it false because no witness has appeared on an open prefix, or read it as a promise about infinitely long behaviour."
+msgstr "不要因开放前缀上尚未出现见证就判其为假，也不要将其读作对无限长行为的承诺。"
 
 msgctxt "https://blackcatinformatics.ca/logic/eventually|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind logic:eventually to its typed target and evaluate it under the selected context and explicit finite boundary."
@@ -22161,8 +22161,8 @@ msgid "Use when the selected finite temporal expression requires finite globally
 msgstr "当所选有限时序表达式需要“有限轨迹上的始终”时使用。"
 
 msgctxt "https://blackcatinformatics.ca/logic/globally|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."
-msgstr "不得将有限条件解释为无限轨迹保证，也不得把缺失证据转换为反对证据。"
+msgid "Do not report it supported while the prefix is open, or count a position without evidence as the counterexample that would oppose it."
+msgstr "前缀仍开放时不要报告它得到支持，也不要把没有证据的位置算作会反对它的反例。"
 
 msgctxt "https://blackcatinformatics.ca/logic/globally|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind logic:globally to its typed target and evaluate it under the selected context and explicit finite boundary."
@@ -22189,8 +22189,8 @@ msgid "Use when the selected finite temporal expression requires finite until ta
 msgstr "当所选有限时序表达式需要“有限直到的目标”时使用。"
 
 msgctxt "https://blackcatinformatics.ca/logic/until|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."
-msgstr "不得将有限条件解释为无限轨迹保证，也不得把缺失证据转换为反对证据。"
+msgid "Do not use it for weak until, where the right operand need never hold, or require the left operand at the witness position itself."
+msgstr "不要将其用于右操作数可永不成立的弱 until，也不要要求左操作数在见证位置本身成立。"
 
 msgctxt "https://blackcatinformatics.ca/logic/until|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind logic:until to its typed target and evaluate it under the selected context and explicit finite boundary."
@@ -22217,8 +22217,8 @@ msgid "Use when the selected finite temporal expression requires finite until ma
 msgstr "当所选有限时序表达式需要“有限直到的持续操作数”时使用。"
 
 msgctxt "https://blackcatinformatics.ca/logic/untilLeft|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."
-msgstr "不得将有限条件解释为无限轨迹保证，也不得把缺失证据转换为反对证据。"
+msgid "Do not assert it on a formula that has no until binding, or read it as holding globally: it is owed only at the positions before the witness."
+msgstr "不要在没有 until 绑定的公式上断言它，也不要将其读作全局成立：它只需在见证之前的各位置成立。"
 
 msgctxt "https://blackcatinformatics.ca/logic/untilLeft|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind logic:untilLeft to its typed target and evaluate it under the selected context and explicit finite boundary."
@@ -22245,8 +22245,8 @@ msgid "Use when the selected finite temporal expression requires immediate finit
 msgstr "当所选有限时序表达式需要“直接有限后继”时使用。"
 
 msgctxt "https://blackcatinformatics.ca/logic/finiteNext|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."
-msgstr "不得将有限条件解释为无限轨迹保证，也不得把缺失证据转换为反对证据。"
+msgid "Do not use it to reach a planned state beyond the committed head or to change world or standpoint; it steps one observed position within the same context coordinates."
+msgstr "不要用它到达已提交的日志头之后的计划状态，或改变世界与立场；它在相同语境坐标内前进一个观察到的位置。"
 
 msgctxt "https://blackcatinformatics.ca/logic/finiteNext|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind logic:finiteNext to its typed target and evaluate it under the selected context and explicit finite boundary."
@@ -22273,8 +22273,8 @@ msgid "Use when the selected finite temporal expression requires finite position
 msgstr "当所选有限时序表达式需要“当前或后续有限位置”时使用。"
 
 msgctxt "https://blackcatinformatics.ca/logic/finiteAtOrAfter|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."
-msgstr "不得将有限条件解释为无限轨迹保证，也不得把缺失证据转换为反对证据。"
+msgid "Do not use it where the current position must be excluded, or as a way to enumerate possible future schedules."
+msgstr "不要在必须排除当前位置之处使用它，也不要借它枚举可能的未来调度。"
 
 msgctxt "https://blackcatinformatics.ca/logic/finiteAtOrAfter|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind logic:finiteAtOrAfter to its typed target and evaluate it under the selected context and explicit finite boundary."
@@ -22301,8 +22301,8 @@ msgid "Use when the selected finite temporal expression requires finite position
 msgstr "当所选有限时序表达式需要“严格在前的有限位置”时使用。"
 
 msgctxt "https://blackcatinformatics.ca/logic/finiteStrictlyBefore|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."
-msgstr "不得将有限条件解释为无限轨迹保证，也不得把缺失证据转换为反对证据。"
+msgid "Do not use it as a general earlier-than relation or include the witness position in the interval it bounds."
+msgstr "不要将其用作一般的“早于”关系，也不要把见证位置纳入它所界定的区间。"
 
 msgctxt "https://blackcatinformatics.ca/logic/finiteStrictlyBefore|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Bind logic:finiteStrictlyBefore to its typed target and evaluate it under the selected context and explicit finite boundary."
@@ -22329,8 +22329,8 @@ msgid "Use to identify temporal observation basis when admitting or citing a fin
 msgstr "在接纳或引用有限观测时，用于标识“时序观测依据”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/TemporalObservationBasis|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not use it without saying which kind of basis is meant: a committed journal prefix and an observed state path are different evidence, and neither supplies the other’s order or finalization."
+msgstr "不要在未说明依据种类时使用它：已提交的日志前缀与观察到的状态路径是不同的证据，任何一方都不能提供对方的顺序或终结状态。"
 
 msgctxt "https://blackcatinformatics.ca/logic/TemporalObservationBasis|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:TemporalObservationBasis with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22357,12 +22357,12 @@ msgid "Use to identify observed committed journal prefix when admitting or citin
 msgstr "在接纳或引用有限观测时，用于标识“已观测提交日志前缀”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ObservedTemporalPrefix|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not use it for a sequence of states with no commit records, or take its hash chain as authentication of the separately attributed state claims that are evaluated over it."
+msgstr "不要用于没有提交记录的状态序列，也不要把它的哈希链当作对在其上求值的、另行归属的状态声明的认证。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ObservedTemporalPrefix|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain logic:ObservedTemporalPrefix with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
-msgstr "将 logic:ObservedTemporalPrefix 与所选观测的精确标识一并保留，并在使用时序判定前验证其声明的证据。"
+msgid "Record the prefixJournal, prefixEnactment, prefixInitialHead, prefixHead, prefixHeadHash and journalBoundary together; a change to any of them is a new observation that earlier verdicts do not cite."
+msgstr "将 prefixJournal、prefixEnactment、prefixInitialHead、prefixHead、prefixHeadHash 和 journalBoundary 一并记录；任何一项改变即构成早先裁定未引用的新观察。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ObservedTemporalPrefix|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."
@@ -22385,8 +22385,8 @@ msgid "Use to identify observed state path prefix when admitting or citing a fin
 msgstr "在接纳或引用有限观测时，用于标识“已观测状态路径前缀”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ObservedPathPrefix|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not present an observed state path as a committed journal: it carries no journal operations and cannot satisfy the journal admission that temporal operators over supplied RDF require."
+msgstr "不要把观察到的状态路径当作已提交的日志呈现：它不带任何日志操作，无法满足针对所提供 RDF 的时态算子所要求的日志准入。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ObservedPathPrefix|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:ObservedPathPrefix with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22413,12 +22413,12 @@ msgid "Use to identify journal future boundary when admitting or citing a finite
 msgstr "在接纳或引用有限观测时，用于标识“日志未来边界”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/JournalBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not treat a journal as finalized because no later entry has been seen, or as open merely by default: the status must be stated as evidence."
+msgstr "不要因为没有看到更晚的条目就认定日志已终结，也不要仅凭默认认定它仍开放：该状态必须作为证据陈述。"
 
 msgctxt "https://blackcatinformatics.ca/logic/JournalBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain logic:JournalBoundary with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
-msgstr "将 logic:JournalBoundary 与所选观测的精确标识一并保留，并在使用时序判定前验证其声明的证据。"
+msgid "Choose OpenJournalBoundary or FinalizedJournalBoundary from explicit evidence about the selected head, and let the prefix identity include that choice."
+msgstr "依据关于所选头部的明确证据选择 OpenJournalBoundary 或 FinalizedJournalBoundary，并让前缀身份包含这一选择。"
 
 msgctxt "https://blackcatinformatics.ca/logic/JournalBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."
@@ -22497,12 +22497,12 @@ msgid "Use to identify state path future boundary when admitting or citing a fin
 msgstr "在接纳或引用有限观测时，用于标识“状态路径未来边界”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/PathBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not use it to close or authenticate a commit journal; finalizing a state path closes quantification over the supplied states only, not over unobserved continuous time."
+msgstr "不要用它来封闭或认证提交日志；终结一条状态路径只封闭对所提供状态的量化，而非对未观察到的连续时间。"
 
 msgctxt "https://blackcatinformatics.ca/logic/PathBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain logic:PathBoundary with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
-msgstr "将 logic:PathBoundary 与所选观测的精确标识一并保留，并在使用时序判定前验证其声明的证据。"
+msgid "Choose OpenPathBoundary while the path may continue and FinalizedPathBoundary when the observation has no later member, as an explicit statement about the state inventory."
+msgstr "路径仍可能延续时选 OpenPathBoundary，观察中没有更后的成员时选 FinalizedPathBoundary，并作为关于状态清单的明确陈述。"
 
 msgctxt "https://blackcatinformatics.ca/logic/PathBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."
@@ -22581,8 +22581,8 @@ msgid "Use to identify journal initial head digest when admitting or citing a fi
 msgstr "在接纳或引用有限观测时，用于标识“日志初始头部摘要”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/journalInitialHead|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not derive the genesis anchor from whatever the first listed entry names as its previous head; an anchor taken from the chain cannot check the chain."
+msgstr "不要依据首个所列条目声称的前一头部来推得创世锚点；取自链本身的锚点无法校验该链。"
 
 msgctxt "https://blackcatinformatics.ca/logic/journalInitialHead|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:journalInitialHead with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22609,8 +22609,8 @@ msgid "Use to identify selected journal entry when admitting or citing a finite 
 msgstr "在接纳或引用有限观测时，用于标识“所选日志条目”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/journalEntry|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not list planned, uncommitted or other journals’ entries, or a partial selection: the listed entries must form one unbroken chain that ends at the journal head."
+msgstr "不要列入计划中的、未提交的或属于其他日志的条目，也不要只做部分选取：所列条目必须构成一条以日志头结束的不间断链。"
 
 msgctxt "https://blackcatinformatics.ca/logic/journalEntry|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:journalEntry with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22637,12 +22637,12 @@ msgid "Use to identify selected journal boundary when admitting or citing a fini
 msgstr "在接纳或引用有限观测时，用于标识“所选日志边界”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/journalBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not reuse a verdict obtained under one boundary after the finalization evidence changes, and do not attach a state path’s boundary through this property."
+msgstr "终结证据改变后，不要沿用在原边界下得到的裁定，也不要用此属性挂接状态路径的边界。"
 
 msgctxt "https://blackcatinformatics.ca/logic/journalBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain logic:journalBoundary with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
-msgstr "将 logic:journalBoundary 与所选观测的精确标识一并保留，并在使用时序判定前验证其声明的证据。"
+msgid "State exactly one boundary on the ObservedTemporalPrefix, and state it on the journal itself as part of the inventory submitted for admission."
+msgstr "在 ObservedTemporalPrefix 上恰好陈述一个边界，并在日志本身上作为提交准入的清单的一部分加以陈述。"
 
 msgctxt "https://blackcatinformatics.ca/logic/journalBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."
@@ -22665,12 +22665,12 @@ msgid "Use to identify observed temporal evidence basis when admitting or citing
 msgstr "在接纳或引用有限观测时，用于标识“结果的时序观测依据”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/observedTemporalPrefix|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not attribute to a result a basis its temporal judgments did not consume, or merge a journal prefix and a state path into one basis because both order states."
+msgstr "不要把时态判断并未使用的依据归给某个结果，也不要因为日志前缀与状态路径都给状态排序就将二者合并为一个依据。"
 
 msgctxt "https://blackcatinformatics.ca/logic/observedTemporalPrefix|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain logic:observedTemporalPrefix with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
-msgstr "将 logic:observedTemporalPrefix 与所选观测的精确标识一并保留，并在使用时序判定前验证其声明的证据。"
+msgid "Link the ReasoningResult to every basis its temporal judgments read, one link each, so that a consumer can check each basis’s kind, scope and boundary before relying on the verdict."
+msgstr "将 ReasoningResult 链接到其时态判断读取的每一个依据，逐一链接，使使用方在依赖裁定前能核对各依据的种类、范围和边界。"
 
 msgctxt "https://blackcatinformatics.ca/logic/observedTemporalPrefix|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."
@@ -22693,8 +22693,8 @@ msgid "Use to identify prefix journal when admitting or citing a finite observat
 msgstr "在接纳或引用有限观测时，用于标识“前缀所属日志”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixJournal|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not point it at a journal that merely shares entries or a head digest with the one read, or use it to mean that the whole journal was observed."
+msgstr "不要将其指向仅与所读日志共享条目或头部摘要的日志，也不要用它表示整个日志都已被观察。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixJournal|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:prefixJournal with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22721,8 +22721,8 @@ msgid "Use to identify prefix enactment when admitting or citing a finite observ
 msgstr "在接纳或引用有限观测时，用于标识“前缀执行实例”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixEnactment|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not identify two observations because their head digests are equal; they stay distinct when the owning enactments differ."
+msgstr "不要因头部摘要相等就认定两项观察相同；所属的执行不同，它们仍然相互区别。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixEnactment|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:prefixEnactment with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22749,8 +22749,8 @@ msgid "Use to identify selected prefix head entry when admitting or citing a fin
 msgstr "在接纳或引用有限观测时，用于标识“所选前缀头部条目”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixHead|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not put a digest string here or assume it is the journal’s latest entry: it names the last entry inside this prefix, which later commits may follow while the journal is open."
+msgstr "不要在此放摘要字符串，也不要假定它就是日志的最新条目：它指名本前缀内的最后一个条目，日志开放时其后可能还有新的提交。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixHead|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:prefixHead with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22777,8 +22777,8 @@ msgid "Use to identify observed prefix genesis digest when admitting or citing a
 msgstr "在接纳或引用有限观测时，用于标识“观测前缀初始摘要”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixInitialHead|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not copy the genesis digest of another journal or leave it to be guessed from the entries; it must be the anchor this prefix’s first entry was actually checked against."
+msgstr "不要复制另一日志的创世摘要，也不要留待从条目中猜测；它必须是本前缀首个条目实际据以校验的锚点。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixInitialHead|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:prefixInitialHead with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22805,8 +22805,8 @@ msgid "Use to identify observed prefix head digest when admitting or citing a fi
 msgstr "在接纳或引用有限观测时，用于标识“观测前缀头部摘要”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixHeadHash|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not recompute it over a different encoding, drop its algorithm prefix or use the entry’s IRI in its place."
+msgstr "不要基于另一种编码重新计算它、去掉其算法前缀，或以条目的 IRI 代替它。"
 
 msgctxt "https://blackcatinformatics.ca/logic/prefixHeadHash|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:prefixHeadHash with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22833,8 +22833,8 @@ msgid "Use to identify observed state path when admitting or citing a finite obs
 msgstr "在接纳或引用有限观测时，用于标识“观测状态路径”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/observedPath|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not use it to turn an authored state path into a commit journal or to assert that its states were reached by committed operations."
+msgstr "不要用它把编写的状态路径变成提交日志，也不要断言其中状态是由已提交操作达到的。"
 
 msgctxt "https://blackcatinformatics.ca/logic/observedPath|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:observedPath with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22861,8 +22861,8 @@ msgid "Use to identify path observation world when admitting or citing a finite 
 msgstr "在接纳或引用有限观测时，用于标识“路径观测世界”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/pathObservationWorld|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not let evidence from a neighbouring world fill a gap in this path; a different world needs its own observation."
+msgstr "不要用相邻世界的证据填补此路径的空缺；另一个世界需要自己的观察。"
 
 msgctxt "https://blackcatinformatics.ca/logic/pathObservationWorld|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:pathObservationWorld with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22889,8 +22889,8 @@ msgid "Use to identify path observation standpoint when admitting or citing a fi
 msgstr "在接纳或引用有限观测时，用于标识“路径观测立场”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/pathObservationStandpoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not pool support and opposition from several standpoints under one observation or pick one standpoint as the winner."
+msgstr "不要把多个立场的支持与反对汇集到同一观察之下，也不要选定某个立场为胜者。"
 
 msgctxt "https://blackcatinformatics.ca/logic/pathObservationStandpoint|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:pathObservationStandpoint with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22917,8 +22917,8 @@ msgid "Use to identify path observation input digest when admitting or citing a 
 msgstr "在接纳或引用有限观测时，用于标识“路径观测输入摘要”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/pathObservationDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not compute it from blank-node labels, term identifiers or iteration order, or carry it over to altered membership or claims."
+msgstr "不要依据空白节点标签、词项标识符或迭代顺序计算它，也不要将其沿用到已改变的成员或声明上。"
 
 msgctxt "https://blackcatinformatics.ca/logic/pathObservationDigest|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:pathObservationDigest with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -22945,12 +22945,12 @@ msgid "Use to identify selected path boundary when admitting or citing a finite 
 msgstr "在接纳或引用有限观测时，用于标识“所选路径边界”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/pathBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not infer from a missing future state that the path is closed, and do not attach a journal boundary here: the value concerns the observed state inventory alone."
+msgstr "不要因缺少未来状态就推断路径已封闭，也不要在此挂接日志边界：该值只涉及观察到的状态清单。"
 
 msgctxt "https://blackcatinformatics.ca/logic/pathBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain logic:pathBoundary with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
-msgstr "将 logic:pathBoundary 与所选观测的精确标识一并保留，并在使用时序判定前验证其声明的证据。"
+msgid "Give the ObservedPathPrefix exactly one PathBoundary value, and record a further observation when that status changes."
+msgstr "给 ObservedPathPrefix 恰好一个 PathBoundary 值；该状态改变时记录一个新的观察。"
 
 msgctxt "https://blackcatinformatics.ca/logic/pathBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."
@@ -22973,8 +22973,8 @@ msgid "Use to identify finite journal admission exhaustion when admitting or cit
 msgstr "在接纳或引用有限观测时，用于标识“有限日志接纳资源耗尽”。"
 
 msgctxt "https://blackcatinformatics.ca/logic/TemporalJournalAdmissionExhaustion|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."
-msgstr "不得根据相邻记录或缺少后续事件来推断被省略的观测、范围或终结状态。"
+msgid "Do not report it for a broken or forked chain, which is refused as malformed, or read it as the requested formula being false: it says only that the journal was too long to check."
+msgstr "不要为断裂或分叉的链报告它（此类链作为格式错误被拒绝），也不要将其读作所请求公式为假：它只说明日志过长而无法检查。"
 
 msgctxt "https://blackcatinformatics.ca/logic/TemporalJournalAdmissionExhaustion|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:TemporalJournalAdmissionExhaustion with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -23286,16 +23286,16 @@ msgid "A producer-owned observation of the source owners selected by one named a
 msgstr "由生产者持有的观测，描述一个命名准入契约选中的源所有者。其记录源身份、原始上下文和准入证据，独立于任何语义判定。"
 
 msgctxt "https://blackcatinformatics.ca/logic/SourceAdmissionObservation|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing an authenticated observation of the selected source admission operation."
-msgstr "用于发布所选源准入操作的已认证观测。"
+msgid "Use as the record a producer publishes after running one named admission contract over one exact source."
+msgstr "用作生产方对一个确切来源运行某个具名准入契约后发布的记录。"
 
 msgctxt "https://blackcatinformatics.ca/logic/SourceAdmissionObservation|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."
-msgstr "不得将源选择或语法证据转换为语义真值或一致性主张。"
+msgid "Do not use it as a reasoning result or as admission authority for other inputs: it reports what one contract selected and refused in one source."
+msgstr "不要将其当作推理结果或其他输入的准入授权：它只报告一个契约在一个来源中选中和拒绝了什么。"
 
 msgctxt "https://blackcatinformatics.ca/logic/SourceAdmissionObservation|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain this field with its exact input identity, named admission contract and complete native evidence."
-msgstr "随该字段保留确切输入身份、命名准入契约和完整原生证据。"
+msgid "Type one record per observed source and contract, and give it the contract, input digest, selection flag, world keys, assertion count and complete receipt."
+msgstr "每个被观察的来源与契约定型为一条记录，并给出契约、输入摘要、选中标志、世界键、断言计数和完整回执。"
 
 msgctxt "https://blackcatinformatics.ca/logic/SourceAdmissionObservation|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "External published status is attribution; the selected native observation has its own explicitly limited meaning."
@@ -23314,16 +23314,16 @@ msgid "Names the exact source admission contract whose selection and grammar wer
 msgstr "标明所观测的选择条件和语法所属的确切源准入契约。该链接不授权执行未准入的输入。"
 
 msgctxt "https://blackcatinformatics.ca/logic/observedSourceAdmission|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing an authenticated observation of the selected source admission operation."
-msgstr "用于发布所选源准入操作的已认证观测。"
+msgid "Use to say which admission contract an observation is about."
+msgstr "用于说明某项观察针对的是哪个准入契约。"
 
 msgctxt "https://blackcatinformatics.ca/logic/observedSourceAdmission|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."
-msgstr "不得将源选择或语法证据转换为语义真值或一致性主张。"
+msgid "Do not read naming a contract as running it on a new input or as granting permission to execute one that was not admitted."
+msgstr "不要把指名某契约读作已对新输入运行它，或读作允许执行未经准入的输入。"
 
 msgctxt "https://blackcatinformatics.ca/logic/observedSourceAdmission|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain this field with its exact input identity, named admission contract and complete native evidence."
-msgstr "随该字段保留确切输入身份、命名准入契约和完整原生证据。"
+msgid "Point the observation at the SourceAdmissionContract individual whose selection and grammar were actually checked."
+msgstr "将观察指向其选择与语法确实经过检查的那个 SourceAdmissionContract 个体。"
 
 msgctxt "https://blackcatinformatics.ca/logic/observedSourceAdmission|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "External published status is attribution; the selected native observation has its own explicitly limited meaning."
@@ -23342,16 +23342,16 @@ msgid "True exactly when an actual source owner selected the named admission con
 msgstr "当且仅当实际源所有者选中了该命名准入契约时为真。假表示未被该选择条件选中，既非接受，也非一致性结果。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionSelected|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing an authenticated observation of the selected source admission operation."
-msgstr "用于发布所选源准入操作的已认证观测。"
+msgid "Use to state whether any source owner in the input selected the named contract at all."
+msgstr "用于陈述输入中是否有任何来源所有者选中了该具名契约。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionSelected|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."
-msgstr "不得将源选择或语法证据转换为语义真值或一致性主张。"
+msgid "Do not read false as a rejection or true as acceptance: the flag reports only whether the contract applied."
+msgstr "不要将 false 读作拒绝、true 读作接受：该标志只报告契约是否适用。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionSelected|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain this field with its exact input identity, named admission contract and complete native evidence."
-msgstr "随该字段保留确切输入身份、命名准入契约和完整原生证据。"
+msgid "Set xsd:boolean true when an actual source owner selected the contract and false when the input lies outside its selection."
+msgstr "当实际的来源所有者选中该契约时置 xsd:boolean 的 true，输入处于其选择范围之外时置 false。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionSelected|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "External published status is attribution; the selected native observation has its own explicitly limited meaning."
@@ -23370,16 +23370,16 @@ msgid "An exact execution-context key observed in the source admission inventory
 msgstr "源准入清单中观测到的确切执行上下文键。完整终端证据保留该键对应的原始默认图、命名图或具有明确作用域的空白图身份。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionWorldKey|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing an authenticated observation of the selected source admission operation."
-msgstr "用于发布所选源准入操作的已认证观测。"
+msgid "Use to list each execution context that appears in the observed source inventory."
+msgstr "用于列出所观察来源清单中出现的每个执行语境。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionWorldKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."
-msgstr "不得将源选择或语法证据转换为语义真值或一致性主张。"
+msgid "Do not treat the key as the original graph name, or as a claim that the world is consistent; the receipt holds the graph identity behind it."
+msgstr "不要把该键当作原始图名，或当作该世界一致的声明；其背后的图身份保存在回执中。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionWorldKey|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain this field with its exact input identity, named admission contract and complete native evidence."
-msgstr "随该字段保留确切输入身份、命名准入契约和完整原生证据。"
+msgid "Give one xsd:string or xsd:token value per observed context, matching exactly the key the receipt maps back to its default, named or scoped blank graph."
+msgstr "每个观察到的语境给出一个 xsd:string 或 xsd:token 值，与回执中映射回其默认图、命名图或限定范围空白图的键完全一致。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionWorldKey|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "External published status is attribution; the selected native observation has its own explicitly limited meaning."
@@ -23398,16 +23398,16 @@ msgid "The complete BLAKE3 digest of the exact source bytes observed by the prod
 msgstr "生产者观测的确切源字节的完整 BLAKE3 摘要。其绑定源身份，本身不证明准入或语义真值。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionInputDigest|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing an authenticated observation of the selected source admission operation."
-msgstr "用于发布所选源准入操作的已认证观测。"
+msgid "Use to pin an observation to the exact bytes that were read."
+msgstr "用于将观察锁定到所读取的确切字节。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionInputDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."
-msgstr "不得将源选择或语法证据转换为语义真值或一致性主张。"
+msgid "Do not digest a re-serialized or normalized copy, or take a matching digest as proof that the source was admitted."
+msgstr "不要对重新序列化或规范化的副本取摘要，也不要把摘要相符当作来源已获准入的证明。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionInputDigest|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain this field with its exact input identity, named admission contract and complete native evidence."
-msgstr "随该字段保留确切输入身份、命名准入契约和完整原生证据。"
+msgid "Hash the complete source bytes, exactly as they were read, with BLAKE3 and record the digest as xsd:hexBinary."
+msgstr "用 BLAKE3 对完整且与读取时完全一致的来源字节做哈希，并以 xsd:hexBinary 记录摘要。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionInputDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "External published status is attribution; the selected native observation has its own explicitly limited meaning."
@@ -23426,16 +23426,16 @@ msgid "The external source’s published status retained verbatim as attribution
 msgstr "随准入观测逐字保留、用于归属的外部来源公布状态。其不是原生一致性判定。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionPublishedToken|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing an authenticated observation of the selected source admission operation."
-msgstr "用于发布所选源准入操作的已认证观测。"
+msgid "Use when an external corpus published its own status for the input and that wording should travel beside the native observation."
+msgstr "用于外部语料库为该输入公布了自身状态、且该措辞应随原生观察一并传递时。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionPublishedToken|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."
-msgstr "不得将源选择或语法证据转换为语义真值或一致性主张。"
+msgid "Do not translate the token into a native verdict or alter it when the native observation disagrees."
+msgstr "不要将该令牌翻译为原生裁定，也不要在原生观察与之不一致时改动它。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionPublishedToken|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain this field with its exact input identity, named admission contract and complete native evidence."
-msgstr "随该字段保留确切输入身份、命名准入契约和完整原生证据。"
+msgid "Copy the published wording character for character as xsd:string or xsd:token."
+msgstr "将公布的措辞逐字符复制为 xsd:string 或 xsd:token。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionPublishedToken|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "External published status is attribution; the selected native observation has its own explicitly limited meaning."
@@ -23454,16 +23454,16 @@ msgid "The total count of original native assertion rows across the observed sou
 msgstr "各观测源上下文中原始原生断言行的总数，包括语句层断言。不计入推导行；完整证据保留每个上下文的数量。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionAssertionCount|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing an authenticated observation of the selected source admission operation."
-msgstr "用于发布所选源准入操作的已认证观测。"
+msgid "Use to publish the total number of asserted rows that the observed source contexts held."
+msgstr "用于公布所观察的来源语境所含断言行的总数。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionAssertionCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."
-msgstr "不得将源选择或语法证据转换为语义真值或一致性主张。"
+msgid "Do not include derived rows, or read the number as how many assertions are true or were accepted."
+msgstr "不要计入推导出的行，也不要将该数字读作为真或被接受的断言数目。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionAssertionCount|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain this field with its exact input identity, named admission contract and complete native evidence."
-msgstr "随该字段保留确切输入身份、命名准入契约和完整原生证据。"
+msgid "Sum the original native assertion rows of every observed context, statement-layer rows included, as an xsd:nonNegativeInteger; leave per-context figures to the receipt."
+msgstr "将每个观察语境中原始的原生断言行（含陈述层行）求和为 xsd:nonNegativeInteger；各语境的分项留在回执中。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionAssertionCount|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "External published status is attribution; the selected native observation has its own explicitly limited meaning."
@@ -23482,16 +23482,16 @@ msgid "The complete terminal CBOR receipt under schema gmeow-source-admission-ob
 msgstr "采用 gmeow-source-admission-observation-v1 模式、上限为一 MiB 的完整终端 CBOR 凭据。其保留确切源摘要、语料和案例归属、公布标记、原始图身份、所选所有者及每项源拒绝。生产者的原生观测仍拥有语义权威。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing an authenticated observation of the selected source admission operation."
-msgstr "用于发布所选源准入操作的已认证观测。"
+msgid "Use to carry the full receipt behind an observation, including every source refusal that the summary fields do not show."
+msgstr "用于承载观察背后的完整回执，包括摘要字段未显示的每一项来源拒绝。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."
-msgstr "不得将源选择或语法证据转换为语义真值或一致性主张。"
+msgid "Do not replace the receipt with a prose summary, and never truncate it: a receipt over one MiB is refused, not shortened. Its presence shows what was observed, not that the source is consistent."
+msgstr "不要用叙述性摘要替代回执，也绝不截断回执：超过 1 MiB 的回执会被拒绝，而不会被缩短。回执的存在只表明观察到了什么，并不表明来源是一致的。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain this field with its exact input identity, named admission contract and complete native evidence."
-msgstr "随该字段保留确切输入身份、命名准入契约和完整原生证据。"
+msgid "Encode the terminal receipt as xsd:hexBinary CBOR under gmeow-source-admission-observation-v1, within one MiB."
+msgstr "将终端回执按 gmeow-source-admission-observation-v1 模式编码为 xsd:hexBinary 的 CBOR，且不超过一 MiB。"
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "External published status is attribution; the selected native observation has its own explicitly limited meaning."
@@ -23510,16 +23510,16 @@ msgid "The proposition scope addressed by a reasoning result: either its own que
 msgstr "推理结果所针对的命题范围：自身被查询的结论，或其所选逻辑世界的联合一致性。该溯源范围独立于结果的五个维度。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ResultClaim|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing or validating the provenance scope of a native reasoning result."
-msgstr "用于发布或验证原生推理结果的溯源范围。"
+msgid "Use as the value category that says whether a reasoning result is about its own queried conclusion or about the joint consistency of the selected worlds."
+msgstr "用作取值类别，表明推理结果针对的是其所查询的结论，还是所选世界的联合一致性。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ResultClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not treat contextual evidence as a proof of an unrelated proposition or as permission for unrestricted rewrites."
-msgstr "不得将上下文证据视为无关命题的证明，或视为无限制重写的许可。"
+msgid "Do not use it as a further result axis or verdict: it names a scope and says nothing about whether that proposition is supported, opposed or finished."
+msgstr "不要将其当作又一个结果轴或裁定：它只指明范围，不说明该命题是否得到支持、被反对或已完成。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ResultClaim|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Bind the selected proposition scope to the complete typed result and preserve its exact world and proof identities."
-msgstr "将所选命题范围绑定到完整类型化结果，并保留确切世界身份和证明身份。"
+msgid "Take ConclusionClaim for the queried conclusion and WorldConsistencyClaim for joint consistency of the selected worlds."
+msgstr "针对所查询的结论取 ConclusionClaim，针对所选世界的联合一致性取 WorldConsistencyClaim。"
 
 msgctxt "https://blackcatinformatics.ca/logic/ResultClaim|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "This is provenance and evidence framing, independent of the five orthogonal result axes."
@@ -23594,16 +23594,16 @@ msgid "The required provenance link naming the proposition scope a reasoning res
 msgstr "标明推理结果所针对命题范围的必需溯源链接。其防止将世界范围的不一致性证据用于无关结论，且不引入额外的结果维度。"
 
 msgctxt "https://blackcatinformatics.ca/logic/resultClaim|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing or validating the provenance scope of a native reasoning result."
-msgstr "用于发布或验证原生推理结果的溯源范围。"
+msgid "Use on every reasoning result to say which proposition its axis values are about, particularly when a selected world contains a conflict."
+msgstr "用于每个推理结果，说明其各轴取值针对哪个命题，尤其当所选世界中含有冲突时。"
 
 msgctxt "https://blackcatinformatics.ca/logic/resultClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not treat contextual evidence as a proof of an unrelated proposition or as permission for unrestricted rewrites."
-msgstr "不得将上下文证据视为无关命题的证明，或视为无限制重写的许可。"
+msgid "Do not label a result as about world consistency to make a contextual conflict refute a particular query; a conflict elsewhere is no counterproof of an unrelated conclusion."
+msgstr "不要为使语境冲突反驳某个特定查询而把结果标为关于世界一致性；别处的冲突并非无关结论的反证。"
 
 msgctxt "https://blackcatinformatics.ca/logic/resultClaim|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Bind the selected proposition scope to the complete typed result and preserve its exact world and proof identities."
-msgstr "将所选命题范围绑定到完整类型化结果，并保留确切世界身份和证明身份。"
+msgid "Point the ReasoningResult at the one claim scope it was computed for and keep the result’s world and proof identities with it."
+msgstr "将 ReasoningResult 指向其计算所针对的唯一声明范围，并随之保留结果的世界与证明身份。"
 
 msgctxt "https://blackcatinformatics.ca/logic/resultClaim|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "This is provenance and evidence framing, independent of the five orthogonal result axes."
@@ -23622,16 +23622,16 @@ msgid "The canonical BLAKE3 address of the complete binary receipt under outer s
 msgstr "完整二进制凭据的规范 BLAKE3 地址，外层模式为 gmeow-native-receipt-v1，包含显式的 gmeow-native-execution-v4 记录、评估承诺及不可变的可选闭包地址。评估采用 gmeow-native-assessment/v1 域，后接一个零字节。必需的专用 GTS 二进制对象使用 native-execution-receipt 表示及 application/cbor 媒体类型。准入认证每个物理载荷出现、确切的所属结果及其完整类型化证据。紧凑字节上限为 256 MiB，展开逻辑编码上限为 512 MiB，类型深度和结构深度上限为 64；这些限制覆盖完整凭据，不度量主机 RSS。实时类型化结果仍是所有者；传输不授予定理或重写权限。"
 
 msgctxt "https://blackcatinformatics.ca/logic/resultNativeExecution|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when publishing or validating the provenance scope of a native reasoning result."
-msgstr "用于发布或验证原生推理结果的溯源范围。"
+msgid "Use when a published result must cite the complete native receipt of the execution that produced it, so that admission can authenticate that receipt."
+msgstr "用于发布的结果需要引用产生它的那次执行的完整原生回执、以便准入时认证该回执时。"
 
 msgctxt "https://blackcatinformatics.ca/logic/resultNativeExecution|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not treat contextual evidence as a proof of an unrelated proposition or as permission for unrestricted rewrites."
-msgstr "不得将上下文证据视为无关命题的证明，或视为无限制重写的许可。"
+msgid "Do not treat the address as the result itself, as a measure of host memory use or as authority for a theorem or rewrite."
+msgstr "不要把该地址当作结果本身、主机内存用量的度量，或定理与重写的授权依据。"
 
 msgctxt "https://blackcatinformatics.ca/logic/resultNativeExecution|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Bind the selected proposition scope to the complete typed result and preserve its exact world and proof identities."
-msgstr "将所选命题范围绑定到完整类型化结果，并保留确切世界身份和证明身份。"
+msgid "Record the canonical BLAKE3 address of the whole receipt as xsd:string and ship the receipt as the required GTS blob, so that admission can check it against the owning result."
+msgstr "以 xsd:string 记录整个回执的规范 BLAKE3 地址，并将回执作为所要求的 GTS blob 一同发布，使准入可对照所属结果校验。"
 
 msgctxt "https://blackcatinformatics.ca/logic/resultNativeExecution|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "This is provenance and evidence framing, independent of the five orthogonal result axes."
@@ -24495,18 +24495,18 @@ msgstr "来源显式选择 logic:PerRecordExclusionAssembly。"
 
 
 msgctxt "https://blackcatinformatics.ca/logic/PrescriptionIdentityMode|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring PrescriptionIdentityMode from missing evidence."
-msgstr "避免从缺失证据推断 PrescriptionIdentityMode。"
+msgid "Avoid minting further modes for it or reading a mode as verification that an external owner really keeps a version IRI immutable."
+msgstr "避免为其新建更多模式，或将某模式读作对外部所有者确实保持版本 IRI 不可变的验证。"
 
 
 msgctxt "https://blackcatinformatics.ca/logic/PrescriptionIdentityMode|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the explicit PrescriptionIdentityMode contract and all independently selected obligations."
-msgstr "保留显式 PrescriptionIdentityMode 契约及所有独立选择的义务。"
+msgid "Refer to ContentAddressedPrescriptionIdentity or ImmutableIriPrescriptionIdentity; only the latter admits a version without a prescription digest."
+msgstr "引用 ContentAddressedPrescriptionIdentity 或 ImmutableIriPrescriptionIdentity；只有后者允许没有处方摘要的版本。"
 
 
 msgctxt "https://blackcatinformatics.ca/logic/PrescriptionIdentityMode|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to declare Prescription Identity Mode explicitly."
-msgstr "用于显式声明处方身份模式。"
+msgid "Use as the value category naming the contracts under which a prescription version can be identified."
+msgstr "用作取值类别，指称处方版本可据以确定身份的各种契约。"
 
 
 msgctxt "https://blackcatinformatics.ca/logic/PrescriptionIdentityMode|http://www.w3.org/2000/01/rdf-schema#label"
@@ -24550,18 +24550,18 @@ msgstr "用于内容身份契约或要求版本内容见证的任何摘要操作
 
 
 msgctxt "https://blackcatinformatics.ca/logic/prescriptionIdentityMode|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring prescriptionIdentityMode from missing evidence."
-msgstr "避免从缺失证据推断 prescriptionIdentityMode。"
+msgid "Avoid taking a missing digest as a selection of IRI identity, or giving one version two different modes."
+msgstr "避免把缺少摘要当作选择了 IRI 身份，或给同一版本两个不同的模式。"
 
 
 msgctxt "https://blackcatinformatics.ca/logic/prescriptionIdentityMode|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the explicit prescriptionIdentityMode contract and all independently selected obligations."
-msgstr "保留显式 prescriptionIdentityMode 契约及所有独立选择的义务。"
+msgid "State at most one mode on the version; omit it to keep content-addressed identity, and keep the digest obligations of any run that captured a digest."
+msgstr "在版本上至多陈述一个模式；省略则保持内容寻址身份，并保留任何已捕获摘要的运行所负的摘要义务。"
 
 
 msgctxt "https://blackcatinformatics.ca/logic/prescriptionIdentityMode|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to declare prescription identity mode explicitly."
-msgstr "用于显式声明处方身份模式。"
+msgid "Use on a PrescriptionVersion whose identity contract is stated openly, above all when it rests on an immutable IRI and carries no digest."
+msgstr "用于明确陈述身份契约的 PrescriptionVersion，尤其当其身份依赖不可变 IRI 且不带摘要时。"
 
 
 msgctxt "https://blackcatinformatics.ca/logic/prescriptionIdentityMode|http://www.w3.org/2000/01/rdf-schema#label"
@@ -25320,8 +25320,8 @@ msgid "Avoid asserting this predicate as data, binding an operand with it, coerc
 msgstr "避免将此谓词断言为数据、用它绑定操作数、强制转换不同值族的操作数，或在本意为严格排序的地方使用它。"
 
 msgctxt "https://blackcatinformatics.ca/logic/termTypedAtMost|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."
-msgstr "提供恰好两个有序操作数，并通过正向存储关系绑定每个变量。将框架、配置和算法的兼容性作为单独的前提陈述。"
+msgid "Write termTypedAtMost(earlier, later) with exactly two operands bound by positive stored relations, where equal values satisfy it; state any frame, profile or algorithm compatibility in its own premise."
+msgstr "写作 termTypedAtMost(earlier, later)，恰有两个由正向存储关系绑定的操作数，两值相等即满足；参考系、配置或算法的兼容性另作前提陈述。"
 
 msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "term typed equal"
@@ -25348,8 +25348,8 @@ msgid "Avoid asserting this predicate as data, binding an operand with it, using
 msgstr "避免将此谓词断言为数据、用它绑定操作数、将其用于 RDF 项同一性（应使用 termEqual），或依赖其否定对被拒绝的操作数成立。"
 
 msgctxt "https://blackcatinformatics.ca/logic/termTypedEqual|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."
-msgstr "提供恰好两个有序操作数，并通过正向存储关系绑定每个变量。将框架、配置和算法的兼容性作为单独的前提陈述。"
+msgid "Bind both values from positive stored relations and pass exactly those two, in order, to the atom; a timezone-less time beside a zoned one or digests of different datatypes are refused, so guard compatibility in a separate premise."
+msgstr "从正向存储关系绑定两个值，并按顺序将且仅将这两个值传给该原子；无时区时间与带时区时间、或不同数据类型的摘要会被拒绝，因此应以单独的前提保证兼容性。"
 
 msgctxt "https://blackcatinformatics.ca/logic/canonProfileId|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "canonical profile identifier"

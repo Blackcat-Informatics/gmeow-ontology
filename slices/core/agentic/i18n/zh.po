@@ -190,16 +190,16 @@ msgid "The request is an information object; acknowledgement and resolution are 
 msgstr "请求是信息对象；确认和处理结论是独立事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionRequest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid updating the request with a status flag as it is handled; receipt and disposition are separate events pointing at it."
+msgstr "避免在处理过程中用状态标志更新请求；接收与处置是指向它的独立事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionRequest|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "保留请求、其描述与来源，以及独立事件的行动者、时间、理由和证据。"
+msgid "Create the request with its wording in attentionMessage, its source, its author and, only when known, attentionRequestedAt."
+msgstr "创建请求时给出 attentionMessage 中的措辞、来源、作者，并仅在已知时给出 attentionRequestedAt。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionRequest|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use for the lasting record that something was asked to be attended to, for instance a concern raised by a dream report."
+msgstr "用于持久记录某事被请求关注，例如由梦境报告提出的关切。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionAcknowledgement|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Attention Acknowledgement"
@@ -218,16 +218,16 @@ msgid "Acknowledgement records receipt, not agreement, completion or resolution.
 msgstr "确认仅记录收到请求，不表示同意、完成或作出处理结论。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionAcknowledgement|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid using an acknowledgement to close a request or to signal agreement; a disposition is an AttentionResolution."
+msgstr "避免用确认事件关闭请求或表示同意；处置应记为 AttentionResolution。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionAcknowledgement|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "保留请求、其描述与来源，以及独立事件的行动者、时间、理由和证据。"
+msgid "Record a new event with acknowledges, the actor in wasAssociatedWith and a known instant in eventTime."
+msgstr "记录一个新事件：给出 acknowledges，在 wasAssociatedWith 中给出行为者，在 eventTime 中给出已知时刻。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionAcknowledgement|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use when an agent records that it has received an attention request, whether or not it will act on it."
+msgstr "当代理记录其已收到某项关注请求（无论是否打算处理）时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionResolution|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Attention Resolution"
@@ -246,16 +246,16 @@ msgid "Addressed, deferred and dismissed are explicit outcomes; none implies del
 msgstr "已处理、已延期和已驳回是明确的结论；均不意味着删除请求。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionResolution|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid editing an earlier resolution when the decision changes, or reading any resolution as proof the concern was solved."
+msgstr "避免在决定改变时修改先前的处置事件，也不要把任何处置当作关切已解决的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionResolution|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "保留请求、其描述与来源，以及独立事件的行动者、时间、理由和证据。"
+msgid "Add a distinct event for each decision, with resolves, resolutionOutcome, a stated rationale and any offered evidence."
+msgstr "为每次决定添加独立事件，给出 resolves、resolutionOutcome、陈述的理由以及所提供的证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AttentionResolution|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use when an agent records what it decided about an attention request: that attention was given, postponed or declined."
+msgstr "当代理决定如何处置某项关注请求（已给予关注、推迟或拒绝）时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acknowledges|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "acknowledges"
@@ -274,16 +274,16 @@ msgid "Multiple acknowledgements may coexist with their own actors and times."
 msgstr "可并存多次确认，各自具有行动者和时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acknowledges|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid using it from a resolution event or toward anything other than an AttentionRequest."
+msgstr "避免从处置事件出发使用它，或指向 AttentionRequest 以外的对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acknowledges|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "保留请求、其描述与来源，以及独立事件的行动者、时间、理由和证据。"
+msgid "State it from the AttentionAcknowledgement to the request; separate acknowledgements of one request each keep their own actor and time."
+msgstr "从 AttentionAcknowledgement 指向请求；同一请求的多次确认各自保留自己的行为者和时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acknowledges|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use to say which request an acknowledgement event is a receipt for."
+msgstr "用于指明某个确认事件是对哪项请求的接收确认。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolves|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "resolves"
@@ -302,16 +302,16 @@ msgid "Resolution does not imply that the requested work succeeded; inspect reso
 msgstr "作出结论不表示请求的工作已成功；应检查 resolutionOutcome。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolves|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid reading the link as success of the requested work, or using it for mere receipt."
+msgstr "避免把该链接理解为所请求工作成功完成，也不要用于单纯的接收。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolves|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "保留请求、其描述与来源，以及独立事件的行动者、时间、理由和证据。"
+msgid "State it from the AttentionResolution to the request; a later decision is another event resolving the same request."
+msgstr "从 AttentionResolution 指向请求；后续决定是处置同一请求的另一个事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolves|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use to say which request a resolution event disposes of."
+msgstr "用于指明某个处置事件处置的是哪项请求。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ResolutionOutcome|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Resolution Outcome"
@@ -330,16 +330,16 @@ msgid "An open value vocabulary, distinct from a logical evaluation verdict or t
 msgstr "这是开放的值词汇表，区别于逻辑求值裁决或任务执行状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ResolutionOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid using these values as task execution results or logical evaluation verdicts, or as mutable states of the request."
+msgstr "避免把这些取值当作任务执行结果、逻辑评估裁定或请求的可变状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ResolutionOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Use the value with resolutionOutcome on an attributed AttentionResolution event."
 msgstr "通过 resolutionOutcome 在具有行动者归属的 AttentionResolution 事件上使用该值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ResolutionOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use for a value naming how a resolution disposed of a request, such as addressed, deferred or dismissed."
+msgstr "用于指明某次处置如何处理请求的取值，例如已处理、推迟或驳回。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionAddressed|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "addressed"
@@ -442,16 +442,16 @@ msgid "The outcome belongs to the event; later decisions are new events, not ove
 msgstr "结果属于该事件；之后的决定应记录为新事件，而不是覆盖请求状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid attaching the value to the request node or overwriting it when a later decision differs."
+msgstr "避免把该值附在请求节点上，或在后续决定不同时覆盖它。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "保留请求、其描述与来源，以及独立事件的行动者、时间、理由和证据。"
+msgid "Put a ResolutionOutcome individual such as resolutionDismissed on the AttentionResolution event."
+msgstr "在 AttentionResolution 事件上放置一个 ResolutionOutcome 个体，例如 resolutionDismissed。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use to record which disposition one resolution event chose for its request."
+msgstr "用于记录某个处置事件为其请求选择了哪种处置。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionRationale|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "resolution rationale"
@@ -470,16 +470,16 @@ msgid "Specializes statedRationale while retaining the AttentionResolution domai
 msgstr "特化 statedRationale，同时保留 AttentionResolution 定义域。来源措辞保留语言和方向；推导的一般理由不是新的来源断言或独立验证的原因。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionRationale|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid writing an inferred cause here or presenting the reason as independently confirmed."
+msgstr "避免在此写入推断出的原因，或把该理由呈现为经独立证实。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionRationale|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "保留请求、其描述与来源，以及独立事件的行动者、时间、理由和证据。"
+msgid "Add the literal to the AttentionResolution with its language and direction; the general statedRationale follows from it."
+msgstr "将字面量连同语言与书写方向添加到 AttentionResolution；通用的 statedRationale 由此推出。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionRationale|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use for the resolving agent’s own words explaining why it disposed of the request as it did."
+msgstr "用于处置代理以自己的话解释为何如此处置该请求。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionEvidence|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "resolution evidence"
@@ -498,16 +498,16 @@ msgid "Evidence is offered by the resolving actor and does not become automatica
 msgstr "证据由作出结论的行动者提出，并不自动具有权威性。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid treating offered evidence as verified, or using the property for the stated reason in words."
+msgstr "避免把所提供的证据当作已核实，也不要用该属性记录以文字陈述的理由。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "保留请求、其描述与来源，以及独立事件的行动者、时间、理由和证据。"
+msgid "Link each supporting entity from the AttentionResolution, keeping every item’s own source and attribution."
+msgstr "从 AttentionResolution 链接每个支持性实体，并保留各项自身的来源与归属。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/resolutionEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use to point from a resolution to the records or other entities the resolving agent offers in support of its decision."
+msgstr "用于从处置事件指向处置代理为支持其决定而提供的记录或其他实体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attentionRequestedAt|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "attention requested at"
@@ -526,16 +526,16 @@ msgid "This is the request time, not the dream’s occurrence time or an acknowl
 msgstr "这是请求时间，不是梦境发生时间、确认时间或处理结论时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attentionRequestedAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not collapse acknowledgement, postponement, dismissal and completed attention into one mutable success flag."
-msgstr "不要将确认、延期、驳回和完成关注合并成一个可变的成功标记。"
+msgid "Avoid filling it with the time of the dream, of acknowledgement or of record entry, or padding a date into an instant."
+msgstr "避免填入做梦时间、确认时间或录入时间，也不要把日期补齐成时刻。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attentionRequestedAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the request, its description and source, and the separate event actors, times, rationale and evidence."
-msgstr "保留请求、其描述与来源，以及独立事件的行动者、时间、理由和证据。"
+msgid "Supply an xsd:dateTime on the AttentionRequest, and omit the property when only a vague or partial time is known."
+msgstr "在 AttentionRequest 上提供一个 xsd:dateTime；仅知模糊或不完整时间时省略该属性。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attentionRequestedAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when recording the explicit attention-request lifecycle rather than inferring it from silence."
-msgstr "用于明确记录注意请求的生命周期，而不是从沉默推断状态时。"
+msgid "Use for the instant at which the request itself was raised, when that instant is actually known."
+msgstr "用于请求本身提出的时刻，且仅当该时刻确实已知时使用。"
 
 # Goals, attempts and source-faithful satisfaction evidence.
 
@@ -580,12 +580,12 @@ msgid "Use when the arguments payload needs a sanctioned structured RDF home or 
 msgstr "用于参数载荷需要规范的结构化 RDF 表示或特定角色媒体元数据的情形。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArgumentsStructured|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid treating this payload description as a generated-output link or inferring equivalence with an opaque literal."
-msgstr "避免将此载荷描述视为生成输出链接，或推断其与不透明字面量等价。"
+msgid "Avoid treating the arguments occurrence as evidence that it matches a coexisting toolArguments literal or that the call generated it."
+msgstr "避免把参数出现项当作其与并存的 toolArguments 字面量一致的证据，或当作由该调用生成的实体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArgumentsStructured|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link one payload occurrence; retain its native terms and structure. For opaque media, put the literal in structuredTerm and mediaType and charset on that occurrence."
-msgstr "连接一个载荷出现节点，保留其原生术语和结构。对于不透明媒体，将字面量放入 structuredTerm，并将 mediaType 和 charset 放在该出现节点上。"
+msgid "Link the call to a single StructuredValue for its input; for opaque input media set structuredTerm, mediaType and charset on that node."
+msgstr "将调用链接到表示其输入的单个 StructuredValue；对不透明的输入媒体，在该节点上设置 structuredTerm、mediaType 和 charset。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArgumentsStructured|http://www.w3.org/2004/02/skos/core#example"
 msgid "The arguments payload can be an empty map, explicit null or a native directional literal without a JSON object literal."
@@ -604,12 +604,12 @@ msgid "Use when the result payload needs a sanctioned structured RDF home or rol
 msgstr "用于结果载荷需要规范的结构化 RDF 表示或特定角色媒体元数据的情形。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResultStructured|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid treating this payload description as a generated-output link or inferring equivalence with an opaque literal."
-msgstr "避免将此载荷描述视为生成输出链接，或推断其与不透明字面量等价。"
+msgid "Avoid reading this result description as an entity the call created, or assuming it equals the opaque toolResult literal."
+msgstr "避免把该结果描述理解为调用所创建的实体，或假定它等同于不透明的 toolResult 字面量。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResultStructured|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link one payload occurrence; retain its native terms and structure. For opaque media, put the literal in structuredTerm and mediaType and charset on that occurrence."
-msgstr "连接一个载荷出现节点，保留其原生术语和结构。对于不透明媒体，将字面量放入 structuredTerm，并将 mediaType 和 charset 放在该出现节点上。"
+msgid "Link the call to one StructuredValue for what came back, keeping explicit null and empty containers distinct from leaving the link out."
+msgstr "将调用链接到表示返回内容的一个 StructuredValue，并将显式 null 和空容器与省略该链接区分开。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResultStructured|http://www.w3.org/2004/02/skos/core#example"
 msgid "The result payload can be an empty map, explicit null or a native directional literal without a JSON object literal."
@@ -624,16 +624,16 @@ msgid "tool arguments"
 msgstr "工具参数"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArguments|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain an opaque payload supplied by the recording profile."
-msgstr "用于保留记录配置提供的不透明载荷。"
+msgid "Use to keep the input a tool call received as one opaque literal, or as a locator the recording profile defines."
+msgstr "用于将工具调用收到的输入保存为一个不透明字面量，或保存为记录配置所定义的定位符。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArguments|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid requiring an opaque JSON literal when structured RDF is available or inferring a generated artifact from event content."
-msgstr "避免在已有结构化 RDF 时要求不透明 JSON 字面量，或从事件内容推断生成制品。"
+msgid "Avoid splitting the input across several literals or placing an RDF node here; structured input belongs in toolArgumentsStructured."
+msgstr "避免把输入拆成多个字面量或在此放置 RDF 节点；结构化输入应使用 toolArgumentsStructured。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArguments|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the source literal and its declared profile. For role-specific media metadata, use the corresponding structured companion with structuredTerm, mediaType and charset on its payload occurrence."
-msgstr "保留来源字面量及其声明的配置。对于特定角色媒体元数据，使用相应结构化伴随属性，并在其载荷出现节点上记录 structuredTerm、mediaType 和 charset。"
+msgid "Put at most one literal on the ToolCall, holding what was sent exactly as the recording profile wrote it."
+msgstr "在 ToolCall 上至多放置一个字面量，按记录配置写下的原样保存所发送的内容。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolArguments|http://www.w3.org/2004/02/skos/core#example"
 msgid "Opaque arguments and result media are described on separate role-bound payload occurrences."
@@ -648,16 +648,16 @@ msgid "tool result"
 msgstr "工具结果"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResult|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain an opaque payload supplied by the recording profile."
-msgstr "用于保留记录配置提供的不透明载荷。"
+msgid "Use to keep what a tool call returned as one opaque literal, or as a locator the recording profile defines."
+msgstr "用于将工具调用返回的内容保存为一个不透明字面量，或保存为记录配置所定义的定位符。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResult|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid requiring an opaque JSON literal when structured RDF is available or inferring a generated artifact from event content."
-msgstr "避免在已有结构化 RDF 时要求不透明 JSON 字面量，或从事件内容推断生成制品。"
+msgid "Avoid using it to link a file or stored claim that the call produced; such an entity points back with wasGeneratedBy."
+msgstr "避免用它链接调用所生成的文件或已存储的主张；此类实体应通过 wasGeneratedBy 反向指向调用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResult|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the source literal and its declared profile. For role-specific media metadata, use the corresponding structured companion with structuredTerm, mediaType and charset on its payload occurrence."
-msgstr "保留来源字面量及其声明的配置。对于特定角色媒体元数据，使用相应结构化伴随属性，并在其载荷出现节点上记录 structuredTerm、mediaType 和 charset。"
+msgid "Put at most one literal on the ToolCall with the returned payload verbatim; leave it out when no result was recorded."
+msgstr "在 ToolCall 上至多放置一个字面量，逐字保存返回的载荷；未记录结果时则省略。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolResult|http://www.w3.org/2004/02/skos/core#example"
 msgid "Opaque arguments and result media are described on separate role-bound payload occurrences."

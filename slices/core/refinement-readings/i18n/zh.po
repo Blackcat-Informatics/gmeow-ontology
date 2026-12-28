@@ -18,16 +18,16 @@ msgid "An attributed enumeration of the exact source records offered to a select
 msgstr "有归属的枚举，列出提供给所选细化器的确切来源记录及其声明的断言时间顺序框架。不声明周围存储的完整性。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingScope|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to enumerate exactly which source records a refiner was offered."
+msgstr "用于精确列举提供给细化器的来源记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid treating the enumeration as everything the store holds."
+msgstr "避免把该枚举当作存储中的全部内容。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingScope|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "List each offered record with scopeRecord and name the chronology with scopeChronology."
+msgstr "用 scopeRecord 列出每条所提供记录，用 scopeChronology 指明时间顺序框架。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingScope|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:scope a gmeow:ReadingScope ."
@@ -42,16 +42,16 @@ msgid "A source record offered within a reading scope, including a record later 
 msgstr "读取范围内提供的来源记录，包括后来报告无法读取的记录。成员保留其实际 RDF 身份，包括所提供的空白节点或三元组项。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeRecord|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to include one source record among those offered to the refiner."
+msgstr "用于把一条来源记录纳入提供给细化器的记录之中。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeRecord|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid leaving out a record only because it later proved unreadable."
+msgstr "避免仅因某记录后来无法读取就将其排除。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeRecord|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "State it once per offered record with its actual identity, blank node or triple term included."
+msgstr "按每条所提供记录的实际身份各声明一次，包括空白节点或三元组项。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeRecord|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:scope gmeow:scopeRecord ex:record ."
@@ -66,16 +66,16 @@ msgid "The temporal frame in which source assertion times are interpreted for th
 msgstr "解释此范围时间顺序中来源断言时间的时间框架。所选解读须尊重原始精度及未解决的并列；此关系不凭空产生顺序。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeChronology|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to say in which temporal frame a scope’s assertion times are compared."
+msgstr "用于说明在哪个时间框架中比较范围内的断言时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeChronology|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid reading the frame as resolving ties or ordering values of insufficient precision."
+msgstr "避免认为该框架能消解并列，或为精度不足的值排序。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeChronology|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Name one TemporalFrame on the ReadingScope."
+msgstr "在 ReadingScope 上指明一个 TemporalFrame。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeChronology|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:scope gmeow:scopeChronology gmeow:temporalFrameUTCGregorian ."
@@ -90,16 +90,16 @@ msgid "The explicit source-record scope of a finding or reading-limit aggregate.
 msgstr "发现或读取限制汇总的显式来源记录范围。此关系不将其主体转为 Observation，也不声明全局来源覆盖。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/readingScope|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to tie a finding or aggregate to the set of records that was offered for it."
+msgstr "用于把某项发现或汇总与为其提供的记录集合关联起来。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/readingScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid inferring that the subject is an Observation, or that the scope covers every source."
+msgstr "避免据此推断主语是 Observation，或认为该范围覆盖了全部来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/readingScope|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Name the ReadingScope resource; readings of the same offered set can share it."
+msgstr "指明 ReadingScope 资源；针对同一提供集合的解读可以共用它。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/readingScope|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:finding gmeow:readingScope ex:scope ."
@@ -114,16 +114,16 @@ msgid "A selected refiner’s reading of an earliest source record for one relat
 msgstr "所选细化器依据声明的来源断言时间顺序，在其读取范围中显式提供的记录内，对某关系与指称对象的最早来源记录之一所作的解读。不是全局首次，也不是主体的断言。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FirstOccurrence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use for the reading that picks the earliest offered record of a relation to a referent."
+msgstr "用于在所提供记录中选出某关系与指称对象的最早记录的解读。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FirstOccurrence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid announcing it as the first time in the world; earlier records may lie outside the scope."
+msgstr "避免宣称这是现实中的第一次；更早的记录可能在范围之外。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FirstOccurrence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Give the scope, vantage, source record, predicate, vault and assertion time, and name the referent by IRI or source name."
+msgstr "给出范围、视角、来源记录、谓词、存储和断言时间，并用 IRI 或来源名称指明指称对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FirstOccurrence|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:first a gmeow:FirstOccurrence ."
@@ -138,16 +138,16 @@ msgid "A selected refiner’s reading of one occasion of a relation to a resourc
 msgstr "所选细化器在其声明的已读记录范围内，对一次与资源或由来源命名的指称对象的关系发生所作的解读。记录来源证据，而非独立的现实事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RelationOccasion|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use for the reading of one occasion on which the records relate something to a referent."
+msgstr "用于解读记录中某事物与指称对象发生关系的某一次场合。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RelationOccasion|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid treating the reading as an independent event in the world, or as the earliest occasion."
+msgstr "避免把该解读当作现实中的独立事件，或当作最早的一次场合。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RelationOccasion|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Give the scope, vantage, source record, predicate, vault and assertion time, with relatedThing or relatedName for the referent."
+msgstr "给出范围、视角、来源记录、谓词、存储和断言时间，并用 relatedThing 或 relatedName 表示指称对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RelationOccasion|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:occasion a gmeow:RelationOccasion ."
@@ -162,16 +162,16 @@ msgid "The actual predicate IRI by which the source records relate to the refere
 msgstr "来源记录与指称对象关联时使用的实际谓词 IRI。命名来源关系，不断言新边，也不执行查询。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationPredicate|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to identify which predicate connects the source records to the referent."
+msgstr "用于标识连接来源记录与指称对象的是哪个谓词。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationPredicate|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid writing it as a new edge to the referent, or supplying a label in place of the IRI."
+msgstr "避免把它写成指向指称对象的新边，或以标签代替 IRI。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationPredicate|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Supply the source predicate’s actual IRI as the value."
+msgstr "以来源谓词的实际 IRI 作为取值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationPredicate|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:finding gmeow:relationPredicate gmeow:hasParticipant ."
@@ -186,16 +186,16 @@ msgid "The source store containing the records for this relation reading or read
 msgstr "包含此关系解读或读取限制汇总所涉及记录的来源存储。命名存储不授予访问权限，也不声明已读取存储内全部记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationVault|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to name the store that holds the records behind a relation reading or limit aggregate."
+msgstr "用于指明某关系解读或限制汇总背后记录所在的存储。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationVault|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid reading the named store as granting access, or as having been read in full."
+msgstr "避免认为指明存储即授予访问权限，或认为该存储已被全部读取。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationVault|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Name one store on the reading or aggregate."
+msgstr "在解读或汇总上指明一个存储。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationVault|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:finding gmeow:relationVault ex:archive ."
@@ -210,16 +210,16 @@ msgid "The referent identified by its actual IRI in the source relation. The IRI
 msgstr "来源关系中以其实际 IRI 标识的指称对象。保留该 IRI，不从名称推断身份，也不为无法共享的来源项创建替代物。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relatedThing|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use when the source relation identifies the referent by an IRI."
+msgstr "当来源关系以 IRI 标识指称对象时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relatedThing|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid replacing an unshareable or nameless term with a stand-in IRI."
+msgstr "避免用替代 IRI 顶替不可共享或无名的术语。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relatedThing|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Copy the source’s own IRI; a string or blank node is not admitted."
+msgstr "抄录来源自身的 IRI；不接受字符串或空白节点。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relatedThing|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:finding gmeow:relatedThing ex:person ."
@@ -234,16 +234,16 @@ msgid "The exact source-supplied name when a relation names its referent only by
 msgstr "关系仅以字面量命名其指称对象时，由来源提供的确切名称。保留所提供的语言及基方向；仅有名称不能确立 IRI 身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relatedName|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use when the source relation gives the referent only as a name literal."
+msgstr "当来源关系仅以名称字面量给出指称对象时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relatedName|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid minting an IRI from the name, or treating equal names as one referent."
+msgstr "避免根据名称生成 IRI，或把相同名称当作同一指称对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relatedName|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Copy the literal exactly, keeping any supplied language and base direction."
+msgstr "原样抄录该字面量，保留所提供的语言和基础方向。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relatedName|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:finding gmeow:relatedName \"Visitor\"@en ."
@@ -258,16 +258,16 @@ msgid "The original assertion-time value supplied by the source record, retained
 msgstr "来源记录提供的原始断言时间值，按其实际精度保留。既非细化器的观察时钟，也非记录事务时间；日期、月份或年份不会凭空产生时刻或时区。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use for the time at which the source record says the relation was asserted."
+msgstr "用于表示来源记录所述该关系被断言的时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid padding a date, month or year into an instant, or using the record’s transaction time."
+msgstr "避免把日期、月份或年份补成瞬时时刻，或使用记录的事务时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Copy the value as xsd:dateTime, xsd:date, xsd:gYearMonth or xsd:gYear, at its supplied precision."
+msgstr "按所给精度将该值抄录为 xsd:dateTime、xsd:date、xsd:gYearMonth 或 xsd:gYear。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationAt|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:finding gmeow:relationAt \"2026-10\"^^xsd:gYearMonth ."
@@ -282,16 +282,16 @@ msgid "The source occasion or context in which the relation was found, such as a
 msgstr "发现该关系的来源场合或上下文，例如对话。区别于细化器执行及其派生的 RelationOccasion 解读。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationIn|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to say in which conversation or other context the source relation was found."
+msgstr "用于说明来源关系是在哪次对话或其他语境中发现的。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationIn|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid naming the refiner’s run or the derived RelationOccasion as the context."
+msgstr "避免把细化器的运行或派生出的 RelationOccasion 指作语境。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationIn|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Name the source occasion itself when one is known."
+msgstr "已知时指明来源场合本身。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/relationIn|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:finding gmeow:relationIn ex:conversation ."
@@ -306,16 +306,16 @@ msgid "A language-bearing one-line account of what the refiner found under its o
 msgstr "细化器在自身视角下对所发现内容的一行带语言说明。措辞保留语言及任何基方向，不会变成来源主体的主张。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/findingSummary|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use for a one-line wording of what the refiner found, in a stated language."
+msgstr "用于以指明语言的一行文字表述细化器的发现。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/findingSummary|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid quoting it as the source subject’s words or dropping its language tag."
+msgstr "避免把它当作来源主体的原话引用，或丢掉其语言标签。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/findingSummary|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Supply a language-tagged or directional literal; a plain string is outside the range."
+msgstr "给出带语言标签或方向的字面量；普通字符串不在值域内。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/findingSummary|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:finding gmeow:findingSummary \"Earliest in the supplied archive excerpt.\"@en ."
@@ -330,16 +330,16 @@ msgid "An attributed information annotation in which a teller reads a source rec
 msgstr "一种有归属的信息注释，其中讲述者将来源记录解读为标志里程碑。区别于底层人生事件，绝不会自动成为主体自身的主张。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/Milestone|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use when a teller marks a source record as a milestone in the teller’s own account."
+msgstr "当讲述者在自己的叙述中把某来源记录标记为里程碑时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/Milestone|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid merging the annotation with the life event, or presenting it as the subject’s own claim."
+msgstr "避免把该注释与人生事件混同，或把它呈现为主体自身的主张。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/Milestone|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Cite the record with milestoneOf, classify it with milestoneKind and attribute the annotation to its teller."
+msgstr "用 milestoneOf 引用记录，用 milestoneKind 分类，并把注释归属于其讲述者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/Milestone|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:annotation a gmeow:Milestone ."
@@ -354,16 +354,16 @@ msgid "An open quality-value vocabulary of teller-defined milestone classificati
 msgstr "一种开放的性质值词汇表，用于讲述者定义的里程碑分类。消费者创建自己的个体；任何分类都不是诊断，也不是从来源推断出的事件类型。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/MilestoneKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use for a teller-defined value saying what sort of milestone is meant."
+msgstr "用于由讲述者定义、说明里程碑属于何种类型的取值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/MilestoneKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid treating a kind as a diagnosis or as the event type of the underlying source."
+msgstr "避免把种类当作诊断或底层来源的事件类型。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/MilestoneKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Mint an individual in the consumer’s own namespace and select it through milestoneKind."
+msgstr "在消费者自己的命名空间中创建个体，并通过 milestoneKind 选用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/MilestoneKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:localKind a gmeow:MilestoneKind ."
@@ -378,16 +378,16 @@ msgid "The teller’s classification of a milestone annotation, drawn from the o
 msgstr "讲述者从开放的 MilestoneKind 词汇表中选择的里程碑注释分类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/milestoneKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to say which teller-defined sort of milestone an annotation marks."
+msgstr "用于说明注释标记的是哪一种由讲述者定义的里程碑。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/milestoneKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid supplying free text or the source record’s event class as the kind."
+msgstr "避免以自由文本或来源记录的事件类作为种类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/milestoneKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Point the Milestone at a MilestoneKind individual."
+msgstr "将 Milestone 指向一个 MilestoneKind 个体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/milestoneKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:annotation gmeow:milestoneKind ex:localKind ."
@@ -402,16 +402,16 @@ msgid "The original record on which the teller’s milestone annotation rests. T
 msgstr "讲述者的里程碑注释所依据的原始记录。此关联标识证据，不声明记录本身就是人生事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/milestoneOf|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to cite the source record on which a milestone annotation rests."
+msgstr "用于引用里程碑注释所依据的来源记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/milestoneOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid reading the target as itself being a life event because it was marked."
+msgstr "避免因被标记就把目标本身当作人生事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/milestoneOf|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Point from the Milestone to the original record, keeping its identity."
+msgstr "从 Milestone 指向原始记录，并保留其身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/milestoneOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:annotation gmeow:milestoneOf ex:record ."
@@ -426,16 +426,16 @@ msgid "An attributed QueryLossLedger grouping records the selected refiner could
 msgstr "一种有归属的 QueryLossLedger，将所选细化器针对某关系、存储、来源范围及原因无法读取的记录分组。报告数量可为零；实际排除记录通过 ledgerLoss 保留独立的 QueryLoss 身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingLimit|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to report records that the refiner could not read, grouped by one reason within one relation, store and scope."
+msgstr "用于报告细化器无法读取的记录，按单一原因并限于某关系、存储和范围进行分组。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingLimit|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid reading a zero count as proof that the whole store was read."
+msgstr "避免把零计数当作整个存储都已读取的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingLimit|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Supply reason, count, scope, predicate, vault and attribution, and keep each excluded record as a separate ledgerLoss member."
+msgstr "给出原因、数量、范围、谓词、存储和归属，并把每条被排除记录保留为单独的 ledgerLoss 成员。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingLimit|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:limit a gmeow:ReadingLimit ."
@@ -450,16 +450,16 @@ msgid "An open specialization of QueryLossCause for limitations of a selected re
 msgstr "QueryLossCause 的开放特化，用于所选细化器及输入范围的限制。原因描述该操作的能力边界，绝非 RDF 1.2 禁令。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingLimitReason|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use for a value naming why a selected refiner could not read some records."
+msgstr "用于说明所选细化器为何无法读取某些记录的取值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingLimitReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid phrasing a refiner’s limitation as something that RDF 1.2 forbids."
+msgstr "避免把细化器的局限表述为 RDF 1.2 的禁止规定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingLimitReason|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Reuse a seeded limit reason or declare one, and state it on both the aggregate and each actual loss."
+msgstr "复用预置的限制原因或声明新的原因，并同时在汇总和每条实际损失上声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReadingLimitReason|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:localReason a gmeow:ReadingLimitReason ."
@@ -474,16 +474,16 @@ msgid "The selected refiner limitation grouping this aggregate’s excluded reco
 msgstr "将此汇总中的排除记录分组的所选细化器限制。每个引用的实际损失通过 lossCause 保留同一原因。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/limitReason|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use to name the single limitation under which an aggregate groups its excluded records."
+msgstr "用于指明汇总据以归组被排除记录的单一局限。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/limitReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid mixing losses with different causes under one aggregate."
+msgstr "避免把原因不同的损失混在同一汇总下。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/limitReason|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Assign one ReadingLimitReason, and give each member loss the same value through lossCause."
+msgstr "指派一个 ReadingLimitReason，并通过 lossCause 给每条成员损失赋相同的值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/limitReason|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:limit gmeow:limitReason gmeow:limitNoAssertionTime ."
@@ -498,16 +498,16 @@ msgid "The reported number of distinct source records excluded for this aggregat
 msgstr "报告的此汇总单一原因与范围内排除的不同来源记录数量。零表示无实际损失；该数量是来源报告，词汇体系不认证其精确算术。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/limitCount|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this part of an explicitly scoped, attributed reading."
-msgstr "用于保留显式限定范围且有归属的解读的这一部分。"
+msgid "Use for how many distinct source records one reading-limit aggregate excluded."
+msgstr "用于表示某个读取限制汇总排除了多少条不同的来源记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/limitCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global completeness, source-subject endorsement or a successful computation from this record."
-msgstr "避免从该记录推断全局完整性、来源主体认可或计算成功。"
+msgid "Avoid reporting a positive number while retaining no loss evidence."
+msgstr "避免报告正数而不保留任何损失证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/limitCount|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve the original source identities, supplied precision and declaring vantage; do not replace missing evidence with defaults."
-msgstr "保留原始来源身份、所提供精度及声明视角；不得以默认值替代缺失证据。"
+msgid "Supply one xsd:nonNegativeInteger; with zero, attach no ledgerLoss member."
+msgstr "给出一个 xsd:nonNegativeInteger；为零时不挂接任何 ledgerLoss 成员。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/limitCount|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this scoped report: ex:limit gmeow:limitCount \"0\"^^xsd:nonNegativeInteger ."
@@ -851,16 +851,16 @@ msgid "A versioned process’s reading of a request or question awaiting an agen
 msgstr "版本化过程对等待某代理处理的请求或问题的解读，仅限于显式提供的记录。开放解读报告该范围内没有关联的解决行为，绝不声称现实中尚未解决。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemReading|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use for a refiner’s reading that a request or question awaits an agent, within the offered records."
+msgstr "用于细化器在所提供记录范围内得出的解读：某请求或问题正等待某代理处理。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemReading|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid reading an open state as proof that the matter is unsettled beyond the offered records."
+msgstr "避免把开放状态当作该事项在所提供记录之外仍未解决的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemReading|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Supply kind, state, awaited agent and opening time; when the state is settled, cite the settling record with settledBy."
+msgstr "给出种类、状态、被等待的代理和开启时间；状态为已解决时，用 settledBy 引用解决记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemReading|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading a gmeow:OpenItemReading ."
@@ -875,16 +875,16 @@ msgid "An open vocabulary classifying the source item read as awaiting an agent.
 msgstr "对被解读为等待代理处理的来源事项进行分类的开放词汇。请求与问题是初始值，不是子类，也不声明已执行请求生命周期。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use for a value classifying the item awaiting an agent, such as a request or a question."
+msgstr "用于对等待某代理处理的事项进行分类的取值，例如请求或问题。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid modelling a kind as a subclass of OpenItemReading, or reading it as proof that a request lifecycle ran."
+msgstr "避免将种类建模为 OpenItemReading 的子类，或把它当作请求生命周期已执行的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Reuse the seeded request or question value, or declare a further individual, and assign it through openItemKind."
+msgstr "复用预置的请求或问题取值，或声明新的个体，并通过 openItemKind 指派。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:kind a gmeow:OpenItemKind ."
@@ -899,16 +899,16 @@ msgid "An open vocabulary for the refiner’s scoped reading of an item’s link
 msgstr "用于细化器对事项关联回复或解决情况进行范围限定解读的开放词汇。状态缺失仍表示未知；状态改变须产生新解读，不修改来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemState|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use for a value saying where an awaited item stands in a reading, such as open, replied, settled or let go."
+msgstr "用于表示待办事项在某解读中所处情况的取值，例如开放、已回复、已解决或已放下。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemState|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid inferring a state from silence or elapsed time, or editing the source when the state changes."
+msgstr "避免从沉默或时间流逝推断状态，也避免在状态变化时修改来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemState|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Assign one value through openItemState; only the settled state carries settledBy evidence among the four seeded ones."
+msgstr "通过 openItemState 指派一个值；四个预置状态中只有已解决状态带有 settledBy 证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OpenItemState|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:state a gmeow:OpenItemState ."
@@ -1067,16 +1067,16 @@ msgid "The attributed classification of the item’s source as a request, questi
 msgstr "将事项来源归属分类为请求、问题或其他显式声明的种类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to say what sort of item a reading reports as awaiting action."
+msgstr "用于说明解读所报告的待处理事项属于哪一种。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid putting a progress state here; open, replied and settled belong to openItemState."
+msgstr "避免在此填入进展状态；开放、已回复和已解决属于 openItemState。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Assign one OpenItemKind individual to the reading."
+msgstr "给解读指派一个 OpenItemKind 个体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:openItemKind ex:value ."
@@ -1091,16 +1091,16 @@ msgid "The explicitly reported state of this scoped reading. No state is inferre
 msgstr "此范围限定解读所显式报告的状态。不得从值缺失、时钟或回复缺失推断状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemState|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to report where the item stands according to this particular reading."
+msgstr "用于报告按本次解读该事项处于何种情况。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemState|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid overwriting an earlier reading’s state; a change calls for a new reading."
+msgstr "避免覆盖先前解读的状态；状态变化需要新的解读。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemState|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Assign one OpenItemState individual, giving settledBy for settled and no settledBy for open, replied or let go."
+msgstr "指派一个 OpenItemState 个体；已解决时给出 settledBy，开放、已回复或已放下时不给出。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemState|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:openItemState ex:value ."
@@ -1115,16 +1115,16 @@ msgid "The Agent whose action the source item is read as awaiting, distinct from
 msgstr "根据来源事项解读所等待其行动的 Agent，区别于 vantage 指定的版本化细化器。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemAgent|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to name who is read as owing the next action on an open item."
+msgstr "用于指明在解读中应由谁对待办事项采取下一步行动。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemAgent|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid putting the refiner here, or naming the requester merely for having asked; the value is the agent being waited on."
+msgstr "避免在此填入细化器，或仅因某方提出请求就填入请求者；取值是被等待的代理。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemAgent|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Name one Agent on the OpenItemReading."
+msgstr "在 OpenItemReading 上指明一个 Agent。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemAgent|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:openItemAgent ex:value ."
@@ -1139,16 +1139,16 @@ msgid "The original record of an act read as settling this item. It is source ev
 msgstr "被解读为解决此事项的行为的原始记录。它是解读的来源证据，不是对现实解决情况的无条件断言。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/settledBy|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to cite the record of the act that a reading takes to have settled an open item."
+msgstr "用于引用解读认定已解决该待办事项的行为记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/settledBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid attaching it to a reading marked open, replied or let go."
+msgstr "避免把它挂到标记为开放、已回复或已放下的解读上。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/settledBy|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "On a settled reading, name at least one settling record from the offered scope."
+msgstr "在已解决的解读上，从所提供范围中指明至少一条解决记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/settledBy|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:settledBy ex:value ."
@@ -1163,16 +1163,16 @@ msgid "An exact source record counted in this recurrence reading. Each retained 
 msgstr "此再现解读中计入的确切来源记录。每个保留身份在成员集合中贡献一次；计数不说明动机。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceMember|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to list each source record that a recurrence reading counts."
+msgstr "用于列出再现解读所计入的每条来源记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid adding a record from outside the scope, or listing one record again to raise the count."
+msgstr "避免加入范围之外的记录，或重复列出同一记录以抬高计数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceMember|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "State it once per distinct record, keeping that record’s identity."
+msgstr "按不同记录各声明一次，并保留该记录的身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceMember|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:recurrenceMember ex:value ."
@@ -1187,16 +1187,16 @@ msgid "The source record of the settling act used as the boundary beginning this
 msgstr "用于界定此再现片段起点的解决行为来源记录。边界缺失表示未提供，不能据此声称从未解决。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceSettledBy|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use when a supplied settling act marks where the counted recurrence segment begins."
+msgstr "当所提供的某个解决行为标出所计再现区段的起点时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceSettledBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid manufacturing a boundary when none was supplied."
+msgstr "未提供边界时，避免自行编造边界。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceSettledBy|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Name at most one settling record, taken from the reading’s scope."
+msgstr "至多指明一条解决记录，且取自该解读的范围。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceSettledBy|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:recurrenceSettledBy ex:value ."
@@ -1211,16 +1211,16 @@ msgid "The source-identified activity or activity description being counted. Thi
 msgstr "被计数的来源所标识活动或活动描述。此标识不将活动类别转换为单个 Activity 发生。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitActivity|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to say which activity, or activity description, a habit figure counts."
+msgstr "用于说明活动统计所计数的是哪项活动或活动描述。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitActivity|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid naming one counted occurrence here; individual acts belong in habitMember."
+msgstr "避免在此指明某一次被计入的事件；具体行为应放在 habitMember 中。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitActivity|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Name the source-identified activity or description once on the figure."
+msgstr "在该统计记录上指明一次由来源标识的活动或描述。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitActivity|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:habitActivity ex:value ."
@@ -1235,16 +1235,16 @@ msgid "The DayPart used by the figure’s explicitly bound holder within its tem
 msgstr "统计中显式绑定的持有者在其时间框架内使用的 DayPart。该值不提供通用小时边界。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitDayPart|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to fix which part of the holder’s day the figure’s counts concern."
+msgstr "用于确定统计计数所涉及的持有者一天中的哪个部分。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitDayPart|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid translating the day-part into universal clock hours."
+msgstr "避免把日间部分换算为通用的钟点时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitDayPart|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Name one DayPart on the figure and read it together with habitHolder and habitTemporalFrame."
+msgstr "在该统计记录上指明一个 DayPart，并结合 habitHolder 和 habitTemporalFrame 理解。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitDayPart|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:habitDayPart ex:value ."
@@ -1259,16 +1259,16 @@ msgid "An actual Activity occurrence retained as evidence for this figure. Membe
 msgstr "作为此统计证据保留的实际 Activity 发生。成员关系不标识偏好，也不定义各场合如何分组成计数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitMember|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to keep an actual Activity occurrence among the evidence for a habit figure."
+msgstr "用于把一个实际的 Activity 事件保留为活动统计的证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid assuming that the number of members equals the chosen or situation count."
+msgstr "避免假定成员数量等于选择次数或情境次数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitMember|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "State it once per retained act, and include each act in the figure’s reading scope."
+msgstr "按保留的行为各声明一次，并把每个行为纳入统计的读取范围。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitMember|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:habitMember ex:value ."
@@ -1283,16 +1283,16 @@ msgid "The Agent whose reckoning supplies this figure’s day-part boundaries, d
 msgstr "其时间划分决定此统计日间部分边界的 Agent，区别于细化器视角，且不赋予任何通用作息优先地位。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitHolder|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to name the agent whose way of dividing the day the figure follows."
+msgstr "用于指明统计所依据的日间划分属于哪个代理。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitHolder|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid assuming that the holder is the refiner named by vantage."
+msgstr "避免假定持有者就是 vantage 所指的细化器。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitHolder|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Name one Agent on the figure, even when the refiner reports under another identity."
+msgstr "在该统计记录上指明一个 Agent，即使细化器以另一身份作出报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitHolder|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:habitHolder ex:value ."
@@ -1307,16 +1307,16 @@ msgid "The actual TemporalFrame in which the holder’s day-part reckoning is in
 msgstr "解释此统计中持有者日间划分的实际 TemporalFrame。它继承参考框架主干，不向 DayPart 分配固定小时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitTemporalFrame|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to say in which temporal frame the holder’s day-part is to be interpreted."
+msgstr "用于说明应在哪个时间框架中理解持有者的日间部分。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitTemporalFrame|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid taking the frame as fixing the hours at which a day-part begins or ends."
+msgstr "避免认为该框架确定了某日间部分开始或结束的钟点。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitTemporalFrame|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Name one TemporalFrame on the figure together with its habitDayPart."
+msgstr "在该统计记录上指明一个 TemporalFrame，并与其 habitDayPart 一并给出。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitTemporalFrame|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:habitTemporalFrame ex:value ."
@@ -1331,16 +1331,16 @@ msgid "The original holder-supplied date-time of the record that opened this ite
 msgstr "持有者为开启此事项的记录提供的原始日期时间。它不是细化器的观察时钟，不编造时区或精度。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to record when the source says the item was opened."
+msgstr "用于记录来源所述该事项的开启时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid substituting the time of the refiner’s run or adding a timezone the source did not give."
+msgstr "避免以细化器的运行时间代替，或添加来源未给出的时区。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Copy the holder’s date-time from the opening record as one xsd:dateTime."
+msgstr "把开启记录中持有者的日期时间抄录为一个 xsd:dateTime。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/openItemAt|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:openItemAt \"2026-10-01T09:00:00Z\"^^xsd:dateTime ."
@@ -1355,16 +1355,16 @@ msgid "A versioned process’s reading of repeated appearances of one related re
 msgstr "版本化过程对某关联资源在所提供记录中反复出现的解读，可带有所提供的解决边界。不声明动机、偏好或全局没有解决。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RecurrenceReading|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use for a refiner’s reading that one related resource keeps appearing in the offered records."
+msgstr "用于细化器得出的解读：某一关联资源在所提供记录中反复出现。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RecurrenceReading|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid reading repetition as motive or preference, or a missing settling boundary as proof that nothing was ever settled."
+msgstr "避免把重复解读为动机或偏好，也避免把缺少解决边界当作从未解决过的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RecurrenceReading|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Name the recurring resource with relatedThing, its counted records with recurrenceMember and any supplied boundary with recurrenceSettledBy."
+msgstr "用 relatedThing 指明反复出现的资源，用 recurrenceMember 指明计入的记录，用 recurrenceSettledBy 指明所提供的边界。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RecurrenceReading|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading a gmeow:RecurrenceReading ."
@@ -1379,16 +1379,16 @@ msgid "A versioned process’s reported activity counts over offered acts, under
 msgstr "版本化过程对所提供行为报告的活动计数，依据具名持有者的日间划分及时间框架。此统计既非偏好判断，也非习惯诊断。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HabitFigure|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use to report counts about an activity over explicitly offered acts, read under a named holder’s day-part reckoning."
+msgstr "用于按指定持有者的日间划分，报告基于显式提供行为的活动计数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HabitFigure|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid treating the figure as a preference, a diagnosis of habit or a rate with an implied denominator."
+msgstr "避免把该统计当作偏好、习惯诊断或带隐含分母的比率。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HabitFigure|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Supply the activity, day-part, holder, temporal frame and both chosen and situation counts, and keep counted acts in habitMember within the scope."
+msgstr "给出活动、日间部分、持有者、时间框架以及选择次数和情境次数，并把计入的行为保留在 habitMember 中且处于范围之内。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HabitFigure|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading a gmeow:HabitFigure ."
@@ -1403,16 +1403,16 @@ msgid "The source-reported nonnegative count of choices for the selected activit
 msgstr "来源报告的此统计范围内选择指定活动的非负次数。分母及分组属于消费者声明的报告方法，不受隐含不等式支配。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitChosenCount|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use for the reported number of times the figure’s activity was chosen."
+msgstr "用于报告统计中的活动被选择的次数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitChosenCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid using it for presence or offer counts, which habitPresenceCount and habitOfferedCount carry."
+msgstr "避免用它表示在场次数或提供次数，这些由 habitPresenceCount 和 habitOfferedCount 承载。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitChosenCount|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Supply how many times the source reports the activity as chosen, as an xsd:nonNegativeInteger, without recomputing it from habitMember."
+msgstr "以 xsd:nonNegativeInteger 给出来源报告的该活动被选择次数，不根据 habitMember 重新计算。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitChosenCount|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:habitChosenCount \"0\"^^xsd:nonNegativeInteger ."
@@ -1427,16 +1427,16 @@ msgid "The source-reported nonnegative count of situations considered for this f
 msgstr "来源报告的此统计所考虑情境的非负次数。不定义其与 habitChosenCount 的分母关系，也不暗示哪些情境符合条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitSituationCount|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly scoped process reading with retained source evidence."
-msgstr "用于具有明确范围并保留来源证据的过程解读。"
+msgid "Use for the reported number of situations that the figure considered."
+msgstr "用于报告统计所考虑的情境数量。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitSituationCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."
-msgstr "避免从过程解读推断全局缺失、偏好、诊断或来源主体认可。"
+msgid "Avoid presenting it as the denominator of habitChosenCount unless the declared method establishes that."
+msgstr "除非所声明的方法如此规定，否则避免把它当作 habitChosenCount 的分母。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitSituationCount|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."
-msgstr "保留来源、readingScope 及版本化视角；报告所提供的值而不使用默认值，并保留先前解读。"
+msgid "Supply the number of situations that the source reports having considered, as an xsd:nonNegativeInteger, without deriving it from habitChosenCount."
+msgstr "以 xsd:nonNegativeInteger 给出来源报告所考虑的情境数量，不从 habitChosenCount 推导。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/habitSituationCount|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this attributed record: ex:reading gmeow:habitSituationCount \"0\"^^xsd:nonNegativeInteger ."
@@ -2337,12 +2337,12 @@ msgid "A reading retains its supplied count and declared population without reco
 msgstr "读数保留所提供的计数及声明总体，不根据回执成员重新计算。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionAttemptCount|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use only for an actual reported count over this reading’s declared attempt population."
-msgstr "仅用于此读数声明的尝试总体中实际报告的计数。"
+msgid "Use for a reported count of the distinct attempts in a correction episode, the earlier attempt included."
+msgstr "用于报告某纠正片段中不同尝试的数量，包括较早的那次尝试。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionAttemptCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing a missing value, zero, population, confidence or equality with the number of receipts or ToolCall nodes."
-msgstr "避免编造缺失值、零、总体、置信值，或与回执及 ToolCall 节点数的相等关系。"
+msgid "Avoid deriving it from the number of receipts or toolcall nodes, or supplying a value below two."
+msgstr "避免从回执数或工具调用节点数推导它，也避免给出小于二的值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionAttemptCount|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Link an actual math:Quantity retaining original xsd:nonNegativeInteger magnitudes, one numeric value, math:dimensionless and one complete actual counting frame. Preserve role, episode, witnesses, tool, argument grouping, scope, rule and outcome interpretation; enforce the witness minimum of two without synthesizing it."
@@ -2365,12 +2365,12 @@ msgid "A reading retains its supplied count and declared population without reco
 msgstr "读数保留所提供的计数及声明总体，不根据回执成员重新计算。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionUnsucceededCount|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use only for an actual reported count over this reading’s declared attempt population."
-msgstr "仅用于此读数声明的尝试总体中实际报告的计数。"
+msgid "Use for a reported count of those attempts that did not succeed under the selected outcome interpretation."
+msgstr "用于报告按所选结果解释未成功的尝试数量。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionUnsucceededCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing a missing value, zero, population, confidence or equality with the number of receipts or ToolCall nodes."
-msgstr "避免编造缺失值、零、总体、置信值，或与回执及 ToolCall 节点数的相等关系。"
+msgid "Avoid counting attempts outside the attempt population, or supplying a value below one; omit the count when none was reported."
+msgstr "避免计入尝试总体之外的尝试，或给出小于一的值；未报告数量时应省略该计数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/frictionUnsucceededCount|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Link an actual math:Quantity retaining original xsd:nonNegativeInteger magnitudes, one numeric value, math:dimensionless and one complete actual counting frame. Preserve role, episode, witnesses, tool, argument grouping, scope, rule and outcome interpretation; enforce the witness minimum of one without synthesizing it."

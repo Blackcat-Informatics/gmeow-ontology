@@ -16,9 +16,9 @@ gmeow:MemoryBank
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Memory Bank"@x-gmeow-english ;
     skos:definition "The lasting identity of a standing memory body rewritten over time. Its revisions are MemoryItems linked by versionOf; the bank identity carries no revision text."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the lasting identity of a memory body that is rewritten over time, so that successive revisions can point back to one thing."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting memory, summary or appraisal text on the bank, or using it for a single revision: a revision is a MemoryItem."@x-gmeow-english ;
+    gmeow:howToUse "Mint one bank node per standing body and link each MemoryItem revision to it with versionOf; a label may name the bank without giving it text."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record a gmeow:MemoryBank ."@x-gmeow-english .
 
 gmeow:BankTier
@@ -28,9 +28,9 @@ gmeow:BankTier
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Bank Audience Tier"@x-gmeow-english ;
     skos:definition "An open audience vocabulary for memory revisions and claims made of them, specializing ProjectionContext. It names who may receive a projection, independently of DisclosurePolicy posture and without certifying access enforcement."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a value naming who may receive a projection of a memory revision or of a claim made about one."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading a tier as a DisclosurePolicy posture or as proof that access to anyone outside it is blocked."@x-gmeow-english ;
+    gmeow:howToUse "The vocabulary is open: declare an audience as a BankTier individual and supply it as the object of bankTier."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record a gmeow:BankTier ."@x-gmeow-english .
 
 gmeow:BankReview
@@ -40,9 +40,9 @@ gmeow:BankReview
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Bank Review"@x-gmeow-english ;
     skos:definition "An Activity in which an agent reviews one exact memory-bank revision and records whether it read to the end and what it decided. A disposition records a decision, not proof that a later mutation or release occurred. Its eventTime is the recorded review-decision instant, including partial or deferred reviews, not the duration of reading."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for one occasion on which an agent reviews one exact bank revision and records its reading and decisions."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating a review as the replacement, clearing or release it may decide on, or its eventTime as the time spent reading."@x-gmeow-english ;
+    gmeow:howToUse "Record one reviewedRevision, one readToEnd value, each reviewDisposition decided, the reviewer through wasAssociatedWith and the decision instant as eventTime."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record a gmeow:BankReview ."@x-gmeow-english .
 
 gmeow:BankReviewDisposition
@@ -52,9 +52,9 @@ gmeow:BankReviewDisposition
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Bank Review Disposition"@x-gmeow-english ;
     skos:definition "An open vocabulary of decisions recorded during a bank review. Decisions may coexist; missing read-to-end evidence or a decision never means that a revision was fully read or kept unchanged."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a kind of decision a bank review can record, such as keeping, replacing or appending to the reviewed revision."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using a decision value as the status of the bank itself or as a receipt that the decided change was carried out."@x-gmeow-english ;
+    gmeow:howToUse "Name a seeded disposition, or declare a further individual of this open vocabulary, as the object of reviewDisposition on the review."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record a gmeow:BankReviewDisposition ."@x-gmeow-english .
 
 gmeow:BodyDistillation
@@ -64,9 +64,9 @@ gmeow:BodyDistillation
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Body Distillation"@x-gmeow-english ;
     skos:definition "An agent’s appraisal in its own words kept on its behalf by its runtime and offered under the runtime’s standpoint. It is separate from a note the agent chose to keep and is not automatically the agent’s self-assertion."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for an appraisal in the agent’s own words that its runtime kept on its behalf and offers under the runtime’s standpoint."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for a note the agent chose to keep, or presenting it as what the agent asserts about itself."@x-gmeow-english ;
+    gmeow:howToUse "Attach the words with distilledText, name the beneficiary with distillationFor, and record the runtime in wasAttributedTo and accordingTo plus the wasDerivedFrom source."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record a gmeow:BodyDistillation ."@x-gmeow-english .
 
 gmeow:CurationEpoch
@@ -76,9 +76,9 @@ gmeow:CurationEpoch
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Curation Epoch"@x-gmeow-english ;
     skos:definition "A historical curation act described by original external source evidence, writing a successor ledger from a predecessor under a manifest and retaining an archive artifact. Its evidence remains outside migrated governed stores; it is no erasure tombstone or governed deletion receipt."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a past curation act, known from external source evidence, that wrote a successor ledger from a predecessor and kept an archive."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it to order or prove a new deletion, repair or store transition; it only describes history."@x-gmeow-english ;
+    gmeow:howToUse "Name one manifest, predecessor, archive and successor, plus the evidence artifacts, with the three epoch digest fields matching their artifacts’ contentDigest values."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record a gmeow:CurationEpoch ."@x-gmeow-english .
 
 gmeow:bankReviewKeep
@@ -188,9 +188,9 @@ gmeow:memoryText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "memory text"@x-gmeow-english ;
     skos:definition "The memory item’s verbatim prose as written by the remembering agent, retaining language and base direction. It is neither a summary nor a chosen note."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the remembering agent’s own verbatim prose held by a memory item, with its language and base direction."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid placing a summary, a chosen note or a runtime-kept appraisal here; each has its own carrier."@x-gmeow-english ;
+    gmeow:howToUse "Put a language-tagged literal on the MemoryItem; a revision that versions a MemoryBank must carry it, never the bank node."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:memoryText \"Words retained.\"@en ."@x-gmeow-english .
 
 gmeow:bankTier
@@ -200,9 +200,9 @@ gmeow:bankTier
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "bank audience tier"@x-gmeow-english ;
     skos:definition "The audience classification of a revision or a statement about one. Statement annotations retain claim-specific audience scope; the value is separate from disclosure posture and does not certify enforcement."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to classify the audience of a revision, or of one particular statement about it through an annotation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid assuming that the tier of a revision replaces a claim’s own annotated tier, or that setting it enforces access."@x-gmeow-english ;
+    gmeow:howToUse "State a BankTier value on the revision, or on the reified statement when one claim has a narrower or different audience."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:bankTier ex:value ."@x-gmeow-english .
 
 gmeow:reviewedRevision
@@ -213,9 +213,9 @@ gmeow:reviewedRevision
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reviewed revision"@x-gmeow-english ;
     skos:definition "The exact MemoryItem revision read during this review, with a versionOf link to its lasting MemoryBank. It is not the bank’s latest revision by default."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to pin a bank review to the exact MemoryItem revision the reviewer read."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing at the MemoryBank identity or substituting the latest revision when the bank changed during the review."@x-gmeow-english ;
+    gmeow:howToUse "Supply exactly one revision per review and make sure that revision links to its bank with versionOf."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:reviewedRevision ex:value ."@x-gmeow-english .
 
 gmeow:readToEnd
@@ -226,9 +226,9 @@ gmeow:readToEnd
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "read to end"@x-gmeow-english ;
     skos:definition "The reported boolean of whether this exact revision was read to its end during this review. False is explicit partial reading; absence does not default to either value."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to report whether the review reached the end of the exact revision it examined."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid deriving it from a disposition, or writing false merely because nothing was reported."@x-gmeow-english ;
+    gmeow:howToUse "Give one xsd:boolean on the BankReview: true for a complete reading, false for an explicitly partial one."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:readToEnd false ."@x-gmeow-english .
 
 gmeow:reviewDisposition
@@ -239,9 +239,9 @@ gmeow:reviewDisposition
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "review disposition"@x-gmeow-english ;
     skos:definition "A decision explicitly recorded by the review. Several decisions may coexist; none alone proves a complete read, an unchanged bank or execution of the proposed change."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to link a bank review to each decision the reviewer recorded about the revision."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid forcing a single winning decision or taking the link as execution of the proposed change."@x-gmeow-english ;
+    gmeow:howToUse "Repeat the property for each coexisting decision, using BankReviewDisposition values such as bankReviewKeep or bankReviewAppend."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:reviewDisposition ex:value ."@x-gmeow-english .
 
 gmeow:summaryText
@@ -252,9 +252,9 @@ gmeow:summaryText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "summary text"@x-gmeow-english ;
     skos:definition "The summary’s words verbatim as supplied by its summarizer, retaining language and base direction. The original source remains separate through wasDerivedFrom."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the words of a summary as its summarizer supplied them."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting the summarized source’s own words or a paraphrase anchor here."@x-gmeow-english ;
+    gmeow:howToUse "Attach a language-tagged literal to the Summary and keep the source separately through wasDerivedFrom."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:summaryText \"Words retained.\"@en ."@x-gmeow-english .
 
 gmeow:summaryAnchor
@@ -265,9 +265,9 @@ gmeow:summaryAnchor
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "summary paraphrase anchor"@x-gmeow-english ;
     skos:definition "A passage in the summarizer’s own wording identifying material it drew on. It is a paraphrase anchor, not a quotation of source words and not credited to the source author."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the summarizer’s own phrasing that points to a passage of the material the summary drew on."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid quoting it as the source author’s words or using it to hold the whole summary."@x-gmeow-english ;
+    gmeow:howToUse "Add each anchor as a language-tagged literal on the Summary, which must also name its source with wasDerivedFrom."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:summaryAnchor \"Words retained.\"@en ."@x-gmeow-english .
 
 gmeow:distilledText
@@ -278,9 +278,9 @@ gmeow:distilledText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "kept appraisal text"@x-gmeow-english ;
     skos:definition "The original appraisal words preserved by the runtime, with language and base direction. Keeping or offering them does not fabricate an agent-authored note or endorsement."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the appraisal words the runtime preserved on a BodyDistillation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid copying these words into memoryText or a note as though the agent had authored them there."@x-gmeow-english ;
+    gmeow:howToUse "Keep the original wording on the distillation itself as a language-tagged literal; an untagged string does not satisfy it."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:distilledText \"Words retained.\"@en ."@x-gmeow-english .
 
 gmeow:distillationFor
@@ -291,9 +291,9 @@ gmeow:distillationFor
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "appraisal beneficiary"@x-gmeow-english ;
     skos:definition "The Agent on whose behalf the runtime kept the appraisal. This role does not make that agent the keeper, the runtime standpoint or an endorsing author."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the agent on whose behalf the runtime kept an appraisal."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the named agent as keeper, endorser or author of the appraisal, or as the runtime whose standpoint offers it."@x-gmeow-english ;
+    gmeow:howToUse "Link each BodyDistillation to exactly one beneficiary Agent, and record the keeping runtime separately in wasAttributedTo."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:distillationFor ex:value ."@x-gmeow-english .
 
 
@@ -305,9 +305,9 @@ gmeow:curationManifest
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "curation manifest artifact"@x-gmeow-english ;
     skos:definition "The exact original manifest artifact governing the historically described curation, with its own contentDigest. This reference does not authorize a new operation."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the manifest artifact under which a historical curation was described as carried out."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating the manifest as a standing authorization for another curation, or as the evidence that describes the act."@x-gmeow-english ;
+    gmeow:howToUse "Point the epoch to one InformationObject for the original manifest and give that artifact its own contentDigest."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:curationManifest ex:value ."@x-gmeow-english .
 
 gmeow:epochPredecessor
@@ -318,9 +318,9 @@ gmeow:epochPredecessor
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "epoch predecessor ledger"@x-gmeow-english ;
     skos:definition "The exact predecessor ledger artifact named by the external curation evidence. Its bytes and digest remain distinct from the successor."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the ledger artifact that the historical curation started from."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing to the rewritten ledger or to a mutable path instead of the exact earlier bytes."@x-gmeow-english ;
+    gmeow:howToUse "Link one InformationObject with its own contentDigest; the successor records wasDerivedFrom this artifact."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:epochPredecessor ex:value ."@x-gmeow-english .
 
 gmeow:epochArchive
@@ -331,9 +331,9 @@ gmeow:epochArchive
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "epoch archive artifact"@x-gmeow-english ;
     skos:definition "The exact archive artifact retained by the historical curation, including an explicitly empty archive when reported. Archiving is not a governed erasure tombstone."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the archive artifact the curation retained, even when the source reports it as empty."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading archived content as erased or tombstoned by a governed process."@x-gmeow-english ;
+    gmeow:howToUse "Link one InformationObject for the archive with its contentDigest; represent a reported empty archive as that artifact rather than omitting it."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:epochArchive ex:value ."@x-gmeow-english .
 
 gmeow:epochSuccessor
@@ -344,9 +344,9 @@ gmeow:epochSuccessor
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "epoch successor ledger"@x-gmeow-english ;
     skos:definition "The successor ledger artifact described by the original external evidence, with its own digest. A reference records historical evidence rather than certifying a governed store transition."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the new ledger artifact that the historical curation wrote."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating this link as certification that a governed store moved to the new ledger."@x-gmeow-english ;
+    gmeow:howToUse "Link one InformationObject with its contentDigest, and state on it wasGeneratedBy the epoch and wasDerivedFrom the predecessor."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:epochSuccessor ex:value ."@x-gmeow-english .
 
 gmeow:epochEvidence
@@ -357,9 +357,9 @@ gmeow:epochEvidence
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "external epoch evidence"@x-gmeow-english ;
     skos:definition "The original external source artifact describing this historical curation. It stays outside migrated governed stores and is not converted into a governed deletion or repair receipt."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the outside source artifact that tells us the historical curation happened."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid converting the evidence into a governed deletion or repair receipt, or saying it generated the act it describes."@x-gmeow-english ;
+    gmeow:howToUse "Link each evidence InformationObject, kept outside migrated governed stores, and give it the contentDigest of its bytes."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:record gmeow:epochEvidence ex:value ."@x-gmeow-english .
 
 gmeow:curationManifestDigest
@@ -370,9 +370,9 @@ gmeow:curationManifestDigest
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "curation manifest digest"@x-gmeow-english ;
     skos:definition "The supplied byte digest of the original manifest artifact recorded by external curation evidence. Its complete BLAKE3-256, SHA-256 or MD5 typed literal matches that artifact's contentDigest, not a hash of the epoch description."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to record on the epoch the byte digest that external evidence reports for its curation manifest."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid supplying a hash of the epoch description or of another epoch artifact in place of the manifest’s."@x-gmeow-english ;
+    gmeow:howToUse "Give a BLAKE3-256, SHA-256 or MD5 typed literal in bare lowercase hex, and repeat it as contentDigest on the curationManifest artifact."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:epoch gmeow:curationManifestDigest \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"^^gmeow:sha256Digest ."@x-gmeow-english .
 
 gmeow:epochPredecessorDigest
@@ -383,9 +383,9 @@ gmeow:epochPredecessorDigest
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "epoch predecessor digest"@x-gmeow-english ;
     skos:definition "The supplied byte digest of the original predecessor ledger artifact recorded by external curation evidence. Its complete BLAKE3-256, SHA-256 or MD5 typed literal matches that artifact's contentDigest, not a hash of the epoch description."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to record on the epoch the byte digest reported for the ledger the curation started from."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid computing it from the successor ledger or from a re-serialized copy of the predecessor."@x-gmeow-english ;
+    gmeow:howToUse "Copy the digest of the original predecessor bytes as a typed literal that equals a contentDigest on the epochPredecessor artifact."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:epoch gmeow:epochPredecessorDigest \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"^^gmeow:sha256Digest ."@x-gmeow-english .
 
 gmeow:epochArchiveDigest
@@ -396,9 +396,9 @@ gmeow:epochArchiveDigest
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "epoch archive digest"@x-gmeow-english ;
     skos:definition "The supplied byte digest of the original archive artifact recorded by external curation evidence. Its complete BLAKE3-256, SHA-256 or MD5 typed literal matches that artifact's contentDigest, not a hash of the epoch description."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this part of an attributed memory record or its exact source evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring endorsement, enforcement, a complete read or a governed store transition from a record alone."@x-gmeow-english ;
-    gmeow:howToUse "Keep exact identities, original words and attributed scope; record missing evidence explicitly without inventing defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to record on the epoch the byte digest reported for its retained archive."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid omitting it for an archive reported as empty, or treating it as proof that the archived content can be recovered."@x-gmeow-english ;
+    gmeow:howToUse "Supply the algorithm-typed hex literal for the archive bytes and keep the same value as contentDigest on the epochArchive artifact."@x-gmeow-english ;
     skos:example "Retain this attributed record: ex:epoch gmeow:epochArchiveDigest \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"^^gmeow:sha256Digest ."@x-gmeow-english .
 
 # Class-local structural obligations preserve the existing owner sorts.

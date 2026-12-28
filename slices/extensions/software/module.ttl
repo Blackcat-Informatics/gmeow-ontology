@@ -1372,7 +1372,7 @@ gmeow:GitObjectFormat
     logic:subClassOf logic:QualityValue ;
     rdfs:label "Git Object Format"@x-gmeow-english ;
     skos:definition "An open vocabulary naming a Git repository’s object hashing format. It describes object identifiers, not a signature algorithm or verification result."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain Git Object Format in an attributed repository description."@x-gmeow-english ;
+    gmeow:useWhen "Use as the value category that says which hashing format a Git repository’s object identifiers follow."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid inferring object completeness, ownership or successful Git execution from GitObjectFormat alone."@x-gmeow-english ;
     gmeow:howToUse "Retain the explicit GitObjectFormat value with its source and observation scope."@x-gmeow-english ;
     skos:example "The source record names gmeow:GitObjectFormat explicitly."@x-gmeow-english .
@@ -1407,7 +1407,7 @@ gmeow:objectFormat
     logic:range gmeow:GitObjectFormat ;
     rdfs:label "Git object format"@x-gmeow-english ;
     skos:definition "The repository’s selected Git object format. A Git repository selects exactly one format; other version-control systems acquire no new required format field."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain Git object format in an attributed repository description."@x-gmeow-english ;
+    gmeow:useWhen "Use on a repository to state the one format its object identifiers are read under; a Git repository must state it."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid inferring object completeness, ownership or successful Git execution from objectFormat alone."@x-gmeow-english ;
     gmeow:howToUse "Retain the explicit objectFormat value with its source and observation scope."@x-gmeow-english ;
     skos:example "The source record names gmeow:objectFormat explicitly."@x-gmeow-english .
@@ -1419,9 +1419,9 @@ gmeow:CommitParentSequence
     logic:subClassOf gmeow:InformationObject ;
     rdfs:label "Commit Parent Sequence"@x-gmeow-english ;
     skos:definition "An explicitly scoped ordered roster of parent occurrences for one commit. Its occurrence identities preserve repeated parent targets and octopus merges; the consumer relates the actual reified tuples to the owning commit."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain Commit Parent Sequence in an attributed repository description."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring object completeness, ownership or successful Git execution from CommitParentSequence alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit CommitParentSequence value with its source and observation scope."@x-gmeow-english ;
+    gmeow:useWhen "Use when the order or repetition of a commit’s parents matters, as with first-parent history or an octopus merge."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when only the set of parents is known, and do not read the roster as a commit history, a rank across commits or evidence that Git traversal was run."@x-gmeow-english ;
+    gmeow:howToUse "Give each roster one commit and list each parent through parentOccurrence as its own reified parentCommit assertion carrying a zero-based entryOrdinal, with no ordinal used twice."@x-gmeow-english ;
     skos:example "The source record names gmeow:CommitParentSequence explicitly."@x-gmeow-english .
 
 gmeow:CommitParentOccurrence
@@ -1444,9 +1444,9 @@ gmeow:commitParentSequence
     logic:range gmeow:CommitParentSequence ;
     rdfs:label "commit parent sequence"@x-gmeow-english ;
     skos:definition "The explicitly declared parent-order roster for this commit, without replacing its unordered parentCommit provenance edges."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain commit parent sequence in an attributed repository description."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring object completeness, ownership or successful Git execution from commitParentSequence alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit commitParentSequence value with its source and observation scope."@x-gmeow-english ;
+    gmeow:useWhen "Use to attach to a Commit the roster that gives its parents’ positions."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid replacing parentCommit edges with this link, sharing one sequence between two commits or inferring positions from the order in which parentCommit statements appear."@x-gmeow-english ;
+    gmeow:howToUse "Point the Commit at its recorded sequence while keeping the ordinary parentCommit edges; the consumer checks that each listed tuple has this commit as its child."@x-gmeow-english ;
     skos:example "The source record names gmeow:commitParentSequence explicitly."@x-gmeow-english .
 
 gmeow:parentOccurrence

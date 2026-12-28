@@ -276,16 +276,16 @@ msgid "An atomic structural unit within one source division under the source's d
 msgstr "来源所声明分段中某一划分内的原子结构单元。它继承 ContentSegment 的身份；不可分割性约束检索切分，而不禁止内部文本、媒体或表格单元格结构。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ContentBlock|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "用于保留来源结构或论述装置的此明确部分及其原始证据。"
+msgid "Use for a unit that the source's segmentation treats as atomic within a division, such as a paragraph, heading, verse, code listing, equation, table or figure."
+msgstr "用于来源的切分方式在某一分部内视为原子的单元，例如段落、标题、诗行、代码清单、公式、表格或图。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ContentBlock|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "避免仅从文档版式或来源措辞推断执行、身份、形式真理或核验成功。"
+msgid "Avoid it for a chapter, section or other part that itself contains blocks (use ContentSegment) and for a retrieval chunk. A block's kind, layout or wording does not show that code was run, an equation proved, a quotation verified or an identity established."
+msgstr "避免将其用于本身包含内容块的章、节或其他部分（应使用 ContentSegment），也不用于检索分块。内容块的类别、版式或措辞并不表明代码已执行、公式已证明、引文已核实或身份已确立。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ContentBlock|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "保留来源身份与确切陈述归属；明确未解析或缺失的信息，而不虚构默认值。"
+msgid "Type the unit ContentBlock and give it one immediate container through blockOf, a segmentType and an integer segmentIndex that no sibling block shares. Attribute it to its source and keep unresolved or missing information explicit rather than filling in a default."
+msgstr "将该单元定型为 ContentBlock，并给予其一个经 blockOf 指明的直接容器、一个 segmentType，以及一个不与同级内容块重复的整数 segmentIndex。将其归属到来源，对未解决或缺失的信息保持显式说明，而非填入默认值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ContentBlock|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record a gmeow:ContentBlock ."
@@ -300,16 +300,16 @@ msgid "The immediate source division containing a ContentBlock. It specializes s
 msgstr "包含 ContentBlock 的直接来源划分。此关系特化 segmentOf，但不继承其传递性，因此直接容器区别于所有结构祖先。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockOf|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "用于保留来源结构或论述装置的此明确部分及其原始证据。"
+msgid "Use to place a ContentBlock in the one division that holds it directly, where that immediate container must stay distinct from higher ancestors."
+msgstr "用于将 ContentBlock 置于直接容纳它的那一个分部中，且该直接容器须与更高层祖先保持区分时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "避免仅从文档版式或来源措辞推断执行、身份、形式真理或核验成功。"
+msgid "Avoid pointing it at a grandparent division or the whole work, and avoid it for a part that is not a ContentBlock (use segmentOf). Where the source's structure does not state containment, page position alone does not supply it."
+msgstr "避免将其指向祖父级分部或整部作品，也避免用于非 ContentBlock 的部分（应使用 segmentOf）。来源结构未陈述包含关系时，仅凭页面位置不能推得。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockOf|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "保留来源身份与确切陈述归属；明确未解析或缺失的信息，而不虚构默认值。"
+msgid "Assert exactly one per block, pointing at a ContentSegment, and attribute that statement to the source. Higher ancestors follow from the container's own segmentOf chain, and a container chain that returns to the block is rejected."
+msgstr "每个内容块恰好断言一个，指向一个 ContentSegment，并将该陈述归属到来源。更高层祖先由容器自身的 segmentOf 链推出；回到该内容块自身的容器链会被拒绝。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:blockOf ex:target ."
@@ -1148,16 +1148,16 @@ msgid "The source-supplied dateTime at which a media artifact was acquired. Acqu
 msgstr "来源提供的媒体制品获取 dateTime。获取不同于拍摄、发布、消息发送或提供方时间文本；不得虚构缺失的精度或时区。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acquiredAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when the source states when a media artifact was obtained, as distinct from when it was recorded, published or sent."
+msgstr "用于来源陈述某媒体制品何时被获取时，这区别于它被录制、发布或发送的时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acquiredAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid filling it from a capture time, publication date, message timestamp or provider's time text (captureTime holds the recording instant), and do not complete a missing timezone or finer precision."
+msgstr "避免用拍摄时间、发布日期、消息时间戳或提供方的时间文本填充它（录制时刻由 captureTime 承载），也不要补全缺失的时区或更细的精度。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acquiredAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Assert the supplied instant as xsd:dateTime on the MediaObject with the source that reports it, letting disagreeing reports coexist; leave it unstated when the source gives no usable dateTime."
+msgstr "将所提供的时刻以 xsd:dateTime 断言在 MediaObject 上并附上报告它的来源，让不一致的报告并存；来源未给出可用的 dateTime 时不作陈述。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acquiredAt|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -1176,16 +1176,16 @@ msgid "The media artifact's original filename exactly as supplied, including cas
 msgstr "精确保留来源提供的媒体制品原始文件名，包括大小写、空白及类似路径的字符。它不是电子邮件附件文件名字段、规范化存储路径或新解析的位置。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originalFilename|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when a source gives the name a media file originally had and that exact spelling is worth keeping."
+msgstr "用于来源给出某媒体文件原有名称且该确切写法值得保留时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originalFilename|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid it for the email-attachment filename field, a normalized storage path or a location resolved by the recorder. A recorded name is source evidence only: it does not authenticate the file or its provider."
+msgstr "避免用于电子邮件附件文件名字段、规范化的存储路径或记录者自行解析出的位置。记录下的名称只是来源证据：它不认证文件或其提供方。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originalFilename|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Assert the name on the MediaObject as xsd:string or xsd:token, keeping case, spaces and path-like characters exactly as supplied, with the source that gave it; do not split, decode or tidy it."
+msgstr "将名称以 xsd:string 或 xsd:token 断言在 MediaObject 上，大小写、空格和路径样字符完全按所提供的保留，并附上给出它的来源；不要拆分、解码或整理。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originalFilename|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -1872,12 +1872,12 @@ msgid "Use for the actual numeric value supplied for the x0 slot."
 msgstr "用于来源实际提供的 x0 槽数值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX0|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."
-msgstr "避免从其他槽推断此坐标、以零补足缺失值，或强制使用像素、比例或有理数表示。"
+msgid "Avoid reading x0 as the left edge or the smaller horizontal value, or computing it from x1 and a width: the slot records only what the source put there. An absent x0 is not zero, and no pixel, fractional or rational form is to be forced on it."
+msgstr "避免将 x0 读作左边缘或较小的水平值，或由 x1 与宽度计算它：该槽只记录来源置于其中的内容。缺失的 x0 不是零，也不得将其强制为像素、比例或有理数形式。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX0|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."
-msgstr "连接实际 Quantity，通过 math:quantityValue 保留原始数值，保留其继承的实际维度，并要求其参考系与此区域实际的坐标参考系一致。"
+msgid "Route here the number the source itself labels or positions as x0, the partner of x1 among the two x slots; the pair may arrive in either numeric order. Hold it unchanged under math:quantityValue on one actual math:Quantity with its inherited dimension and the region's frame, and link that Quantity from the region."
+msgstr "将来源本身标记为或按位置定为 x0 的数值放在此处，它是两个 x 槽位中与 x1 配对的一个；这一对数值的大小顺序可以任意。将其原样置于一个实际 math:Quantity 的 math:quantityValue 之下，保留其继承的量纲和区域的参照系，再从区域链接到该 Quantity。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region y0"
@@ -1900,12 +1900,12 @@ msgid "Use for the actual numeric value supplied for the y0 slot."
 msgstr "用于来源实际提供的 y0 槽数值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."
-msgstr "避免从其他槽推断此坐标、以零补足缺失值，或强制使用像素、比例或有理数表示。"
+msgid "Do not take y0 from an x slot or assume that it marks the top or the bottom: supplying y0 states no vertical axis direction. Leave a missing y0 missing instead of writing zero, and do not recast a supplied one as a pixel, fraction or rational."
+msgstr "不要从 x 槽取得 y0，也不要假定它标示顶部或底部：提供 y0 并未陈述垂直轴方向。缺失的 y0 应保持缺失而非写零，已提供的值也不要改写为像素、比例或有理数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."
-msgstr "连接实际 Quantity，通过 math:quantityValue 保留原始数值，保留其继承的实际维度，并要求其参考系与此区域实际的坐标参考系一致。"
+msgid "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from an x coordinate, in the same frame as the region."
+msgstr "与 y1 配对的这个 y 槽位应由来源自身的 y0 数值填入，绝不取自任一 x 槽位。为其提供一个 math:Quantity，以 math:quantityValue 保留原始量值，量纲取该 Quantity 实际继承的量纲，而不是借自 x 坐标，并与区域处于同一参照系。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region x1"
@@ -1928,12 +1928,12 @@ msgid "Use for the actual numeric value supplied for the x1 slot."
 msgstr "用于来源实际提供的 x1 槽数值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."
-msgstr "避免从其他槽推断此坐标、以零补足缺失值，或强制使用像素、比例或有理数表示。"
+msgid "Do not store a width in x1 or derive it as x0 plus a width, and do not reorder or drop it for being no greater than x0, since the slots state no inequality. Never substitute zero for an absent x1 or convert a supplied one to pixels, fractions or rationals."
+msgstr "不要在 x1 中存放宽度，也不要以 x0 加宽度推得它；不要因其不大于 x0 而调换或丢弃，因为这些槽并未陈述任何不等关系。缺失的 x1 绝不以零代替，已提供的值也不得转换为像素、比例或有理数。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."
-msgstr "连接实际 Quantity，通过 math:quantityValue 保留原始数值，保留其继承的实际维度，并要求其参考系与此区域实际的坐标参考系一致。"
+msgid "Supply the source's x1 number, the other member of the x pair opened by x0, through this role even when it equals x0. Keep its original magnitude on the linked Quantity through math:quantityValue, together with the Quantity's inherited actual dimension and a frame that agrees with the region's actual coordinate frame."
+msgstr "通过此角色提供来源的 x1 数值，即由 x0 开启的 x 对中的另一个成员，即使它等于 x0 也要提供。经 math:quantityValue 在所链接的 Quantity 上保留其原始量值，连同该 Quantity 实际继承的量纲，以及与区域实际坐标参照系一致的参照系。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY1|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region y1"
@@ -1956,12 +1956,12 @@ msgid "Use for the actual numeric value supplied for the y1 slot."
 msgstr "用于来源实际提供的 y1 槽数值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY1|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."
-msgstr "避免从其他槽推断此坐标、以零补足缺失值，或强制使用像素、比例或有理数表示。"
+msgid "Do not read y1 as a height or as the lower edge, compute it from y0 and a height, or swap it with y0 to make the pair ascend. An absent y1 is not zero, and a supplied one is not to be forced into a pixel, fractional or rational representation."
+msgstr "不要将 y1 读作高度或下边缘，不要由 y0 与高度计算它，也不要为使两值递增而与 y0 对调。缺失的 y1 不是零，已提供的值不得强制为像素、比例或有理数表示。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY1|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."
-msgstr "连接实际 Quantity，通过 math:quantityValue 保留原始数值，保留其继承的实际维度，并要求其参考系与此区域实际的坐标参考系一致。"
+msgid "Complete the y pair begun by y0 with the number the source gives for y1, identified from the source's own coordinate listing rather than by which y value is larger. Link one actual math:Quantity carrying it as math:quantityValue, with that Quantity's inherited actual dimension and a frame that agrees with the region's."
+msgstr "用来源为 y1 给出的数值补全由 y0 开始的 y 对，应依据来源自身的坐标列表来辨认，而不是看哪个 y 值更大。链接一个以 math:quantityValue 携带该数值的实际 math:Quantity，保留其实际继承的量纲，并使其参照系与区域的参照系一致。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FigurePart|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Figure Part"

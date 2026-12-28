@@ -230,9 +230,9 @@ gmeow:cueExample
     logic:range [ a rdfs:Datatype ; logic:unionOf ( rdf:langString rdf:dirLangString ) ] ;
     rdfs:label "cue example"@x-gmeow-english ;
     skos:definition "A synthetic language-bearing text in which this cue is present, supplied for a judge's understanding rather than as a reported detector result."@x-gmeow-english ;
-    gmeow:useWhen "Use to document a synthetic boundary of the cue."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid substituting illustrative text for a recorded match or judgment."@x-gmeow-english ;
-    gmeow:howToUse "Keep the exact supplied text, language and any base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use to help a judge understand the cue through an invented text that does express it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid recording a real speaker’s matched words here, which belongs to a CueMatch."@x-gmeow-english ;
+    gmeow:howToUse "On the Cue, write a synthetic, language-tagged text in which the cue occurs."@x-gmeow-english ;
     skos:scopeNote "An example is source documentation, not an executed evaluation or a claim about a real speaker."@x-gmeow-english ;
     skos:example "ex:blocked gmeow:cueExample \"I cannot continue with this approach.\"@en ."@x-gmeow-english .
 
@@ -244,9 +244,9 @@ gmeow:cueCounterExample
     logic:range [ a rdfs:Datatype ; logic:unionOf ( rdf:langString rdf:dirLangString ) ] ;
     rdfs:label "cue counterexample"@x-gmeow-english ;
     skos:definition "A synthetic language-bearing text in which this cue is absent, documenting a boundary a judge must retain."@x-gmeow-english ;
-    gmeow:useWhen "Use to document a synthetic boundary of the cue."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid substituting illustrative text for a recorded match or judgment."@x-gmeow-english ;
-    gmeow:howToUse "Keep the exact supplied text, language and any base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use to document a boundary for a judge: an invented text that lacks the cue and must not be taken to carry it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading a counterexample as evidence against the reading that the cue names."@x-gmeow-english ;
+    gmeow:howToUse "On the Cue, write a synthetic, language-tagged text from which the cue is absent."@x-gmeow-english ;
     skos:scopeNote "A counterexample is not evidence against the named reading; it illustrates cue absence only."@x-gmeow-english ;
     skos:example "ex:blocked gmeow:cueCounterExample \"I can continue with this approach.\"@en ."@x-gmeow-english .
 
@@ -1738,9 +1738,9 @@ gmeow:restatementMinimumRun
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "restatement minimum run"@x-gmeow-english ;
     skos:definition "The fewest consecutive source words a text must repeat under this RestatementRule."@x-gmeow-english ;
-    gmeow:useWhen "Use to expose this selected rule's actual matching threshold."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid filling an absent threshold with a hidden default or treating it as a measured result."@x-gmeow-english ;
-    gmeow:howToUse "Keep the declared numeric value on the immutable rule version; changed parameters create a new release."@x-gmeow-english ;
+    gmeow:useWhen "Use to set how many consecutive source words a text must repeat before a restatement rule counts it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid omitting it from a RestatementRule, or confusing it with the uncommon-word count for short sources."@x-gmeow-english ;
+    gmeow:howToUse "Supply one xsd:positiveInteger on each RestatementRule release; it serves as that rule’s minimumRun."@x-gmeow-english ;
     skos:scopeNote "Thresholds are supplied parameter values, not confidence or executed match evidence. A zero uncommon-word threshold is an explicit setting, not a missing capability."@x-gmeow-english ;
     skos:example "ex:ruleV1 gmeow:restatementMinimumRun \"5\"^^xsd:positiveInteger ."@x-gmeow-english ;
     logic:domain gmeow:RestatementRule ; logic:range xsd:positiveInteger ; logic:subPropertyOf gmeow:minimumRun .
@@ -1751,9 +1751,9 @@ gmeow:restatementMinimumUncommonWords
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "restatement minimum uncommon words"@x-gmeow-english ;
     skos:definition "The least number of uncommon words required in a source shorter than the minimum run for a whole-source repetition to qualify under this RestatementRule."@x-gmeow-english ;
-    gmeow:useWhen "Use to expose this selected rule's actual matching threshold."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid filling an absent threshold with a hidden default or treating it as a measured result."@x-gmeow-english ;
-    gmeow:howToUse "Keep the declared numeric value on the immutable rule version; changed parameters create a new release."@x-gmeow-english ;
+    gmeow:useWhen "Use to set how many uncommon words a source shorter than the minimum run needs for its whole repetition to count."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading zero as an unset value; it is a deliberate threshold."@x-gmeow-english ;
+    gmeow:howToUse "Supply one xsd:nonNegativeInteger on the release, alongside the rule’s declared common-word inventory."@x-gmeow-english ;
     skos:scopeNote "Thresholds are supplied parameter values, not confidence or executed match evidence. A zero uncommon-word threshold is an explicit setting, not a missing capability."@x-gmeow-english ;
     skos:example "ex:ruleV1 gmeow:restatementMinimumUncommonWords \"2\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
     logic:domain gmeow:RestatementRule ; logic:range xsd:nonNegativeInteger .
@@ -1764,9 +1764,9 @@ gmeow:minimumRun
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "minimum run"@x-gmeow-english ;
     skos:definition "The explicitly declared least consecutive-word span of a match under this ReadingRule."@x-gmeow-english ;
-    gmeow:useWhen "Use to expose this selected rule's actual matching threshold."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid filling an absent threshold with a hidden default or treating it as a measured result."@x-gmeow-english ;
-    gmeow:howToUse "Keep the declared numeric value on the immutable rule version; changed parameters create a new release."@x-gmeow-english ;
+    gmeow:useWhen "Use when a reading rule requires a match to cover an unbroken span of words and its least length is to be stated."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the run length as a share of the text, or assuming a length when the rule states none."@x-gmeow-english ;
+    gmeow:howToUse "Supply one xsd:positiveInteger on the immutable rule release; a different length calls for a new release."@x-gmeow-english ;
     skos:scopeNote "Thresholds are supplied parameter values, not confidence or executed match evidence. A zero uncommon-word threshold is an explicit setting, not a missing capability."@x-gmeow-english ;
     skos:example "ex:ruleV1 gmeow:minimumRun \"5\"^^xsd:positiveInteger ."@x-gmeow-english ;
     logic:domain gmeow:ReadingRule ; logic:range xsd:positiveInteger .
@@ -1777,9 +1777,9 @@ gmeow:minimumShare
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "minimum share"@x-gmeow-english ;
     skos:definition "The explicitly declared least share a match must reach under this ReadingRule, strictly greater than zero and at most one."@x-gmeow-english ;
-    gmeow:useWhen "Use to expose this selected rule's actual matching threshold."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid filling an absent threshold with a hidden default or treating it as a measured result."@x-gmeow-english ;
-    gmeow:howToUse "Keep the declared numeric value on the immutable rule version; changed parameters create a new release."@x-gmeow-english ;
+    gmeow:useWhen "Use when a reading rule requires a match to reach a proportion and the least accepted value is to be stated."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid supplying zero, a percentage above one or a measured share from a particular match."@x-gmeow-english ;
+    gmeow:howToUse "Supply one xsd:decimal greater than zero and at most one on the rule release."@x-gmeow-english ;
     skos:scopeNote "Thresholds are supplied parameter values, not confidence or executed match evidence. A zero uncommon-word threshold is an explicit setting, not a missing capability."@x-gmeow-english ;
     skos:example "ex:ruleV1 gmeow:minimumShare 0.5 ."@x-gmeow-english ;
     logic:domain gmeow:ReadingRule ; logic:range xsd:decimal .
@@ -2071,9 +2071,9 @@ gmeow:frictionToolField
     skos:definition "The exact supplied receipt field label from which this ReadingRule reads tool evidence."@x-gmeow-english ;
     skos:scopeNote "At most one supplied xsd:token is admitted per release. The field is optional on ReadingRule generally, but a release selected through frictionRule requires all four parameters. Labels and outcome codes remain source data, not ontology predicates or defaults."@x-gmeow-english ;
     skos:example "An immutable rule retains the actual supplied token without normalizing the original receipt field or outcome."@x-gmeow-english ;
-    gmeow:useWhen "Use when the reviewed rule actually supplies this parameter."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid guessing missing labels or outcomes, retyping source strings, interpreting labels as JSON paths or predicate IRIs, or choosing the first duplicate field silently."@x-gmeow-english ;
-    gmeow:howToUse "Keep the exact supplied xsd:token on the actual immutable ReadingRule. Preserve source receipt occurrences, original payload types and the declared interpretation separately; changed parameters require a new release and this declaration executes no lookup or outcome classifier."@x-gmeow-english ;
+    gmeow:useWhen "Use to say where in a receipt a correction reader finds the identity of the called tool under a rule release."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid writing the tool’s own name here, or silently taking the first of repeated fields with that label."@x-gmeow-english ;
+    gmeow:howToUse "Copy the supplied tool field label as one xsd:token on the release; a release selected through frictionRule needs it with the other three friction parameters."@x-gmeow-english ;
     logic:domain gmeow:ReadingRule ;
     logic:range xsd:token .
 
@@ -2085,9 +2085,9 @@ gmeow:frictionArgumentsField
     skos:definition "The exact supplied receipt field label from which this ReadingRule reads argument evidence."@x-gmeow-english ;
     skos:scopeNote "At most one supplied xsd:token is admitted per release. The field is optional on ReadingRule generally, but a release selected through frictionRule requires all four parameters. Labels and outcome codes remain source data, not ontology predicates or defaults."@x-gmeow-english ;
     skos:example "An immutable rule retains the actual supplied token without normalizing the original receipt field or outcome."@x-gmeow-english ;
-    gmeow:useWhen "Use when the reviewed rule actually supplies this parameter."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid guessing missing labels or outcomes, retyping source strings, interpreting labels as JSON paths or predicate IRIs, or choosing the first duplicate field silently."@x-gmeow-english ;
-    gmeow:howToUse "Keep the exact supplied xsd:token on the actual immutable ReadingRule. Preserve source receipt occurrences, original payload types and the declared interpretation separately; changed parameters require a new release and this declaration executes no lookup or outcome classifier."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which labelled part of a receipt holds a call’s arguments, so that a correction reader can find them."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the label as a JSON path, or comparing arguments on the strength of the label alone."@x-gmeow-english ;
+    gmeow:howToUse "Supply the label exactly as the receipts spell their argument field, as one xsd:token on the ReadingRule release."@x-gmeow-english ;
     logic:domain gmeow:ReadingRule ;
     logic:range xsd:token .
 
@@ -2099,9 +2099,9 @@ gmeow:frictionOutcomeField
     skos:definition "The exact supplied receipt field label from which this ReadingRule reads outcome evidence."@x-gmeow-english ;
     skos:scopeNote "At most one supplied xsd:token is admitted per release. The field is optional on ReadingRule generally, but a release selected through frictionRule requires all four parameters. Labels and outcome codes remain source data, not ontology predicates or defaults."@x-gmeow-english ;
     skos:example "An immutable rule retains the actual supplied token without normalizing the original receipt field or outcome."@x-gmeow-english ;
-    gmeow:useWhen "Use when the reviewed rule actually supplies this parameter."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid guessing missing labels or outcomes, retyping source strings, interpreting labels as JSON paths or predicate IRIs, or choosing the first duplicate field silently."@x-gmeow-english ;
-    gmeow:howToUse "Keep the exact supplied xsd:token on the actual immutable ReadingRule. Preserve source receipt occurrences, original payload types and the declared interpretation separately; changed parameters require a new release and this declaration executes no lookup or outcome classifier."@x-gmeow-english ;
+    gmeow:useWhen "Use to declare where a receipt records how an attempt ended, for comparison with frictionUnsucceededOutcome."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting a failure code here, or treating a missing or unreadable field as a failed attempt."@x-gmeow-english ;
+    gmeow:howToUse "Copy the supplied outcome field label as one xsd:token on the release, separately from the failure code."@x-gmeow-english ;
     logic:domain gmeow:ReadingRule ;
     logic:range xsd:token .
 
@@ -2113,9 +2113,9 @@ gmeow:frictionUnsucceededOutcome
     skos:definition "The exact supplied outcome token this ReadingRule interprets as an unsuccessful attempt."@x-gmeow-english ;
     skos:scopeNote "At most one supplied xsd:token is admitted per release. The field is optional on ReadingRule generally, but a release selected through frictionRule requires all four parameters. Labels and outcome codes remain source data, not ontology predicates or defaults."@x-gmeow-english ;
     skos:example "An immutable rule retains the actual supplied token without normalizing the original receipt field or outcome."@x-gmeow-english ;
-    gmeow:useWhen "Use when the reviewed rule actually supplies this parameter."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid guessing missing labels or outcomes, retyping source strings, interpreting labels as JSON paths or predicate IRIs, or choosing the first duplicate field silently."@x-gmeow-english ;
-    gmeow:howToUse "Keep the exact supplied xsd:token on the actual immutable ReadingRule. Preserve source receipt occurrences, original payload types and the declared interpretation separately; changed parameters require a new release and this declaration executes no lookup or outcome classifier."@x-gmeow-english ;
+    gmeow:useWhen "Use to declare which outcome token the reader takes to mean that an attempt did not succeed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid assuming a universal failure code, or counting the absence of a success code as this outcome."@x-gmeow-english ;
+    gmeow:howToUse "Copy the source’s exact code as one xsd:token on the release; it is matched against the outcome field."@x-gmeow-english ;
     logic:domain gmeow:ReadingRule ;
     logic:range xsd:token .
 
