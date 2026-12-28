@@ -65,25 +65,29 @@ const GMN_VERBALIZATIONS: &str = "https://blackcatinformatics.ca/gmeow/gmnVerbal
 const GMN_VERBALIZATIONS_DIGEST: &str =
     "https://blackcatinformatics.ca/gmeow/gmnVerbalizationsDigest";
 
+gmeow_cli_core::cli_choices! {
 /// The `gmn digest` output serialization.
-#[derive(Debug, Clone, Copy, Default, clap::ValueEnum)]
+#[derive(Debug, Clone, Copy, Default)]
 pub enum DigestFormat {
     /// Two labeled, greppable lines (the default).
     #[default]
-    Text,
+    Text = "text",
     /// A single JSON object `{ "codebook_digest": …, "content_digest": … }`.
-    Json,
+    Json = "json",
+}
 }
 
+gmeow_cli_core::cli_choices! {
 /// The `gmn decode` output serialization for the reconstructed GMN-0 model.
-#[derive(Debug, Clone, Copy, Default, clap::ValueEnum)]
+#[derive(Debug, Clone, Copy, Default)]
 pub enum DecodeFormat {
     /// RDFC-1.0 canonical N-Quads (the default — the same form the content digest
     /// is taken over).
     #[default]
-    Nquads,
+    Nquads = "nquads",
     /// Turtle (default graph).
-    Turtle,
+    Turtle = "turtle",
+}
 }
 
 // ── shared resolvers ───────────────────────────────────────────────────────────

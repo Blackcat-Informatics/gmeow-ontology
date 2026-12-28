@@ -15,7 +15,7 @@
 //! GMEOW compiler work, and the shared purrdf evaluator before an optimization is
 //! chosen.
 //!
-//! `harness = false`: this is a hand-written `fn main()`, not a criterion/libtest
+//! `harness = false`: this is a hand-written `fn main()`, not a thin-rust-testkit or libtest
 //! harness. Run via `make maint-bench-instructions`; NOT wired into `make check`.
 
 #[path = "cost_common/mod.rs"]

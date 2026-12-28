@@ -13,8 +13,8 @@
 //!     The values are recorded as integer nanoseconds, so there is no
 //!     `f64`→string formatting to drift. No benchmarking runs here; the
 //!     strict-sync gate only reads the committed JSON.
-//!   * **Report-only** — [`compare_against_baseline`] reads a LIVE criterion
-//!     run (`target/criterion/**/new/estimates.json`) and the committed
+//!   * **Report-only** — [`compare_against_baseline`] reads a live wall-clock
+//!     run (`target/thin-rust-bench/**/new/estimates.json`) and the committed
 //!     baseline, classifies each benchmark `ok | watch | regressed` against an
 //!     advisory tolerance band, and renders a scoreboard. Valid regressions never
 //!     fail the command; invalid required inputs do. The off-gate `suite-quality`
@@ -65,7 +65,7 @@ const REGRESS_PCT: f64 = 15.0;
 
 /// One benchmark's point estimates, in integer nanoseconds (`f64`→`u64` at the
 /// emit boundary so the committed JSON and the render are formatting-stable).
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 struct Estimate {
     mean_ns: u64,
     median_ns: u64,
@@ -94,37 +94,34 @@ fn parse_timing_baseline(bytes: &[u8]) -> Result<BTreeMap<String, Estimate>, gme
     })
 }
 
-// ── Criterion estimate collection (subsumes `bench_to_json.py::collect`) ────────
+// ── Benchmark estimate collection ────────
 
-/// Walk `criterion_root/**/new/estimates.json` and map `"<group>/<bench>"` to its
+/// Walk `bench_root/**/new/estimates.json` and map `"<group>/<bench>"` to its
 /// point estimates in integer nanoseconds. Only files whose parent directory is
-/// `new` count (criterion also writes a `base/` snapshot we ignore), and the
-/// relative path must have at least `<group>/<bench>/new/estimates.json` depth —
-/// exactly the constraint the old `**/new/estimates.json` glob encoded.
-fn collect_estimates(
-    criterion_root: &Path,
-) -> Result<BTreeMap<String, Estimate>, gmeow_errors::Diag> {
+/// `new` count. The
+/// relative path must have at least `<group>/<bench>/new/estimates.json` depth.
+fn collect_estimates(bench_root: &Path) -> Result<BTreeMap<String, Estimate>, gmeow_errors::Diag> {
     let mut out = BTreeMap::new();
-    let metadata = std::fs::metadata(criterion_root).map_err(|error| {
+    let metadata = std::fs::metadata(bench_root).map_err(|error| {
         gmeow_errors::Diag::from(error).with_context(format!(
-            "read required criterion directory {}",
-            criterion_root.display(),
+            "read required benchmark directory {}",
+            bench_root.display(),
         ))
     })?;
     if !metadata.is_dir() {
         return Err(gmeow_errors::Diag::of_kind(crate::error::Parse {
             message: format!(
-                "criterion input is not a directory: {}",
-                criterion_root.display()
+                "benchmark input is not a directory: {}",
+                bench_root.display()
             ),
         }));
     }
     let mut files: Vec<PathBuf> = Vec::new();
-    walk_estimates(criterion_root, &mut files)?;
+    walk_estimates(bench_root, &mut files)?;
     for path in files {
-        // Components between criterion_root and the trailing `new/estimates.json`.
+        // Components between bench_root and the trailing `new/estimates.json`.
         let rel = path
-            .strip_prefix(criterion_root)
+            .strip_prefix(bench_root)
             .expect("walked path is under root");
         let components: Vec<_> = rel.components().collect();
         // Shallower paths are outside the selected measurement surface.
@@ -136,20 +133,15 @@ fn collect_estimates(
             .map(|component| {
                 component.as_os_str().to_str().ok_or_else(|| {
                     gmeow_errors::Diag::of_kind(crate::error::Parse {
-                        message: format!(
-                            "criterion benchmark path is not UTF-8: {}",
-                            path.display()
-                        ),
+                        message: format!("benchmark path is not UTF-8: {}", path.display()),
                     })
                 })
             })
             .collect::<Result<_, _>>()?;
         let name = parts[..parts.len() - 2].join("/");
         let bytes = std::fs::read(&path).map_err(|error| {
-            gmeow_errors::Diag::from(error).with_context(format!(
-                "read criterion benchmark {name} at {}",
-                path.display(),
-            ))
+            gmeow_errors::Diag::from(error)
+                .with_context(format!("read benchmark {name} at {}", path.display(),))
         })?;
         out.insert(name.clone(), parse_live_estimate(&bytes, &path, &name)?);
     }
@@ -176,78 +168,85 @@ fn walk_estimates(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), gmeow_errors
     Ok(())
 }
 
-/// Read `data[key].point_estimate` as `f64` (criterion's estimate shape).
-fn point_estimate(data: &Value, key: &str) -> Result<f64, gmeow_errors::Diag> {
-    let number = data
-        .get(key)
-        .and_then(|v| v.get("point_estimate"))
-        .and_then(Value::as_number)
-        .ok_or_else(|| {
-            gmeow_errors::Diag::of_kind(crate::error::Parse {
-                message: format!("criterion estimate requires numeric {key}.point_estimate"),
-            })
+/// The timing fields consumed from a thin-rust-testkit estimates record.
+struct LiveEstimate(Estimate);
+
+impl FromJson for LiveEstimate {
+    fn from_json(value: &Value) -> Result<Self, DecodeError> {
+        let mut record = Record::new(value, "benchmark timing record")?;
+        record.required_with("schema", |value| {
+            (value.as_u64() == Some(1))
+                .then_some(())
+                .ok_or_else(|| DecodeError::invalid_value(value, "timing schema 1"))
         })?;
-    if number.decimal().is_negative() {
-        return Err(gmeow_errors::Diag::of_kind(crate::error::Parse {
-            message: format!("criterion {key}.point_estimate must be nonnegative"),
-        }));
+        record.required_with("unit", |value| {
+            (value.as_str() == Some("ns"))
+                .then_some(())
+                .ok_or_else(|| DecodeError::invalid_value(value, "nanoseconds (ns)"))
+        })?;
+        let median = record.required_with("median", timing_ns)?;
+        let mean = record.required_with("samples", |value| -> Result<f64, DecodeError> {
+            let samples = value
+                .as_array()
+                .filter(|samples| !samples.is_empty())
+                .ok_or_else(|| {
+                    DecodeError::invalid_value(value, "a nonempty timing sample array")
+                })?;
+            let mut mean = 0.0;
+            for (index, sample) in samples.iter().enumerate() {
+                let ns = timing_ns(sample)?;
+                mean += (ns - mean) / (index + 1) as f64;
+            }
+            Ok(mean)
+        })?;
+        Ok(Self(Estimate {
+            mean_ns: mean.round() as u64,
+            median_ns: median.round() as u64,
+        }))
     }
-    Ok(number.as_f64())
 }
 
-/// Round finite nonnegative nanoseconds, refusing overflow instead of saturating.
-fn round_ns(ns: f64) -> Result<u64, gmeow_errors::Diag> {
-    let rounded = ns.round();
-    // u64::MAX rounds up to 2^64 as binary64; that endpoint cannot be cast safely.
-    if !ns.is_finite() || ns < 0.0 || rounded >= 18_446_744_073_709_551_616.0 {
-        return Err(gmeow_errors::Diag::of_kind(crate::error::Parse {
-            message: "criterion point estimate must be finite, nonnegative and round within u64 nanoseconds".into(),
-        }));
+/// Read a finite nonnegative time that rounds within u64 nanoseconds.
+fn timing_ns(value: &Value) -> Result<f64, DecodeError> {
+    let invalid = || DecodeError::invalid_value(value, "a time within unsigned 64-bit nanoseconds");
+    let number = value.as_number().ok_or_else(invalid)?;
+    let ns = number.as_f64();
+    // u64::MAX rounds up to 2^64 as binary64.
+    if number.decimal().is_negative()
+        || !ns.is_finite()
+        || ns.round() >= 18_446_744_073_709_551_616.0
+    {
+        return Err(invalid());
     }
-    Ok(rounded as u64)
+    Ok(ns)
 }
 
-/// Decode one free-form Criterion document and locate each metric failure precisely.
 fn parse_live_estimate(
     bytes: &[u8],
     path: &Path,
     name: &str,
 ) -> Result<Estimate, gmeow_errors::Diag> {
-    let data = json::record::read_document(bytes).map_err(|error| {
-        gmeow_errors::Diag::from(error).with_context(format!(
-            "parse criterion benchmark {name} at {}",
-            path.display(),
-        ))
-    })?;
-    let metric = |key: &str| {
-        point_estimate(&data, key)
-            .and_then(round_ns)
-            .map_err(|error| {
-                error.with_context(format!(
-                    "criterion benchmark {name} at {}: {key}.point_estimate",
-                    path.display(),
-                ))
-            })
-    };
-    Ok(Estimate {
-        mean_ns: metric("mean")?,
-        median_ns: metric("median")?,
-    })
+    json::record::from_slice::<LiveEstimate>(bytes)
+        .map(|read| read.0)
+        .map_err(|error| {
+            gmeow_errors::Diag::from(error)
+                .with_context(format!("benchmark {name} at {}", path.display()))
+        })
 }
 
 // ── Baseline emit (THE single `bench/baseline.json` producer) ───────────────────
 
-/// Flatten a live criterion run into the committed baseline JSON: sorted keys,
+/// Flatten a live wall-clock run into the committed baseline JSON: sorted keys,
 /// integer-nanosecond `mean_ns`/`median_ns`, trailing newline. This is the only
 /// producer of `bench/baseline.json` (initial seed and every refresh), so there
 /// is no second format to drift against.
-pub fn emit_baseline(criterion_root: &Path) -> Result<String, gmeow_errors::Diag> {
-    let estimates = collect_estimates(criterion_root)?;
+pub fn emit_baseline(bench_root: &Path) -> Result<String, gmeow_errors::Diag> {
+    let estimates = collect_estimates(bench_root)?;
     if estimates.is_empty() {
         return Err(gmeow_errors::Diag::of_kind(crate::error::Parse {
             message: format!(
-                "cannot emit a measured baseline: no criterion estimates under {}",
-                criterion_root.display(),
+                "cannot emit a measured baseline: no benchmark estimates under {}",
+                bench_root.display(),
             ),
         }));
     }
@@ -317,11 +316,11 @@ fn classify(delta_pct: f64) -> Status {
 /// # Errors
 /// Refuses missing/malformed baselines and missing/invalid live measurement inputs.
 pub fn compare_against_baseline(
-    criterion_root: &Path,
+    bench_root: &Path,
     baseline_json: &str,
 ) -> Result<String, gmeow_errors::Diag> {
     let baseline = parse_timing_baseline(baseline_json.as_bytes())?;
-    let current = collect_estimates(criterion_root)?;
+    let current = collect_estimates(bench_root)?;
     Ok(render_timing_comparison(&baseline, &current))
 }
 
@@ -338,7 +337,7 @@ fn render_timing_comparison(
         "# gmeow perf regression scoreboard (report-only)".to_string(),
         String::new(),
         format!(
-            "Live criterion run vs committed `{BASELINE_PATH}`. Median nanoseconds, \
+            "Live wall-clock run vs committed `{BASELINE_PATH}`. Median nanoseconds, \
 lower is better. Advisory only (watch > {WATCH_PCT:.0}%, regressed > {REGRESS_PCT:.0}%); \
 runner jitter is expected and never gates a PR."
         ),
@@ -461,7 +460,7 @@ impl Stage for BenchLeaderboardStage {
     }
     fn input_files(&self, root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
         // The committed reference run is the only input; a baseline refresh
-        // busts the cache. No criterion run is read here — purely deterministic.
+        // busts the cache. No wall-clock run is read here — purely deterministic.
         Ok(vec![root.join(BASELINE_PATH)])
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {

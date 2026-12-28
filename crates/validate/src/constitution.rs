@@ -42,9 +42,7 @@ static MAKEFILE_TARGET_RE: OnceLock<Regex> = OnceLock::new();
 static PYTHON_CLASS_RE: OnceLock<Regex> = OnceLock::new();
 static PYTHON_DEF_RE: OnceLock<Regex> = OnceLock::new();
 static PYTHON_ASSIGN_RE: OnceLock<Regex> = OnceLock::new();
-static RUST_ENUM_RE: OnceLock<Regex> = OnceLock::new();
 static RUST_COMMAND_NAME_RE: OnceLock<Regex> = OnceLock::new();
-static RUST_VARIANT_RE: OnceLock<Regex> = OnceLock::new();
 static RUST_ITEM_FN_RE: OnceLock<Regex> = OnceLock::new();
 static RUST_ITEM_DECL_RE: OnceLock<Regex> = OnceLock::new();
 static RUST_ITEM_MACRO_RE: OnceLock<Regex> = OnceLock::new();
@@ -602,116 +600,58 @@ fn rust_fn_names(stripped: &str) -> BTreeSet<String> {
         .collect()
 }
 
-/// Convert a clap `Subcommand` variant identifier to the subcommand name clap
-/// derives by default (`rename_all = "kebab-case"`, matching `heck`): word
-/// boundaries fall at lower/digit→upper transitions and at the tail of an
-/// acronym run (upper→upper-then-lower), with each word lowercased and joined by
-/// `-`. E.g. `SliceQuality`→`slice-quality`, `Mcp`→`mcp`, `I18n`→`i18n`.
-fn variant_to_kebab(ident: &str) -> String {
-    let chars: Vec<char> = ident.chars().collect();
-    let mut words: Vec<String> = Vec::new();
-    let mut cur = String::new();
-    for i in 0..chars.len() {
-        let c = chars[i];
-        if !cur.is_empty() {
-            let prev = chars[i - 1];
-            let boundary = (c.is_uppercase() && (prev.is_lowercase() || prev.is_ascii_digit()))
-                || (c.is_uppercase()
-                    && prev.is_uppercase()
-                    && i + 1 < chars.len()
-                    && chars[i + 1].is_lowercase());
-            if boundary {
-                words.push(std::mem::take(&mut cur));
-            }
-        }
-        cur.push(c);
-    }
-    if !cur.is_empty() {
-        words.push(cur);
-    }
-    words
+/// Read the explicit command names in the CLI command declarations.
+pub fn cli_command_names_from_rust(rust_text: &str) -> BTreeSet<String> {
+    cli_command_declarations(rust_text)
         .into_iter()
-        .map(|w| w.to_lowercase())
-        .collect::<Vec<_>>()
-        .join("-")
+        .map(|(_, _, name)| name.to_owned())
+        .collect()
 }
 
-/// Every subcommand declared by the clap `#[derive(Subcommand)]` enums in a Rust
-/// CLI crate's `lib.rs`. Each `enum <X>Commands { … }` block (the top-level
-/// `Commands` enum plus every nested sub-app enum) is scanned; a variant's name
-/// is its explicit `#[command(name = "…")]` override when present, otherwise the
-/// clap-default kebab-case rendering of the variant identifier. Sub-app group
-/// names (e.g. `box-roles`, `logic`, `i18n`) surface automatically as the
-/// top-level `Commands` variants that carry the nested enums.
-pub fn cli_command_names_from_rust(rust_text: &str) -> BTreeSet<String> {
-    let enum_re = RUST_ENUM_RE
-        .get_or_init(|| Regex::new(r"\benum\s+\w*Commands\b").expect("valid enum regex"));
+fn cli_command_declarations(rust_text: &str) -> Vec<(&str, &str, &str)> {
     let name_re = RUST_COMMAND_NAME_RE.get_or_init(|| {
-        Regex::new(r#"#\[\s*command\([^)]*\bname\s*=\s*"([^"]*)""#).expect("valid name regex")
+        Regex::new(r#"^([A-Z][A-Za-z0-9_]*)\s*=\s*"([a-z][a-z0-9-]*)""#)
+            .expect("valid CLI command declaration regex")
     });
-    let variant_re = RUST_VARIANT_RE
-        .get_or_init(|| Regex::new(r"^([A-Za-z_][A-Za-z0-9_]*)\b").expect("valid variant regex"));
 
-    let mut names = BTreeSet::new();
-    let mut in_enum = false;
-    // Nesting depth of `{`/`(`/`[` *inside* the enum body: 0 means directly at
-    // the enum's top level, where variant identifiers and their `#[command(…)]`
-    // attributes live; anything deeper is variant field/attribute detail.
-    let mut body_depth: i32 = 0;
-    let mut pending_override: Option<String> = None;
-
-    for raw_line in rust_text.lines() {
-        let line = raw_line.trim();
-
-        if !in_enum {
-            if enum_re.is_match(line) && line.contains('{') {
-                in_enum = true;
-                body_depth = 0;
-                pending_override = None;
-            }
+    let mut names = Vec::new();
+    let mut lines = rust_text.lines().map(str::trim_end);
+    while let Some(line) = lines.next() {
+        if line.trim_start() != "gmeow_cli_core::cli_commands! {" {
             continue;
         }
 
-        // At the enum's top level, recognise variant declarations and pending
-        // `#[command(name = "…")]` overrides before updating the brace depth.
-        if body_depth == 0 {
-            if line.starts_with('#') {
-                if let Some(cap) = name_re.captures(line) {
-                    pending_override = Some(cap[1].to_string());
-                }
-            } else if !line.starts_with("//") && !line.is_empty() && line != "}" {
-                if let Some(cap) = variant_re.captures(line) {
-                    let ident = &cap[1];
-                    let name = pending_override
-                        .take()
-                        .unwrap_or_else(|| variant_to_kebab(ident));
-                    names.insert(name);
-                }
-                pending_override = None;
+        // The generated enum starts after its documentation and attributes.
+        let Some(header) = lines.by_ref().find(|line| {
+            let trimmed = line.trim_start();
+            !trimmed.starts_with("//") && !trimmed.starts_with('#') && !trimmed.is_empty()
+        }) else {
+            break;
+        };
+        let Some(enum_name) = header
+            .trim()
+            .strip_prefix("pub enum ")
+            .and_then(|rest| rest.strip_suffix(" {"))
+        else {
+            continue;
+        };
+        let indentation = header.len() - header.trim_start().len();
+        for line in lines.by_ref() {
+            let trimmed = line.trim_start();
+            let indent = line.len() - trimmed.len();
+            if indent == indentation && trimmed == "}" {
+                break;
             }
-        }
-
-        for ch in line.chars() {
-            match ch {
-                '{' | '(' | '[' => body_depth += 1,
-                '}' | ')' | ']' => {
-                    body_depth -= 1;
-                    if body_depth < 0 {
-                        in_enum = false;
-                        pending_override = None;
-                        break;
-                    }
-                }
-                _ => {}
+            if let Some(name) = name_re.captures(trimmed) {
+                let (_, [variant, command]) = name.extract();
+                names.push((enum_name, variant, command));
             }
         }
     }
     names
 }
 
-/// Every command registered on the public (`gmeow`) or repository-maintenance
-/// (`gmeow-dev`) Rust clap CLI, read from the clap `Subcommand` enums in each
-/// crate's `lib.rs`.
+/// Every command registered by the public and repository-maintenance CLI declarations.
 pub fn cli_surface_command_names(root: &Path) -> BTreeSet<String> {
     let mut names = BTreeSet::new();
     for rel in [

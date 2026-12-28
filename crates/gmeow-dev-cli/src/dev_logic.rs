@@ -14,7 +14,6 @@
 
 use std::path::Path;
 
-use clap::builder::{StringValueParser, TypedValueParser};
 use gmeow_logic::counterfactual;
 use gmeow_logic::dispatch::dispatch_query;
 use gmeow_logic::probabilistic::{self, Probability, SelectedModel};
@@ -281,13 +280,11 @@ pub(crate) fn parse_mode(mode: &str) -> gmeow_errors::Result<String> {
     }
 }
 
-/// Adapt the typed diagnostic to Clap's external parsing-error boundary.
-pub(crate) fn mode_parser() -> impl TypedValueParser<Value = String> {
-    StringValueParser::new().try_map(|mode| {
-        parse_mode(&mode).map_err(|diagnostic| {
-            clap::Error::raw(clap::error::ErrorKind::InvalidValue, diagnostic.to_string())
-        })
-    })
+/// Refuse an unknown mode during argument parsing.
+pub(crate) fn check_mode(mode: &str) -> Result<(), String> {
+    parse_mode(mode)
+        .map(drop)
+        .map_err(|error| error.to_string())
 }
 
 /// `gmeow-dev logic compile [--check] [--mode M]` — emit or drift-check the

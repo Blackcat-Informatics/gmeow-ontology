@@ -5,7 +5,7 @@
 //!
 //! This bench drives [`gmeow_logic::cost::run_native_forward`] over a few tiny
 //! [`gmeow_logic::synth_corpus`] workloads under Valgrind Callgrind (via
-//! `gungraun`). Unlike the wall-clock criterion benches, Callgrind counts
+//! `gungraun`). Unlike the wall-clock wall-clock benches, Callgrind counts
 //! **retired instructions**: a run-to-run stable, machine-independent quantity that
 //! corroborates the on-gate `steps + alloc + peak-live` cost gate from a fully
 //! independent measurement path.
@@ -21,7 +21,7 @@
 //! when either tool is absent) and is NOT wired into `make check`.
 //!
 //! `n` is kept tiny on every case: the goal is a fast, low-RAM, deterministic
-//! instruction count, not a scaling curve (the criterion benches cover scaling).
+//! instruction count, not a scaling curve (the wall-clock benches cover scaling).
 
 use gmeow_logic::cost::{NativeForwardRun, run_native_forward};
 use gmeow_logic::synth_corpus::{

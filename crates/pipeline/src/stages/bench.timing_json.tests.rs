@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Authored timing inputs: no benchmark, Criterion or corpus execution.
+//! Authored timing inputs: no benchmark or corpus execution.
 
 use super::*;
 use std::fs;
@@ -11,7 +11,7 @@ use tempfile::tempdir;
 fn live(text: &str) -> Result<Estimate, gmeow_errors::Diag> {
     parse_live_estimate(
         text.as_bytes(),
-        Path::new("criterion/g/猫/new/estimates.json"),
+        Path::new("thin-rust-bench/g/猫/new/estimates.json"),
         "g/猫",
     )
 }
@@ -95,82 +95,29 @@ fn json_bench_timing_baseline_unsigned_tokens_keep_u64_max_and_reject_coercion()
     }
 }
 
+/// Timing reports round the sample mean and median and refuse invalid units or values.
 #[test]
-fn json_bench_timing_live_valid_floats_keep_existing_rounding() {
-    for (token, expected) in [
-        ("0", 0),
-        ("-0", 0),
-        ("1e-400", 0),
-        ("0.49", 0),
-        ("0.5", 1),
-        ("12.5", 13),
-        ("1.25e2", 125),
-    ] {
-        let input = format!(
-            r#"{{"mean":{{"point_estimate":{token}}},"median":{{"point_estimate":{token}}}}}"#
-        );
-        let parsed = live(&input).unwrap();
-        assert_eq!(parsed.mean_ns, expected, "{token}");
-        assert_eq!(parsed.median_ns, expected, "{token}");
-    }
-    assert_eq!(
-        round_ns(18_446_744_073_709_549_568.0).unwrap(),
-        18_446_744_073_709_549_568
-    );
-}
+fn json_bench_timing_live_validates_schema_units_and_metrics() {
+    let result = live(r#"{"schema":1,"unit":"ns","samples":[1,2,6],"median":2}"#).unwrap();
+    assert_eq!(result.mean_ns, 3);
+    assert_eq!(result.median_ns, 2);
 
-#[test]
-fn json_bench_timing_live_invalid_metrics_never_become_zero_or_saturated() {
-    for token in [
-        "-1",
-        "-1e-400",
-        "1e400",
-        "-1e400",
-        "18446744073709551615",
-        "18446744073709551616",
-        "null",
-        "false",
-        "\"2\"",
-    ] {
-        for metric in ["mean", "median"] {
-            let input = r#"{"mean":{"point_estimate":1},"median":{"point_estimate":1}}"#.replace(
-                &format!(r#""{metric}":{{"point_estimate":1}}"#),
-                &format!(r#""{metric}":{{"point_estimate":{token}}}"#),
-            );
-            let error = match live(&input) {
-                Ok(_) => panic!("invalid measurement admitted: {input}"),
-                Err(error) => error,
-            };
-            let detail = format!("{error:#}");
-            assert!(
-                detail.contains("criterion/g/猫/new/estimates.json"),
-                "{detail}"
-            );
-            assert!(detail.contains("g/猫"), "{detail}");
-            assert!(
-                detail.contains(&format!("{metric}.point_estimate")),
-                "{detail}"
-            );
-        }
-    }
     for input in [
-        r#"{}"#,
-        r#"{"mean":{},"median":{}}"#,
-        r#"{"mean":{"point_estimate":1}}"#,
-        r#"{"median":{"point_estimate":1}}"#,
+        r#"{"schema":1,"unit":"ns","samples":[1],"median":1,"median":2}"#,
+        r#"{"schema":2,"unit":"ns","samples":[1],"median":1}"#,
+        r#"{"schema":1,"unit":"instructions","samples":[1],"median":1}"#,
+        r#"{"schema":1,"unit":"ns","samples":[],"median":1}"#,
+        r#"{"schema":1,"unit":"ns","samples":[-1e-400],"median":1}"#,
+        r#"{"schema":1,"unit":"ns","samples":[1e400],"median":1}"#,
+        r#"{"schema":1,"unit":"ns","samples":[1],"median":18446744073709551616}"#,
+        r#"{"schema":1,"unit":"ns","samples":[1],"median":"1"}"#,
     ] {
-        assert!(live(input).is_err(), "{input}");
+        let detail = format!("{:#}", live(input).expect_err("invalid timing data"));
+        assert!(
+            detail.contains("thin-rust-bench/g/猫/new/estimates.json"),
+            "{detail}"
+        );
     }
-    assert!(round_ns(f64::NAN).is_err());
-    assert!(round_ns(f64::INFINITY).is_err());
-    assert!(round_ns(f64::NEG_INFINITY).is_err());
-}
-
-#[test]
-fn json_bench_timing_criterion_freeform_duplicates_are_recursively_last_wins() {
-    let parsed = live(r#"{"mean":{"point_estimate":999},"mean":{"point_estimate":1,"point_estimate":2.5},"median":{"point_estimate":4},"extra":{"ignored":null}}"#).unwrap();
-    assert_eq!(parsed.mean_ns, 3);
-    assert_eq!(parsed.median_ns, 4);
 }
 
 #[test]
@@ -190,7 +137,7 @@ fn json_bench_timing_required_documents_refuse_blank_malformed_trailing_and_non_
         " ",
         "{",
         "NaN",
-        r#"{"mean":{"point_estimate":1},"median":{"point_estimate":1}} {}"#,
+        r#"{"schema":1,"unit":"ns","samples":[1],"median":1} {}"#,
     ] {
         assert!(live(input).is_err(), "{input}");
     }
@@ -211,7 +158,7 @@ fn json_bench_timing_comparison_has_literal_legacy_markdown_for_valid_measuremen
     )]);
     assert_eq!(
         render_timing_comparison(&baseline, &current),
-        "# gmeow perf regression scoreboard (report-only)\n\nLive criterion run vs committed `bench/baseline.json`. Median nanoseconds, lower is better. Advisory only (watch > 5%, regressed > 15%); runner jitter is expected and never gates a PR.\n\n| benchmark | baseline (ns) | current (ns) | Δ% | status |\n|---|---|---|---|---|\n| g/猫 | 100 | 130 | +30.0 | regressed |\n\n1 benchmark(s): 1 regressed, 0 watch (report-only).\n"
+        "# gmeow perf regression scoreboard (report-only)\n\nLive wall-clock run vs committed `bench/baseline.json`. Median nanoseconds, lower is better. Advisory only (watch > 5%, regressed > 15%); runner jitter is expected and never gates a PR.\n\n| benchmark | baseline (ns) | current (ns) | Δ% | status |\n|---|---|---|---|---|\n| g/猫 | 100 | 130 | +30.0 | regressed |\n\n1 benchmark(s): 1 regressed, 0 watch (report-only).\n"
     );
 }
 
@@ -276,7 +223,7 @@ fn json_bench_timing_explicit_empty_inventories_are_not_missing_required_inputs(
 #[test]
 fn json_bench_timing_collector_uses_only_selected_new_paths_and_keeps_invalid_context() {
     let directory = tempdir().unwrap();
-    let valid = br#"{"mean":{"point_estimate":1.5},"median":{"point_estimate":2.5}}"#;
+    let valid = br#"{"schema":1,"unit":"ns","samples":[1,2],"median":2.5}"#;
     write_input(directory.path(), "g/猫/new/estimates.json", valid);
     write_input(
         directory.path(),
@@ -341,7 +288,7 @@ fn json_bench_timing_non_utf8_benchmark_identity_is_refused() {
     fs::create_dir_all(&path).unwrap();
     fs::write(
         path.join("estimates.json"),
-        br#"{"mean":{"point_estimate":1},"median":{"point_estimate":1}}"#,
+        br#"{"schema":1,"unit":"ns","samples":[1],"median":1}"#,
     )
     .unwrap();
     assert!(emit_baseline(directory.path()).is_err());
@@ -359,7 +306,7 @@ fn json_bench_timing_non_utf8_benchmark_identity_is_refused() {
     write_input(
         ignored.path(),
         "g/a/new/estimates.json",
-        br#"{"mean":{"point_estimate":1},"median":{"point_estimate":1}}"#,
+        br#"{"schema":1,"unit":"ns","samples":[1],"median":1}"#,
     );
     assert!(emit_baseline(ignored.path()).is_ok());
 }

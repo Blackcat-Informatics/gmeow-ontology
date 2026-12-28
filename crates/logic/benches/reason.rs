@@ -18,7 +18,9 @@
 //!   `subClassOf` chain (O(n^2) derived facts), reusing the materialization test
 //!   ruleset.
 
-use criterion::{Criterion, criterion_group, criterion_main};
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 use gmeow_logic::cost::run_native_forward;
 use gmeow_logic::reason::refute::{
     ClassDiagnosticOutcome, NativeFamilyCompletion, NativeProofOrigin, class_diagnostic,
@@ -30,6 +32,7 @@ use gmeow_logic::reason::{
 use gmeow_logic_compile::ir::{ContextualScope, LogicAxiom, LogicProgram, LogicRule};
 use purrdf::{RdfDataset, RdfDatasetBuilder, RdfLiteral, RdfQuad, RdfTerm};
 use std::sync::Arc;
+use thin_rust_testkit::bench::Bench;
 
 const W: &str = "http://gmeow.example/w";
 const RDFS_SUB: &str = "http://www.w3.org/2000/01/rdf-schema#subClassOf";
@@ -108,7 +111,7 @@ fn chain_nquads(n: usize) -> String {
     s
 }
 
-fn bench_reason_all(c: &mut Criterion) {
+fn bench_reason_all(c: &mut Bench) {
     let mut group = c.benchmark_group("reason_all");
     // ADVISORY-ONLY (measurement doctrine): wall-clock is report-only and NEVER gates
     // `make check`, so the reduced sample_size is a runtime economy, not a gate risk.
@@ -136,7 +139,7 @@ fn bench_reason_all(c: &mut Criterion) {
     group.finish();
 }
 
-fn bench_el_closure(c: &mut Criterion) {
+fn bench_el_closure(c: &mut Bench) {
     let mut group = c.benchmark_group("el_closure");
     // ADVISORY-ONLY (measurement doctrine): wall-clock is report-only and NEVER gates
     // `make check`, so the reduced sample_size is a runtime economy, not a gate risk.
@@ -150,7 +153,7 @@ fn bench_el_closure(c: &mut Criterion) {
     group.finish();
 }
 
-fn bench_native_forward(c: &mut Criterion) {
+fn bench_native_forward(c: &mut Bench) {
     let mut group = c.benchmark_group("native_forward");
     // ADVISORY-ONLY (measurement doctrine): wall-clock is report-only and NEVER gates
     // `make check`, so the reduced sample_size is a runtime economy, not a gate risk.
@@ -239,7 +242,7 @@ fn restriction_store(count: usize) -> Arc<RdfDataset> {
     builder.freeze().expect("synthetic restriction dataset")
 }
 
-fn bench_class_evidence(c: &mut Criterion) {
+fn bench_class_evidence(c: &mut Bench) {
     let mut group = c.benchmark_group("class_restrictions");
     group.sample_size(10);
     for count in [1250, 2500, 5000] {
@@ -300,11 +303,9 @@ fn bench_class_evidence(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(
-    benches,
+harness::benchmark_main!(
     bench_reason_all,
     bench_el_closure,
     bench_native_forward,
     bench_class_evidence
 );
-criterion_main!(benches);

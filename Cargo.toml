@@ -213,7 +213,7 @@ petgraph = { version = "0.8", default-features = false }
 rayon = "1"
 chrono = { version = "0.4", default-features = false }
 proptest = "1"
-criterion = { version = "0.5", default-features = false }
+thin-rust-testkit = "0.1.2"
 gungraun = "=0.19.4"
 memmap2 = "0.9"
 inventory = "0.3"
@@ -231,7 +231,8 @@ cargo-config2 = "0.1.45"
 # `gmeow-toml-value` names this crate, so the replacement is confined to it.
 toml = { version = "1.1.3", default-features = false, features = ["std", "parse"] }
 # CLI argument parsing; consumers select their own derive feature.
-clap = "4"
+thin-rust-args = "0.1.2"
+anstream = "1"
 # Compatible PurRDF releases or exact official Git revisions. Cargo.lock is the
 # exact version/source authority (a checksum for registry releases, a commit for Git).
 # fuzz/Cargo.lock must select the same substrate, and every shipped
@@ -500,7 +501,7 @@ codegen-units = 1
 
 # `cargo bench` (used by `make bench`) runs under the `bench` profile, which
 # inherits the BASE release settings but NOT the per-package overrides above.
-# Our own crates bench at the release base (opt-level 3); criterion deltas across
+# Our own crates bench at the release base (opt-level 3); wall-clock deltas across
 # phases are relative, so codegen-units fidelity to the wheel is not required here.
 #
 # Thin-LTO is the one base-release setting we DROP for bench: bench

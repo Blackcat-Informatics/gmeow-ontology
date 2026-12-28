@@ -94,7 +94,7 @@ fn i18n_lint_cli_preserves_distinct_source_findings_and_failure_exit() {
     assert!(paths.iter().any(|path| path.ends_with("second.po")));
 }
 
-/// Scrape the subcommand names from the `Commands:` block of a clap `--help`
+/// Scrape the subcommand names from the `Commands:` block of a `--help`
 /// screen, asserting the help itself renders and exits 0. Returns an empty vec
 /// for a leaf command (no `Commands:` block). `help` is elided.
 fn subcommand_names(path: &[&str]) -> Vec<String> {
@@ -131,10 +131,11 @@ fn subcommand_names(path: &[&str]) -> Vec<String> {
 
 /// Every command and nested sub-app command answers `--help` with exit 0. A
 /// cheap on-gate wiring smoke test over the whole surface: it proves each command
-/// is reachable and its clap parser is well-formed, without running any gate.
+/// is reachable and its argument declaration is well-formed, without running any gate.
 #[test]
 fn every_subcommand_responds_to_help() {
     let top = subcommand_names(&[]);
+    assert!(!top.iter().any(|name| name == "producer-boundary"));
     assert!(
         top.len() >= 40,
         "expected the full gmeow-dev command surface, got {}: {top:?}",
@@ -152,7 +153,7 @@ fn every_subcommand_responds_to_help() {
     }
 }
 
-/// An unknown subcommand is a clap usage error (exit code 2), never a silent 0.
+/// An unknown subcommand is a usage error (exit code 2), never a silent 0.
 #[test]
 fn unknown_subcommand_is_a_usage_error() {
     dev_cmd()
@@ -179,7 +180,7 @@ fn selected_allocator_observer_finishes_for_help_and_usage_error() {
             let stdout = String::from_utf8(output.stdout).expect("CLI help");
             assert!(stdout.contains("Usage:"));
         } else {
-            assert!(stderr.contains("unrecognized subcommand"));
+            assert!(stderr.contains("definitely-not-a-real-command"));
         }
         for phase in ["baseline", "final"] {
             let frame = stderr
@@ -260,14 +261,13 @@ fn logic_compile_unknown_mode_fails() {
 
 #[test]
 fn external_tool_success_is_clean() {
-    // A tool that succeeds yields a clean report and a zero exit.
+    // The trailing command starts at the executable and succeeds without a separator.
     dev_cmd()
         .arg("external-tool")
         .arg("--name")
         .arg("truth")
         .arg("--diagnostics-artifacts")
         .arg("none")
-        .arg("--")
         .arg("true")
         .assert()
         .success();
