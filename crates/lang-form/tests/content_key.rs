@@ -326,6 +326,8 @@ fn lowercase(size: std::ops::RangeInclusive<usize>) -> impl Strategy<Value = Str
 }
 
 prop_test! {
+    #![prop_config(Config::with_env_cases(256))]
+
     /// Idempotence: keying a form and its clone agree; keying is a pure function.
     #[test]
     fn key_is_idempotent(lemma in lowercase(1..=8), n in 0u8..3) {
