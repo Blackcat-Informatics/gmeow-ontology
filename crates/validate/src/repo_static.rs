@@ -2680,8 +2680,7 @@ const GTS_PROFILE_CRATE_SRC: &str = "crates/gts-profile/src/";
 /// one mints a GTS header, so each one decides the transform chain of every frame
 /// that follows — which is exactly what the mandated profile fixes.
 ///
-/// **Census method (re-verified against the pinned purrdf source, tag
-/// `rust-v0.8.5`, rev `59c31dc`, under `~/.cargo/git/checkouts/`).** Every
+/// **Census method, over the pinned purrdf source.** Every
 /// `Writer::{new, deterministic, with_layout, with_options, appending}`
 /// construction site in purrdf's
 /// non-test source was enumerated, and each was traced up to the nearest `pub`
@@ -2747,6 +2746,11 @@ const PURRDF_GTS_ENTRY_POINTS: &[GtsEntryPoint] = &[
     GtsEntryPoint {
         module: "gts_compose",
         item: "emit_gts",
+        constructors: &[],
+    },
+    GtsEntryPoint {
+        module: "gts_compose",
+        item: "emit_gts_owned",
         constructors: &[],
     },
     GtsEntryPoint {
@@ -3034,7 +3038,7 @@ fn check_owned_snapshot_publication(
     let native_admission = match (
         body.find("builder.poison()"),
         body.find("builder.ingest_totals()"),
-        body.find("builder.snapshot_payload()"),
+        body.find("builder.into_snapshot_canonical_bytes()"),
     ) {
         (Some(poison), Some(receipt), Some(payload)) => poison < payload && receipt < payload,
         _ => false,

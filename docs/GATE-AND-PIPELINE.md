@@ -51,18 +51,18 @@ each declaring Turtle source and verifies that its targets are readable authored
 files. It reports the declaring source, RDF subject, predicate, path, and required
 base for each bad reference.
 
-The PurRDF manifests constrain the version to major 5 and pin the official Git
-repository. The root, fuzz and CLIF lockfiles resolve version `5.1.2` at revision
-`3e34a5c0893600f0ce405c0480cb55ba08ea6874`. Every `purrdf*` requirement and
+The PurRDF manifests constrain the version to major 6 and pin the official Git
+repository. The root, fuzz and CLIF lockfiles resolve version `6.0.0` at revision
+`438a0bf07b62b082e4623c0e851272e95d39afa8`. Every `purrdf*` requirement and
 locked package must satisfy the major 3 floor (`PURRDF_MAJOR_FLOOR`).
 JSON source-input macro expansion requires the exact `purrdf-lex` package owner.
 Git dependencies must resolve to the declared commit in the official repository.
-Registry dependencies must match the reviewed `purrdf-lex` version and carry a
-lockfile checksum. Review the macro protocol alongside normal dependency and
-consumer qualification before changing the reviewed registry version in
-[`crates/build-inputs/src/json_macros.rs`](../crates/build-inputs/src/json_macros.rs).
-`Cargo.lock` selects the concrete version and source: a checksum identifies a
-registry package, while an exact commit identifies a Git dependency. The detached
+A registry dependency on `purrdf` or `purrdf-lex` is refused: no registry release
+of major 6 is reviewed. Review the macro protocol in
+[`crates/build-inputs/src/json_macros.rs`](../crates/build-inputs/src/json_macros.rs)
+alongside normal dependency and consumer qualification when the revision moves.
+`Cargo.lock` records the concrete version and the exact commit.
+The detached
 fuzz and CLIF workspaces commit their own lockfiles. `make maint-pin-purrdf`
 resolves the authored dependency requirements in all three. The fuzz workspace resolves every
 PurRDF package it selects to the same identity in the production lockfile.

@@ -32,3 +32,5 @@ purrdf-lex.workspace = true
 # the segment it rewrites, so the signing key type belongs to the one crate that
 # authors segments rather than to any caller that asks it to.
 purrdf-ed25519.workspace = true
+# The structured-error bound a PurRDF dataset view places on its read errors.
+thin-rust-error.workspace = true

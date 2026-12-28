@@ -7,6 +7,13 @@ const OUTPUT: &str = "generated/logic/sample.nt";
 const ORPHAN: &str = "generated/logic/unexpected.nt";
 
 fn synthetic_bundle(object: &str) -> Vec<u8> {
+    synthetic_bundle_with_archives(object, Vec::new())
+}
+
+fn synthetic_bundle_with_archives(
+    object: &str,
+    archives: Vec<gmeow_gts_profile::GmeowGtsBlob<'_>>,
+) -> Vec<u8> {
     let trig = format!(
         r#"
         @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
@@ -32,7 +39,7 @@ fn synthetic_bundle(object: &str) -> Vec<u8> {
     // gmeow-test-input: synthetic-only
     gmeow_gts_profile::emit_gmeow_gts(
         builder,
-        Vec::new(),
+        archives,
         Vec::new(),
         None,
         &gmeow_gts_profile::baseline_medium_plan(),
@@ -114,5 +121,52 @@ fn update_sweep_follows_the_current_bundle() {
         error
             .downcast_ref::<crate::error::StageFailed>()
             .is_some_and(|failure| failure.cause.is_some())
+    );
+}
+
+/// A released Python package file is written from the bundle's package archive with the
+/// producer's bytes. A released package file the archive lacks stops fanout before any
+/// file is written.
+#[test]
+fn update_restores_released_package_files_from_the_bundle() {
+    const MEMBER: &str = "packages/python/gmeow_models/__init__.py";
+    const ABSENT: &str = "packages/python/gmeow_models/absent.py";
+    let work = tempfile::tempdir().expect("create isolated fanout root");
+    let root = work.path();
+    std::fs::create_dir_all(root.join("generated/dist")).expect("create terminal directory");
+    let archive = purrdf::ustar::write_archive(&[(
+        "gmeow_models/__init__.py".to_owned(),
+        b"package bytes".to_vec(),
+    )])
+    .expect("write package archive");
+    let bundle = synthetic_bundle_with_archives(
+        "urn:original",
+        vec![gmeow_gts_profile::GmeowGtsBlob {
+            data: archive.into(),
+            media_type: "application/x-tar".to_owned(),
+            rep: crate::bundle_blobs::REP_MODELS_PYTHON.to_owned(),
+        }],
+    );
+    std::fs::write(root.join(GTS_PATH), bundle).expect("write bundle");
+
+    let error = fanout_for_update(root, 1, &[MEMBER.to_owned(), ABSENT.to_owned()])
+        .err()
+        .expect("an absent package file must refuse fanout");
+    assert!(error.message().contains(ABSENT), "{error}");
+    assert!(!root.join(OUTPUT).exists());
+    assert!(!root.join(MEMBER).exists());
+
+    let released = [OUTPUT.to_owned(), MEMBER.to_owned()];
+    let (report, fanout) = fanout_for_update(root, 1, &released).expect("write outputs");
+    assert_eq!(report.produced, 2);
+    assert_eq!(
+        std::fs::read(root.join(MEMBER)).expect("package file is written"),
+        b"package bytes"
+    );
+    assert!(
+        fanout
+            .sweep_materialized_tree(root)
+            .expect("sweep the generated tree")
+            .is_clean()
     );
 }

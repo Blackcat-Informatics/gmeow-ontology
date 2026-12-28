@@ -82,6 +82,7 @@ pub mod run;
 pub mod run_record;
 pub mod scheduler;
 pub mod scoreboards;
+mod snapshot_identity;
 pub mod stages;
 // The transcode hub now lives in the leaf crate `gmeow-transcode` so the MCP
 // `convert` tool can reach it without pulling gmeow-pipeline into a wasm build.

@@ -937,7 +937,7 @@ impl Stage for BoundStage {
     fn prepare_snapshot_before_digest(
         &self,
         input: crate::node::StageInput<'_>,
-    ) -> gmeow_errors::Result<Arc<purrdf::PipelineBundle<crate::bundle::PipelineHandle>>> {
+    ) -> gmeow_errors::Result<crate::snapshot_identity::SnapshotPreparation> {
         self.body.prepare_snapshot_before_digest(input)
     }
 }

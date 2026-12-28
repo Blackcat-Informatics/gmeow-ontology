@@ -143,7 +143,8 @@ fn carrier_digest_failure(
 ///
 /// `digest` is the cache key: for a freshly produced bundle it is
 /// the carrier content fold plus complete typed bindings, so `combined()`
-/// over stages stays an order-independent Merkle fold; abstract/test products may
+/// over stages stays an order-independent Merkle fold. The snapshot derives its
+/// content part from the digests of its certification. Abstract/test products may
 /// carry an explicit digest decoupled from the (empty) carrier.
 #[derive(Debug, Clone)]
 pub struct StageProduct {
@@ -296,16 +297,43 @@ impl StageProduct {
         stage_id: impl Into<String>,
         bundle: Arc<PipelineBundle<PipelineHandle>>,
     ) -> Result<Self, gmeow_errors::Diag> {
-        Self::from_bundle_releasing_handles(stage_id, bundle, &BTreeSet::new())
+        let stage_id = stage_id.into();
+        let stage = stage_id.clone();
+        Self::publish(stage_id, bundle, &BTreeSet::new(), |bundle, handles| {
+            let mut control = crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None);
+            crate::handle_identity::product_digest(bundle, handles, &mut control)
+                .map_err(|error| carrier_digest_failure(&stage, error, &control))
+        })
     }
 
-    /// Capture every binding before releasing unread snapshot payloads.
-    pub(crate) fn from_bundle_releasing_handles(
+    /// Construct the snapshot product. Its digest derives from the content digests the
+    /// stage computed while certifying the carrier, so the carrier is not canonicalized
+    /// again.
+    ///
+    /// # Errors
+    /// [`CarrierDigest`](crate::error::CarrierDigest) when the bundle carries content the
+    /// derived identity cannot bind.
+    pub(crate) fn from_snapshot(
         stage_id: impl Into<String>,
-        mut bundle: Arc<PipelineBundle<PipelineHandle>>,
+        prepared: crate::snapshot_identity::SnapshotPreparation,
         releases: &BTreeSet<String>,
     ) -> Result<Self, gmeow_errors::Diag> {
-        let stage_id = stage_id.into();
+        let crate::snapshot_identity::SnapshotPreparation { bundle, content } = prepared;
+        Self::publish(stage_id.into(), bundle, releases, |bundle, handles| {
+            crate::snapshot_identity::snapshot_product_digest(bundle, &content, handles)
+        })
+    }
+
+    /// Capture every binding before releasing unread payloads, then identify the product.
+    fn publish(
+        stage_id: String,
+        mut bundle: Arc<PipelineBundle<PipelineHandle>>,
+        releases: &BTreeSet<String>,
+        identify: impl FnOnce(
+            &PipelineBundle<PipelineHandle>,
+            &BTreeMap<String, crate::handle_identity::HandleCommitment>,
+        ) -> Result<String, gmeow_errors::Diag>,
+    ) -> Result<Self, gmeow_errors::Diag> {
         let handle_commitments =
             measure_stage_phase(&stage_id, "capture-handle-commitments", || {
                 crate::handle_identity::handle_commitments(&bundle)
@@ -318,11 +346,9 @@ impl StageProduct {
                 Some("release-output-handles"),
             ));
         }
-        let mut control = crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None);
         let digest = measure_stage_phase(&stage_id, "digest-stage-product", || {
-            crate::handle_identity::product_digest(&bundle, &handle_commitments, &mut control)
-        })
-        .map_err(|error| carrier_digest_failure(&stage_id, error, &control))?;
+            identify(&bundle, &handle_commitments)
+        })?;
         let mut records = ContentRecords::new();
         for record in &bundle.lookaside().blobs {
             if let Some(representation) = &record.representation {
@@ -1146,11 +1172,12 @@ pub trait Stage: Send + Sync {
     /// Execute the stage over its upstream products.
     fn run(&self, input: StageInput<'_>) -> gmeow_errors::Result<StageOutput>;
 
-    /// Assemble the flat snapshot before the scheduler releases its input views.
+    /// Assemble the flat snapshot, with the content digests its product identity derives
+    /// from, before the scheduler releases its input views.
     fn prepare_snapshot_before_digest(
         &self,
         _input: StageInput<'_>,
-    ) -> gmeow_errors::Result<Arc<PipelineBundle<PipelineHandle>>> {
+    ) -> gmeow_errors::Result<crate::snapshot_identity::SnapshotPreparation> {
         Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
             cause: None,
             stage: self.id().to_owned(),
