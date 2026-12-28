@@ -408,11 +408,13 @@ fn normalize_argv(argv: Vec<OsString>, root: &Spec, trailing: &[&str]) -> Vec<Os
                 .iter()
                 .chain(root.args.iter().filter(|arg| arg.global))
         };
-        if let Some(long) = raw.and_then(|raw| raw.strip_prefix("--")) {
+        if let Some(long) = token.as_encoded_bytes().strip_prefix(b"--") {
             let (name, inline) = long
-                .split_once('=')
+                .split_once(|byte| *byte == b'=')
                 .map_or((long, false), |(name, _)| (name, true));
-            if let Some(arg) = options().find(|arg| arg.long == Some(name)) {
+            if let Ok(name) = std::str::from_utf8(name)
+                && let Some(arg) = options().find(|arg| arg.long == Some(name))
+            {
                 known = true;
                 following_value = !inline && matches!(arg.kind, Kind::Value | Kind::Multiple);
             }

@@ -179,3 +179,28 @@ fn test_executable_cannot_admit_itself_as_a_corpus_producer() {
     assert!(gmeow_pipeline::cache::PRODUCER_BUILD_CONTRACT.is_empty());
     assert!(admit().is_err());
 }
+
+/// An attached native path stays an option before the external command begins.
+#[cfg(unix)]
+#[test]
+fn external_tool_keeps_an_attached_native_diagnostics_path() {
+    use std::ffi::OsString;
+    use std::os::unix::ffi::OsStringExt as _;
+    use std::path::PathBuf;
+
+    let path = PathBuf::from(OsString::from_vec(b"log-\xff".to_vec()));
+    let mut option = OsString::from("--diagnostics-dir=");
+    option.push(path.as_os_str());
+    let cli = crate::Cli::parse_args(vec![
+        "external-tool".into(),
+        "--name=probe".into(),
+        option,
+        "true".into(),
+    ])
+    .expect("the external tool accepts native diagnostic paths");
+    let Commands::ExternalTool(args) = cli.command else {
+        panic!("expected the external tool command");
+    };
+    assert_eq!(args.diagnostics_dir, Some(path));
+    assert_eq!(args.command, ["true"]);
+}
