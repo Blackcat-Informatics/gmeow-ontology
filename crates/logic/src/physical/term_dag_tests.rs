@@ -11,20 +11,8 @@
 //! `crates/term-arena/tests/facade.rs`.
 
 use gmeow_term_arena::engine::{NodeData, NodeId, TermDag};
-use proptest::prelude::*;
 use purrdf::TermValue;
-
-fn config() -> ProptestConfig {
-    let cases = std::env::var("PROPTEST_CASES")
-        .ok()
-        .and_then(|v| v.parse::<u32>().ok())
-        .unwrap_or(256);
-    ProptestConfig {
-        cases,
-        failure_persistence: None,
-        ..ProptestConfig::default()
-    }
-}
+use thin_rust_testkit::prop::prelude::*;
 
 fn iri(s: &str) -> TermValue {
     TermValue::iri(s)
@@ -175,7 +163,11 @@ fn arb_leaf_bytes() -> impl Strategy<Value = String> {
         Just("free_".to_owned()),
         Just("a\u{0}b".to_owned()),
         Just("\u{0}".to_owned()),
-        "[0-9:IVAPPBIND\u{0}a-z]{0,6}",
+        prop::collection::vec(
+            prop::sample::select(b"0123456789:ABDINPV\0abcdefghijklmnopqrstuvwxyz".to_vec()),
+            0..=6,
+        )
+        .prop_map(|bytes| bytes.into_iter().map(char::from).collect()),
     ]
 }
 
@@ -203,8 +195,8 @@ fn arb_spec() -> impl Strategy<Value = Spec> {
     })
 }
 
-proptest! {
-    #![proptest_config(config())]
+prop_test! {
+    #![prop_config(Config::with_env_cases(256))]
 
     /// The core injectivity property: over adversarial structures, spec-equality,
     /// content-key equality, and `NodeId` equality all coincide.  A `s1 != s2` pair
@@ -234,7 +226,7 @@ proptest! {
 #[test]
 fn dag_meta_keys_are_injective() {
     // A focused check that identity-bearing metavariable ordinals never collide with
-    // one another (the proptest corpus above deliberately omits Meta, whose id cannot
+    // one another (the property generator above deliberately omits Meta, whose id cannot
     // be pinned through `fresh_meta`).
     let mut dag = TermDag::new();
     let mut keys = std::collections::HashSet::new();

@@ -37,26 +37,33 @@ use gmeow_logic_compile::compat::{ContractVerdict, check};
 use gmeow_logic_compile::ir::{
     ContextualScope, LogicAxiom, LogicProgram, LogicRule, ReasoningContract,
 };
-use proptest::prelude::*;
+use thin_rust_testkit::prop::prelude::*;
 
 const WORLD: &str = "http://world/base";
 
-fn config() -> ProptestConfig {
-    let cases = std::env::var("PROPTEST_CASES")
-        .ok()
-        .and_then(|v| v.parse::<u32>().ok())
-        .unwrap_or(64);
-    ProptestConfig {
-        cases,
-        failure_persistence: None,
-        ..ProptestConfig::default()
-    }
-}
-
 // ── IR generators ────────────────────────────────────────────────────────────────
 
+fn ascii_text(
+    byte: impl Strategy<Value = u8>,
+    size: std::ops::RangeInclusive<usize>,
+) -> impl Strategy<Value = String> {
+    prop::collection::vec(byte, size).prop_map(|bytes| bytes.into_iter().map(char::from).collect())
+}
+
+fn letters() -> impl Strategy<Value = String> {
+    ascii_text(prop_oneof![b'A'..=b'Z', b'a'..=b'z'], 1..=8)
+}
+
+fn junk_member() -> impl Strategy<Value = String> {
+    letters().prop_map(|text| format!("Junk{text}"))
+}
+
 fn arb_iri() -> impl Strategy<Value = String> {
-    "[a-z][a-z0-9]{0,5}".prop_map(|s| format!("https://example.org/{s}"))
+    (
+        b'a'..=b'z',
+        ascii_text(prop_oneof![26 => b'a'..=b'z', 10 => b'0'..=b'9'], 0..=5),
+    )
+        .prop_map(|(initial, tail)| format!("https://example.org/{}{tail}", char::from(initial)))
 }
 
 fn arb_axiom() -> impl Strategy<Value = LogicAxiom> {
@@ -142,7 +149,7 @@ fn arb_member() -> impl Strategy<Value = String> {
             "DefaultNegation",
         ])
         .prop_map(str::to_owned),
-        "[A-Za-z]{1,8}".prop_map(|s| s),
+        letters(),
     ]
 }
 
@@ -155,15 +162,15 @@ fn arb_facet() -> impl Strategy<Value = Option<String>> {
 /// populated with documented-or-junk values, sets, and a closure map.
 fn arb_contract() -> impl Strategy<Value = ReasoningContract> {
     (
-        arb_facet(),                                               // model_semantics
-        arb_facet(),                                               // truth_algebra
-        arb_facet(),                                               // revision
-        arb_facet(),                                               // admissible_valuation
-        arb_facet(),                                               // default_closure
-        arb_facet(),                                               // formula_fragment
-        prop::collection::vec(arb_member(), 0..3),                 // uncertainty_measures
-        prop::collection::vec(arb_member(), 0..3),                 // negation_operators
-        prop::collection::vec(("[a-z]{1,4}", arb_member()), 0..3), // closure_entries
+        arb_facet(),                               // model_semantics
+        arb_facet(),                               // truth_algebra
+        arb_facet(),                               // revision
+        arb_facet(),                               // admissible_valuation
+        arb_facet(),                               // default_closure
+        arb_facet(),                               // formula_fragment
+        prop::collection::vec(arb_member(), 0..3), // uncertainty_measures
+        prop::collection::vec(arb_member(), 0..3), // negation_operators
+        prop::collection::vec((ascii_text(b'a'..=b'z', 1..=4), arb_member()), 0..3), // closure_entries
     )
         .prop_map(|(ms, ta, rev, av, dc, ff, um, neg, ce)| {
             let mut c = ReasoningContract::new();
@@ -183,7 +190,7 @@ fn arb_contract() -> impl Strategy<Value = ReasoningContract> {
 /// A junk facet value guaranteed NOT to equal any documented forbidden-trigger
 /// value: the `Junk` prefix makes a collision impossible.
 fn arb_junk() -> impl Strategy<Value = Option<String>> {
-    prop::option::of("[A-Za-z]{1,8}".prop_map(|s| format!("Junk{s}")))
+    prop::option::of(junk_member())
 }
 
 /// A contract whose every facet value is junk (never a documented trigger). It can
@@ -195,14 +202,8 @@ fn arb_safe_contract() -> impl Strategy<Value = ReasoningContract> {
         arb_junk(),
         arb_junk(),
         arb_junk(),
-        prop::collection::vec("[A-Za-z]{1,8}".prop_map(|s| format!("Junk{s}")), 0..3),
-        prop::collection::vec(
-            (
-                "[a-z]{1,4}",
-                "[A-Za-z]{1,8}".prop_map(|s| format!("Junk{s}")),
-            ),
-            0..3,
-        ),
+        prop::collection::vec(junk_member(), 0..3),
+        prop::collection::vec((ascii_text(b'a'..=b'z', 1..=4), junk_member()), 0..3),
     )
         .prop_map(|(ms, ta, rev, av, dc, um, ce)| {
             let mut c = ReasoningContract::new();
@@ -219,8 +220,8 @@ fn arb_safe_contract() -> impl Strategy<Value = ReasoningContract> {
 
 // ── Properties ──────────────────────────────────────────────────────────────────
 
-proptest! {
-    #![proptest_config(config())]
+prop_test! {
+    #![prop_config(Config::with_env_cases(64))]
 
     /// IR canonicalization is idempotent and order-independent.
     #[test]

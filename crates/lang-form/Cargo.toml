@@ -18,4 +18,4 @@ sha2.workspace = true
 
 [dev-dependencies]
 insta = { workspace = true, features = ["json"] }
-proptest = "1"
+thin-rust-testkit.workspace = true

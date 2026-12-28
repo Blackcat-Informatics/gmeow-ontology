@@ -743,13 +743,6 @@
   {
    "kind": "body",
    "members": [
-    "gmeow_logic::test_crate::proptest_invariants::config",
-    "gmeow_logic::test_crate::reasoning_session_parity::config"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
     "gmeow_logic::test_crate::purremb_perf::anchor_store",
     "gmeow_logic::test_crate::purremb_relations::anchor_store"
    ]
