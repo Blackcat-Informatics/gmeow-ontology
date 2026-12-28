@@ -201,6 +201,10 @@ pub struct RunContext {
     pub retained_artifacts: BTreeSet<(String, String)>,
     /// Declared output paths eligible for reconciliation from the terminal bundle.
     pub(crate) fanout_paths: BTreeSet<String>,
+    /// Directory prefix of the generated package whose files the terminal bundle carries
+    /// as one archive. Its files are eligible for reconciliation from the bundle in the
+    /// same way as [`Self::fanout_paths`], which also has to be selected.
+    pub(crate) fanout_package: Option<&'static str>,
     /// Inputs borrowed from the run products by a reader outside the DAG. Internal
     /// byte artifacts stay in the producer's released product.
     post_run_inputs: BTreeMap<String, crate::reads::ReadSet>,
@@ -241,6 +245,7 @@ impl RunContext {
             retained_carriers: BTreeSet::new(),
             retained_artifacts: BTreeSet::new(),
             fanout_paths: BTreeSet::new(),
+            fanout_package: None,
             post_run_inputs: BTreeMap::new(),
             read_policy: crate::reads::ReadPolicy::Enforce,
             ready_order: ReadyOrder::default(),
@@ -296,6 +301,7 @@ impl RunContext {
             retained_carriers: BTreeSet::new(),
             retained_artifacts: BTreeSet::new(),
             fanout_paths: BTreeSet::new(),
+            fanout_package: None,
             post_run_inputs: BTreeMap::new(),
             read_policy: crate::reads::ReadPolicy::Enforce,
             ready_order: ReadyOrder::default(),
@@ -321,6 +327,7 @@ impl RunContext {
             retained_carriers: BTreeSet::new(),
             retained_artifacts: BTreeSet::new(),
             fanout_paths: BTreeSet::new(),
+            fanout_package: None,
             post_run_inputs: BTreeMap::new(),
             read_policy: crate::reads::ReadPolicy::Enforce,
             ready_order: ReadyOrder::default(),
@@ -495,7 +502,7 @@ enum WorkerProduct {
 
 struct PreparedSnapshot {
     // The flattened carrier and attachment identities outlive the input views.
-    bundle: Arc<purrdf::PipelineBundle<crate::bundle::PipelineHandle>>,
+    snapshot: crate::snapshot_identity::SnapshotPreparation,
     attachments: AttachmentInputs,
     key_context: StageKeyContext,
     started: std::time::Instant,
@@ -765,6 +772,7 @@ pub fn run_without(
     let release_payloads = read_policy == crate::reads::ReadPolicy::Enforce
         && ctx.carrier_retention == CarrierRetention::DropAfterLastConsumer;
     let fanout_paths = &ctx.fanout_paths;
+    let fanout_package = ctx.fanout_package;
     let release_fanout_artifacts = release_payloads && !fanout_paths.is_empty();
     let mut remaining_payload_readers = BTreeMap::<String, PayloadReaders>::new();
     let mut producers_with_persistent_readers = BTreeSet::new();
@@ -1092,6 +1100,7 @@ pub fn run_without(
                                     &kept_for(producer),
                                     release_fanout_artifacts.then_some(FanoutRelease {
                                         expected: fanout_paths,
+                                        package: fanout_package,
                                         paths: &mut released_fanout_paths,
                                         readers: remaining_payload_readers.get(producer),
                                         completed: completed_reads
@@ -1120,6 +1129,7 @@ pub fn run_without(
                         {
                             let readers = remaining_payload_readers.get(&stage_id);
                             snapshot
+                                .snapshot
                                 .bundle
                                 .handles()
                                 .keys()
@@ -1427,6 +1437,7 @@ pub fn run_without(
                                 &kept_for(&producer),
                                 release_fanout_artifacts.then_some(FanoutRelease {
                                     expected: fanout_paths,
+                                    package: fanout_package,
                                     paths: &mut released_fanout_paths,
                                     readers: remaining_payload_readers.get(&producer),
                                     completed: None,
@@ -1798,10 +1809,21 @@ fn trace_release_cause(stage: &str, producer: &str, seq: u64, boundary: &str) {
 
 struct FanoutRelease<'a> {
     expected: &'a BTreeSet<String>,
+    package: Option<&'static str>,
     paths: &'a mut Vec<String>,
     readers: Option<&'a PayloadReaders>,
     completed: Option<&'a crate::reads::ReadSet>,
     retained: &'a BTreeSet<(String, String)>,
+}
+
+impl FanoutRelease<'_> {
+    /// Whether post-run fanout writes `path` from the terminal bundle.
+    fn reconstructs(&self, path: &str) -> bool {
+        self.expected.contains(path)
+            || self
+                .package
+                .is_some_and(|directory| path.starts_with(directory))
+    }
 }
 
 fn release_carrier(
@@ -1818,7 +1840,7 @@ fn release_carrier(
     let mut expired = BTreeSet::new();
     if let Some(fanout) = &fanout {
         for path in product.artifact_refs()?.into_keys() {
-            if fanout.expected.contains(path)
+            if fanout.reconstructs(path)
                 && path != crate::run::GTS_PATH
                 && fanout
                     .readers
@@ -1871,7 +1893,7 @@ fn prepare_snapshot(
     let key_context = action_key_context(stage, root, upstream)?;
     let started = std::time::Instant::now();
     let permits = acquire_resources(stage);
-    let bundle = stage.prepare_snapshot_before_digest(StageInput { root, upstream })?;
+    let snapshot = stage.prepare_snapshot_before_digest(StageInput { root, upstream })?;
     let attachments =
         crate::node::measure_stage_phase(stage.id(), "collect-attachment-inputs", || {
             collect_attachment_inputs(stage, upstream)
@@ -1881,7 +1903,7 @@ fn prepare_snapshot(
         .filter_map(|product| product.edge_access().cloned())
         .collect();
     Ok(PreparedSnapshot {
-        bundle,
+        snapshot,
         attachments,
         key_context,
         started,
@@ -1898,8 +1920,7 @@ impl PreparedSnapshot {
         handle_releases: &BTreeSet<String>,
     ) -> Result<StageRun, gmeow_errors::Diag> {
         let id = stage.id().to_owned();
-        let product =
-            StageProduct::from_bundle_releasing_handles(id.clone(), self.bundle, handle_releases)?;
+        let product = StageProduct::from_snapshot(id.clone(), self.snapshot, handle_releases)?;
         crate::memory_record::keep(reclaim_allocator_slack(&id, Some("digest-stage-product")));
         let output_selection = crate::node::measure_stage_phase(&id, "verify-attachments", || {
             verify_attachments(stage, &self.attachments, &product)

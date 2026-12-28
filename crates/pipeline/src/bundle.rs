@@ -228,6 +228,13 @@ pub(crate) fn release_carrier_except(
     ))
 }
 
+/// Insert `bytes` without the spare capacity its builder left. The store keeps the
+/// allocation it is given until the last reader of the payload completes.
+fn store_exact(blobs: &mut ContentStore, mut bytes: Vec<u8>) -> ContentDigest {
+    bytes.shrink_to_fit();
+    blobs.insert(bytes)
+}
+
 /// Build a `PipelineBundle<PipelineHandle>` carrying `artifacts` (logical path →
 /// bytes) in its byte-artifact lane: each artifact's bytes go into the content
 /// store and a [`RdfLookasideResource`] indexes it by path.
@@ -255,7 +262,7 @@ pub fn bundle_from_artifacts_over(
     let mut lookaside = RdfLookaside::default();
     // BTreeMap iterates in sorted key order — the lane is deterministic.
     for (path, bytes) in artifacts {
-        let digest = blobs.insert(bytes);
+        let digest = store_exact(&mut blobs, bytes);
         lookaside.resources.push(
             RdfLookasideResource::new(ARTIFACT_KIND)
                 .with_name(path)
@@ -288,7 +295,7 @@ pub fn bundle_from_artifacts_over_with_rep_blob(
     let mut blobs = ContentStore::new();
     let mut lookaside = RdfLookaside::default();
     for (path, bytes) in artifacts {
-        let digest = blobs.insert(bytes);
+        let digest = store_exact(&mut blobs, bytes);
         lookaside.resources.push(
             RdfLookasideResource::new(ARTIFACT_KIND)
                 .with_name(path)
@@ -296,7 +303,7 @@ pub fn bundle_from_artifacts_over_with_rep_blob(
         );
     }
     let decoded_len = blob_bytes.len() as u64;
-    let digest = blobs.insert(blob_bytes);
+    let digest = store_exact(&mut blobs, blob_bytes);
     lookaside.blobs.push(RdfBlobRecord {
         digest: digest.to_hex(),
         media_type: Some(media_type.to_owned()),
@@ -323,7 +330,7 @@ pub fn attach_rep_blob(
     let mut blobs = bundle.blobs().clone();
     let mut records = bundle.lookaside().blobs.clone();
     let decoded_len = blob_bytes.len() as u64;
-    let digest = blobs.insert(blob_bytes);
+    let digest = store_exact(&mut blobs, blob_bytes);
     records.push(RdfBlobRecord {
         digest: digest.to_hex(),
         media_type: Some(media_type.to_owned()),

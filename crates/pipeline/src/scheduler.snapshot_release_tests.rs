@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, Mutex, mpsc};
 use std::time::Duration;
 
@@ -16,13 +16,14 @@ use crate::memory_record::MemoryEvent;
 use crate::node::{CachePolicy, OutputFamily, Stage, StageInput, StageOutput, StageProduct};
 use crate::reads::Read;
 use crate::scheduler::{CarrierRetention, ReadyOrder, RunContext, RunResult, run};
+use crate::snapshot_identity::{CertifiedContent, SnapshotPreparation};
 
 const ARTIFACT: &str = "generated/shared.txt";
 const SNAPSHOT_ARTIFACT: &str = "generated/snapshot-only.txt";
 const POST_RUN_ARTIFACT: &str = "pipeline/post-run.txt";
 const FANOUT_ARTIFACTS: [(&str, &[u8]); 2] = [
     ("generated/first.txt", b"first payload"),
-    ("generated/second.txt", b"second payload"),
+    ("package/second.txt", b"second payload"),
 ];
 const POST_RUN_BYTES: &[u8] = b"retained for the post-run reader";
 const USED_HANDLE: &str = "urn:handle:snapshot-used";
@@ -139,7 +140,8 @@ impl Stage for SnapshotStage {
                 StageProduct::from_artifacts(self.id(), BTreeMap::new())?
             }
             "stage-snapshot" => {
-                StageProduct::from_bundle(self.id(), self.prepare_snapshot_before_digest(input)?)?
+                let prepared = self.prepare_snapshot_before_digest(input)?;
+                StageProduct::from_snapshot(self.id(), prepared, &BTreeSet::new())?
             }
             "sink" => {
                 let snapshot = &input.upstream["stage-snapshot"];
@@ -158,7 +160,7 @@ impl Stage for SnapshotStage {
     fn prepare_snapshot_before_digest(
         &self,
         input: StageInput<'_>,
-    ) -> gmeow_errors::Result<Arc<purrdf::PipelineBundle<PipelineHandle>>> {
+    ) -> gmeow_errors::Result<SnapshotPreparation> {
         assert_eq!(input.upstream["a-exclusive"].dataset().quad_count(), 1);
         assert_eq!(
             input.upstream["a-exclusive"].artifact(SNAPSHOT_ARTIFACT),
@@ -190,7 +192,10 @@ impl Stage for SnapshotStage {
                 )
                 .expect("pin snapshot typed handle");
         }
-        Ok(Arc::new(bundle))
+        Ok(SnapshotPreparation {
+            bundle: Arc::new(bundle),
+            content: CertifiedContent::new("synthetic-composition".to_owned(), ""),
+        })
     }
 }
 
@@ -283,7 +288,8 @@ fn run_parallel_snapshot(
     run(&graph, &bound, &mut ctx)
 }
 
-/// Snapshot releases exclusive inputs and unread output handles before hashing.
+/// Snapshot releases exclusive inputs and unread output handles before hashing, and the
+/// scheduler publishes its product without canonicalizing the whole carrier.
 /// Pending readers and explicitly retained products keep their payloads, and
 /// the receipt commits both handles. A sibling stage publishes while the snapshot
 /// remains unpublished. A stage that requires the snapshot's resource stays ready
@@ -345,6 +351,13 @@ fn snapshot_handoff_keeps_sibling_publication_live() {
     });
     assert_eq!(released_receipt.typed_handles.len(), 2);
     assert_eq!(released_receipt, retained_receipt);
+    assert_eq!(
+        retained.products["stage-snapshot"]
+            .raw_bundle()
+            .digest_work()
+            .dataset_canonicalizations,
+        0
+    );
     assert_eq!(
         result.products["b-shared"].artifact(ARTIFACT),
         Some(b"retained".as_slice())
@@ -424,7 +437,8 @@ impl Stage for FanoutProducer {
 }
 
 /// A producer whose carrier is released while two readers are still outstanding
-/// expires each fanout artifact when its own reader completes. The released
+/// expires each fanout artifact when its own reader completes, whether its path is an
+/// authored output or belongs to the package directory. The released
 /// carrier keeps being narrowed: each path is reported released exactly once, the
 /// later expiry is a fanout-expire record and not a second carrier release, and the
 /// artifact records still return the digests of both expired payloads.
@@ -463,8 +477,8 @@ fn released_carrier_expires_fanout_artifacts_as_readers_complete() {
     let mut ctx = RunContext::open_ephemeral(root.path(), 1).expect("ephemeral run context");
     ctx.carrier_retention = CarrierRetention::DropAfterLastConsumer;
     ctx.ready_order = ReadyOrder::StageId;
-    ctx.fanout_paths
-        .extend(FANOUT_ARTIFACTS.map(|(path, _)| path.to_owned()));
+    ctx.fanout_paths.insert(FANOUT_ARTIFACTS[0].0.to_owned());
+    ctx.fanout_package = Some("package/");
     let result = run(&graph, &bound, &mut ctx).expect("fanout expiry run publishes");
 
     let mut released = result.released_fanout_paths.clone();

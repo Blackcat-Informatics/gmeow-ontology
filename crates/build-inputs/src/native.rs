@@ -32,66 +32,38 @@ pub(crate) fn configuration_watch_owner(workspace: &Path) -> Result<String> {
 }
 
 /// The immutable upstream source behind native datatype and entailment semantics.
-/// Registry releases bind every locked substrate leaf, not just the facade version.
 /// Reading this contract performs no compiler or host discovery.
+///
+/// # Errors
+/// Refuses a substrate declared from a registry, or without a full revision.
 pub fn native_substrate_source(workspace: &Path) -> Result<String> {
-    match native_selection(workspace)? {
-        NativeSelection::Git {
-            repository,
-            revision,
-        } => Ok(format!("{repository}#{revision}")),
-        NativeSelection::Registry(packages) => {
-            let facade = packages
-                .get("purrdf")
-                .ok_or_else(|| fail("native registry substrate has no facade"))?;
-            let mut inventory = String::from("gmeow-purrdf-registry-inventory-v1\n");
-            for (name, owner) in &packages {
-                let checksum = owner.checksum.as_deref().ok_or_else(|| {
-                    fail(format!("native registry package {name} has no checksum"))
-                })?;
-                inventory.push_str(&format!(
-                    "{name}\t{}\t{}\t{checksum}\n",
-                    owner.version, owner.source
-                ));
-            }
-            let checksum = facade
-                .checksum
-                .as_deref()
-                .ok_or_else(|| fail("native registry facade has no checksum"))?;
-            Ok(format!(
-                "{}#purrdf@{};checksum={checksum};purrdf-lock-sha256={}",
-                facade.source,
-                facade.version,
-                digest(inventory.as_bytes())
-            ))
-        }
-    }
+    let NativeSelection {
+        repository,
+        revision,
+    } = native_selection(workspace)?;
+    Ok(format!("{repository}#{revision}"))
 }
 
-enum NativeSelection {
-    Git {
-        repository: String,
-        revision: String,
-    },
-    Registry(BTreeMap<String, crate::json_macros::Owner>),
+/// The repository and full revision that own the native substrate.
+struct NativeSelection {
+    repository: String,
+    revision: String,
 }
 
-/// Compare actual macro provenance with the selected substrate. A Git revision
-/// owns the monorepo; a registry facade delegates to the exact locked lex leaf.
+/// Compare actual macro provenance with the selected substrate revision, which
+/// owns every package of the monorepo.
 pub(crate) fn matches_native_json_owner(
     workspace: &Path,
     owner: &crate::json_macros::Owner,
 ) -> Result<bool> {
-    Ok(match native_selection(workspace)? {
-        NativeSelection::Git {
-            repository,
-            revision,
-        } => owner.source == format!("git+{repository}?rev={revision}") && owner.checksum.is_none(),
-        NativeSelection::Registry(packages) => packages.get("purrdf-lex") == Some(owner),
-    })
+    let NativeSelection {
+        repository,
+        revision,
+    } = native_selection(workspace)?;
+    Ok(owner.source == format!("git+{repository}?rev={revision}"))
 }
 
-/// Resolve the declared substrate and bind the complete registry lock inventory.
+/// Resolve the declared substrate to one immutable Git revision.
 fn native_selection(workspace: &Path) -> Result<NativeSelection> {
     let manifest =
         std::fs::read_to_string(checked_path(workspace, Path::new("Cargo.toml"))?).map_err(fail)?;
@@ -120,137 +92,25 @@ fn native_selection(workspace: &Path) -> Result<NativeSelection> {
     let revision = dependency
         .get("rev")
         .and_then(gmeow_toml_value::Value::as_str);
-    if dependency.get("git").is_some() || dependency.get("rev").is_some() {
-        return match (git, revision) {
-            (Some(git), Some(revision))
-                if !git.is_empty()
-                    && !git.chars().any(char::is_whitespace)
-                    && revision.len() == 40
-                    && revision.bytes().all(|byte| byte.is_ascii_hexdigit()) =>
-            {
-                Ok(NativeSelection::Git {
-                    repository: git.into(),
-                    revision: revision.to_ascii_lowercase(),
-                })
-            }
-            _ => Err(fail(
-                "native substrate requires a Git URL and full immutable revision",
-            )),
-        };
+    if dependency.get("git").is_none() && dependency.get("rev").is_none() {
+        return Err(crate::json_macros::registry_refusal("purrdf"));
     }
-    let requirement = dependency
-        .as_str()
-        .or_else(|| {
-            dependency
-                .get("version")
-                .and_then(gmeow_toml_value::Value::as_str)
-        })
-        .ok_or_else(|| fail("native registry substrate requires a version requirement"))?;
-    let requirement = semver::VersionReq::parse(requirement).map_err(fail)?;
-    registry_policy(workspace, &manifest)?;
-    let lock: gmeow_toml_value::Value =
-        std::fs::read_to_string(checked_path(workspace, Path::new("Cargo.lock"))?)
-            .map_err(fail)?
-            .parse()
-            .map_err(fail)?;
-    let records = lock
-        .get("package")
-        .and_then(gmeow_toml_value::Value::as_array)
-        .ok_or_else(|| fail("native substrate Cargo.lock has no package records"))?;
-    let mut packages = BTreeMap::new();
-    for record in records {
-        let name = record
-            .get("name")
-            .and_then(gmeow_toml_value::Value::as_str)
-            .ok_or_else(|| fail("native substrate lock package has no valid name"))?;
-        if name != "purrdf" && !name.starts_with("purrdf-") {
-            continue;
-        }
-        if !name
-            .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-'))
+    match (git, revision) {
+        (Some(git), Some(revision))
+            if !git.is_empty()
+                && !git.chars().any(char::is_whitespace)
+                && revision.len() == 40
+                && revision.bytes().all(|byte| byte.is_ascii_hexdigit()) =>
         {
-            return Err(fail(format!(
-                "native substrate package name is invalid: {name:?}"
-            )));
-        }
-        let version = record
-            .get("version")
-            .and_then(gmeow_toml_value::Value::as_str)
-            .ok_or_else(|| fail(format!("native registry package {name} has no version")))?;
-        semver::Version::parse(version).map_err(fail)?;
-        let source = record
-            .get("source")
-            .and_then(gmeow_toml_value::Value::as_str);
-        if source != Some(crate::json_macros::REGISTRY) {
-            return Err(fail(format!(
-                "native registry package {name} has an invalid or mixed source"
-            )));
-        }
-        let checksum = record.get("checksum").and_then(gmeow_toml_value::Value::as_str)
-            .filter(|checksum| crate::json_macros::valid_checksum(checksum))
-            .ok_or_else(|| fail(format!("native registry package {name} requires a 64-character lowercase hexadecimal checksum")))?;
-        let owner = crate::json_macros::Owner {
-            source: crate::json_macros::REGISTRY.into(),
-            version: version.into(),
-            checksum: Some(checksum.into()),
-        };
-        if packages.insert(name.to_owned(), owner).is_some() {
-            return Err(fail(format!(
-                "native registry package {name} has ambiguous lock records"
-            )));
-        }
-    }
-    let facade = packages
-        .get("purrdf")
-        .ok_or_else(|| fail("native registry substrate has no locked purrdf facade"))?;
-    if !requirement.matches(&semver::Version::parse(&facade.version).map_err(fail)?) {
-        return Err(fail(
-            "native registry substrate version does not satisfy its declaration",
-        ));
-    }
-    if !packages.contains_key("purrdf-lex") {
-        return Err(fail(
-            "native registry substrate has no delegated purrdf-lex leaf",
-        ));
-    }
-    if packages
-        .values()
-        .any(|owner| owner.version != facade.version)
-    {
-        return Err(fail("native registry substrate has mixed package versions"));
-    }
-    Ok(NativeSelection::Registry(packages))
-}
-
-/// Refuse Cargo overrides before admitting a registry substrate inventory.
-fn registry_policy(workspace: &Path, manifest: &gmeow_toml_value::Value) -> Result<()> {
-    for document in std::iter::once(manifest.clone()).chain(
-        [".cargo/config.toml", ".cargo/config"]
-            .into_iter()
-            .filter(|path| workspace.join(path).is_file())
-            .map(|path| {
-                std::fs::read_to_string(checked_path(workspace, Path::new(path))?)
-                    .map_err(fail)?
-                    .parse::<gmeow_toml_value::Value>()
-                    .map_err(fail)
+            Ok(NativeSelection {
+                repository: git.into(),
+                revision: revision.to_ascii_lowercase(),
             })
-            .collect::<Result<Vec<_>>>()?,
-    ) {
-        if ["patch", "replace", "source"].iter().any(|key| {
-            document
-                .get(key)
-                .is_some_and(|value| value.as_table().is_none_or(|table| !table.is_empty()))
-        }) || document
-            .get("paths")
-            .is_some_and(|paths| paths.as_array().is_none_or(|paths| !paths.is_empty()))
-        {
-            return Err(fail(
-                "native registry substrate rejects Cargo source, path, patch and replace overrides",
-            ));
         }
+        _ => Err(fail(
+            "native substrate requires a Git URL and full immutable revision",
+        )),
     }
-    Ok(())
 }
 
 /// Resolve the native kernel's production module paths for an offline extraction

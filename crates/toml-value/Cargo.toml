@@ -3,7 +3,7 @@
 
 [package]
 name = "gmeow-toml-value"
-description = "Owned, ordered-by-key TOML value tree over the PurRDF TOML parser, for manifests and authored policy files"
+description = "Owned, ordered-by-key TOML value tree for manifests and authored policy files"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -15,4 +15,4 @@ crate-type = ["rlib"]
 path = "src/lib.rs"
 
 [dependencies]
-purrdf-toml.workspace = true
+toml.workspace = true
