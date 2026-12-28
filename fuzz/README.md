@@ -10,8 +10,8 @@ every parser given arbitrary bytes must return `Ok`/`Err`, never panic/abort.
 libFuzzer aborts only on a panic, so a crash artifact is a contract violation.
 
 This is the **nightly / on-demand deep** counterpart to the always-on
-[`never_panic.rs`](../crates/logic/tests/never_panic.rs) **proptest gate** in the
-normal Rust test lane. The property gate covers the canonical logic and query
+[`never_panic.rs`](../crates/logic/tests/never_panic.rs) property tests in the
+normal Rust test lane. Those tests cover the canonical logic and query
 frontends on every change; this harness applies coverage-guided mutation across
 those parsers and the three Common Logic dialects. Generic RDF, GTS, SHACL,
 SSSOM and statement-codec checks belong to PurRDF. Its

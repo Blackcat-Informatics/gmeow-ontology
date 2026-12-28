@@ -212,7 +212,6 @@ smallvec = "1"
 petgraph = { version = "0.8", default-features = false }
 rayon = "1"
 chrono = { version = "0.4", default-features = false }
-proptest = "1"
 thin-rust-testkit = "0.1.2"
 gungraun = "=0.19.4"
 memmap2 = "0.9"

@@ -13,7 +13,7 @@
 
 use gmeow_logic::query_ir::parse_query_program;
 use gmeow_logic_compile::frontend::parse_logic_str;
-use proptest::prelude::*;
+use thin_rust_testkit::prop::prelude::*;
 
 fn arbitrary_bytes() -> impl Strategy<Value = Vec<u8>> {
     prop::collection::vec(any::<u8>(), 0..4096)
@@ -60,8 +60,8 @@ fn structured_query() -> impl Strategy<Value = String> {
     prop::collection::vec(prop::sample::select(fragments), 0..24).prop_map(|parts| parts.concat())
 }
 
-proptest! {
-    #![proptest_config(ProptestConfig { cases: 256, ..ProptestConfig::default() })]
+prop_test! {
+    #![prop_config(Config::with_cases(256))]
 
     #[test]
     fn parse_logic_str_never_panics_raw(data in arbitrary_bytes()) {

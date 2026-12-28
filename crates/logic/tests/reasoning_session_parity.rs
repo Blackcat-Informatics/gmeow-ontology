@@ -11,7 +11,7 @@
 //!
 //! Also the remaining production-reachable non-refusal outcomes: budget-bounded
 //! [`OperationOutcome::Incomplete`] (state unchanged) and a genuine
-//! [`OperationOutcome::EngineFailure`]. A proptest arm generalizes the closure parity over
+//! [`OperationOutcome::EngineFailure`]. A property test generalizes the closure parity over
 //! arbitrary bounded insert/retract sequences.
 
 use gmeow_logic::runtime::{
@@ -20,8 +20,8 @@ use gmeow_logic::runtime::{
 };
 use gmeow_logic::seam::BudgetStatus;
 use gmeow_logic_compile::ir::LogicProgram;
-use proptest::prelude::*;
 use std::collections::BTreeSet;
+use thin_rust_testkit::prop::prelude::*;
 
 mod session_common;
 use session_common::*;
@@ -463,28 +463,16 @@ fn ac1_illegal_retraction_underflow_is_engine_failure() {
     );
 }
 
-// ── proptest arm — closure parity over arbitrary bounded op sequences ───────────────
-
-fn config() -> ProptestConfig {
-    let cases = std::env::var("PROPTEST_CASES")
-        .ok()
-        .and_then(|v| v.parse::<u32>().ok())
-        .unwrap_or(48);
-    ProptestConfig {
-        cases,
-        failure_persistence: None,
-        ..ProptestConfig::default()
-    }
-}
+// ── property test — closure parity over arbitrary bounded op sequences ───────────────
 
 /// One generated op: `insert` (true) or `retract` (false) of the edge `(s, o)` over a
 /// 4-node vertex pool.
 fn arb_ops() -> impl Strategy<Value = Vec<(bool, u8, u8)>> {
-    proptest::collection::vec((any::<bool>(), 0u8..4, 0u8..4), 0..14)
+    prop::collection::vec((any::<bool>(), 0u8..4, 0u8..4), 0..14)
 }
 
-proptest! {
-    #![proptest_config(config())]
+prop_test! {
+    #![prop_config(Config::with_env_cases(48))]
 
     /// For any bounded insert/retract sequence over the certified transitive-closure
     /// program, the session's maintained derived closure equals the full-recompute
@@ -492,7 +480,7 @@ proptest! {
     /// emitted (insert an absent edge / retract a present one) so every apply is a genuine
     /// `Applied`, matching the exact EDB the oracle recomputes from.
     #[test]
-    fn ac1_proptest_incremental_matches_full_recompute(ops in arb_ops()) {
+    fn ac1_generated_updates_match_full_recompute(ops in arb_ops()) {
         let program = transitive_program();
         let idb = idb_reach();
         let (contract, annotation) = baseline_contracts();

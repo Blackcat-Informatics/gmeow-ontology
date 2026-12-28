@@ -6,7 +6,7 @@
 // A REAL, GENERATING property test for α-equivalence structural identity.
 // ═══════════════════════════════════════════════════════════════════════════════
 //
-// The property is carried by a GENERATOR (`gen_expr`) driven through `proptest`,
+// The property is carried by a GENERATOR (`gen_expr`) driven by property tests,
 // exercised through the REAL
 // production entry points (`MathGraph::from_dataset` → `arena_structural_key`, the same
 // route `math_expression_structural_keys` publishes the shipped key through) over generated
@@ -31,30 +31,11 @@
 
 use std::collections::BTreeSet;
 
-use proptest::prelude::*;
+use thin_rust_testkit::prop::prelude::*;
 
 use gmeow_term_arena::engine::TermDag;
 
 use super::lower::*;
-
-/// 96 generated cases per property. Each case drives a real Turtle parse +
-/// `MathGraph` index + recursive lowering (heavier than a bare `TermDag`
-/// micro-op), and the cross-tree property below lowers TWO independently
-/// generated expressions per case — so 96 keeps the whole module well under a
-/// second while still covering the shadowing/renaming/arity space thoroughly
-/// across repeated runs. Overridable via `PROPTEST_CASES` like the sibling
-/// `term_dag`/`unify` property suites.
-fn config() -> ProptestConfig {
-    let cases = std::env::var("PROPTEST_CASES")
-        .ok()
-        .and_then(|v| v.parse::<u32>().ok())
-        .unwrap_or(96);
-    ProptestConfig {
-        cases,
-        failure_persistence: None,
-        ..ProptestConfig::default()
-    }
-}
 
 // ── generator: a tiny `math:` expression grammar ───────────────────────────
 
@@ -153,7 +134,8 @@ fn gen_expr_with_abstract_base() -> impl Strategy<Value = GenExpr> {
 fn recursive_over(
     leaf: impl Strategy<Value = GenExpr> + 'static,
 ) -> impl Strategy<Value = GenExpr> {
-    leaf.prop_recursive(4, 24, 4, |inner| {
+    // Keep the recursive choice weight positive at all four levels.
+    leaf.prop_recursive(4, 24, 3, |inner| {
         prop_oneof![
             (0u8..3, prop::collection::vec(inner.clone(), 0..=4))
                 .prop_map(|(tag, args)| GenExpr::App(tag, args)),
@@ -244,7 +226,7 @@ impl Mint for PrimaryMint {
     }
 }
 
-/// A second mint scheme, salted so distinct proptest cases mint distinct
+/// A second mint scheme, salted so distinct generated cases mint distinct
 /// declaration IRIs/labels — never the SAME rename twice by accident. AST node IRIs are
 /// held at [`PrimaryMint`]'s, so a failure under this mint is unambiguously a
 /// bound-variable-name leak.
@@ -484,8 +466,14 @@ fn lower_rendered(rendered: &Rendered) -> String {
 
 // ── the properties ──────────────────────────────────────────────────────────
 
-proptest! {
-    #![proptest_config(config())]
+fn rename_salt() -> impl Strategy<Value = String> {
+    let letters_and_digits = prop_oneof![26 => b'a'..=b'z', 10 => b'0'..=b'9'];
+    prop::collection::vec(letters_and_digits, 1..=8)
+        .prop_map(|bytes| bytes.into_iter().map(char::from).collect())
+}
+
+prop_test! {
+    #![prop_config(Config::with_env_cases(96))]
 
     /// **Bound-variable renaming.** Rendering the SAME [`GenExpr`] shape through
     /// TWO independent [`Mint`] schemes — every `Bind`'s declaration IRI/label
@@ -498,7 +486,7 @@ proptest! {
         inner in gen_expr(),
         outer_tag in 0u8..2,
         outer_name in var_name(),
-        salt in "[a-z0-9]{1,8}",
+        salt in rename_salt(),
     ) {
         let expr = GenExpr::Bind(outer_tag, outer_name, Box::new(inner));
 
@@ -535,7 +523,7 @@ proptest! {
     fn wholesale_ast_node_renaming_does_not_change_digest(
         inner in gen_expr(),
         wrap_tag in 0u8..3,
-        salt in "[a-z0-9]{1,8}",
+        salt in rename_salt(),
     ) {
         // The wrapping application guarantees at least one MINTED AST node exists (its own
         // subject, plus the slot cell), so the "the rename actually changed something" guard
@@ -579,7 +567,7 @@ proptest! {
     fn the_lowering_verdict_is_invariant_under_wholesale_ast_node_renaming(
         inner in gen_expr_with_abstract_base(),
         wrap_tag in 0u8..3,
-        salt in "[a-z0-9]{1,8}",
+        salt in rename_salt(),
     ) {
         // Wrapped for the same reason as the property above: at least one minted AST node
         // must exist for the rename to have anything to change.

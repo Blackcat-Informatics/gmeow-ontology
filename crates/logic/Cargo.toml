@@ -134,7 +134,6 @@ gmeow-bundle-import = { path = "../bundle-import" }
 # Also a dev-dependency so the integration tests (tests/never_panic.rs,
 # proptest_invariants.rs) can `use gmeow_logic_compile::` directly.
 gmeow-logic-compile = { path = "../logic-compile" }
-proptest.workspace = true
 serde_json.workspace = true
 # insta: snapshot goldens for the projection back-ends + explanation prose (T8).
 # The `.snap` files ARE the byte-exact unit goldens (the native
