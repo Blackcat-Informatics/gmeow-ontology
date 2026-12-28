@@ -9,12 +9,14 @@
 //! (`owl:Class` terms carrying `@en` + `@x-gmeow-english` labels and definitions),
 //! so the bench is self-contained, deterministic, and trivially scalable.
 
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 use std::collections::{BTreeSet, HashSet};
 
 use gmeow_validate::lint::{LintConfig, collect_typed_terms_dataset, structural_lint_dataset};
 use gmeow_validate::store::dataset_from_nt;
 use thin_rust_testkit::bench::Bench;
-use thin_rust_testkit::{bench_group, bench_main};
 
 const NS: &str = "https://blackcatinformatics.ca/gmeow#";
 const ONT: &str = "https://blackcatinformatics.ca/gmeow";
@@ -72,5 +74,4 @@ fn bench_lint(c: &mut Bench) {
     group.finish();
 }
 
-bench_group!(benches, bench_lint);
-bench_main!(benches);
+harness::benchmark_main!(bench_lint);

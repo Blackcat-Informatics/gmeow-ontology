@@ -14,13 +14,15 @@
 //!   transitive-closure step is the dominant cost there). The DAG is acyclic so
 //!   `read_from_world` does not reject it as an entrenchment cycle.
 
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 use std::collections::BTreeMap;
 
 use gmeow_logic::certify::tarjan_scc;
 use gmeow_logic::entrenchment::{Entrenchment, OVERRIDES};
 use gmeow_logic::store::WorldStore;
 use thin_rust_testkit::bench::Bench;
-use thin_rust_testkit::{bench_group, bench_main};
 
 /// Build a synthetic dependency graph: `chains` disjoint chains of `chain_len`
 /// nodes each (each node depends on the next), with a back-edge closing every
@@ -104,5 +106,4 @@ fn bench_closure(c: &mut Bench) {
     group.finish();
 }
 
-bench_group!(benches, bench_tarjan, bench_closure);
-bench_main!(benches);
+harness::benchmark_main!(bench_tarjan, bench_closure);

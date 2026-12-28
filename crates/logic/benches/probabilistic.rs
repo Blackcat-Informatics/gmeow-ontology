@@ -6,11 +6,13 @@
 //! exact partial products between branches as it computes the marginal of a
 //! goal that any true fact entails.
 
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 use gmeow_logic::probabilistic::evaluate;
 use gmeow_logic::query_ir::parse_query_program;
 use gmeow_logic::store::WorldStore;
 use thin_rust_testkit::bench::Bench;
-use thin_rust_testkit::{bench_group, bench_main};
 
 const PROFILE: &str = "https://blackcatinformatics.ca/logic/ProbabilisticProfile";
 const WORLD: &str = "https://example.org/prob/world";
@@ -59,5 +61,4 @@ fn bench_evaluate(c: &mut Bench) {
     group.finish();
 }
 
-bench_group!(benches, bench_evaluate);
-bench_main!(benches);
+harness::benchmark_main!(bench_evaluate);

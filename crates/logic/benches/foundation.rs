@@ -14,12 +14,14 @@
 //! chase with hundreds of typed instances across many worlds — the workload
 //! needed to measure any multi-world or within-stratum parallelization benefit.
 
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 use std::fs;
 
 use gmeow_logic::foundation::{AntiRigidityPolicy, evaluate};
 use gmeow_logic::store::WorldStore;
 use thin_rust_testkit::bench::Bench;
-use thin_rust_testkit::{bench_group, bench_main};
 
 /// The conformance cases benchmarked here, as `(group, name)` pairs under
 /// `conformance/logic/cases/<group>/`. The holonic discipline corpus lives under
@@ -167,5 +169,4 @@ fn bench_foundation_large(c: &mut Bench) {
     group.finish();
 }
 
-bench_group!(benches, bench_foundation, bench_foundation_large);
-bench_main!(benches);
+harness::benchmark_main!(bench_foundation, bench_foundation_large);

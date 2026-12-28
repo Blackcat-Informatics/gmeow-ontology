@@ -180,6 +180,26 @@ fn test_executable_cannot_admit_itself_as_a_corpus_producer() {
     assert!(admit().is_err());
 }
 
+/// Grouped short flags preserve sync options and its producer classification.
+#[test]
+fn sync_short_option_clusters_select_jobs_and_keep_verbose() {
+    for (args, jobs, metadata) in [
+        (vec!["sync", "-vj4"], 4, false),
+        (vec!["sync", "-vj", "4"], 4, false),
+        (vec!["sync", "-vj2", "--metadata"], 2, true),
+    ] {
+        let cli = crate::Cli::parse_args(args.into_iter().map(Into::into).collect())
+            .expect("parse clustered sync options");
+        assert_eq!(requires_admission(&cli.command), !metadata);
+        let Commands::Sync(args) = cli.command else {
+            panic!("expected sync");
+        };
+        assert!(args.verbose);
+        assert_eq!(args.jobs, Some(jobs));
+        assert_eq!(args.metadata, metadata);
+    }
+}
+
 /// An attached native path stays an option before the external command begins.
 #[cfg(unix)]
 #[test]
@@ -201,6 +221,15 @@ fn external_tool_keeps_an_attached_native_diagnostics_path() {
     let Commands::ExternalTool(args) = cli.command else {
         panic!("expected the external tool command");
     };
-    assert_eq!(args.diagnostics_dir, Some(path));
+    assert_eq!(args.diagnostics_dir.as_ref(), Some(&path));
     assert_eq!(args.command, ["true"]);
+
+    let mut short = OsString::from("-o");
+    short.push(path.as_os_str());
+    let cli = crate::Cli::parse_args(vec!["transform".into(), "source.nq".into(), short])
+        .expect("transform accepts a native path attached to -o");
+    let Commands::Transform(args) = cli.command else {
+        panic!("expected transform");
+    };
+    assert_eq!(args.out, Some(path));
 }

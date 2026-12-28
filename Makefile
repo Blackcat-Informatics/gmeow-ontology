@@ -1356,7 +1356,7 @@ bench-class-evidence-build: ## Compile the class-evidence benchmark without runn
 	cargo bench -p gmeow-logic --bench reason --no-run
 
 CLASS_EVIDENCE_FILTER ?= class_restrictions
-bench-class-evidence: ## Measure native class evidence; CLASS_EVIDENCE_FILTER selects cases.
+bench-class-evidence: ## Measure native class evidence; CLASS_EVIDENCE_FILTER selects names by substring.
 	cargo bench -p gmeow-logic --bench reason -- '$(CLASS_EVIDENCE_FILTER)'
 
 .PHONY: bench-recorded-class-consistency check-recorded-class-consistency

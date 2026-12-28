@@ -11,6 +11,13 @@ It is the single source of truth for the committed perf leaderboard
 (`generated/bench/leaderboard.md`, the `stage-export-bench` generator) and the
 baseline the report-only regression scoreboard compares a live run against.
 
+## Selecting benchmarks
+
+Pass a literal substring after `--` to select benchmark names. Add `--exact`
+for a full name match, or use `--list` to list names. A filter that selects
+no benchmarks fails the invocation. `CLASS_EVIDENCE_FILTER` selects the
+class-evidence benchmarks by the same literal substring rule.
+
 ## Why integer nanoseconds
 
 Timings are non-deterministic, so the committed artifacts must not encode raw

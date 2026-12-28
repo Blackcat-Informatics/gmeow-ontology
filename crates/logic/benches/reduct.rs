@@ -24,11 +24,13 @@
 //! only the reduct fixpoint materialization — the code path the SoA index is designed
 //! to accelerate.
 
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 use gmeow_logic::store::WorldStore;
 use gmeow_logic::wellfounded::bench_wf_materialize;
 use gmeow_logic_compile::ir::{ContextualScope, LogicAxiom, LogicProgram, LogicRule};
 use thin_rust_testkit::bench::Bench;
-use thin_rust_testkit::{bench_group, bench_main};
 
 const NS: &str = "https://example.org/b/";
 const WORLD: &str = "https://example.org/b/world";
@@ -123,5 +125,4 @@ fn bench_reduct(c: &mut Bench) {
     group.finish();
 }
 
-bench_group!(benches, bench_reduct);
-bench_main!(benches);
+harness::benchmark_main!(bench_reduct);

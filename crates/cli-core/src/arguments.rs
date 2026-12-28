@@ -3,7 +3,7 @@
 
 //! Typed field declarations for the consumer and developer command trees.
 
-use std::ffi::OsString;
+use std::ffi::{OsStr, OsString};
 use std::io::{self, Write as _};
 use std::path::PathBuf;
 
@@ -418,22 +418,14 @@ fn normalize_argv(argv: Vec<OsString>, root: &Spec, trailing: &[&str]) -> Vec<Os
                 known = true;
                 following_value = !inline && matches!(arg.kind, Kind::Value | Kind::Multiple);
             }
-        } else if let Some(short) = raw.and_then(|raw| raw.strip_prefix('-')) {
-            let mut letters = short.char_indices();
-            let first = letters.next().map(|(_, letter)| letter);
-            if let Some(arg) = options().find(|arg| arg.short.is_some() && arg.short == first) {
-                known = true;
-                following_value = matches!(arg.kind, Kind::Value | Kind::Multiple);
-                if let Some((start, _)) = letters.next()
-                    && following_value
-                    && let Some(long) = arg.long
-                {
-                    let value = &short[start..];
-                    let value = value.strip_prefix('=').unwrap_or(value);
-                    output.push(format!("--{long}={value}").into());
-                    continue;
-                }
+        } else if let Some((expanded, takes_value)) = expand_short(&token, |letter| {
+            options().find(|arg| arg.short == Some(letter))
+        }) {
+            output.extend(expanded);
+            if takes_value && let Some(value) = tokens.next() {
+                output.push(value);
             }
+            continue;
         } else if let Some(command) = spec
             .subcommands
             .as_ref()
@@ -455,4 +447,67 @@ fn normalize_argv(argv: Vec<OsString>, root: &Spec, trailing: &[&str]) -> Vec<Os
         }
     }
     output
+}
+
+fn expand_short<'a>(
+    token: &OsStr,
+    find: impl Fn(char) -> Option<&'a Arg>,
+) -> Option<(Vec<OsString>, bool)> {
+    let cluster = token.as_encoded_bytes().strip_prefix(b"-")?;
+    if cluster.is_empty() {
+        return None;
+    }
+    let mut expanded = Vec::new();
+    for (index, &byte) in cluster.iter().enumerate() {
+        let letter = char::from(byte);
+        if matches!(letter, 'h' | 'V') {
+            expanded.push(format!("-{letter}").into());
+            return Some((expanded, false));
+        }
+        let arg = find(letter)?;
+        if arg.kind == Kind::Switch {
+            expanded.push(format!("-{letter}").into());
+            continue;
+        }
+        let long = arg.long?;
+        let mut option = OsString::from(format!("--{long}"));
+        let remainder = &cluster[index + 1..];
+        if remainder.is_empty() {
+            expanded.push(option);
+            return Some((expanded, matches!(arg.kind, Kind::Value | Kind::Multiple)));
+        }
+        // The leading dash and every option prefix are ASCII, so the offset
+        // is also a native string boundary on Unix and Windows.
+        let start = index + 2 + usize::from(remainder.starts_with(b"="));
+        option.push("=");
+        option.push(native_suffix(token, start)?);
+        expanded.push(option);
+        return Some((expanded, false));
+    }
+    Some((expanded, false))
+}
+
+fn native_suffix(token: &OsStr, start: usize) -> Option<OsString> {
+    if let Some(text) = token.to_str() {
+        return text.get(start..).map(OsString::from);
+    }
+    #[cfg(unix)]
+    let suffix = {
+        use std::os::unix::ffi::OsStrExt as _;
+        token
+            .as_bytes()
+            .get(start..)
+            .map(OsStr::from_bytes)
+            .map(OsStr::to_owned)
+    };
+    #[cfg(windows)]
+    let suffix = {
+        use std::os::windows::ffi::{OsStrExt as _, OsStringExt as _};
+        Some(OsString::from_wide(
+            &token.encode_wide().skip(start).collect::<Vec<_>>(),
+        ))
+    };
+    #[cfg(not(any(unix, windows)))]
+    let suffix = None;
+    suffix
 }

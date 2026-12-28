@@ -18,6 +18,9 @@
 //!   `subClassOf` chain (O(n^2) derived facts), reusing the materialization test
 //!   ruleset.
 
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 use gmeow_logic::cost::run_native_forward;
 use gmeow_logic::reason::refute::{
     ClassDiagnosticOutcome, NativeFamilyCompletion, NativeProofOrigin, class_diagnostic,
@@ -30,7 +33,6 @@ use gmeow_logic_compile::ir::{ContextualScope, LogicAxiom, LogicProgram, LogicRu
 use purrdf::{RdfDataset, RdfDatasetBuilder, RdfLiteral, RdfQuad, RdfTerm};
 use std::sync::Arc;
 use thin_rust_testkit::bench::Bench;
-use thin_rust_testkit::{bench_group, bench_main};
 
 const W: &str = "http://gmeow.example/w";
 const RDFS_SUB: &str = "http://www.w3.org/2000/01/rdf-schema#subClassOf";
@@ -301,11 +303,9 @@ fn bench_class_evidence(c: &mut Bench) {
     group.finish();
 }
 
-bench_group!(
-    benches,
+harness::benchmark_main!(
     bench_reason_all,
     bench_el_closure,
     bench_native_forward,
     bench_class_evidence
 );
-bench_main!(benches);

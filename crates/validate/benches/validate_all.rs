@@ -13,13 +13,15 @@
 //! Measured: end-to-end `ValidationRun::run` over the per-file path with 8
 //! synthetic Turtle files (a realistic small-to-medium slice count).
 
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 use std::collections::{BTreeSet, HashSet};
 use std::path::PathBuf;
 
 use gmeow_validate::lint::LintConfig;
 use gmeow_validate::validate_all::{ValidateOptions, ValidationRun};
 use thin_rust_testkit::bench::Bench;
-use thin_rust_testkit::{bench_group, bench_main};
 
 const NS: &str = "https://blackcatinformatics.ca/gmeow#";
 const ONT: &str = "https://blackcatinformatics.ca/gmeow";
@@ -117,5 +119,4 @@ fn bench_validate_all(c: &mut Bench) {
     group.finish();
 }
 
-bench_group!(benches, bench_validate_all);
-bench_main!(benches);
+harness::benchmark_main!(bench_validate_all);

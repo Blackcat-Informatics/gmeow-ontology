@@ -12,6 +12,9 @@
 //! PURREMB scan baselines (purrdf's `purremb_alloc` bench and its timed
 //! sibling) as a cross-reference — they are corroboration, not a threshold.
 
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 #[allow(
     dead_code,
     reason = "Cargo compiles this shared module once per test binary, so a helper is reported dead in each binary that does not call it"
@@ -25,7 +28,6 @@ use gmeow_logic::external_relation::{ExternalRelationProvider, NeverCancelled, R
 use gmeow_logic::purremb_relation::{PurrembRetrievalProvider, SpaceTaggedScore};
 use purrdf::DistanceMetric;
 use thin_rust_testkit::bench::Bench;
-use thin_rust_testkit::{bench_group, bench_main};
 
 use support::Fixture;
 
@@ -73,5 +75,4 @@ fn bench_retrieval(bench: &mut Bench) {
     group.finish();
 }
 
-bench_group!(benches, bench_retrieval);
-bench_main!(benches);
+harness::benchmark_main!(bench_retrieval);
