@@ -2326,3 +2326,7 @@ msgstr "就地读取场景中的 README blob 以 gmeow:blobText 承载其文本�
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/read-in-place/tests/cqTextAtPath|https://blackcatinformatics.ca/gmeow/cqRationale"
 msgid "A committed path and a checkout path each name the blob standing there and its mode, and the text is read once from the blob. A blob that carries no text answers no row, so the paths at which it stands are not returned."
 msgstr "已提交路径和检出路径各自指明位于其处的 blob 及其模式，文本则从该 blob 读取一次。没有文本的 blob 不产生任何行，因此不会返回它所在的路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/read-in-place/tests/cqRelativePaths|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The example states every path through repositoryPath. A reader who asks for relative paths receives those stated through repositoryPath, including a path given as bytes."
+msgstr "示例通过 repositoryPath 陈述每一条路径。请求相对路径的读者会收到经 repositoryPath 陈述的路径，包括以字节给出的路径。"

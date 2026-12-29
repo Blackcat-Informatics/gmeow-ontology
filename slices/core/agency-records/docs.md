@@ -142,6 +142,35 @@ starts with succeeded and failed. `invocationError` preserves any supplied error
 text verbatim. Neither a missing error nor a missing outcome implies success, and
 an invocation failure does not automatically make its artifacts incomplete.
 
+`invocationFailureKind` says how a failed call failed. Its open vocabulary holds no
+answer in time, declined by the model, connection error, unreadable output, output
+that broke its schema, refused by the receiver, service unavailable, cancelled, and
+a fault inside the service. The kind stands beside `invocationOutcomeFailed`, so a
+reader who asks only whether a call failed needs no kind.
+`InvocationFailureKindOutcomeConstraint` rejects a call that states a kind without
+that outcome. A failed call without a kind is a failure of unknown kind. Another
+source may still report success for the same call.
+
+`modelStopReason` keeps the code a model or its service gave for why generation
+stopped, exactly as reported. It is neither an outcome nor a failure kind: a call
+that stopped on `length` may count as successful. `attemptStop` is about an attempt
+and not about generated text.
+
+The [call endings scene](examples/call-endings-and-repairs.ttl) shows a call that is
+still queued, failures with and without a kind, and a reply that ended early.
+
+## Files sent with a call and files of unknown part
+
+`invocationRequestFile` names a file that the source reports was sent with the
+request. Sending does not show that the model used the file, so `used` is stated only
+when the source reports that use. A file the call produced points back with
+`wasGeneratedBy`.
+
+`invocationFileOfUnknownPart` names a file that the source keeps with the call
+without saying what part it had. State it after examining the source, and attribute
+it to the reader. A file beside a call without either statement has not been
+described; that is not the same as an unknown part.
+
 ## Intention salience with its source frame
 
 `IntentionSalienceObservation` carries `salienceOfIntention`, a decimal
@@ -189,6 +218,28 @@ obligations and source ownership.
 The [stated reasons and operation reports scene](examples/stated-reasons-and-operation-reports.ttl)
 also keeps general rationales on actual events and records, source-attributed
 true and false operation reports, an unfinished artifact and an absent bit.
+
+## Keep each way a repair tried
+
+A `DefectRepair` is the activity of meeting a defect and trying to put it right.
+`repairOfDefect` names the defect record, and `repairSuccessCondition` names what
+would have counted as success. Each way tried is a `RepairAttempt` that names its one
+repair with `attemptOfRepair`, its way with `repairWay` and its zero-based position
+with `entryOrdinal`.
+
+`repairOutcome` stands on each attempt and, separately, on the repair as a whole. Its
+open values are resolved, failed, not available, and all ways used up. Not available
+describes a way that could not be tried. All ways used up describes a whole repair.
+Neither ending is worked out from the other.
+
+In the [example](examples/call-endings-and-repairs.ttl) a reply ended early.
+Completing the reply, at position 0, failed. Asking again, at position 1, resolved the
+defect. Two attempts of one repair cannot share a position, and an attempt whose
+position is unknown carries none.
+
+A resolved ending does not write `defectFixedBy`. That statement stays separate and
+keeps its own attribution, as the next section describes. It can point to the attempt
+that worked or to the whole repair.
 
 ## Retain a repair and an intention-directed witness
 
@@ -321,7 +372,8 @@ ModelInvocationState is an open value vocabulary, separate from
 ModelInvocationOutcome. invocationState belongs to an actual Observation,
 specializes observationResult and names a state of the actual ModelInvocation
 in observedFeature. invocationStateRunning records an explicit in-progress
-reading. Keep that observation's vantage, source and supplied time context;
+reading. invocationStateQueued records that the call was saved and had not started;
+it does not say that the call later ran. Keep that observation's vantage, source and supplied time context;
 do not infer running from a missing outcome or choose a global latest state.
 A later succeeded or failed invocationOutcome can coexist with the earlier
 reading. Observation time, record creation time and invocation occurrence time
@@ -933,7 +985,7 @@ rdf:dirLangString without converting between them. An actually supplied
 Failure stage and detail are independently source-supplied. A missing
 companion remains unknown rather than fabricated to complete a tuple. The
 diagnostic is machinery evidence, separate from the agent's generated words.
-Neither field automatically writes `invocationOutcome` or `invocationState`,
+Neither field automatically writes `invocationOutcome`, `invocationFailureKind` or `invocationState`,
 and their absence does not mean success. Those independent axes retain their
 existing meanings (Principles 7, 9 and 19).
 

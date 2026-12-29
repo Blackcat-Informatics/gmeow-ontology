@@ -22,3 +22,29 @@ ex:ecSatisfactionRequiresCompleteCitation a gmeow:ExampleConformance ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:SatisfiedIntentionEvaluationConstraintProceduralConstraintShape ;
     gmeow:conformanceRationale "A claimed satisfaction without an evaluation needs a complete citation. A blank reference is not evidence, even with a source key." .
+
+ex:ecCallEndingsAndRepairs a gmeow:ExampleConformance ;
+    gmeow:exampleFile "examples/call-endings-and-repairs.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "A failed call states its kind beside the failed outcome, another states no kind, and the stated positions in each repair are distinct." .
+
+ex:ecFailureKindRequiresFailedOutcome a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/failure-kind-without-failed-outcome.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:InvocationFailureKindOutcomeConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A call that states only a kind of failure would be missed by a question about failed calls." .
+
+ex:ecRepairAttemptsHaveDistinctPositions a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/repair-attempts-share-position.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:RepairAttemptOrderConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "Two attempts of one repair at one position leave the order of the ways tried unreadable. The same position in another repair is allowed." .
+
+ex:ecRepairAttemptNamesItsRepair a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/repair-attempt-without-repair.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:RepairAttempt-shape ;
+    gmeow:conformanceRationale "An attempt outside any repair has no defect, no order and no whole that its ending belongs to." .

@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex: <https://example.org/proposed-groupings/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# Ordinary illustrative records with invented names. A program proposes that a
+# group of spellings names one person or thing, and a reviewer decides.
+ex:matcher a gmeow:SoftwareAgent .
+ex:reviewer a gmeow:Agent .
+
+ex:groupA a gmeow:CoreferenceProposal ;
+    gmeow:proposedSpelling "Jon Ash" , "jon ash" , "J. Ash" ;
+    gmeow:wasAttributedTo ex:matcher ;
+    gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted .
+ex:decisionA rdf:reifies <<( ex:groupA gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted )>> ;
+    gmeow:wasAttributedTo ex:reviewer .
+
+# One spelling has to go first. The changed group is a new proposal, and nobody
+# has decided on it.
+ex:groupB a gmeow:CoreferenceProposal ;
+    gmeow:proposedSpelling "Harbour Lamp" , "Harbor Lamp" , "Harbour Lane" ;
+    gmeow:wasAttributedTo ex:matcher ;
+    gmeow:coreferenceDecision gmeow:coreferenceDecisionToRevise .
+ex:groupBRevised a gmeow:CoreferenceProposal ;
+    gmeow:proposedSpelling "Harbour Lamp" , "Harbor Lamp" ;
+    gmeow:wasAttributedTo ex:matcher ;
+    gmeow:supersedes ex:groupB .
+
+ex:groupC a gmeow:CoreferenceProposal ;
+    gmeow:proposedSpelling "Mara Quill" , "Mark Quill" ;
+    gmeow:wasAttributedTo ex:matcher ;
+    gmeow:coreferenceDecision gmeow:coreferenceDecisionRejected .
+
+# This group is about the person that group A is about.
+ex:proposalD a gmeow:CoreferenceProposal ;
+    gmeow:proposedSpelling "Ash, Jon" , "Mr Ash" ;
+    gmeow:wasAttributedTo ex:matcher ;
+    gmeow:coreferenceDecision gmeow:coreferenceDecisionSameAsAnother ;
+    gmeow:sameReferentAsProposal ex:groupA .
+
+ex:proposalE a gmeow:CoreferenceProposal ;
+    gmeow:proposedSpelling "tmp1" , "tmp_1" ;
+    gmeow:wasAttributedTo ex:matcher ;
+    gmeow:coreferenceDecision gmeow:coreferenceDecisionOutOfScope .

@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex: <https://example.org/call-endings-and-repairs/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Ordinary illustrative source records. No model was called to produce them.
+ex:runtime a gmeow:SoftwareAgent , gmeow:Agent , gmeow:Entity .
+ex:model a gmeow:SoftwareAgent .
+ex:archiveReader a gmeow:SoftwareAgent .
+ex:runtimeLog a gmeow:InformationObject ;
+    gmeow:wasAttributedTo ex:runtime .
+
+# The call was saved and waited. This reading does not say that it ran.
+ex:savedCall a gmeow:ModelInvocation ;
+    gmeow:usedModel ex:model .
+ex:savedReading a gmeow:Observation ;
+    gmeow:invocationState gmeow:invocationStateQueued ;
+    gmeow:observedFeature ex:savedCall ;
+    gmeow:vantage ex:runtime ;
+    gmeow:observationMethod gmeow:methodInstrumentalReading ;
+    gmeow:wasDerivedFrom ex:runtimeLog .
+
+# The kind of failure stands beside the outcome, which alone answers whether
+# the call failed. The error text stays in the source's words.
+ex:slowCall a gmeow:ModelInvocation ;
+    gmeow:usedModel ex:model ;
+    gmeow:invocationOutcome gmeow:invocationOutcomeFailed ;
+    gmeow:invocationFailureKind gmeow:invocationFailureNoAnswerInTime ;
+    gmeow:invocationError "deadline exceeded" .
+
+# This source says that the call failed and does not say how.
+ex:plainFailure a gmeow:ModelInvocation ;
+    gmeow:usedModel ex:model ;
+    gmeow:invocationOutcome gmeow:invocationOutcomeFailed .
+
+# The source says that the picture was sent with the request.
+ex:requestPicture a gmeow:InformationObject ;
+    gmeow:description "A photo of a lamp."@en .
+ex:pictureCall a gmeow:ModelInvocation ;
+    gmeow:usedModel ex:model ;
+    gmeow:invocationRequestFile ex:requestPicture .
+
+# An old record holds a picture beside a call. Its reader found no word on why.
+ex:pictureBesideCall a gmeow:InformationObject ;
+    gmeow:description "A photo kept in the folder of the call."@en .
+ex:oldCall a gmeow:ModelInvocation ;
+    gmeow:usedModel ex:model ;
+    gmeow:invocationFileOfUnknownPart ex:pictureBesideCall .
+ex:unknownPartReading rdf:reifies <<( ex:oldCall gmeow:invocationFileOfUnknownPart ex:pictureBesideCall )>> ;
+    gmeow:wasAttributedTo ex:archiveReader ;
+    gmeow:wasDerivedFrom ex:runtimeLog .
+
+# A reply ended early. The source counts the call itself as successful, and the
+# provider's own stop code says why generation stopped.
+ex:cutOffCall a gmeow:ModelInvocation ;
+    gmeow:usedModel ex:model ;
+    gmeow:invocationOutcome gmeow:invocationOutcomeSucceeded ;
+    gmeow:modelStopReason "length" .
+ex:cutOffReply a gmeow:InformationObject ;
+    gmeow:description "The reply stops in the middle of a sentence."@en ;
+    gmeow:wasDerivedFrom ex:runtimeLog .
+
+# Two ways were tried in order. Completing the reply failed. Asking again
+# resolved the defect. Each way keeps its own ending.
+ex:replyReachesItsEnd a gmeow:Condition ;
+    gmeow:conditionText "The reply reaches its end."@en .
+ex:repair a gmeow:DefectRepair ;
+    gmeow:wasAssociatedWith ex:runtime ;
+    gmeow:repairOfDefect ex:cutOffReply ;
+    gmeow:repairSuccessCondition ex:replyReachesItsEnd ;
+    gmeow:repairOutcome gmeow:repairOutcomeResolved .
+ex:completeReply a gmeow:RepairAttempt ;
+    gmeow:attemptOfRepair ex:repair ;
+    gmeow:entryOrdinal "0"^^xsd:nonNegativeInteger ;
+    gmeow:repairWay "complete the reply"@en ;
+    gmeow:repairOutcome gmeow:repairOutcomeFailed .
+ex:askAgain a gmeow:RepairAttempt ;
+    gmeow:attemptOfRepair ex:repair ;
+    gmeow:entryOrdinal "1"^^xsd:nonNegativeInteger ;
+    gmeow:repairWay "ask again"@en ;
+    gmeow:repairOutcome gmeow:repairOutcomeResolved .
+
+# The source names one more attempt and gives neither its order nor its ending.
+ex:otherTry a gmeow:RepairAttempt ;
+    gmeow:attemptOfRepair ex:repair .
+
+# The fix is a separate statement, attributed to the agent that reported it.
+ex:cutOffReply gmeow:defectFixedBy ex:askAgain .
+ex:fixReport rdf:reifies <<( ex:cutOffReply gmeow:defectFixedBy ex:askAgain )>> ;
+    gmeow:wasAttributedTo ex:runtime ;
+    gmeow:wasDerivedFrom ex:runtimeLog .
+
+# Another repair was given up. Its only way could not be tried.
+ex:givenUpRepair a gmeow:DefectRepair ;
+    gmeow:wasAssociatedWith ex:runtime ;
+    gmeow:repairOutcome gmeow:repairOutcomeExhausted .
+ex:missingWay a gmeow:RepairAttempt ;
+    gmeow:attemptOfRepair ex:givenUpRepair ;
+    gmeow:entryOrdinal "0"^^xsd:nonNegativeInteger ;
+    gmeow:repairWay "switch to the second model"@en ;
+    gmeow:repairOutcome gmeow:repairOutcomeUnavailable .

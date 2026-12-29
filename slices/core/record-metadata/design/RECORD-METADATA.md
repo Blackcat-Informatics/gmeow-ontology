@@ -173,6 +173,24 @@ edge inferred from a specialized statement is not newly authored source evidence
 The original specialized statement and its provenance remain canonical
 (Principles 2, 4, 9 and 17).
 
+## Content left out before storage
+
+Leaving content out is a decision about writing a record. It applies to records of any
+domain, so it belongs here beside statedRationale. A DisclosureOutcome in observations
+is a decision about what a reader receives from content that exists in storage, and is
+not reused. The recall-context exclusionReason explains why a stored
+record was withheld from an assembly.
+
+The reason and the length belong to one piece of content, so they stand on a
+LeftOutContent note and not on the record, which can leave out several pieces. Two
+count properties fix the unit in their meaning; a bare number with a separate unit
+could lose it. The leavesOut domain is a union of InformationObject and Event, because
+an Event node can itself be the record. That union gives no subject check in the
+generated validation.
+
+A digest is excluded by guidance because a short secret can be found from its digest.
+No constraint can recognise a secret, so none is claimed.
+
 ## Structured payload occurrences
 
 `StructuredValue` is an `InformationObject` subkind. Map, sequence and null

@@ -43,6 +43,8 @@ OWL/RDFS or validation-shape surface.
 | Salience observation | Intention, decimal value, producer frame and vantage are required. |
 | Artifact verification observation | Artifact, method and vantage are required; missing verdicts do not become successes. |
 | Held read-after-write | Distinct write and later-read receipts identify the same digest-bearing artifact version with explicit before-or-meets evidence. |
+| Model invocation with a failure kind | The same invocation states `invocationOutcomeFailed`. |
+| Repair attempt | Exactly one `attemptOfRepair` path to a `DefectRepair`; two attempts of one repair have different positions. |
 | Practical goal conflict | A canonical symmetry assertion, without transitivity or constitutive opposition. |
 
 Presence requirements use class-scoped closed-world entries, with universal
@@ -102,6 +104,44 @@ owner; the single linkage lives in
 `../../../grounding/logic/mappings/provenance-usage.ttl`. No second usage primitive
 or downstream external alignment is introduced (Principles 17 and 19).
 
+## A failure kind refines a failed outcome
+
+The kinds of failure form their own open vocabulary with their own property. Placing
+them among the ModelInvocationOutcome values would make a question about failed calls
+name every kind, and a new kind would silently escape that question. The failure-kind
+constraint keeps the outcome on the call. It holds under conflicting reports because
+it requires the failed outcome and forbids no other one.
+
+The model's stop code stays a verbatim literal. Providers define their own codes, and
+the same code can stand on a successful call. AttemptStop classifies the end of an
+Attempt and is a different subject.
+
+## The part a file had in a call
+
+`usedInput` has the domain ModelInferenceRun, `hasPrompt` has the range Prompt, and
+`used` asserts actual use. None of them states that a file was sent with a request.
+`invocationRequestFile` states that and implies no use. An unknown part is its own
+statement, `invocationFileOfUnknownPart`, because a missing statement carries no
+meaning. Neither property specializes `used`.
+
+## A repair keeps an ending for each way
+
+A single ending on the whole repair could not say that the first way failed and the
+second resolved the defect. DefectRepair and RepairAttempt are therefore both
+Activities, and `repairOutcome` applies to either. `entryOrdinal` supplies the order.
+`attemptOfRepair` specializes `subEventOf`, which is transitive: with the general
+relation alone, a repair nested in another would mix two sequences of positions.
+
+The way tried is text in the source's words, because sources name their own ways and
+no shared set of ways is established. All ways used up on a single attempt, and not
+available on a whole repair, are excluded by guidance and not by a constraint.
+
+`defectFixedBy` keeps its range and its attribution law. No rule derives it from a
+resolved ending, since a derived statement would have no reporting agent.
+HighFrictionCorrection is a teller's reading that a failed ToolCall was followed by a
+retry of the same tool, and a retry dispatch in the logic grounding describes control
+flow. Neither records a defect, the ways tried and their endings.
+
 ## Runtime trace reports are event classifications
 
 The event-kind surface reuses EventType and eventType from the events owner.
@@ -130,7 +170,7 @@ recordedAt or recordedDuring locates the record's creation. These different
 clocks are preserved and unknown times remain unknown. Separate observations
 and their context carry time-relative evidence without a globally functional
 state, latest-value rule or a negative constraint against later outcomes.
-Only the running value is seeded; absent state or outcome fields stay absent.
+The seeded values are queued and running; absent state or outcome fields stay absent.
 
 injectionCategory is an exact source code carried as the supplied xsd:string
 or xsd:token literal, without normalization or inferred language. The source

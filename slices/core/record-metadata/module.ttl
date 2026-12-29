@@ -1064,3 +1064,117 @@ gmeow:receivedViaCode
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] .
 
 [ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/receivedViaCode" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+# Content that was seen and left out of a record on purpose.
+
+gmeow:LeftOutContent
+    a logic:Class, logic:SubKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/record-metadata> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Left-out Content"@x-gmeow-english ;
+    skos:definition "A note that one piece of content was seen while a record was written and was left out of that record on purpose. It stands for the content without repeating it."@x-gmeow-english ;
+    gmeow:useWhen "Use once for each piece of content that the writer of a record reports leaving out on purpose."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for content that was never seen, was lost or was cut by a limit, and for content that is stored but withheld from a reader; DisclosureOutcome covers the last case."@x-gmeow-english ;
+    gmeow:howToUse "Link the record to it with leavesOut, then give leftOutReason and a count when the writer states them."@x-gmeow-english ;
+    skos:scopeNote "Never put the content, a part of it or its digest on the note: a digest of a short secret reveals the secret. A record without such a note leaves open whether something was left out."@x-gmeow-english ;
+    skos:example "ex:typingRecord gmeow:leavesOut ex:leftOut . ex:leftOut a gmeow:LeftOutContent ."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:LeftOutReason
+    a logic:Class, logic:AbstractIndividualType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/record-metadata> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Left-out Reason"@x-gmeow-english ;
+    skos:definition "An open vocabulary of the reasons a writer gives for leaving content out of a record."@x-gmeow-english ;
+    gmeow:useWhen "Use for the kind of reason that led a writer to keep content out of storage."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the reason a stored statement is hidden from display, which suppressionReason keeps."@x-gmeow-english ;
+    gmeow:howToUse "Select a value through leftOutReason. Define a further value when a source gives a reason that none of the present values states."@x-gmeow-english ;
+    skos:scopeNote "A value names what the writer took the content to be. It does not say that the writer was right."@x-gmeow-english ;
+    skos:example "gmeow:leftOutReasonCookieValue a gmeow:LeftOutReason ."@x-gmeow-english ;
+    logic:subClassOf logic:QualityValue .
+
+gmeow:leavesOut
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/record-metadata> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "leaves out"@x-gmeow-english ;
+    skos:definition "Relates a record to a note of content that its writer saw and left out of it on purpose."@x-gmeow-english ;
+    gmeow:useWhen "Use on the record from which the content is missing."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding it to a record merely because a field is empty or seems too short."@x-gmeow-english ;
+    gmeow:howToUse "Point from the InformationObject or recorded Event to one LeftOutContent for each piece."@x-gmeow-english ;
+    skos:scopeNote "The notes listed are those that were stated. They are not a complete account of everything missing."@x-gmeow-english ;
+    skos:example "ex:pageVisit gmeow:leavesOut ex:leftOutCookie ."@x-gmeow-english ;
+    logic:domain [ a logic:Class ; logic:unionOf ( gmeow:InformationObject gmeow:Event ) ] ;
+    logic:range gmeow:LeftOutContent .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/leavesOut" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:leftOutReason
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/record-metadata> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "left-out reason"@x-gmeow-english ;
+    skos:definition "The reason the writer of the record gives for leaving this content out."@x-gmeow-english ;
+    gmeow:useWhen "Use when the writer states why this one piece of content was not stored."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid guessing the reason from the place, name or length of the missing content."@x-gmeow-english ;
+    gmeow:howToUse "Point from the LeftOutContent to a LeftOutReason; add statedRationale when the writer's own words are kept."@x-gmeow-english ;
+    skos:scopeNote "Several reasons may stand on one note. A note without a reason leaves the reason unknown."@x-gmeow-english ;
+    skos:example "ex:leftOut gmeow:leftOutReason gmeow:leftOutReasonPossiblePassword ."@x-gmeow-english ;
+    logic:domain gmeow:LeftOutContent ;
+    logic:range gmeow:LeftOutReason .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/leftOutReason" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:leftOutReasonPossiblePassword
+    a logic:NamedIndividual, gmeow:LeftOutReason ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/record-metadata> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "possible password"@x-gmeow-english ;
+    skos:definition "The writer left the content out because it may be a password."@x-gmeow-english ;
+    gmeow:useWhen "Use when the writer reports that a text was kept out because it could be a password."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading it as a finding that the content was a password."@x-gmeow-english ;
+    gmeow:howToUse "Select it through leftOutReason on the note for that text."@x-gmeow-english ;
+    skos:example "ex:typedText gmeow:leftOutReason gmeow:leftOutReasonPossiblePassword ."@x-gmeow-english .
+
+gmeow:leftOutReasonCookieValue
+    a logic:NamedIndividual, gmeow:LeftOutReason ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/record-metadata> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "cookie value"@x-gmeow-english ;
+    skos:definition "The writer left the content out because it is the value of a cookie."@x-gmeow-english ;
+    gmeow:useWhen "Use when the writer reports keeping a cookie's value out of the record."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a cookie's name or for other request headers."@x-gmeow-english ;
+    gmeow:howToUse "Select it through leftOutReason; the record itself may still name the cookie."@x-gmeow-english ;
+    skos:example "ex:leftOutCookie gmeow:leftOutReason gmeow:leftOutReasonCookieValue ."@x-gmeow-english .
+
+gmeow:leftOutCharacterCount
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/record-metadata> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "left-out character count"@x-gmeow-english ;
+    skos:definition "The length of the left-out content in characters, as the writer counted them."@x-gmeow-english ;
+    gmeow:useWhen "Use when the writer gives the length as a number of characters."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid converting a number of bytes, words or tokens into it, and avoid writing zero for an unknown length."@x-gmeow-english ;
+    gmeow:howToUse "Write the supplied nonNegativeInteger on the LeftOutContent. Leave it out when the length itself must stay hidden."@x-gmeow-english ;
+    skos:scopeNote "The unit is the character. Programs count characters in different ways, so two counts of one text can differ."@x-gmeow-english ;
+    skos:example "ex:typedText gmeow:leftOutCharacterCount \"12\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
+    logic:domain gmeow:LeftOutContent ;
+    logic:range xsd:nonNegativeInteger .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/leftOutCharacterCount" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:leftOutByteCount
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/record-metadata> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "left-out byte count"@x-gmeow-english ;
+    skos:definition "The length of the left-out content in bytes, as the writer counted them."@x-gmeow-english ;
+    gmeow:useWhen "Use when the writer gives the length as a number of bytes."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the size of a stored artifact, which encodedByteLength states, and avoid deriving it from a character count."@x-gmeow-english ;
+    gmeow:howToUse "Write the supplied nonNegativeInteger on the note. Keep a character count beside it when the writer gives both."@x-gmeow-english ;
+    skos:scopeNote "The unit is the byte. The count belongs to content that this record does not hold."@x-gmeow-english ;
+    skos:example "ex:leftOutCookie gmeow:leftOutByteCount \"96\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
+    logic:domain gmeow:LeftOutContent ;
+    logic:range xsd:nonNegativeInteger .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/leftOutByteCount" ; logic:closureValue logic:ClosedWorldClosure ] .

@@ -92,9 +92,9 @@ audience, native store policy or release permission.
 ## Scope of this addition
 
 This is source vocabulary, realized canonical constraints, a classification
-axiom, complete paired annotation coats, documentation and ordinary scenes.
-It adds no tests, fixture producers, competency cases, executors, engines,
-hand-authored shapes or protected existing-module edits. Class-local
+axiom, complete paired annotation coats, documentation, ordinary scenes and a
+competency question for tool call endings. It has no fixture producers, executors,
+engines or hand-authored shapes. Class-local
 qualified cardinalities avoid new global functional-property carriers.
 Qualification must distinguish source consistency and frontend/projection
 support from any reasoning or provider operation actually executed.
@@ -133,6 +133,41 @@ when the reader does not know it. The role does not imply that the producer
 has ceased to exist or that the ledger omits content; the reader's inability
 to prove complete restatement remains an epistemic limit. No new dependency
 or external projection vocabulary is needed (Principles 2, 4, 9, 17 and 19).
+
+## One relative path above two narrower ones
+
+relativePath belongs in this core slice because worldFilePath is here and
+repositoryPath is in an extension, which can depend on core. Each subproperty edge is
+authored in the slice of the narrower property.
+
+Its domain is InformationObject. worldFilePath stands on a node decomposed from a
+file, and repositoryPath stands on a TreePathOccurrence or a WorkingTreeEntry; all are
+information objects and none is the file itself. Its range admits xsd:string,
+xsd:token and xsd:hexBinary, because a repository path can be given as bytes. The
+definition requires a root that the record or its context identifies, and no more. The
+narrower properties keep their own roots and laws.
+
+## Tool endings and what the caller received
+
+toolCallOutcomeNotRecorded is a value of the open ToolCallOutcome vocabulary, because
+it answers the same question as the other values: what the source shows about the
+ending. Absence of the statement could not carry that finding.
+
+toolReportedCode is a literal and not a vocabulary, since each tool defines its own
+codes. toolOutputTruncated stands on the call, whose recorded output it describes, and
+artifactComplete keeps describing an artifact.
+
+shownToCaller has the union of Event and InformationObject as its domain. A domain of
+ToolCall would turn a refused request into a performed call. An anonymous union gives
+no subject check in the generated validation, so the property's guidance names the
+right subjects.
+
+## Workspace access is a report
+
+WorkspaceAccess has two values, and its class is not closed by an axiom. The property
+starts at any Entity, because a workspace can be a folder, a site or a mounted store.
+It asserts no permission: grants and denials are policy, and tagReadOnlyAction is
+about an affordance.
 
 ## Interaction vocabulary and shared ownership
 

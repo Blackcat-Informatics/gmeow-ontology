@@ -406,3 +406,134 @@ gmeow:AuthorityReferenceTargetIriConstraint
                 logic:relation logic:termIsIri ;
                 logic:argument
                     [ logic:termIndex 0 ; logic:termVariable "target" ] ] ] ] .
+
+# Proposed groups of spellings and what was decided about them.
+
+gmeow:CoreferenceProposal
+    a logic:Class, logic:SubKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Coreference Proposal"@x-gmeow-english ;
+    skos:definition "A record in which a program or person proposes that a group of spellings names one person or thing. The proposal itself asserts no identity."@x-gmeow-english ;
+    gmeow:useWhen "Use for each group of spellings put forward for a decision."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a reference that is already resolved, which corefDenotation states, and for the target one occurrence was read as, which a Refinement keeps."@x-gmeow-english ;
+    gmeow:howToUse "List every spelling with proposedSpelling, attribute the record to its proposer and state each decision with coreferenceDecision."@x-gmeow-english ;
+    skos:scopeNote "A proposal without a decision is undecided as far as the record shows. It is not thereby accepted or rejected."@x-gmeow-english ;
+    skos:example "ex:proposal a gmeow:CoreferenceProposal ; gmeow:proposedSpelling \"Jon Ash\" , \"J. Ash\" ."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:proposedSpelling
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "proposed spelling"@x-gmeow-english ;
+    skos:definition "One spelling that a CoreferenceProposal places in its group, exactly as the proposal gives it."@x-gmeow-english ;
+    gmeow:useWhen "Use for each spelling of the group, including spellings that differ only in case or spacing."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid ranking the spellings, choosing one as correct or stating them as names of an entity before a decision supports that."@x-gmeow-english ;
+    gmeow:howToUse "Repeat the property on the proposal, once for each spelling, and keep supplied language and direction."@x-gmeow-english ;
+    skos:scopeNote "The values form an unordered group. The same spelling in two proposals does not join the proposals."@x-gmeow-english ;
+    skos:example "ex:proposal gmeow:proposedSpelling \"jon ash\" ."@x-gmeow-english ;
+    logic:domain gmeow:CoreferenceProposal ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/proposedSpelling" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:CoreferenceDecision
+    a logic:Class, logic:AbstractIndividualType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Coreference Decision"@x-gmeow-english ;
+    skos:definition "An open vocabulary of what was decided about a proposed group of spellings."@x-gmeow-english ;
+    gmeow:useWhen "Use for the kinds of decision a reviewer or program can reach on a CoreferenceProposal."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid EvaluationVerdict for this, which says whether a condition holds, and CandidateLifecycleState, which governs formalization candidates."@x-gmeow-english ;
+    gmeow:howToUse "Select a value through coreferenceDecision and attribute the exact statement to whoever decided."@x-gmeow-english ;
+    skos:scopeNote "The value kinds carry no order and no process. Absence supplies no value."@x-gmeow-english ;
+    skos:example "gmeow:coreferenceDecisionRejected a gmeow:CoreferenceDecision ."@x-gmeow-english ;
+    logic:subClassOf logic:QualityValue .
+
+gmeow:coreferenceDecision
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "coreference decision"@x-gmeow-english ;
+    skos:definition "Relates a CoreferenceProposal to a decision that someone or some program reached about it."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source states what was decided about the proposed group."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid deriving a decision from a later merge, a missing objection or a score."@x-gmeow-english ;
+    gmeow:howToUse "State the value on the proposal and reify that statement with its decider, time and reason when they are supplied."@x-gmeow-english ;
+    skos:scopeNote "Several deciders may disagree and a later decision does not erase an earlier one, so the relation is nonfunctional."@x-gmeow-english ;
+    skos:example "ex:proposal gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."@x-gmeow-english ;
+    logic:domain gmeow:CoreferenceProposal ;
+    logic:range gmeow:CoreferenceDecision .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/coreferenceDecision" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:coreferenceDecisionAccepted
+    a logic:NamedIndividual, gmeow:CoreferenceDecision ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "proposal accepted"@x-gmeow-english ;
+    skos:definition "The decider agrees that the group's spellings name one person or thing."@x-gmeow-english ;
+    gmeow:useWhen "Use when the group is accepted as proposed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid taking it as a merge of records or as the decision of anyone but the decider."@x-gmeow-english ;
+    gmeow:howToUse "State it on the proposal. State any resulting name or denotation of the entity separately."@x-gmeow-english ;
+    skos:example "ex:groupA gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."@x-gmeow-english .
+
+gmeow:coreferenceDecisionToRevise
+    a logic:NamedIndividual, gmeow:CoreferenceDecision ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "proposal to be revised"@x-gmeow-english ;
+    skos:definition "The decider sends the group back to be changed before it can be accepted or rejected."@x-gmeow-english ;
+    gmeow:useWhen "Use when a spelling must be added, removed or corrected first."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a proposal that nobody has decided on yet."@x-gmeow-english ;
+    gmeow:howToUse "State it on the proposal as it stood, and record the changed group as a new proposal that replaces the previous group."@x-gmeow-english ;
+    skos:example "ex:groupB gmeow:coreferenceDecision gmeow:coreferenceDecisionToRevise ."@x-gmeow-english .
+
+gmeow:coreferenceDecisionRejected
+    a logic:NamedIndividual, gmeow:CoreferenceDecision ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "proposal rejected"@x-gmeow-english ;
+    skos:definition "The decider does not accept that the group's spellings name one person or thing."@x-gmeow-english ;
+    gmeow:useWhen "Use when the group is refused as proposed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid concluding that every pair of its spellings names different things."@x-gmeow-english ;
+    gmeow:howToUse "State it on the proposal and keep the rejected proposal in the record."@x-gmeow-english ;
+    skos:example "ex:groupC gmeow:coreferenceDecision gmeow:coreferenceDecisionRejected ."@x-gmeow-english .
+
+gmeow:coreferenceDecisionSameAsAnother
+    a logic:NamedIndividual, gmeow:CoreferenceDecision ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "same as another proposal"@x-gmeow-english ;
+    skos:definition "The decider finds that the proposal is about the same person or thing as another proposal."@x-gmeow-english ;
+    gmeow:useWhen "Use when the group is settled by pointing at another proposal."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for two entities outside the proposals, which counterpartOf relates."@x-gmeow-english ;
+    gmeow:howToUse "State it on the proposal and name the other one with sameReferentAsProposal when the source identifies it."@x-gmeow-english ;
+    skos:example "ex:proposalD gmeow:coreferenceDecision gmeow:coreferenceDecisionSameAsAnother ; gmeow:sameReferentAsProposal ex:groupA ."@x-gmeow-english .
+
+gmeow:coreferenceDecisionOutOfScope
+    a logic:NamedIndividual, gmeow:CoreferenceDecision ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "proposal out of scope"@x-gmeow-english ;
+    skos:definition "The decider sets the proposal aside because its spellings are not of a kind this review decides about."@x-gmeow-english ;
+    gmeow:useWhen "Use when the review declines to decide because the group lies outside what it covers."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading it as agreement or refusal: whether the spellings name one thing stays open."@x-gmeow-english ;
+    gmeow:howToUse "State it on the proposal and give the decider's reason with statedRationale on the exact statement."@x-gmeow-english ;
+    skos:example "ex:proposalE gmeow:coreferenceDecision gmeow:coreferenceDecisionOutOfScope ."@x-gmeow-english .
+
+gmeow:sameReferentAsProposal
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/coreference> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "same referent as proposal"@x-gmeow-english ;
+    skos:definition "Relates a CoreferenceProposal to another proposal that a decider found to be about the same person or thing."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the other proposal behind the decision coreferenceDecisionSameAsAnother."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding it because two groups share a spelling, and avoid it for a corrected version, which gmeow:supersedes relates."@x-gmeow-english ;
+    gmeow:howToUse "Point from the proposal that was decided on to the other one, and attribute the statement to the decider."@x-gmeow-english ;
+    skos:scopeNote "The link does not say that the other proposal was accepted, and it merges neither the proposals nor their spellings."@x-gmeow-english ;
+    skos:example "ex:proposalD gmeow:sameReferentAsProposal ex:groupA ."@x-gmeow-english ;
+    logic:domain gmeow:CoreferenceProposal ;
+    logic:range gmeow:CoreferenceProposal .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal" ; logic:closureValue logic:ClosedWorldClosure ] .

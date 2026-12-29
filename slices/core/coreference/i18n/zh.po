@@ -548,3 +548,263 @@ msgstr "共指"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/coreference|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The coreference slice of the GMEOW ontology (core tier): GMEOW Coreference Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
 msgstr "GMEOW 本体的 coreference 切片（核心层）：GMEOW 共指模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coreference Proposal"
+msgstr "共指提议"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A record in which a program or person proposes that a group of spellings names one person or thing. The proposal itself asserts no identity."
+msgstr "一条记录，其中程序或个人提议一组拼写指称同一个人或事物。提议本身不断言任何同一性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each group of spellings put forward for a decision."
+msgstr "用于每一组提交裁定的拼写。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a reference that is already resolved, which corefDenotation states, and for the target one occurrence was read as, which a Refinement keeps."
+msgstr "请勿用于已解析的指称（由 corefDenotation 陈述），也不要用于某次出现被读作的目标（由 Refinement 保存）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List every spelling with proposedSpelling, attribute the record to its proposer and state each decision with coreferenceDecision."
+msgstr "用 proposedSpelling 列出每个拼写，将记录归属于提议者，并用 coreferenceDecision 陈述每项裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A proposal without a decision is undecided as far as the record shows. It is not thereby accepted or rejected."
+msgstr "没有裁定的提议，就记录所示而言尚未决定，并不因此被接受或拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposal a gmeow:CoreferenceProposal ; gmeow:proposedSpelling \"Jon Ash\" , \"J. Ash\" ."
+msgstr "ex:proposal a gmeow:CoreferenceProposal ; gmeow:proposedSpelling \"Jon Ash\" , \"J. Ash\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposed spelling"
+msgstr "提议的拼写"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One spelling that a CoreferenceProposal places in its group, exactly as the proposal gives it."
+msgstr "CoreferenceProposal 归入其组中的一个拼写，与提议所给完全一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each spelling of the group, including spellings that differ only in case or spacing."
+msgstr "用于组中的每个拼写，包括仅在大小写或空格上不同者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid ranking the spellings, choosing one as correct or stating them as names of an entity before a decision supports that."
+msgstr "避免对拼写排序、选定其中之一为正确，或在有裁定支持之前将其陈述为某实体的名称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Repeat the property on the proposal, once for each spelling, and keep supplied language and direction."
+msgstr "在提议上对每个拼写各使用一次此属性，并保留所提供的语言与文字方向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The values form an unordered group. The same spelling in two proposals does not join the proposals."
+msgstr "这些值构成无序的组。同一拼写出现在两个提议中，并不使两者合并。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposal gmeow:proposedSpelling \"jon ash\" ."
+msgstr "ex:proposal gmeow:proposedSpelling \"jon ash\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coreference Decision"
+msgstr "共指裁定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An open vocabulary of what was decided about a proposed group of spellings."
+msgstr "一个开放词汇，表示就所提议的一组拼写作出的裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the kinds of decision a reviewer or program can reach on a CoreferenceProposal."
+msgstr "用于审阅者或程序可就 CoreferenceProposal 作出的裁定类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid EvaluationVerdict for this, which says whether a condition holds, and CandidateLifecycleState, which governs formalization candidates."
+msgstr "此处请勿使用 EvaluationVerdict（表示条件是否成立）或 CandidateLifecycleState（用于管理形式化候选）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select a value through coreferenceDecision and attribute the exact statement to whoever decided."
+msgstr "通过 coreferenceDecision 选取取值，并将该确切陈述归属于作出裁定者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value kinds carry no order and no process. Absence supplies no value."
+msgstr "各取值不含次序，也不含流程。缺失不提供任何取值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:coreferenceDecisionRejected a gmeow:CoreferenceDecision ."
+msgstr "gmeow:coreferenceDecisionRejected a gmeow:CoreferenceDecision ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coreference decision"
+msgstr "共指裁定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a CoreferenceProposal to a decision that someone or some program reached about it."
+msgstr "将 CoreferenceProposal 与某人或某程序就其作出的裁定相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source states what was decided about the proposed group."
+msgstr "当来源说明就所提议的组作出了何种裁定时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid deriving a decision from a later merge, a missing objection or a score."
+msgstr "避免从后来的合并、无人反对或分数推断裁定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the value on the proposal and reify that statement with its decider, time and reason when they are supplied."
+msgstr "在提议上陈述取值；若提供了裁定者、时间与理由，则将其置于该陈述的具体化节点上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Several deciders may disagree and a later decision does not erase an earlier one, so the relation is nonfunctional."
+msgstr "不同裁定者可能意见不一，后来的裁定也不抹去先前的裁定，因此该关系非函数性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposal gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."
+msgstr "ex:proposal gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposal accepted"
+msgstr "提议已接受"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider agrees that the group's spellings name one person or thing."
+msgstr "裁定者同意该组拼写指称同一个人或事物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the group is accepted as proposed."
+msgstr "当该组按提议原样被接受时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid taking it as a merge of records or as the decision of anyone but the decider."
+msgstr "请勿将其视为记录的合并，或视为裁定者以外任何人的决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal. State any resulting name or denotation of the entity separately."
+msgstr "在提议上陈述；由此得出的实体名称或指称另行陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:groupA gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."
+msgstr "ex:groupA gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposal to be revised"
+msgstr "提议待修订"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider sends the group back to be changed before it can be accepted or rejected."
+msgstr "裁定者将该组退回修改，之后方可接受或拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a spelling must be added, removed or corrected first."
+msgstr "当须先增加、移除或更正某个拼写时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a proposal that nobody has decided on yet."
+msgstr "请勿用于尚无人裁定的提议。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal as it stood, and record the changed group as a new proposal that replaces the previous group."
+msgstr "在原提议上陈述，并将修改后的组记录为取代先前那一组的新提议。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:groupB gmeow:coreferenceDecision gmeow:coreferenceDecisionToRevise ."
+msgstr "ex:groupB gmeow:coreferenceDecision gmeow:coreferenceDecisionToRevise ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposal rejected"
+msgstr "提议被拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider does not accept that the group's spellings name one person or thing."
+msgstr "裁定者不接受该组拼写指称同一个人或事物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the group is refused as proposed."
+msgstr "当该组按提议原样被否决时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid concluding that every pair of its spellings names different things."
+msgstr "请勿由此断定其中每一对拼写都指称不同事物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal and keep the rejected proposal in the record."
+msgstr "在提议上陈述，并将被拒绝的提议保留在记录中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:groupC gmeow:coreferenceDecision gmeow:coreferenceDecisionRejected ."
+msgstr "ex:groupC gmeow:coreferenceDecision gmeow:coreferenceDecisionRejected ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "same as another proposal"
+msgstr "与另一提议相同"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider finds that the proposal is about the same person or thing as another proposal."
+msgstr "裁定者认定该提议与另一提议涉及同一个人或事物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the group is settled by pointing at another proposal."
+msgstr "当通过指向另一提议来处理该组时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for two entities outside the proposals, which counterpartOf relates."
+msgstr "请勿用于提议之外的两个实体，后者由 counterpartOf 关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal and name the other one with sameReferentAsProposal when the source identifies it."
+msgstr "在提议上陈述；若来源指明了另一提议，则用 sameReferentAsProposal 指向它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposalD gmeow:coreferenceDecision gmeow:coreferenceDecisionSameAsAnother ; gmeow:sameReferentAsProposal ex:groupA ."
+msgstr "ex:proposalD gmeow:coreferenceDecision gmeow:coreferenceDecisionSameAsAnother ; gmeow:sameReferentAsProposal ex:groupA ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposal out of scope"
+msgstr "提议超出范围"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider sets the proposal aside because its spellings are not of a kind this review decides about."
+msgstr "裁定者搁置该提议，因为其拼写不属于此次审阅所裁定的类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the review declines to decide because the group lies outside what it covers."
+msgstr "当该组不在审阅涵盖范围内而不予裁定时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as agreement or refusal: whether the spellings name one thing stays open."
+msgstr "请勿将其解读为同意或否决：这些拼写是否指称同一事物仍未定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal and give the decider's reason with statedRationale on the exact statement."
+msgstr "在提议上陈述，并在该确切陈述上用 statedRationale 给出裁定者的理由。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposalE gmeow:coreferenceDecision gmeow:coreferenceDecisionOutOfScope ."
+msgstr "ex:proposalE gmeow:coreferenceDecision gmeow:coreferenceDecisionOutOfScope ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "same referent as proposal"
+msgstr "与提议同指"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a CoreferenceProposal to another proposal that a decider found to be about the same person or thing."
+msgstr "将 CoreferenceProposal 与裁定者认定涉及同一个人或事物的另一提议相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the other proposal behind the decision coreferenceDecisionSameAsAnother."
+msgstr "用于指明裁定 coreferenceDecisionSameAsAnother 所指的另一提议。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid adding it because two groups share a spelling, and avoid it for a corrected version, which gmeow:supersedes relates."
+msgstr "请勿因两组共有某个拼写就添加此关系，也不要用于更正后的版本，后者由 gmeow:supersedes 关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the proposal that was decided on to the other one, and attribute the statement to the decider."
+msgstr "从被裁定的提议指向另一提议，并将该陈述归属于裁定者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The link does not say that the other proposal was accepted, and it merges neither the proposals nor their spellings."
+msgstr "此关联不表示另一提议已被接受，也不合并两个提议或其拼写。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposalD gmeow:sameReferentAsProposal ex:groupA ."
+msgstr "ex:proposalD gmeow:sameReferentAsProposal ex:groupA ."

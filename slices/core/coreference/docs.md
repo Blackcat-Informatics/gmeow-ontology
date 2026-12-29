@@ -128,6 +128,26 @@ hang denotation on a raw SurfaceForm, or silently substitute the process-reading
 pattern for that operation. The [worked record](../observations/examples/refinement-readings.ttl)
 shows the one-record pattern without inventing formal linguistic analysis.
 
+## Proposed groups of spellings and their decisions
+
+A `CoreferenceProposal` records that a program or person proposes that a group of
+spellings names one person or thing. `proposedSpelling` lists each spelling as given,
+in no order. The proposal asserts no identity and merges nothing.
+
+`coreferenceDecision` states what was decided. The open values are accepted, to be
+revised, rejected, same as another, and out of scope. Attribute the exact statement to
+the decider; several deciders can disagree. When a proposal is the same as another,
+`sameReferentAsProposal` names the other one. A revised group is a new proposal that
+`supersedes` the earlier one. A proposal without a decision is undecided as far as the
+record shows. The [example](examples/proposed-groupings.ttl) holds all five decisions
+and one undecided proposal.
+
+These records have their own vocabulary because the neighbouring ones mean something
+else. `EvaluationVerdict` says whether a condition holds. `logic:CandidateLifecycleState`
+governs formalization candidates. A `Refinement` says what one occurrence was read as,
+and `corefDenotation` states a reference that is already resolved. An accepted proposal
+writes none of these by itself.
+
 ## Dependencies
 
 Depends on `kernel`, `documents` (the CreativeWork range of `editionOf`), and `lang`
