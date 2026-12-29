@@ -175,8 +175,7 @@ impl DocMaturity {
             "purrdf's SliceCatalog has no in-memory constructor (its fields are private and \
              SliceCatalog::discover / SliceCatalog::from_slice_dir are the only entries, both \
              std::fs path readers), so a documentation model cannot be built from bytes on a \
-             target with no filesystem"
-                .to_owned(),
+             target with no filesystem",
         )
     }
 }
