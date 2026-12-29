@@ -367,10 +367,10 @@ gmeow:accountDid
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "account DID"@x-gmeow-english ;
-    skos:definition "The decentralized identifier (DID) that names an online account and survives a change of its handle."@x-gmeow-english ;
+    skos:definition "The decentralized identifier (DID) of an online account, as a literal value. One DID names one account, for the whole lifetime of the account, through every change of its handle, hosting endpoint and keys."@x-gmeow-english ;
     gmeow:useWhen "Use to record the stable identifier of an account whose handle may change."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid it for the handle itself, which is gmeow:accountName, and avoid it for a key or a service endpoint."@x-gmeow-english ;
-    gmeow:howToUse "Assert the DID on the OnlineAccount once and carry every changing attribute of the account as its own time-scoped statement: the handle with gmeow:accountName, the hosting endpoint with gmeow:accountServiceEndpoint, the signing key with gmeow:boundToKey and the controlling agent with gmeow:holdsAccount, each annotated with gmeow:validFrom and gmeow:validUntil."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the handle itself, which is gmeow:accountName, and for a key or a service endpoint. Avoid a second record of the same DID as a gmeow:Identifier with a gmeow:identifierScheme; that form is for the external identifiers of an entity, such as the WebID of a holder."@x-gmeow-english ;
+    gmeow:howToUse "Assert the DID on the OnlineAccount once, without a period, and give the lifetime of the account with gmeow:existenceInterval. Carry every changing attribute of the account as its own time-scoped statement: the handle with gmeow:accountName, the hosting endpoint with gmeow:accountServiceEndpoint, the hosting state with gmeow:accountHostingState, the signing and recovery keys with gmeow:boundToKey and gmeow:keyRole, and the controlling agent with gmeow:holdsAccount, each annotated with gmeow:validFrom and gmeow:validUntil."@x-gmeow-english ;
     skos:scopeNote "The DID identifies the account across a handle change and a move to another hosting endpoint; a migration that keeps the DID keeps the account. A handle or display name shared by two accounts never makes them the same account, and a reassigned handle carries no past post, grant or external identity association from its earlier account to the later one. A verified signature made with a key bound to the account supports a statement about the signed bytes only; it does not show that any individual authored or endorsed the signed text."@x-gmeow-english ;
     skos:example "ex:aliceAccount a gmeow:OnlineAccount ; gmeow:accountDid \"did:plc:examplealice0000000000\" ; gmeow:accountName \"alice.example.test\" {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime |} ."@x-gmeow-english .
 
@@ -387,3 +387,87 @@ gmeow:accountServiceEndpoint
     gmeow:useWhen "Use to record where an account was hosted over a period, so that the same account can be traced across a move between hosting servers."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid it for the service or network the account belongs to, which is gmeow:accountService, for the service's homepage, which is gmeow:accountServiceHomepage, and for a key or an identifier."@x-gmeow-english ;
     gmeow:howToUse "Assert one gmeow:accountServiceEndpoint statement per hosting period on the OnlineAccount and annotate it with gmeow:validFrom and, once the account has moved, gmeow:validUntil; read the current endpoint as the statement whose period contains the instant of interest."@x-gmeow-english .
+
+# An account has at most one DID, and two account nodes never share one. The second rule is
+# a constraint and not an inverse-functional characteristic: a shared DID is reported as a
+# data fault, and never merges the two account nodes.
+gmeow:OnlineAccount logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty gmeow:accountDid ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:string ] .
+
+gmeow:AccountDidUniquenessConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Account DID uniqueness constraint"@x-gmeow-english ;
+    skos:definition "A closed-world integrity constraint: one DID names one gmeow:OnlineAccount node, so two different account nodes that carry the same gmeow:accountDid value are a violation."@x-gmeow-english ;
+    gmeow:useWhen "Use to find an account that was recorded twice under one DID, for example once before and once after a move between hosting servers."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading a violation as proof that the two nodes are one account: the constraint reports the fault and derives no identity between them."@x-gmeow-english ;
+    gmeow:howToUse "Keep one account node for each DID and move the time-scoped statements of the duplicate onto it."@x-gmeow-english ;
+    logic:formalizes gmeow:accountDid ;
+    logic:message "One gmeow:accountDid value names one gmeow:OnlineAccount; two account nodes carry the same DID."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "other" ] , [ logic:termIndex 2 ; logic:termVariable "did" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ;
+                logic:and [ a logic:Formula ; logic:relation gmeow:accountDid ;
+                        logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "did" ] ] ,
+                    [ a logic:Formula ; logic:relation gmeow:accountDid ;
+                        logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termVariable "did" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:relation logic:termEqual ;
+                logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "other" ] ] ] ] .
+
+gmeow:AccountHostingState
+    a logic:AbstractIndividualType ,
+        logic:Class ;
+    logic:subClassOf logic:QualityValue ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Account Hosting State"@x-gmeow-english ;
+    skos:definition "The state in which a server holds an online account: active, deactivated, suspended or taken down. A value vocabulary of individuals; open set."@x-gmeow-english ;
+    skos:example "gmeow:hostingStateSuspended a gmeow:AccountHostingState ."@x-gmeow-english ;
+    gmeow:useWhen "Use as the value vocabulary of gmeow:accountHostingState, for what a server does with an account."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the holder's own use of the account, which is gmeow:AccountStatus, and for the liveness of the whole service, which is gmeow:ServiceStatus."@x-gmeow-english ;
+    gmeow:howToUse "Select one of the gmeow:hostingState individuals, and add an individual, never a subclass, for a state that a server reports and the set lacks."@x-gmeow-english .
+
+gmeow:accountHostingState
+    a logic:ObjectProperty ;
+    logic:domain gmeow:OnlineAccount ;
+    logic:range gmeow:AccountHostingState ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "account hosting state"@x-gmeow-english ;
+    skos:definition "Relates an online account to the state in which a server holds it over a period."@x-gmeow-english ;
+    skos:example "ex:aliceAccount gmeow:accountHostingState gmeow:hostingStateSuspended {| gmeow:accordingTo ex:server ; gmeow:validFrom \"2026-04-01T00:00:00Z\"^^xsd:dateTime ; gmeow:validUntil \"2026-04-10T00:00:00Z\"^^xsd:dateTime |} ."@x-gmeow-english ;
+    skos:scopeNote "Deliberately not functional: successive states of one account coexist, each with its own period, and two servers may report different states for the same period."@x-gmeow-english ;
+    gmeow:useWhen "Use to record what a server reports about an account, so that the state at an instant can be read back."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the holder's use of the account, which is gmeow:accountStatus, and for the end of the account, which ends its gmeow:existenceInterval."@x-gmeow-english ;
+    gmeow:howToUse "State one value for each period, put gmeow:validFrom and gmeow:validUntil on the statement's reifier, and name the reporting server there with gmeow:accordingTo."@x-gmeow-english .
+
+gmeow:hostingStateActive
+    a gmeow:AccountHostingState ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "hosting active"@x-gmeow-english ;
+    skos:definition "The server hosts the account and serves its content."@x-gmeow-english .
+
+gmeow:hostingStateDeactivated
+    a gmeow:AccountHostingState ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "hosting deactivated"@x-gmeow-english ;
+    skos:definition "The holder has paused the account at the server; its content is kept and is not served."@x-gmeow-english .
+
+gmeow:hostingStateSuspended
+    a gmeow:AccountHostingState ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "hosting suspended"@x-gmeow-english ;
+    skos:definition "The server has paused the account for a limited time."@x-gmeow-english .
+
+gmeow:hostingStateTakenDown
+    a gmeow:AccountHostingState ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "hosting taken down"@x-gmeow-english ;
+    skos:definition "The server has withdrawn the account with no stated end; the withdrawal can still be reversed."@x-gmeow-english .

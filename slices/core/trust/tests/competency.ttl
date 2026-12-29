@@ -34,9 +34,9 @@ ex:mtPGP a gmeow:ExpectedRow ;
 # ── Key schemes ───────────────────────────────────────────────────────────────
 ex:cqKeySchemes a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "queries/competency/key-schemes.rq" ;
-    gmeow:cqRationale "GMEOW must model key schemes: PGP, X.509, SSH, Nostr." ;
+    gmeow:cqRationale "GMEOW must model key schemes: PGP, X.509, SSH, Nostr, Multikey."@x-gmeow-english ;
     gmeow:cqResultShape ex:cqKeySchemesShape ;
-    gmeow:cqExpectRow ex:ksPGP, ex:ksX509, ex:ksSSH, ex:ksNostr .
+    gmeow:cqExpectRow ex:ksPGP, ex:ksX509, ex:ksSSH, ex:ksNostr, ex:ksMultikey .
 
 ex:cqKeySchemesShape a logic:ResultShape ;
     logic:declaresColumn
@@ -51,6 +51,8 @@ ex:ksSSH a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "scheme" ; gmeow:cellValueIri gmeow:keySchemeSSH ] .
 ex:ksNostr a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "scheme" ; gmeow:cellValueIri gmeow:keySchemeNostr ] .
+ex:ksMultikey a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "scheme" ; gmeow:cellValueIri gmeow:keySchemeMultikey ] .
 
 # ── Key certifications ────────────────────────────────────────────────────────
 ex:cqKeyCertifications a gmeow:CompetencyQuestion ;

@@ -18305,3 +18305,39 @@ repo:README.md a gmeow:CreativeWork ;
 <https://blackcatinformatics.ca/gmeow/references/selector/accounts-docs-did-core-also-known-as> a gmeow:Selector ;
     gmeow:locusHref "https://www.w3.org/TR/did-core/#also-known-as" ;
     gmeow:selectorLocator "Section 5.1.3 Also Known As" .
+
+<https://web.plc.directory/spec/v0.1/did-plc> a gmeow:CreativeWork ;
+    rdfs:label "DID PLC Method Specification v0.1"@en ;
+    dc:type "standard" ;
+    dc:creator "Bluesky Social PBC" ;
+    gmeow:bibliographicCitation "Bluesky Social PBC. did:plc Method Specification, version 0.1. https://web.plc.directory/spec/v0.1/did-plc, accessed 29 December 2026." ;
+    gmeow:sourceLocation "https://web.plc.directory/spec/v0.1/did-plc" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-docs-did-plc> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/docs.md"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://web.plc.directory/spec/v0.1/did-plc> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/docs.md> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-docs-did-plc> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-docs-did-plc> a gmeow:Selector ;
+    gmeow:locusHref "https://web.plc.directory/spec/v0.1/did-plc" ;
+    gmeow:selectorLocator "DID Creation and Operations, rotationKeys; Key Rotation & Account Recovery" .
+
+<https://atproto.com/specs/account> a gmeow:CreativeWork ;
+    rdfs:label "AT Protocol Accounts"@en ;
+    dc:type "standard" ;
+    dc:creator "Bluesky Social PBC" ;
+    gmeow:bibliographicCitation "Bluesky Social PBC. AT Protocol Specification: Account. https://atproto.com/specs/account, accessed 29 December 2026." ;
+    gmeow:sourceLocation "https://atproto.com/specs/account" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-docs-at-account> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/docs.md"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://atproto.com/specs/account> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/docs.md> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-docs-at-account> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-docs-at-account> a gmeow:Selector ;
+    gmeow:locusHref "https://atproto.com/specs/account" ;
+    gmeow:selectorLocator "Hosting Status" .

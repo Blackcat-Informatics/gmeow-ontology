@@ -136,7 +136,7 @@ test:rowStaleKeySignature0 a gmeow:ExpectedRow ;
 
 test:cqCurrentSigningKey a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/atproto-identity.ttl" ;
-    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?key WHERE { ?binding rdf:reifies <<( ex:acctA gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?key WHERE { ?binding rdf:reifies <<( ex:acctA gmeow:boundToKey ?key )>> ; gmeow:keyRole gmeow:keyRoleRepositorySigning ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
     gmeow:cqRationale "After the rotation only the new key is currently bound; the retired key stays on record without being current."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeCurrentSigningKey ;
     gmeow:cqExactRows true ;
@@ -867,3 +867,206 @@ test:rowAtLabelField6 a gmeow:ExpectedRow ;
 test:rowAtLabelField7 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueLiteral "sig" ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri gmeow:CryptographicSignature ] .
+
+
+# Keys by role, recovery authority, hosting state and account lifetime, answered from
+# examples/atproto-recovery.ttl at a stated instant and at the time of the query. A period
+# includes its start and excludes its end. The answers at the time of the query stay the
+# same, because every period that they read is open.
+
+test:cqHandleAtInstant a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?handle WHERE { ?claim rdf:reifies <<( ex:account gmeow:accountName ?handle )>> . ?claim gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-04-05T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-04-05T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "Before the change of handle, the account has its first handle."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeHandleAtInstant ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowHandleAtInstant0 .
+test:shapeHandleAtInstant a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "handle" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowHandleAtInstant0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "handle" ; gmeow:cellValueLiteral "carol.example.test" ] .
+
+test:cqHandleNow a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?handle WHERE { ?claim rdf:reifies <<( ex:account gmeow:accountName ?handle )>> . ?claim gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= NOW() && ( !BOUND(?until) || ?until > NOW() ) ) }" ;
+    gmeow:cqRationale "The handle that is in force now is the one whose period is still open."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeHandleNow ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowHandleNow0 .
+test:shapeHandleNow a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "handle" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowHandleNow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "handle" ; gmeow:cellValueLiteral "carol.example.org" ] .
+
+test:cqSigningKeyAtInstant a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?key WHERE { ?binding rdf:reifies <<( ex:account gmeow:boundToKey ?key )>> ; gmeow:keyRole gmeow:keyRoleRepositorySigning . ?binding gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= \"2026-02-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-02-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "Before the rotation the first signing key is bound. The recovery keys and the encapsulation key are bound at the same instant and are not returned, because the question selects by role."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeSigningKeyAtInstant ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowSigningKeyAtInstant0 .
+test:shapeSigningKeyAtInstant a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowSigningKeyAtInstant0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/signingOne> ] .
+
+test:cqSigningKeyNow a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?key WHERE { ?binding rdf:reifies <<( ex:account gmeow:boundToKey ?key )>> ; gmeow:keyRole gmeow:keyRoleRepositorySigning . ?binding gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= NOW() && ( !BOUND(?until) || ?until > NOW() ) ) }" ;
+    gmeow:cqRationale "After the rotation only the second signing key is in force."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeSigningKeyNow ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowSigningKeyNow0 .
+test:shapeSigningKeyNow a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowSigningKeyNow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/signingTwo> ] .
+
+test:cqRecoveryKeysAtInstant a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT (STR(?ordinal) AS ?position) ?key WHERE { ?binding rdf:reifies <<( ex:account gmeow:boundToKey ?key )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:entryOrdinal ?ordinal . ?binding gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= \"2026-02-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-02-01T00:00:00Z\"^^xsd:dateTime ) ) } ORDER BY ?ordinal" ;
+    gmeow:cqRationale "Before the change of recovery key, the first and second recovery keys are in force. Position zero has the most authority."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeRecoveryKeysAtInstant ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowRecoveryKeysAtInstant0 , test:rowRecoveryKeysAtInstant1 .
+test:shapeRecoveryKeysAtInstant a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "position" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowRecoveryKeysAtInstant0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "position" ; gmeow:cellValueLiteral "0" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/recoveryOne> ] .
+test:rowRecoveryKeysAtInstant1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "position" ; gmeow:cellValueLiteral "1" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/recoveryTwo> ] .
+
+test:cqRecoveryKeysNow a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT (STR(?ordinal) AS ?position) ?key WHERE { ?binding rdf:reifies <<( ex:account gmeow:boundToKey ?key )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:entryOrdinal ?ordinal . ?binding gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= NOW() && ( !BOUND(?until) || ?until > NOW() ) ) } ORDER BY ?ordinal" ;
+    gmeow:cqRationale "After the change, the third recovery key takes position zero and the second keeps position one. The replaced key is not returned."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeRecoveryKeysNow ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowRecoveryKeysNow0 , test:rowRecoveryKeysNow1 .
+test:shapeRecoveryKeysNow a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "position" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowRecoveryKeysNow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "position" ; gmeow:cellValueLiteral "0" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/recoveryThree> ] .
+test:rowRecoveryKeysNow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "position" ; gmeow:cellValueLiteral "1" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/recoveryTwo> ] .
+
+test:cqHostingStateAtInstant a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?state WHERE { ?claim rdf:reifies <<( ex:account gmeow:accountHostingState ?state )>> . ?claim gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-04-05T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-04-05T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "During the suspension the server reports the account as suspended."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeHostingStateAtInstant ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowHostingStateAtInstant0 .
+test:shapeHostingStateAtInstant a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "state" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowHostingStateAtInstant0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "state" ; gmeow:cellValueIri gmeow:hostingStateSuspended ] .
+
+test:cqHostingStateNow a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?state WHERE { ?claim rdf:reifies <<( ex:account gmeow:accountHostingState ?state )>> . ?claim gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= NOW() && ( !BOUND(?until) || ?until > NOW() ) ) }" ;
+    gmeow:cqRationale "After the suspension the server reports the account as active again."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeHostingStateNow ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowHostingStateNow0 .
+test:shapeHostingStateNow a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "state" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowHostingStateNow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "state" ; gmeow:cellValueIri gmeow:hostingStateActive ] .
+
+test:cqAccountsExistingAtInstant a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?account WHERE { ?account a gmeow:OnlineAccount ; gmeow:existenceInterval ?life . ?life gmeow:validFrom ?from . OPTIONAL { ?life gmeow:validUntil ?until } FILTER ( ?from <= \"2026-02-15T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-02-15T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "All three accounts exist at this instant, although the server has taken one of them down: a hosting state does not end an account."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeAccountsExistingAtInstant ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowAccountsExistingAtInstant0 , test:rowAccountsExistingAtInstant1 , test:rowAccountsExistingAtInstant2 .
+test:shapeAccountsExistingAtInstant a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowAccountsExistingAtInstant0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-recovery/account> ] .
+test:rowAccountsExistingAtInstant1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-recovery/closedAccount> ] .
+test:rowAccountsExistingAtInstant2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-recovery/accountTwo> ] .
+
+test:cqAccountsExistingNow a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?account WHERE { ?account a gmeow:OnlineAccount ; gmeow:existenceInterval ?life . ?life gmeow:validFrom ?from . OPTIONAL { ?life gmeow:validUntil ?until } FILTER ( ?from <= NOW() && ( !BOUND(?until) || ?until > NOW() ) ) }" ;
+    gmeow:cqRationale "The account whose lifetime has ended is not returned. Its record stays."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeAccountsExistingNow ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowAccountsExistingNow0 , test:rowAccountsExistingNow1 .
+test:shapeAccountsExistingNow a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowAccountsExistingNow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-recovery/account> ] .
+test:rowAccountsExistingNow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-recovery/accountTwo> ] .
+
+test:cqAuthorizedOperations a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?operation ?key WHERE { ?operation a gmeow:IdentityOperation ; gmeow:operationAccount ?account ; gmeow:authorizingKey ?key ; gmeow:dateCreated ?made . ?binding rdf:reifies <<( ?account gmeow:boundToKey ?key )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from < ?made && ( !BOUND(?until) || ?made <= ?until ) ) }" ;
+    gmeow:cqRationale "Each operation after the first is supported by a recovery binding that was in force immediately before it. A recovery key can authorize its own replacement. The late operation has no row."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeAuthorizedOperations ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowAuthorizedOperations0 , test:rowAuthorizedOperations1 , test:rowAuthorizedOperations2 .
+test:shapeAuthorizedOperations a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "operation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowAuthorizedOperations0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "operation" ; gmeow:cellValueIri <https://example.org/atproto-recovery/opRotateSigning> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/recoveryTwo> ] .
+test:rowAuthorizedOperations1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "operation" ; gmeow:cellValueIri <https://example.org/atproto-recovery/opChangeRecovery> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/recoveryOne> ] .
+test:rowAuthorizedOperations2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "operation" ; gmeow:cellValueIri <https://example.org/atproto-recovery/opChangeHandle> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/recoveryThree> ] .
+
+test:cqOperationWithoutRecoveryAuthority a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?operation ?key WHERE { ?operation a gmeow:IdentityOperation ; gmeow:operationAccount ?account ; gmeow:authorizingKey ?key ; gmeow:dateCreated ?made . FILTER EXISTS { ?earlier gmeow:operationAccount ?account ; gmeow:dateCreated ?before . FILTER ( ?before < ?made ) } FILTER NOT EXISTS { ?binding rdf:reifies <<( ?account gmeow:boundToKey ?key )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from < ?made && ( !BOUND(?until) || ?made <= ?until ) ) } }" ;
+    gmeow:cqRationale "Counterexample: an operation after the first one names a key whose recovery binding had ended before the operation was made, so the key was not a recovery key at that instant."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeOperationWithoutRecoveryAuthority ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowOperationWithoutRecoveryAuthority0 .
+test:shapeOperationWithoutRecoveryAuthority a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "operation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowOperationWithoutRecoveryAuthority0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "operation" ; gmeow:cellValueIri <https://example.org/atproto-recovery/opLate> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/recoveryOne> ] .
+
+test:cqSigningKeyWithoutRecoveryAuthority a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-recovery.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-recovery/> SELECT ?key WHERE { ?binding rdf:reifies <<( ex:accountTwo gmeow:boundToKey ?key )>> ; gmeow:keyRole gmeow:keyRoleRepositorySigning . ?binding gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) FILTER NOT EXISTS { ?recovery rdf:reifies <<( ex:accountTwo gmeow:boundToKey ?key )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:validFrom ?recoveryFrom . OPTIONAL { ?recovery gmeow:validUntil ?recoveryUntil } FILTER ( ?recoveryFrom <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?recoveryUntil) || ?recoveryUntil > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) } }" ;
+    gmeow:cqRationale "Counterexample: a signing key in force at the instant with no recovery binding in force at that instant is valid for signing and not for recovery. A key whose recovery binding has ended is returned, and a key whose recovery binding is in force is not."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeSigningKeyWithoutRecoveryAuthority ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowSigningKeyWithoutRecoveryAuthority0 , test:rowSigningKeyWithoutRecoveryAuthority1 .
+test:shapeSigningKeyWithoutRecoveryAuthority a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowSigningKeyWithoutRecoveryAuthority0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/sigTwo> ] .
+test:rowSigningKeyWithoutRecoveryAuthority1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-recovery/sigFour> ] .

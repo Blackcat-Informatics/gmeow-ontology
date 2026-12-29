@@ -123,3 +123,37 @@ ASK {
     ?rec logic:characterizes gmeow:accountServiceEndpoint ; logic:characteristicSort logic:functionalProperty .
 }""" ;
     gmeow:saRationale "gmeow:accountServiceEndpoint MUST NOT be functional: successive hosting endpoints of one account coexist, each scoped by its own validity period, so a DID-preserving migration adds a statement and never a second account."@x-gmeow-english .
+
+# --- 9. No account fact identifies two accounts or their holders (MUST-NOT hold) ---
+ex:saAccountFactsMergeNothing a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:mustNot ;
+    gmeow:saScope gmeow:scopeModule ;
+    gmeow:saPattern """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+ASK {
+    VALUES ( ?property ?sort ) {
+        ( gmeow:accountDid logic:inverseFunctionalProperty )
+        ( gmeow:accountName logic:inverseFunctionalProperty )
+        ( gmeow:holdsAccount logic:functionalProperty )
+        ( gmeow:holdsAccount logic:inverseFunctionalProperty )
+    }
+    ?record logic:characterizes ?property ; logic:characteristicSort ?sort .
+}""" ;
+    gmeow:saRationale "gmeow:accountDid, gmeow:accountName and gmeow:holdsAccount MUST NOT carry a characteristic that makes a shared value identify two accounts or two holders. A shared DID is a reported fault, and a shared handle or a second holder is ordinary data."@x-gmeow-english .
+
+# --- 10. Hosting state is a value vocabulary, apart from usage status (MUST hold) ---
+ex:saAccountHostingStates a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:must ;
+    gmeow:saScope gmeow:scopeModule ;
+    gmeow:saPattern """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+ASK {
+    gmeow:accountHostingState logic:domain gmeow:OnlineAccount ; logic:range gmeow:AccountHostingState .
+    gmeow:hostingStateActive      a gmeow:AccountHostingState .
+    gmeow:hostingStateDeactivated a gmeow:AccountHostingState .
+    gmeow:hostingStateSuspended   a gmeow:AccountHostingState .
+    gmeow:hostingStateTakenDown   a gmeow:AccountHostingState .
+    FILTER NOT EXISTS { ?state a gmeow:AccountHostingState , gmeow:AccountStatus . }
+    FILTER NOT EXISTS { ?record logic:characterizes gmeow:accountHostingState ; logic:characteristicSort logic:functionalProperty . }
+}""" ;
+    gmeow:saRationale "The four hosting states MUST exist, MUST NOT double as holder usage statuses, and gmeow:accountHostingState MUST NOT be functional, because successive states of one account coexist."@x-gmeow-english .

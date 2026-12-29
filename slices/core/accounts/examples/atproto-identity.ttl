@@ -74,17 +74,17 @@ ex:holdB1 a gmeow:InformationObject ;
 
 # --- Rotation. The repository signing key is replaced; both keys stay on record.
 ex:keyA1 a gmeow:CryptographicKey ;
-    gmeow:keyPurpose "repository signing" ;
     gmeow:fingerprint "synthetic-fingerprint-a1" .
 ex:keyA2 a gmeow:CryptographicKey ;
-    gmeow:keyPurpose "repository signing" ;
     gmeow:fingerprint "synthetic-fingerprint-a2" .
 ex:bindA1 a gmeow:InformationObject ;
     rdf:reifies <<( ex:acctA gmeow:boundToKey ex:keyA1 )>> ;
+    gmeow:keyRole gmeow:keyRoleRepositorySigning ;
     gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
     gmeow:validUntil "2026-05-01T00:00:00Z"^^xsd:dateTime .
 ex:bindA2 a gmeow:InformationObject ;
     rdf:reifies <<( ex:acctA gmeow:boundToKey ex:keyA2 )>> ;
+    gmeow:keyRole gmeow:keyRoleRepositorySigning ;
     gmeow:validFrom "2026-05-01T00:00:00Z"^^xsd:dateTime .
 
 # --- Signed repository states. Each signature covers the bytes of its own state.
@@ -111,10 +111,10 @@ ex:postOld a gmeow:CreativeWork ;
     gmeow:dateCreated "2026-02-01T00:00:00Z"^^xsd:dateTime ;
     gmeow:hasSignature ex:sigPostOld .
 ex:keyB1 a gmeow:CryptographicKey ;
-    gmeow:keyPurpose "repository signing" ;
     gmeow:fingerprint "synthetic-fingerprint-b1" .
 ex:bindB1 a gmeow:InformationObject ;
     rdf:reifies <<( ex:acctB gmeow:boundToKey ex:keyB1 )>> ;
+    gmeow:keyRole gmeow:keyRoleRepositorySigning ;
     gmeow:validFrom "2026-04-01T00:00:00Z"^^xsd:dateTime .
 ex:sigPostNew a gmeow:CryptographicSignature ; gmeow:signingKey ex:keyB1 .
 ex:postNew a gmeow:CreativeWork ;

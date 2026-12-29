@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Example-conformance cells for gmeow:IdentityOperationAuthorizationConstraint. The harness
+# lowers each RDF 1.2 reifier into its statement components and validates against the
+# constraints derived from trust/module.ttl. The two files differ only in the key role.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/trust/tests/> .
+
+ex:ecOperationByRecoveryKey a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/conformance-fixtures/operation-by-recovery-key.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "The authorizing key has a gmeow:boundToKey binding from the operation's account with the role gmeow:keyRoleIdentityRecovery."@x-gmeow-english .
+
+ex:ecOperationBySigningKey a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/operation-by-signing-key.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:IdentityOperationAuthorizationConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "The authorizing key is bound to the account for repository signing only, so gmeow:IdentityOperationAuthorizationConstraint MUST report a violation."@x-gmeow-english .

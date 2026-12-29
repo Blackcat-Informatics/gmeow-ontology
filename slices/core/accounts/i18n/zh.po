@@ -650,20 +650,20 @@ msgid "account DID"
 msgstr "账户 DID"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The decentralized identifier (DID) that names an online account and survives a change of its handle."
-msgstr "命名在线账户、并在其句柄变更后仍然保持不变的去中心化标识符（DID）。"
+msgid "The decentralized identifier (DID) of an online account, as a literal value. One DID names one account, for the whole lifetime of the account, through every change of its handle, hosting endpoint and keys."
+msgstr "在线账户的去中心化标识符（DID），以字面值表示。一个 DID 在账户的整个存续期内标识一个账户，不受其用户名、托管端点和密钥变更的影响。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to record the stable identifier of an account whose handle may change."
 msgstr "用于记录句柄可能变更的账户的稳定标识符。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid it for the handle itself, which is gmeow:accountName, and avoid it for a key or a service endpoint."
-msgstr "不要用于句柄本身（句柄使用 gmeow:accountName），也不要用于密钥或服务端点。"
+msgid "Avoid it for the handle itself, which is gmeow:accountName, and for a key or a service endpoint. Avoid a second record of the same DID as a gmeow:Identifier with a gmeow:identifierScheme; that form is for the external identifiers of an entity, such as the WebID of a holder."
+msgstr "不要用于用户名本身（使用 gmeow:accountName），也不要用于密钥或服务端点。不要将同一 DID 再次记录为带有 gmeow:identifierScheme 的 gmeow:Identifier；该形式用于实体的外部标识符，例如持有者的 WebID。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Assert the DID on the OnlineAccount once and carry every changing attribute of the account as its own time-scoped statement: the handle with gmeow:accountName, the hosting endpoint with gmeow:accountServiceEndpoint, the signing key with gmeow:boundToKey and the controlling agent with gmeow:holdsAccount, each annotated with gmeow:validFrom and gmeow:validUntil."
-msgstr "在 OnlineAccount 上只断言一次 DID，并把账户每个会变化的属性各自作为带时间范围的陈述：句柄用 gmeow:accountName，托管端点用 gmeow:accountServiceEndpoint，签名密钥用 gmeow:boundToKey，控制者用 gmeow:holdsAccount，均以 gmeow:validFrom 和 gmeow:validUntil 标注。"
+msgid "Assert the DID on the OnlineAccount once, without a period, and give the lifetime of the account with gmeow:existenceInterval. Carry every changing attribute of the account as its own time-scoped statement: the handle with gmeow:accountName, the hosting endpoint with gmeow:accountServiceEndpoint, the hosting state with gmeow:accountHostingState, the signing and recovery keys with gmeow:boundToKey and gmeow:keyRole, and the controlling agent with gmeow:holdsAccount, each annotated with gmeow:validFrom and gmeow:validUntil."
+msgstr "在 OnlineAccount 上断言一次 DID，不带期间，并用 gmeow:existenceInterval 给出账户的存续期。账户的每个可变属性各自作为有时间范围的陈述：用户名用 gmeow:accountName，托管端点用 gmeow:accountServiceEndpoint，托管状态用 gmeow:accountHostingState，签名密钥和恢复密钥用 gmeow:boundToKey 与 gmeow:keyRole，控制代理用 gmeow:holdsAccount，并各自以 gmeow:validFrom 和 gmeow:validUntil 注明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The DID identifies the account across a handle change and a move to another hosting endpoint; a migration that keeps the DID keeps the account. A handle or display name shared by two accounts never makes them the same account, and a reassigned handle carries no past post, grant or external identity association from its earlier account to the later one. A verified signature made with a key bound to the account supports a statement about the signed bytes only; it does not show that any individual authored or endorsed the signed text."
@@ -896,3 +896,175 @@ msgstr "引用一条不在此仓库中的帖子。"
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/lateQuote|https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/text"
 msgid "Quoting a post that was later deleted."
 msgstr "引用一条后来被删除的帖子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountDidUniquenessConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Account DID uniqueness constraint"
+msgstr "账户 DID 唯一性约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountDidUniquenessConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: one DID names one gmeow:OnlineAccount node, so two different account nodes that carry the same gmeow:accountDid value are a violation."
+msgstr "封闭世界完整性约束：一个 DID 标识一个 gmeow:OnlineAccount 节点，因此两个不同的账户节点带有相同的 gmeow:accountDid 值即为违规。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountDidUniquenessConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to find an account that was recorded twice under one DID, for example once before and once after a move between hosting servers."
+msgstr "用于找出在同一 DID 下被记录两次的账户，例如在托管服务器之间迁移前后各记录一次。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountDidUniquenessConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a violation as proof that the two nodes are one account: the constraint reports the fault and derives no identity between them."
+msgstr "不要将违规理解为两个节点是同一账户的证明：该约束只报告错误，不推导二者的同一性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountDidUniquenessConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep one account node for each DID and move the time-scoped statements of the duplicate onto it."
+msgstr "每个 DID 只保留一个账户节点，并将重复节点上有时间范围的陈述移到该节点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountHostingState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Account Hosting State"
+msgstr "账户托管状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountHostingState|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The state in which a server holds an online account: active, deactivated, suspended or taken down. A value vocabulary of individuals; open set."
+msgstr "服务器保持在线账户的状态：活动、停用、暂停或下架。由个体组成的值词汇表；开放集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountHostingState|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:hostingStateSuspended a gmeow:AccountHostingState ."
+msgstr "gmeow:hostingStateSuspended a gmeow:AccountHostingState ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountHostingState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary of gmeow:accountHostingState, for what a server does with an account."
+msgstr "用作 gmeow:accountHostingState 的值词汇表，表示服务器对账户的处理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountHostingState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the holder's own use of the account, which is gmeow:AccountStatus, and for the liveness of the whole service, which is gmeow:ServiceStatus."
+msgstr "不要用于持有者自身对账户的使用状态（使用 gmeow:AccountStatus），也不要用于整个服务的运行状态（使用 gmeow:ServiceStatus）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountHostingState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select one of the gmeow:hostingState individuals, and add an individual, never a subclass, for a state that a server reports and the set lacks."
+msgstr "选用一个 gmeow:hostingState 个体；对于服务器报告而集合中缺少的状态，新增个体，绝不建立子类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountHostingState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "account hosting state"
+msgstr "账户托管状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountHostingState|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an online account to the state in which a server holds it over a period."
+msgstr "将在线账户关联到服务器在某一期间内保持该账户的状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountHostingState|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceAccount gmeow:accountHostingState gmeow:hostingStateSuspended {| gmeow:accordingTo ex:server ; gmeow:validFrom \"2026-04-01T00:00:00Z\"^^xsd:dateTime ; gmeow:validUntil \"2026-04-10T00:00:00Z\"^^xsd:dateTime |} ."
+msgstr "ex:aliceAccount gmeow:accountHostingState gmeow:hostingStateSuspended {| gmeow:accordingTo ex:server ; gmeow:validFrom \"2026-04-01T00:00:00Z\"^^xsd:dateTime ; gmeow:validUntil \"2026-04-10T00:00:00Z\"^^xsd:dateTime |} ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountHostingState|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Deliberately not functional: successive states of one account coexist, each with its own period, and two servers may report different states for the same period."
+msgstr "有意不设为函数性：一个账户的先后状态并存，各有其期间；两个服务器也可以就同一期间报告不同状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountHostingState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record what a server reports about an account, so that the state at an instant can be read back."
+msgstr "用于记录服务器对账户的报告，以便读回某一时刻的状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountHostingState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the holder's use of the account, which is gmeow:accountStatus, and for the end of the account, which ends its gmeow:existenceInterval."
+msgstr "不要用于持有者对账户的使用状态（使用 gmeow:accountStatus），也不要用于账户的终止（账户终止即其 gmeow:existenceInterval 结束）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountHostingState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State one value for each period, put gmeow:validFrom and gmeow:validUntil on the statement's reifier, and name the reporting server there with gmeow:accordingTo."
+msgstr "每个期间陈述一个值，在该陈述的具体化节点上写明 gmeow:validFrom 和 gmeow:validUntil，并用 gmeow:accordingTo 指明报告的服务器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostingStateActive|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosting active"
+msgstr "托管活动"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostingStateActive|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The server hosts the account and serves its content."
+msgstr "服务器托管该账户并提供其内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostingStateDeactivated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosting deactivated"
+msgstr "托管停用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostingStateDeactivated|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The holder has paused the account at the server; its content is kept and is not served."
+msgstr "持有者已在服务器上暂停使用该账户；其内容予以保留但不提供。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostingStateSuspended|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosting suspended"
+msgstr "托管暂停"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostingStateSuspended|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The server has paused the account for a limited time."
+msgstr "服务器已在有限时间内暂停该账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostingStateTakenDown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosting taken down"
+msgstr "托管下架"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostingStateTakenDown|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The server has withdrawn the account with no stated end; the withdrawal can still be reversed."
+msgstr "服务器已撤下该账户且未说明期限；撤下仍可撤销。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHandleAtInstant|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Before the change of handle, the account has its first handle."
+msgstr "更改用户名之前，账户使用其第一个用户名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHandleNow|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The handle that is in force now is the one whose period is still open."
+msgstr "当前有效的用户名是其期间仍未结束的那一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqSigningKeyAtInstant|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Before the rotation the first signing key is bound. The recovery keys and the encapsulation key are bound at the same instant and are not returned, because the question selects by role."
+msgstr "轮换之前，绑定的是第一个签名密钥。恢复密钥和封装密钥在同一时刻也已绑定，但不予返回，因为该问题按角色选择。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqSigningKeyNow|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After the rotation only the second signing key is in force."
+msgstr "轮换之后，只有第二个签名密钥有效。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqRecoveryKeysAtInstant|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Before the change of recovery key, the first and second recovery keys are in force. Position zero has the most authority."
+msgstr "更换恢复密钥之前，第一个和第二个恢复密钥有效。位置零的权限最高。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqRecoveryKeysNow|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After the change, the third recovery key takes position zero and the second keeps position one. The replaced key is not returned."
+msgstr "更换之后，第三个恢复密钥占据位置零，第二个保持位置一。被替换的密钥不予返回。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHostingStateAtInstant|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "During the suspension the server reports the account as suspended."
+msgstr "暂停期间，服务器报告该账户为暂停状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHostingStateNow|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After the suspension the server reports the account as active again."
+msgstr "暂停结束后，服务器再次报告该账户为活动状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAccountsExistingAtInstant|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "All three accounts exist at this instant, although the server has taken one of them down: a hosting state does not end an account."
+msgstr "这三个账户在该时刻均存在，尽管服务器已下架其中一个：托管状态并不终结账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAccountsExistingNow|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The account whose lifetime has ended is not returned. Its record stays."
+msgstr "存续期已结束的账户不予返回。其记录仍然保留。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAuthorizedOperations|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Each operation after the first is supported by a recovery binding that was in force immediately before it. A recovery key can authorize its own replacement. The late operation has no row."
+msgstr "第一个操作之后的每个操作都有在其之前一刻有效的恢复绑定支持。恢复密钥可以授权对自身的替换。迟到的操作没有结果行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqOperationWithoutRecoveryAuthority|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Counterexample: an operation after the first one names a key whose recovery binding had ended before the operation was made, so the key was not a recovery key at that instant."
+msgstr "反例：第一个操作之后的某个操作指明了一个密钥，其恢复绑定在该操作作出之前已经结束，因此该密钥在当时不是恢复密钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqSigningKeyWithoutRecoveryAuthority|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Counterexample: a signing key in force at the instant with no recovery binding in force at that instant is valid for signing and not for recovery. A key whose recovery binding has ended is returned, and a key whose recovery binding is in force is not."
+msgstr "反例：在该时刻有效、且在该时刻没有有效恢复绑定的签名密钥，可用于签名而不可用于恢复。恢复绑定已结束的密钥会返回；恢复绑定仍有效的密钥不返回。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/saAccountFactsMergeNothing|https://blackcatinformatics.ca/gmeow/saRationale"
+msgid "gmeow:accountDid, gmeow:accountName and gmeow:holdsAccount MUST NOT carry a characteristic that makes a shared value identify two accounts or two holders. A shared DID is a reported fault, and a shared handle or a second holder is ordinary data."
+msgstr "gmeow:accountDid、gmeow:accountName 和 gmeow:holdsAccount 不得带有使共享值等同两个账户或两个持有者的特征。共享的 DID 是要报告的错误；共享的用户名或第二个持有者是普通数据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/saAccountHostingStates|https://blackcatinformatics.ca/gmeow/saRationale"
+msgid "The four hosting states MUST exist, MUST NOT double as holder usage statuses, and gmeow:accountHostingState MUST NOT be functional, because successive states of one account coexist."
+msgstr "四个托管状态必须存在，不得兼作持有者的使用状态；gmeow:accountHostingState 不得为函数性，因为一个账户的先后状态并存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AccountDidUniquenessConstraint|https://blackcatinformatics.ca/logic/message"
+msgid "One gmeow:accountDid value names one gmeow:OnlineAccount; two account nodes carry the same DID."
+msgstr "一个 gmeow:accountDid 值指称一个 gmeow:OnlineAccount；两个账户节点带有相同的 DID。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/ecSharedDid|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "Two gmeow:OnlineAccount nodes carry the same gmeow:accountDid value, so gmeow:AccountDidUniquenessConstraint MUST report a violation."
+msgstr "两个 gmeow:OnlineAccount 节点带有相同的 gmeow:accountDid 值，因此 gmeow:AccountDidUniquenessConstraint 必须报告违规。"
