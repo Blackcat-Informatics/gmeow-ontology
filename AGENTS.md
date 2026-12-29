@@ -324,6 +324,7 @@ bundled first so it can be `gmeow`.
 | Breadth lanes (CI only) | `make heavy` |
 | Off-gate heavy Rust suite | `make maint-rust-heavy` |
 | Import the produced Pydantic wheel and check it against the packed schema | `make maint-pydantic-conformance` |
+| Install reviewed dependency skills (trusted setup, not verification; outside `make check`) | `cargo raf-census discovery-skills --workspace . --git https://github.com/Blackcat-Informatics/purrdf=<purrdf checkout at the locked commit> --sync`, run with cargo-raf-census 0.12.0, the release that wrote `raf-skills.ttl`. A repeat run leaves unchanged files untouched. The installed copies under `.agents/skills` and `.claude/skills` are local setup outputs; `raf-skills.ttl` is the tracked review record. |
 
 Targets prefixed `maint-` are maintainer work (network, Docker, heavyweight or report-only) and stay
 outside `make check`.
