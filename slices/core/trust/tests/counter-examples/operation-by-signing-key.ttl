@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# An identity operation that names a key bound to the account for repository signing only.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/trust/tests/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+ex:account a gmeow:OnlineAccount .
+ex:key a gmeow:CryptographicKey ; gmeow:keyScheme gmeow:keySchemeMultikey .
+ex:binding a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:boundToKey ex:key )>> ;
+    gmeow:keyRole gmeow:keyRoleRepositorySigning ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime .
+ex:operation a gmeow:IdentityOperation ;
+    gmeow:operationAccount ex:account ;
+    gmeow:authorizingKey ex:key .

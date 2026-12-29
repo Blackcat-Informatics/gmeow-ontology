@@ -1,0 +1,201 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Worked example: the keys, recovery authority and lifetime of an AT Protocol account, with
+# synthetic identities. Each changing fact is a reifier with gmeow:validFrom and
+# gmeow:validUntil. The account's own lifetime is its gmeow:existenceInterval.
+#
+# Cases in this file:
+#   signing key rotation    ex:opRotateSigning, authorized by the second recovery key.
+#   change of recovery key  ex:opChangeRecovery, authorized by the recovery key that it replaces.
+#   late operation (counterexample) ex:opLate names ex:recoveryOne after its binding ended,
+#                           so it starts and ends nothing.
+#   signing key without recovery authority (counterexample) ex:sigTwo and ex:sigFour of
+#                           ex:accountTwo.
+#   hosting state           ex:account is suspended for some days; ex:closedAccount is
+#                           deactivated, taken down and then ends.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://example.org/atproto-recovery/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# --- Agents. The holder of a recovery key is the party with recovery authority.
+ex:carol     a gmeow:Person .
+ex:custodian a gmeow:Organization .
+ex:server    a gmeow:SoftwareAgent .
+
+# --- Accounts. The DID never changes, so it carries no period; the account's lifetime does.
+ex:network a gmeow:OnlineService ; gmeow:serviceStatus gmeow:serviceStatusLive .
+ex:account a gmeow:OnlineAccount ;
+    gmeow:accountDid "did:plc:examplegamma000000000003" ;
+    gmeow:accountService ex:network ;
+    gmeow:existenceInterval ex:accountLife .
+ex:accountLife a gmeow:TimeInterval ;
+    gmeow:hasTemporalFrame gmeow:temporalFrameUTCGregorian ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime .
+ex:closedAccount a gmeow:OnlineAccount ;
+    gmeow:accountDid "did:plc:exampledelta000000000004" ;
+    gmeow:accountService ex:network ;
+    gmeow:existenceInterval ex:closedAccountLife .
+ex:closedAccountLife a gmeow:TimeInterval ;
+    gmeow:hasTemporalFrame gmeow:temporalFrameUTCGregorian ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-03-15T00:00:00Z"^^xsd:dateTime .
+
+# --- A second account. Its signing keys differ in the recovery authority that they also hold.
+ex:accountTwo a gmeow:OnlineAccount ;
+    gmeow:accountDid "did:plc:exampleepsilon00000005" ;
+    gmeow:accountService ex:network ;
+    gmeow:existenceInterval ex:accountTwoLife .
+ex:accountTwoLife a gmeow:TimeInterval ;
+    gmeow:hasTemporalFrame gmeow:temporalFrameUTCGregorian ;
+    gmeow:validFrom "2026-02-01T00:00:00Z"^^xsd:dateTime .
+ex:sigTwo a gmeow:CryptographicKey ;
+    gmeow:keyScheme gmeow:keySchemeMultikey ; gmeow:keyMaterial "zSyntheticSigningSeparate" .
+ex:bindSigningSeparate a gmeow:InformationObject ;
+    rdf:reifies <<( ex:accountTwo gmeow:boundToKey ex:sigTwo )>> ;
+    gmeow:keyRole gmeow:keyRoleRepositorySigning ;
+    gmeow:validFrom "2026-02-01T00:00:00Z"^^xsd:dateTime .
+
+ex:sigThree a gmeow:CryptographicKey ;
+    gmeow:keyScheme gmeow:keySchemeMultikey ; gmeow:keyMaterial "zSyntheticSigningRecoverable" .
+ex:bindSigningRecoverable a gmeow:InformationObject ;
+    rdf:reifies <<( ex:accountTwo gmeow:boundToKey ex:sigThree )>> ;
+    gmeow:keyRole gmeow:keyRoleRepositorySigning ;
+    gmeow:validFrom "2026-02-01T00:00:00Z"^^xsd:dateTime .
+ex:bindRecoveryInForce a gmeow:InformationObject ;
+    rdf:reifies <<( ex:accountTwo gmeow:boundToKey ex:sigThree )>> ;
+    gmeow:keyRole gmeow:keyRoleIdentityRecovery ;
+    gmeow:entryOrdinal 0 ;
+    gmeow:validFrom "2026-02-01T00:00:00Z"^^xsd:dateTime .
+
+ex:sigFour a gmeow:CryptographicKey ;
+    gmeow:keyScheme gmeow:keySchemeMultikey ; gmeow:keyMaterial "zSyntheticSigningFormerRecovery" .
+ex:bindSigningFormerRecovery a gmeow:InformationObject ;
+    rdf:reifies <<( ex:accountTwo gmeow:boundToKey ex:sigFour )>> ;
+    gmeow:keyRole gmeow:keyRoleRepositorySigning ;
+    gmeow:validFrom "2026-02-01T00:00:00Z"^^xsd:dateTime .
+ex:bindRecoveryEnded a gmeow:InformationObject ;
+    rdf:reifies <<( ex:accountTwo gmeow:boundToKey ex:sigFour )>> ;
+    gmeow:keyRole gmeow:keyRoleIdentityRecovery ;
+    gmeow:entryOrdinal 1 ;
+    gmeow:validFrom "2026-02-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-04-01T00:00:00Z"^^xsd:dateTime .
+
+# --- Handles.
+ex:handleOne a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:accountName "carol.example.test" )>> ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-06-01T00:00:00Z"^^xsd:dateTime .
+ex:handleTwo a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:accountName "carol.example.org" )>> ;
+    gmeow:validFrom "2026-06-01T00:00:00Z"^^xsd:dateTime .
+
+# --- Keys.
+ex:signingOne a gmeow:CryptographicKey ;
+    gmeow:keyScheme gmeow:keySchemeMultikey ; gmeow:keyMaterial "zSyntheticSigningOne" .
+ex:signingTwo a gmeow:CryptographicKey ;
+    gmeow:keyScheme gmeow:keySchemeMultikey ; gmeow:keyMaterial "zSyntheticSigningTwo" .
+ex:recoveryOne a gmeow:CryptographicKey ;
+    gmeow:keyScheme gmeow:keySchemeMultikey ; gmeow:keyMaterial "zSyntheticRecoveryOne" .
+ex:recoveryTwo a gmeow:CryptographicKey ;
+    gmeow:keyScheme gmeow:keySchemeMultikey ; gmeow:keyMaterial "zSyntheticRecoveryTwo" .
+ex:recoveryThree a gmeow:CryptographicKey ;
+    gmeow:keyScheme gmeow:keySchemeMultikey ; gmeow:keyMaterial "zSyntheticRecoveryThree" .
+ex:messageKey a gmeow:CryptographicKey ;
+    gmeow:keyScheme gmeow:keySchemeMultikey ; gmeow:keyMaterial "zSyntheticMessageKey" .
+
+ex:holdRecoveryOne a gmeow:InformationObject ;
+    rdf:reifies <<( ex:carol gmeow:holdsKey ex:recoveryOne )>> ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime .
+ex:holdRecoveryTwo a gmeow:InformationObject ;
+    rdf:reifies <<( ex:custodian gmeow:holdsKey ex:recoveryTwo )>> ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime .
+
+# --- Bindings. The role and the period are on the binding, not on the key.
+ex:bindSigningOne a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:boundToKey ex:signingOne )>> ;
+    gmeow:keyRole gmeow:keyRoleRepositorySigning ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-03-01T00:00:00Z"^^xsd:dateTime .
+ex:bindSigningTwo a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:boundToKey ex:signingTwo )>> ;
+    gmeow:keyRole gmeow:keyRoleRepositorySigning ;
+    gmeow:validFrom "2026-03-01T00:00:00Z"^^xsd:dateTime .
+ex:bindMessageKey a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:boundToKey ex:messageKey )>> ;
+    gmeow:keyRole gmeow:keyRoleKeyEncapsulation ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime .
+# Recovery keys in order: ordinal zero has the most authority.
+ex:bindRecoveryOne a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:boundToKey ex:recoveryOne )>> ;
+    gmeow:keyRole gmeow:keyRoleIdentityRecovery ;
+    gmeow:entryOrdinal "0"^^xsd:nonNegativeInteger ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-05-01T00:00:00Z"^^xsd:dateTime .
+ex:bindRecoveryTwo a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:boundToKey ex:recoveryTwo )>> ;
+    gmeow:keyRole gmeow:keyRoleIdentityRecovery ;
+    gmeow:entryOrdinal "1"^^xsd:nonNegativeInteger ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime .
+ex:bindRecoveryThree a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:boundToKey ex:recoveryThree )>> ;
+    gmeow:keyRole gmeow:keyRoleIdentityRecovery ;
+    gmeow:entryOrdinal "0"^^xsd:nonNegativeInteger ;
+    gmeow:validFrom "2026-05-01T00:00:00Z"^^xsd:dateTime .
+
+# --- Identity operations.
+ex:opCreate a gmeow:IdentityOperation ;
+    gmeow:operationAccount ex:account ;
+    gmeow:authorizingKey ex:recoveryOne ;
+    gmeow:dateCreated "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:startsClaim ex:handleOne , ex:bindSigningOne , ex:bindRecoveryOne , ex:bindRecoveryTwo .
+ex:opRotateSigning a gmeow:IdentityOperation ;
+    gmeow:operationAccount ex:account ;
+    gmeow:authorizingKey ex:recoveryTwo ;
+    gmeow:dateCreated "2026-03-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:endsClaim ex:bindSigningOne ;
+    gmeow:startsClaim ex:bindSigningTwo .
+ex:opChangeRecovery a gmeow:IdentityOperation ;
+    gmeow:operationAccount ex:account ;
+    gmeow:authorizingKey ex:recoveryOne ;
+    gmeow:dateCreated "2026-05-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:endsClaim ex:bindRecoveryOne ;
+    gmeow:startsClaim ex:bindRecoveryThree .
+ex:opChangeHandle a gmeow:IdentityOperation ;
+    gmeow:operationAccount ex:account ;
+    gmeow:authorizingKey ex:recoveryThree ;
+    gmeow:dateCreated "2026-06-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:endsClaim ex:handleOne ;
+    gmeow:startsClaim ex:handleTwo .
+# Counterexample: the key's recovery binding ended on 2026-05-01.
+ex:opLate a gmeow:IdentityOperation ;
+    gmeow:operationAccount ex:account ;
+    gmeow:authorizingKey ex:recoveryOne ;
+    gmeow:dateCreated "2026-08-01T00:00:00Z"^^xsd:dateTime .
+
+# --- Hosting states, as the server reports them.
+ex:stateActiveOne a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:accountHostingState gmeow:hostingStateActive )>> ;
+    gmeow:accordingTo ex:server ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-04-01T00:00:00Z"^^xsd:dateTime .
+ex:stateSuspended a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:accountHostingState gmeow:hostingStateSuspended )>> ;
+    gmeow:accordingTo ex:server ;
+    gmeow:validFrom "2026-04-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-04-10T00:00:00Z"^^xsd:dateTime .
+ex:stateActiveTwo a gmeow:InformationObject ;
+    rdf:reifies <<( ex:account gmeow:accountHostingState gmeow:hostingStateActive )>> ;
+    gmeow:accordingTo ex:server ;
+    gmeow:validFrom "2026-04-10T00:00:00Z"^^xsd:dateTime .
+ex:closedStateDeactivated a gmeow:InformationObject ;
+    rdf:reifies <<( ex:closedAccount gmeow:accountHostingState gmeow:hostingStateDeactivated )>> ;
+    gmeow:accordingTo ex:server ;
+    gmeow:validFrom "2026-01-20T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-02-10T00:00:00Z"^^xsd:dateTime .
+ex:closedStateTakenDown a gmeow:InformationObject ;
+    rdf:reifies <<( ex:closedAccount gmeow:accountHostingState gmeow:hostingStateTakenDown )>> ;
+    gmeow:accordingTo ex:server ;
+    gmeow:validFrom "2026-02-10T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-03-15T00:00:00Z"^^xsd:dateTime .

@@ -410,8 +410,8 @@ msgid "bound to key"
 msgstr "绑定到密钥"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A claimed binding from an agent or standpoint to a cryptographic key used to authenticate that vantage under a relying policy."
-msgstr "断言代理或立场与某密码学密钥绑定，用于按依赖方策略认证该视角。"
+msgid "A claimed binding from an agent, online account or standpoint to a cryptographic key that authenticates it, or acts for it in the binding's gmeow:keyRole, under a relying policy."
+msgstr "断言代理、在线账户或立场与某密码学密钥绑定；该密钥按依赖方策略认证其身份，或以该绑定的 gmeow:keyRole 所示角色代其行事。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:observer gmeow:boundToKey ex:observerKey ."
@@ -422,16 +422,16 @@ msgid "A binding assertion is evidence to evaluate, not self-granted authority. 
 msgstr "绑定断言是待评估的证据，不是自行授予的权威。密钥是实体，短密钥标识符并非唯一绑定。轮换及有争议的绑定可以并存。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to state the vantage-to-key binding checked by a consumer admission policy."
-msgstr "用于声明使用方准入策略需要检查的视角与密钥绑定。"
+msgid "Use to state a binding to a key that a consumer admission policy checks, and for every key of an account that can be replaced while the account stays the same."
+msgstr "用于声明使用方准入策略需要检查的密钥绑定，以及账户保持不变而可以更换的每一个账户密钥。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid inferring observer identity from the signer, accepting an untrusted binding or treating key possession alone as authorization."
 msgstr "不要从签名者推断观察者身份，不要接受不可信绑定，也不要将持有密钥等同于授权。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Reference a CryptographicKey, retain dated and attributed binding evidence, and check it against the verified signature and selected policy; reuse Certification for an agent-key attestation."
-msgstr "引用 CryptographicKey，保留带日期及归属的绑定证据，并按所选策略与已验证签名核对；代理与密钥的认证复用 Certification。"
+msgid "Reference a CryptographicKey, put the period, the gmeow:keyRole and the attribution on the statement's reifier, and check the binding against the verified signature and selected policy; reuse Certification for an agent-key attestation."
+msgstr "引用 CryptographicKey，在该陈述的具体化节点上记录期间、gmeow:keyRole 及归属，并按所选策略与已验证签名核对该绑定；代理与密钥的认证复用 Certification。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/introducerAmount|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "introducer amount"
@@ -566,13 +566,277 @@ msgid "key purpose"
 msgstr "密钥用途"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The role a cryptographic key plays for its owner, such as repository signing, key encapsulation or recovery."
-msgstr "密码密钥对其所有者所承担的角色，例如仓库签名、密钥封装或恢复。"
+msgid "The purpose of a cryptographic key in the words of its source, as free text on the key."
+msgstr "以来源的措辞写在密钥上的自由文本，说明密码学密钥的用途。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to state what a key is for when its format alone, given by gmeow:keyScheme, does not say."
-msgstr "当仅凭 gmeow:keyScheme 给出的格式无法说明密钥用途时，用于说明密钥的用途。"
+msgid "Use to keep a source's own description of what a key is for."
+msgstr "用于保留来源自身对密钥用途的描述。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid it to give the key's format, which is gmeow:keyScheme, and avoid it for a key's validity period."
-msgstr "不要用于说明密钥格式（格式使用 gmeow:keyScheme），也不要用于密钥的有效期。"
+msgid "Avoid it to select a key by its role, which is gmeow:keyRole on the binding, to give the key's format, which is gmeow:keyScheme, and for a key's validity period."
+msgstr "不要用于按角色选择密钥（角色使用绑定上的 gmeow:keyRole），不要用于说明密钥格式（格式使用 gmeow:keyScheme），也不要用于密钥的有效期。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountKey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an online account to the cryptographic key that is its identifier, as the key of a Nostr account is. Another key is then another account, so the statement has no period and no role."
+msgstr "将在线账户关联到作为其标识符的密码学密钥，例如 Nostr 账户的密钥。此时另一个密钥即另一个账户，因此该陈述没有期间，也没有角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a key that the account can replace, such as the signing or recovery key of an account named by a DID (use gmeow:boundToKey), for the agent that holds the key (use gmeow:holdsKey) and for an attestation about the binding (gmeow:Certification)."
+msgstr "不要用于账户可以更换的密钥，例如由 DID 标识的账户的签名密钥或恢复密钥（使用 gmeow:boundToKey），不要用于持有密钥的代理（使用 gmeow:holdsKey），也不要用于对绑定的证明（gmeow:Certification）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the attested binding of a key to an identity (that is gmeow:Certification, which is perspectival and dated) and for an account's key (use gmeow:boundToKey, or gmeow:accountKey where the key is the account's identifier); holding is possession, not third-party vouching."
+msgstr "不要用于经证明的密钥与身份绑定（使用 gmeow:Certification，它依视角而定并带日期），也不要用于账户的密钥（使用 gmeow:boundToKey；若密钥即账户标识符，则使用 gmeow:accountKey）；持有是占有，不是第三方担保。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CryptographicKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the key, name its format with the functional gmeow:keyScheme, carry source-variable identifiers (gmeow:fingerprint, gmeow:keyId, gmeow:keyMaterial, gmeow:keyAlgorithm, gmeow:keyExpiresAt) non-functionally, and link it to its holder with gmeow:holdsKey and to an account with gmeow:boundToKey, or with gmeow:accountKey where the key is the account's identifier."
+msgstr "创建密钥，用函数性属性 gmeow:keyScheme 指明其格式，以非函数性方式记录随来源变化的标识（gmeow:fingerprint、gmeow:keyId、gmeow:keyMaterial、gmeow:keyAlgorithm、gmeow:keyExpiresAt），用 gmeow:holdsKey 关联持有者，用 gmeow:boundToKey 关联账户；若密钥即账户标识符，则用 gmeow:accountKey。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Key Role"
+msgstr "密钥角色"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What a key is bound to do for an account or agent, such as sign its repository or recover its identity. A value vocabulary of individuals; open set."
+msgstr "密钥受绑定为账户或代理所做的事，例如签署其仓库或恢复其身份。由个体组成的值词汇表；开放集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:keyRoleIdentityRecovery a gmeow:KeyRole ."
+msgstr "gmeow:keyRoleIdentityRecovery a gmeow:KeyRole ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary of gmeow:keyRole, so that a key can be selected by what it is bound to do."
+msgstr "用作 gmeow:keyRole 的值词汇表，以便按密钥受绑定所做的事来选择密钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the format of a key, which is gmeow:KeyScheme, and avoid a subclass of gmeow:CryptographicKey for each role."
+msgstr "不要用于密钥的格式（格式使用 gmeow:KeyScheme），也不要为每个角色建立 gmeow:CryptographicKey 的子类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select one of the gmeow:keyRole individuals on the binding, and add an individual for a role that the set lacks."
+msgstr "在绑定上选用一个 gmeow:keyRole 个体；集合中缺少的角色以新增个体表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "key role"
+msgstr "密钥角色"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a key binding, the reifier of a gmeow:boundToKey statement, to the one role that the key has under that binding."
+msgstr "将密钥绑定（即 gmeow:boundToKey 陈述的具体化节点）关联到密钥在该绑定下的唯一角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding rdf:reifies <<( ex:aliceAccount gmeow:boundToKey ex:recoveryKey )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:entryOrdinal \"0\"^^xsd:nonNegativeInteger ; gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ."
+msgstr "ex:binding rdf:reifies <<( ex:aliceAccount gmeow:boundToKey ex:recoveryKey )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:entryOrdinal \"0\"^^xsd:nonNegativeInteger ; gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A role states what the binding claims and grants nothing. A key bound for repository signing is a recovery key only where a second binding gives it that role."
+msgstr "角色说明绑定所断言的内容，并不授予任何权限。为仓库签名而绑定的密钥，只有在另有第二个绑定赋予其恢复角色时才是恢复密钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every binding whose key must be selected by role, such as the repository signing key or the recovery keys of an account."
+msgstr "用于其密钥必须按角色选择的每个绑定，例如账户的仓库签名密钥或恢复密钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it on the key itself, and avoid two roles on one binding, because each role has its own period."
+msgstr "不要写在密钥本身上，也不要在一个绑定上写两个角色，因为每个角色有各自的期间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put the role on the binding beside gmeow:validFrom and gmeow:validUntil; mint one binding for each role; and give each recovery binding its zero-based gmeow:entryOrdinal, with the list ordered by authority and zero first."
+msgstr "把角色与 gmeow:validFrom、gmeow:validUntil 一起放在绑定上；每个角色各建一个绑定；并给每个恢复绑定一个从零起的 gmeow:entryOrdinal，列表按权限排序，零位居首。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleRepositorySigning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repository signing"
+msgstr "仓库签名"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleRepositorySigning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The key signs the states of the account's repository. The role gives no authority to change the account's identity."
+msgstr "该密钥签署账户仓库的各个状态。该角色不授予更改账户身份的权限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleIdentityRecovery|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "identity recovery"
+msgstr "身份恢复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleIdentityRecovery|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The key can authorize a change of the account's identity: its keys, its handle and its hosting endpoint. AT Protocol names such a key a rotation key."
+msgstr "该密钥可以授权更改账户的身份：其密钥、用户名和托管端点。AT Protocol 将此类密钥称为轮换密钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleKeyEncapsulation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "key encapsulation"
+msgstr "密钥封装"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleKeyEncapsulation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Others use the key to send a secret to the account. The key signs nothing."
+msgstr "他人使用该密钥向账户发送秘密。该密钥不签署任何内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keySchemeMultikey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Multikey"
+msgstr "Multikey 密钥格式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keySchemeMultikey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A public key written as a multibase string whose first bytes name the key type. The same string is the publicKeyMultibase value of a DID document and the part of a did:key identifier after its prefix."
+msgstr "以 multibase 字符串书写的公钥，其起始字节指明密钥类型。同一字符串既是 DID 文档中 publicKeyMultibase 的值，也是 did:key 标识符前缀之后的部分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Identity Operation"
+msgstr "身份操作"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A signed record that changes the identity of an online account, such as its keys, handle or hosting endpoint, and names the key that authorized the change."
+msgstr "更改在线账户身份（例如其密钥、用户名或托管端点）并指明授权该更改的密钥的已签名记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation a gmeow:IdentityOperation ; gmeow:operationAccount ex:aliceAccount ; gmeow:authorizingKey ex:recoveryKey ; gmeow:endsClaim ex:oldBinding ; gmeow:startsClaim ex:newBinding ."
+msgstr "ex:rotation a gmeow:IdentityOperation ; gmeow:operationAccount ex:aliceAccount ; gmeow:authorizingKey ex:recoveryKey ; gmeow:endsClaim ex:oldBinding ; gmeow:startsClaim ex:newBinding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a key rotation, a change of recovery key or another authorized change of an account's identity."
+msgstr "用于记录密钥轮换、恢复密钥的更换或对账户身份的其他经授权更改。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a signed repository state, which changes content and not identity, and for the bindings that the operation starts or ends."
+msgstr "不要用于已签名的仓库状态（它更改内容而非身份），也不要用于该操作所开始或结束的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the account, the authorizing key and the claims that start and end, and date the record with gmeow:dateCreated. Judge its authority by the bindings in force immediately before it; the first operation of an account is judged by the bindings that it starts."
+msgstr "指明账户、授权密钥以及开始和结束的断言，并用 gmeow:dateCreated 注明记录日期。按该操作之前一刻有效的绑定判断其权限；账户的第一个操作按其自身所开始的绑定判断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operation account"
+msgstr "操作的账户"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an identity operation to the one online account whose identity it changes."
+msgstr "将身份操作关联到其更改身份的唯一在线账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation gmeow:operationAccount ex:aliceAccount ."
+msgstr "ex:rotation gmeow:operationAccount ex:aliceAccount ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every identity operation to name the account that it changes."
+msgstr "用于每个身份操作，指明其更改的账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the agent that made or submitted the operation."
+msgstr "不要用于创建或提交该操作的代理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State exactly one account; a change to a second account is a second operation."
+msgstr "恰好给出一个账户；对第二个账户的更改是第二个操作。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "authorizing key"
+msgstr "授权密钥"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an identity operation to the one key that is recorded as having authorized it."
+msgstr "将身份操作关联到记录为授权该操作的唯一密钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation gmeow:authorizingKey ex:recoveryKey ."
+msgstr "ex:rotation gmeow:authorizingKey ex:recoveryKey ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which recovery key authorized a change of an account's identity."
+msgstr "用于记录哪个恢复密钥授权了对账户身份的更改。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the key that a signature was made with, which is gmeow:signingKey on the signature, and avoid reading it as proof that the signature was verified."
+msgstr "不要用于生成签名的密钥（使用签名上的 gmeow:signingKey），也不要将其理解为签名已获验证的证明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State exactly one key, bound to the same account with the role gmeow:keyRoleIdentityRecovery. Where the signature is kept, attach it with gmeow:hasSignature; its gmeow:signingKey is the same key."
+msgstr "恰好给出一个密钥，该密钥以 gmeow:keyRoleIdentityRecovery 角色绑定到同一账户。若保留了签名，用 gmeow:hasSignature 附上；其 gmeow:signingKey 即同一密钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "starts claim"
+msgstr "开始断言"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an identity operation to a time-scoped claim, the reifier of a statement about the account, whose period begins with the operation."
+msgstr "将身份操作关联到一个有时间范围的断言（即关于账户的陈述的具体化节点），其期间随该操作开始。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation gmeow:startsClaim ex:newBinding ."
+msgstr "ex:rotation gmeow:startsClaim ex:newBinding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the key binding, handle or hosting endpoint that an operation brings into force."
+msgstr "用于指明某操作使之生效的密钥绑定、用户名或托管端点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an operation that was not accepted, because such an operation brings nothing into force."
+msgstr "不要用于未被接受的操作，因为这样的操作不会使任何内容生效。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point at the reifier, whose gmeow:validFrom equals the date of the operation."
+msgstr "指向具体化节点，其 gmeow:validFrom 等于该操作的日期。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ends claim"
+msgstr "结束断言"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an identity operation to a time-scoped claim, the reifier of a statement about the account, whose period ends with the operation."
+msgstr "将身份操作关联到一个有时间范围的断言（即关于账户的陈述的具体化节点），其期间随该操作结束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation gmeow:endsClaim ex:oldBinding ."
+msgstr "ex:rotation gmeow:endsClaim ex:oldBinding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the key binding, handle or hosting endpoint that an operation takes out of force."
+msgstr "用于指明某操作使之失效的密钥绑定、用户名或托管端点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the withdrawal of a claim that was wrong; the ended claim was true for its period and stays on record."
+msgstr "不要用于撤回错误的断言；已结束的断言在其期间内为真，并继续保留在记录中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point at the reifier, whose gmeow:validUntil equals the date of the operation."
+msgstr "指向具体化节点，其 gmeow:validUntil 等于该操作的日期。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Identity operation authorization constraint"
+msgstr "身份操作授权约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: the gmeow:authorizingKey of an identity operation has a gmeow:boundToKey binding from the same account with the role gmeow:keyRoleIdentityRecovery. A key bound only for repository signing authorizes no operation."
+msgstr "封闭世界完整性约束：身份操作的 gmeow:authorizingKey 须有来自同一账户、角色为 gmeow:keyRoleIdentityRecovery 的 gmeow:boundToKey 绑定。仅为仓库签名而绑定的密钥不能授权任何操作。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint checks the account and the role, not the period. Whether the binding was in force when the operation was made is a comparison of timestamps, which a competency question of the accounts slice answers."
+msgstr "该约束检查账户和角色，不检查期间。操作作出时绑定是否有效属于时间戳比较，由 accounts 切片的一个能力问题回答。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject an identity operation whose authorizing key was never a recovery key of the account."
+msgstr "用于拒绝其授权密钥从未是该账户恢复密钥的身份操作。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading conformance as proof that the key was a recovery key at that instant, or that a signature was verified."
+msgstr "不要将符合该约束理解为该密钥在当时是恢复密钥的证明，或签名已获验证的证明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the binding of every recovery key on record after it ends, so that past operations still find it."
+msgstr "每个恢复密钥的绑定在结束后仍予保留，以便过去的操作仍能找到它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|https://blackcatinformatics.ca/logic/message"
+msgid "The gmeow:authorizingKey of a gmeow:IdentityOperation must be bound to the gmeow:operationAccount with gmeow:keyRole gmeow:keyRoleIdentityRecovery."
+msgstr "gmeow:IdentityOperation 的 gmeow:authorizingKey 必须以 gmeow:keyRole gmeow:keyRoleIdentityRecovery 绑定到其 gmeow:operationAccount。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/trust/tests/cqKeySchemes|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "GMEOW must model key schemes: PGP, X.509, SSH, Nostr, Multikey."
+msgstr "GMEOW 必须为以下密钥格式建模：PGP、X.509、SSH、Nostr、Multikey。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/trust/tests/saKeyRolesOnBindings|https://blackcatinformatics.ca/gmeow/saRationale"
+msgid "The role of a key is a value on its time-scoped binding and not on the key, the three seeded roles exist, and a multibase public key has its own key scheme."
+msgstr "密钥的角色是其有时间范围的绑定上的值，而不是密钥本身的值；预置的三个角色存在；multibase 公钥有自己的密钥格式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/trust/tests/ecOperationByRecoveryKey|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "The authorizing key has a gmeow:boundToKey binding from the operation's account with the role gmeow:keyRoleIdentityRecovery."
+msgstr "授权密钥具有来自该操作账户的 gmeow:boundToKey 绑定，角色为 gmeow:keyRoleIdentityRecovery。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/trust/tests/ecOperationBySigningKey|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "The authorizing key is bound to the account for repository signing only, so gmeow:IdentityOperationAuthorizationConstraint MUST report a violation."
+msgstr "授权密钥仅为仓库签名而绑定到账户，因此 gmeow:IdentityOperationAuthorizationConstraint 必须报告违规。"

@@ -49,7 +49,7 @@ gmeow:CryptographicKey
     skos:example "ex:lillithKey a gmeow:CryptographicKey ; gmeow:keyScheme gmeow:keySchemePGP ; gmeow:fingerprint \"A1B2...\" ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid for the binding of a key to an identity (that is gmeow:Certification) and for an act of signing (that is gmeow:CryptographicSignature); the key is the material, not the attestation or the signature it produces."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    gmeow:howToUse "Mint the key, name its format with the functional gmeow:keyScheme, carry source-variable identifiers (gmeow:fingerprint, gmeow:keyId, gmeow:keyMaterial, gmeow:keyAlgorithm, gmeow:keyExpiresAt) non-functionally, and link it to its holder with gmeow:holdsKey and to an account with gmeow:accountKey."@x-gmeow-english ;
+    gmeow:howToUse "Mint the key, name its format with the functional gmeow:keyScheme, carry source-variable identifiers (gmeow:fingerprint, gmeow:keyId, gmeow:keyMaterial, gmeow:keyAlgorithm, gmeow:keyExpiresAt) non-functionally, and link it to its holder with gmeow:holdsKey and to an account with gmeow:boundToKey, or with gmeow:accountKey where the key is the account's identifier."@x-gmeow-english ;
     gmeow:useWhen "Use to model a public key, certificate, or key material as a first-class entity that an agent holds, a certification vouches for, and a signature is made with — across OpenPGP, X.509, SSH, or Nostr."@x-gmeow-english .
 
 gmeow:CryptographicSignature
@@ -136,13 +136,13 @@ gmeow:TrustAssertion
 
 gmeow:accountKey
     a logic:ObjectProperty ;
-    rdfs:domain gmeow:OnlineAccount ;
+    logic:domain gmeow:OnlineAccount ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
     rdfs:label "account key"@x-gmeow-english ;
-    rdfs:range gmeow:CryptographicKey ;
-    skos:definition "Relates an online account to the cryptographic key that identifies it — the seam joining a decentralized-identity account (e.g. a Nostr account's nostrPubkey literal) to the key as a first-class entity."@x-gmeow-english ;
+    logic:range gmeow:CryptographicKey ;
+    skos:definition "Relates an online account to the cryptographic key that is its identifier, as the key of a Nostr account is. Another key is then another account, so the statement has no period and no role."@x-gmeow-english ;
     skos:example "ex:nostrAccount gmeow:accountKey ex:nostrKey ."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid for the agent that holds the key (use gmeow:holdsKey) and for an attestation about the binding (gmeow:Certification); this is the account↔key seam, not the agent↔key or the vouching relation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a key that the account can replace, such as the signing or recovery key of an account named by a DID (use gmeow:boundToKey), for the agent that holds the key (use gmeow:holdsKey) and for an attestation about the binding (gmeow:Certification)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     gmeow:howToUse "Point the gmeow:OnlineAccount at its identifying gmeow:CryptographicKey, then reach the key's scheme, fingerprint, and certifications through the key entity rather than restating them on the account."@x-gmeow-english ;
     gmeow:useWhen "Use to join a decentralized-identity account to the key that identifies it — promoting an account's raw pubkey literal (e.g. a Nostr nostrPubkey) into a first-class gmeow:CryptographicKey."@x-gmeow-english .
@@ -227,13 +227,13 @@ gmeow:fingerprint
 
 gmeow:holdsKey
     a logic:ObjectProperty ;
-    rdfs:domain gmeow:Agent ;
+    logic:domain gmeow:Agent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
     rdfs:label "holds key"@x-gmeow-english ;
-    rdfs:range gmeow:CryptographicKey ;
+    logic:range gmeow:CryptographicKey ;
     skos:definition "Relates an agent to a cryptographic key it holds. The period over which the agent held the key may be carried with gmeow:validFrom/validUntil on this statement."@x-gmeow-english ;
     skos:example "ex:lillith gmeow:holdsKey ex:lillithKey ."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid for the attested binding of a key to an identity (that is gmeow:Certification, which is perspectival and dated) and for an account's key (use gmeow:accountKey); holding is possession, not third-party vouching."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the attested binding of a key to an identity (that is gmeow:Certification, which is perspectival and dated) and for an account's key (use gmeow:boundToKey, or gmeow:accountKey where the key is the account's identifier); holding is possession, not third-party vouching."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     gmeow:howToUse "Assert gmeow:holdsKey from the agent to the key, and carry the holding period with gmeow:validFrom / gmeow:validUntil on the statement when a key is rotated or retired."@x-gmeow-english ;
     gmeow:useWhen "Use to record that an agent holds a cryptographic key — the holder-to-key edge that a signature's gmeow:signingKey and a certification's gmeow:certifiedKey both reference."@x-gmeow-english .
@@ -704,12 +704,12 @@ gmeow:boundToKey
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "bound to key"@x-gmeow-english ;
-    skos:definition "A claimed binding from an agent or standpoint to a cryptographic key used to authenticate that vantage under a relying policy."@x-gmeow-english ;
+    skos:definition "A claimed binding from an agent, online account or standpoint to a cryptographic key that authenticates it, or acts for it in the binding's gmeow:keyRole, under a relying policy."@x-gmeow-english ;
     skos:example "ex:observer gmeow:boundToKey ex:observerKey ."@x-gmeow-english ;
     skos:scopeNote "A binding assertion is evidence to evaluate, not self-granted authority. Keys are entities; short key identifiers are not unique bindings. Rotated and disputed bindings may coexist."@x-gmeow-english ;
-    gmeow:useWhen "Use to state the vantage-to-key binding checked by a consumer admission policy."@x-gmeow-english ;
+    gmeow:useWhen "Use to state a binding to a key that a consumer admission policy checks, and for every key of an account that can be replaced while the account stays the same."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid inferring observer identity from the signer, accepting an untrusted binding or treating key possession alone as authorization."@x-gmeow-english ;
-    gmeow:howToUse "Reference a CryptographicKey, retain dated and attributed binding evidence, and check it against the verified signature and selected policy; reuse Certification for an agent-key attestation."@x-gmeow-english .
+    gmeow:howToUse "Reference a CryptographicKey, put the period, the gmeow:keyRole and the attribution on the statement's reifier, and check the binding against the verified signature and selected policy; reuse Certification for an agent-key attestation."@x-gmeow-english .
 
 # OpenPGP amount is an exact protocol octet, independent of probability and confidence.
 gmeow:IntroducerWeight
@@ -777,6 +777,178 @@ gmeow:keyPurpose
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "key purpose"@x-gmeow-english ;
-    skos:definition "The role a cryptographic key plays for its owner, such as repository signing, key encapsulation or recovery."@x-gmeow-english ;
-    gmeow:useWhen "Use to state what a key is for when its format alone, given by gmeow:keyScheme, does not say."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid it to give the key's format, which is gmeow:keyScheme, and avoid it for a key's validity period."@x-gmeow-english .
+    skos:definition "The purpose of a cryptographic key in the words of its source, as free text on the key."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep a source's own description of what a key is for."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to select a key by its role, which is gmeow:keyRole on the binding, to give the key's format, which is gmeow:keyScheme, and for a key's validity period."@x-gmeow-english .
+
+# ── Key roles, recovery authority and identity operations ──────────────────────
+# The role of a key belongs to its binding, not to the key: one key can hold two roles for
+# one account, and each role starts and ends on its own. A binding is the reifier of a
+# gmeow:boundToKey statement, and it carries the role, the period and, in an ordered list
+# of recovery keys, the gmeow:entryOrdinal.
+
+gmeow:KeyRole
+    a logic:AbstractIndividualType ,
+        logic:Class ;
+    logic:subClassOf logic:QualityValue ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Key Role"@x-gmeow-english ;
+    skos:definition "What a key is bound to do for an account or agent, such as sign its repository or recover its identity. A value vocabulary of individuals; open set."@x-gmeow-english ;
+    skos:example "gmeow:keyRoleIdentityRecovery a gmeow:KeyRole ."@x-gmeow-english ;
+    gmeow:useWhen "Use as the value vocabulary of gmeow:keyRole, so that a key can be selected by what it is bound to do."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the format of a key, which is gmeow:KeyScheme, and avoid a subclass of gmeow:CryptographicKey for each role."@x-gmeow-english ;
+    gmeow:howToUse "Select one of the gmeow:keyRole individuals on the binding, and add an individual for a role that the set lacks."@x-gmeow-english .
+
+gmeow:keyRole
+    a logic:ObjectProperty ;
+    logic:domain gmeow:InformationObject ;
+    logic:range gmeow:KeyRole ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "key role"@x-gmeow-english ;
+    skos:definition "Relates a key binding, the reifier of a gmeow:boundToKey statement, to the one role that the key has under that binding."@x-gmeow-english ;
+    skos:example "ex:binding rdf:reifies <<( ex:aliceAccount gmeow:boundToKey ex:recoveryKey )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:entryOrdinal \"0\"^^xsd:nonNegativeInteger ; gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ."@x-gmeow-english ;
+    skos:scopeNote "A role states what the binding claims and grants nothing. A key bound for repository signing is a recovery key only where a second binding gives it that role."@x-gmeow-english ;
+    gmeow:useWhen "Use on every binding whose key must be selected by role, such as the repository signing key or the recovery keys of an account."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it on the key itself, and avoid two roles on one binding, because each role has its own period."@x-gmeow-english ;
+    gmeow:howToUse "Put the role on the binding beside gmeow:validFrom and gmeow:validUntil; mint one binding for each role; and give each recovery binding its zero-based gmeow:entryOrdinal, with the list ordered by authority and zero first."@x-gmeow-english .
+
+gmeow:InformationObject logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty gmeow:keyRole ; logic:maxQualifiedCardinality 1 ; logic:onClass gmeow:KeyRole ] .
+
+gmeow:keyRoleRepositorySigning
+    a gmeow:KeyRole ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "repository signing"@x-gmeow-english ;
+    skos:definition "The key signs the states of the account's repository. The role gives no authority to change the account's identity."@x-gmeow-english .
+
+gmeow:keyRoleIdentityRecovery
+    a gmeow:KeyRole ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "identity recovery"@x-gmeow-english ;
+    skos:definition "The key can authorize a change of the account's identity: its keys, its handle and its hosting endpoint. AT Protocol names such a key a rotation key."@x-gmeow-english .
+
+gmeow:keyRoleKeyEncapsulation
+    a gmeow:KeyRole ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "key encapsulation"@x-gmeow-english ;
+    skos:definition "Others use the key to send a secret to the account. The key signs nothing."@x-gmeow-english .
+
+gmeow:keySchemeMultikey
+    a gmeow:KeyScheme ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "Multikey"@x-gmeow-english ;
+    skos:definition "A public key written as a multibase string whose first bytes name the key type. The same string is the publicKeyMultibase value of a DID document and the part of a did:key identifier after its prefix."@x-gmeow-english .
+
+gmeow:IdentityOperation
+    a logic:Kind ,
+        logic:Class ;
+    logic:subClassOf gmeow:CreativeWork ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Identity Operation"@x-gmeow-english ;
+    skos:definition "A signed record that changes the identity of an online account, such as its keys, handle or hosting endpoint, and names the key that authorized the change."@x-gmeow-english ;
+    skos:example "ex:rotation a gmeow:IdentityOperation ; gmeow:operationAccount ex:aliceAccount ; gmeow:authorizingKey ex:recoveryKey ; gmeow:endsClaim ex:oldBinding ; gmeow:startsClaim ex:newBinding ."@x-gmeow-english ;
+    gmeow:useWhen "Use to record a key rotation, a change of recovery key or another authorized change of an account's identity."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a signed repository state, which changes content and not identity, and for the bindings that the operation starts or ends."@x-gmeow-english ;
+    gmeow:howToUse "Name the account, the authorizing key and the claims that start and end, and date the record with gmeow:dateCreated. Judge its authority by the bindings in force immediately before it; the first operation of an account is judged by the bindings that it starts."@x-gmeow-english .
+
+gmeow:IdentityOperation logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty gmeow:operationAccount ; logic:allValuesFrom gmeow:OnlineAccount ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:operationAccount ; logic:maxQualifiedCardinality 1 ; logic:onClass gmeow:OnlineAccount ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:authorizingKey ; logic:allValuesFrom gmeow:CryptographicKey ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:authorizingKey ; logic:maxQualifiedCardinality 1 ; logic:onClass gmeow:CryptographicKey ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:IdentityOperation ; logic:closureKey "https://blackcatinformatics.ca/gmeow/operationAccount" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:IdentityOperation ; logic:closureKey "https://blackcatinformatics.ca/gmeow/authorizingKey" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:operationAccount
+    a logic:ObjectProperty ;
+    logic:domain gmeow:IdentityOperation ;
+    logic:range gmeow:OnlineAccount ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "operation account"@x-gmeow-english ;
+    skos:definition "Relates an identity operation to the one online account whose identity it changes."@x-gmeow-english ;
+    skos:example "ex:rotation gmeow:operationAccount ex:aliceAccount ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every identity operation to name the account that it changes."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the agent that made or submitted the operation."@x-gmeow-english ;
+    gmeow:howToUse "State exactly one account; a change to a second account is a second operation."@x-gmeow-english .
+
+gmeow:authorizingKey
+    a logic:ObjectProperty ;
+    logic:domain gmeow:IdentityOperation ;
+    logic:range gmeow:CryptographicKey ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "authorizing key"@x-gmeow-english ;
+    skos:definition "Relates an identity operation to the one key that is recorded as having authorized it."@x-gmeow-english ;
+    skos:example "ex:rotation gmeow:authorizingKey ex:recoveryKey ."@x-gmeow-english ;
+    gmeow:useWhen "Use to record which recovery key authorized a change of an account's identity."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the key that a signature was made with, which is gmeow:signingKey on the signature, and avoid reading it as proof that the signature was verified."@x-gmeow-english ;
+    gmeow:howToUse "State exactly one key, bound to the same account with the role gmeow:keyRoleIdentityRecovery. Where the signature is kept, attach it with gmeow:hasSignature; its gmeow:signingKey is the same key."@x-gmeow-english .
+
+gmeow:startsClaim
+    a logic:ObjectProperty ;
+    logic:domain gmeow:IdentityOperation ;
+    logic:range gmeow:InformationObject ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "starts claim"@x-gmeow-english ;
+    skos:definition "Relates an identity operation to a time-scoped claim, the reifier of a statement about the account, whose period begins with the operation."@x-gmeow-english ;
+    skos:example "ex:rotation gmeow:startsClaim ex:newBinding ."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the key binding, handle or hosting endpoint that an operation brings into force."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for an operation that was not accepted, because such an operation brings nothing into force."@x-gmeow-english ;
+    gmeow:howToUse "Point at the reifier, whose gmeow:validFrom equals the date of the operation."@x-gmeow-english .
+
+gmeow:endsClaim
+    a logic:ObjectProperty ;
+    logic:domain gmeow:IdentityOperation ;
+    logic:range gmeow:InformationObject ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "ends claim"@x-gmeow-english ;
+    skos:definition "Relates an identity operation to a time-scoped claim, the reifier of a statement about the account, whose period ends with the operation."@x-gmeow-english ;
+    skos:example "ex:rotation gmeow:endsClaim ex:oldBinding ."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the key binding, handle or hosting endpoint that an operation takes out of force."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the withdrawal of a claim that was wrong; the ended claim was true for its period and stays on record."@x-gmeow-english ;
+    gmeow:howToUse "Point at the reifier, whose gmeow:validUntil equals the date of the operation."@x-gmeow-english .
+
+gmeow:IdentityOperationAuthorizationConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Identity operation authorization constraint"@x-gmeow-english ;
+    skos:definition "A closed-world integrity constraint: the gmeow:authorizingKey of an identity operation has a gmeow:boundToKey binding from the same account with the role gmeow:keyRoleIdentityRecovery. A key bound only for repository signing authorizes no operation."@x-gmeow-english ;
+    skos:scopeNote "The constraint checks the account and the role, not the period. Whether the binding was in force when the operation was made is a comparison of timestamps, which a competency question of the accounts slice answers."@x-gmeow-english ;
+    gmeow:useWhen "Use to reject an identity operation whose authorizing key was never a recovery key of the account."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading conformance as proof that the key was a recovery key at that instant, or that a signature was verified."@x-gmeow-english ;
+    gmeow:howToUse "Keep the binding of every recovery key on record after it ends, so that past operations still find it."@x-gmeow-english ;
+    logic:formalizes gmeow:authorizingKey ;
+    logic:message "The gmeow:authorizingKey of a gmeow:IdentityOperation must be bound to the gmeow:operationAccount with gmeow:keyRole gmeow:keyRoleIdentityRecovery."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "account" ] , [ logic:termIndex 2 ; logic:termVariable "key" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ;
+                logic:and [ a logic:Formula ; logic:relation rdf:type ;
+                        logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:IdentityOperation ] ] ,
+                    [ a logic:Formula ; logic:relation gmeow:operationAccount ;
+                        logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "account" ] ] ,
+                    [ a logic:Formula ; logic:relation gmeow:authorizingKey ;
+                        logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "key" ] ] ] ;
+            logic:consequent [ a logic:Formula ;
+                logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "binding" ] ;
+                logic:exists [ a logic:Formula ;
+                    logic:and [ a logic:Formula ; logic:relation logic:reifiedStatementSubject ;
+                            logic:argument [ logic:termIndex 0 ; logic:termVariable "binding" ] , [ logic:termIndex 1 ; logic:termVariable "account" ] ] ,
+                        [ a logic:Formula ; logic:relation logic:reifiedStatementPredicate ;
+                            logic:argument [ logic:termIndex 0 ; logic:termVariable "binding" ] , [ logic:termIndex 1 ; logic:termIri gmeow:boundToKey ] ] ,
+                        [ a logic:Formula ; logic:relation logic:reifiedStatementObject ;
+                            logic:argument [ logic:termIndex 0 ; logic:termVariable "binding" ] , [ logic:termIndex 1 ; logic:termVariable "key" ] ] ,
+                        [ a logic:Formula ; logic:relation gmeow:keyRole ;
+                            logic:argument [ logic:termIndex 0 ; logic:termVariable "binding" ] , [ logic:termIndex 1 ; logic:termIri gmeow:keyRoleIdentityRecovery ] ] ] ] ] ] .

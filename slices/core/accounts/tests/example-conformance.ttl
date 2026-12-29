@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Example-conformance cells for the account DID rules. The harness validates each file
+# against the constraints derived from accounts/module.ttl.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/tests/> .
+
+ex:ecSharedDid a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/shared-did.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:AccountDidUniquenessConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "Two gmeow:OnlineAccount nodes carry the same gmeow:accountDid value, so gmeow:AccountDidUniquenessConstraint MUST report a violation."@x-gmeow-english .

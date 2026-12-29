@@ -410,8 +410,8 @@ msgid "bound to key"
 msgstr "lié à la clé"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A claimed binding from an agent or standpoint to a cryptographic key used to authenticate that vantage under a relying policy."
-msgstr "Un lien affirmé entre un agent ou point de vue et une clé cryptographique servant à authentifier ce point de vue selon une politique de confiance."
+msgid "A claimed binding from an agent, online account or standpoint to a cryptographic key that authenticates it, or acts for it in the binding's gmeow:keyRole, under a relying policy."
+msgstr "Un lien affirmé entre un agent, un compte en ligne ou un point de vue et une clé cryptographique qui l’authentifie, ou qui agit pour lui dans le gmeow:keyRole du lien, selon une politique de confiance."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:observer gmeow:boundToKey ex:observerKey ."
@@ -422,16 +422,16 @@ msgid "A binding assertion is evidence to evaluate, not self-granted authority. 
 msgstr "Une affirmation de liaison est une preuve à évaluer, pas une autorité autoaccordée. Les clés sont des entités ; les identifiants courts ne sont pas des liaisons uniques. Les liaisons renouvelées ou contestées peuvent coexister."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to state the vantage-to-key binding checked by a consumer admission policy."
-msgstr "À utiliser pour exprimer le lien entre point de vue et clé vérifié par une politique d'admission consommatrice."
+msgid "Use to state a binding to a key that a consumer admission policy checks, and for every key of an account that can be replaced while the account stays the same."
+msgstr "À utiliser pour exprimer un lien vers une clé que vérifie une politique d’admission consommatrice, et pour toute clé d’un compte qui peut être remplacée alors que le compte reste le même."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid inferring observer identity from the signer, accepting an untrusted binding or treating key possession alone as authorization."
 msgstr "Éviter de déduire l'observateur du signataire, d'accepter une liaison non fiable ou de confondre possession de clé et autorisation."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/boundToKey|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Reference a CryptographicKey, retain dated and attributed binding evidence, and check it against the verified signature and selected policy; reuse Certification for an agent-key attestation."
-msgstr "Référencer une CryptographicKey, conserver les preuves datées et attribuées du lien et les confronter à la signature vérifiée et à la politique choisie ; réutiliser Certification pour une attestation agent-clé."
+msgid "Reference a CryptographicKey, put the period, the gmeow:keyRole and the attribution on the statement's reifier, and check the binding against the verified signature and selected policy; reuse Certification for an agent-key attestation."
+msgstr "Référencer une CryptographicKey, porter la période, le gmeow:keyRole et l’attribution sur le réificateur de l’énoncé, et confronter le lien à la signature vérifiée et à la politique choisie ; réutiliser Certification pour une attestation agent-clé."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/introducerAmount|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "introducer amount"
@@ -566,13 +566,277 @@ msgid "key purpose"
 msgstr "finalité de la clé"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The role a cryptographic key plays for its owner, such as repository signing, key encapsulation or recovery."
-msgstr "Le rôle qu’une clé cryptographique joue pour son titulaire, par exemple la signature de dépôt, l’encapsulation de clé ou la récupération."
+msgid "The purpose of a cryptographic key in the words of its source, as free text on the key."
+msgstr "La finalité d’une clé cryptographique dans les termes de sa source, en texte libre sur la clé."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to state what a key is for when its format alone, given by gmeow:keyScheme, does not say."
-msgstr "À utiliser pour indiquer à quoi sert une clé lorsque son seul format, donné par gmeow:keyScheme, ne le dit pas."
+msgid "Use to keep a source's own description of what a key is for."
+msgstr "À utiliser pour conserver la description que la source donne elle-même de l’usage d’une clé."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid it to give the key's format, which is gmeow:keyScheme, and avoid it for a key's validity period."
-msgstr "À éviter pour indiquer le format de la clé, qui est gmeow:keyScheme, et pour la période de validité d’une clé."
+msgid "Avoid it to select a key by its role, which is gmeow:keyRole on the binding, to give the key's format, which is gmeow:keyScheme, and for a key's validity period."
+msgstr "À éviter pour sélectionner une clé par son rôle, qui est gmeow:keyRole sur le lien, pour indiquer le format de la clé, qui est gmeow:keyScheme, et pour la période de validité d’une clé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountKey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an online account to the cryptographic key that is its identifier, as the key of a Nostr account is. Another key is then another account, so the statement has no period and no role."
+msgstr "Relie un compte en ligne à la clé cryptographique qui est son identifiant, comme l’est la clé d’un compte Nostr. Une autre clé est alors un autre compte ; l’énoncé n’a donc ni période ni rôle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a key that the account can replace, such as the signing or recovery key of an account named by a DID (use gmeow:boundToKey), for the agent that holds the key (use gmeow:holdsKey) and for an attestation about the binding (gmeow:Certification)."
+msgstr "À éviter pour une clé que le compte peut remplacer, comme la clé de signature ou de récupération d’un compte désigné par un DID (utiliser gmeow:boundToKey), pour l’agent qui détient la clé (utiliser gmeow:holdsKey) et pour une attestation sur le lien (gmeow:Certification)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the attested binding of a key to an identity (that is gmeow:Certification, which is perspectival and dated) and for an account's key (use gmeow:boundToKey, or gmeow:accountKey where the key is the account's identifier); holding is possession, not third-party vouching."
+msgstr "À éviter pour le lien attesté entre une clé et une identité (c’est gmeow:Certification, relative à un point de vue et datée) et pour la clé d’un compte (utiliser gmeow:boundToKey, ou gmeow:accountKey lorsque la clé est l’identifiant du compte) ; détenir est une possession, non la garantie d’un tiers."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CryptographicKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the key, name its format with the functional gmeow:keyScheme, carry source-variable identifiers (gmeow:fingerprint, gmeow:keyId, gmeow:keyMaterial, gmeow:keyAlgorithm, gmeow:keyExpiresAt) non-functionally, and link it to its holder with gmeow:holdsKey and to an account with gmeow:boundToKey, or with gmeow:accountKey where the key is the account's identifier."
+msgstr "Créer la clé, nommer son format avec la propriété fonctionnelle gmeow:keyScheme, porter de façon non fonctionnelle les identifiants variables selon la source (gmeow:fingerprint, gmeow:keyId, gmeow:keyMaterial, gmeow:keyAlgorithm, gmeow:keyExpiresAt), et la relier à son détenteur par gmeow:holdsKey et à un compte par gmeow:boundToKey, ou par gmeow:accountKey lorsque la clé est l’identifiant du compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Key Role"
+msgstr "Rôle de clé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What a key is bound to do for an account or agent, such as sign its repository or recover its identity. A value vocabulary of individuals; open set."
+msgstr "Ce qu’une clé est liée à faire pour un compte ou un agent, par exemple signer son dépôt ou récupérer son identité. Un vocabulaire de valeurs composé d’individus ; ensemble ouvert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:keyRoleIdentityRecovery a gmeow:KeyRole ."
+msgstr "gmeow:keyRoleIdentityRecovery a gmeow:KeyRole ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the value vocabulary of gmeow:keyRole, so that a key can be selected by what it is bound to do."
+msgstr "À utiliser comme vocabulaire de valeurs de gmeow:keyRole, afin qu’une clé puisse être sélectionnée selon ce qu’elle est liée à faire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the format of a key, which is gmeow:KeyScheme, and avoid a subclass of gmeow:CryptographicKey for each role."
+msgstr "À éviter pour le format d’une clé, qui est gmeow:KeyScheme, et éviter une sous-classe de gmeow:CryptographicKey pour chaque rôle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KeyRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select one of the gmeow:keyRole individuals on the binding, and add an individual for a role that the set lacks."
+msgstr "Choisir l’un des individus gmeow:keyRole sur le lien, et ajouter un individu pour un rôle absent de l’ensemble."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "key role"
+msgstr "rôle de clé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a key binding, the reifier of a gmeow:boundToKey statement, to the one role that the key has under that binding."
+msgstr "Relie un lien de clé, le réificateur d’un énoncé gmeow:boundToKey, à l’unique rôle que la clé a selon ce lien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding rdf:reifies <<( ex:aliceAccount gmeow:boundToKey ex:recoveryKey )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:entryOrdinal \"0\"^^xsd:nonNegativeInteger ; gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ."
+msgstr "ex:binding rdf:reifies <<( ex:aliceAccount gmeow:boundToKey ex:recoveryKey )>> ; gmeow:keyRole gmeow:keyRoleIdentityRecovery ; gmeow:entryOrdinal \"0\"^^xsd:nonNegativeInteger ; gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A role states what the binding claims and grants nothing. A key bound for repository signing is a recovery key only where a second binding gives it that role."
+msgstr "Un rôle énonce ce que le lien affirme et n’accorde rien. Une clé liée pour la signature de dépôt n’est une clé de récupération que si un second lien lui donne ce rôle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every binding whose key must be selected by role, such as the repository signing key or the recovery keys of an account."
+msgstr "À utiliser sur chaque lien dont la clé doit être sélectionnée par rôle, comme la clé de signature de dépôt ou les clés de récupération d’un compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it on the key itself, and avoid two roles on one binding, because each role has its own period."
+msgstr "À éviter sur la clé elle-même, et éviter deux rôles sur un seul lien, car chaque rôle a sa propre période."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put the role on the binding beside gmeow:validFrom and gmeow:validUntil; mint one binding for each role; and give each recovery binding its zero-based gmeow:entryOrdinal, with the list ordered by authority and zero first."
+msgstr "Placer le rôle sur le lien à côté de gmeow:validFrom et gmeow:validUntil ; créer un lien par rôle ; et donner à chaque lien de récupération son gmeow:entryOrdinal compté à partir de zéro, la liste étant ordonnée par autorité, zéro en premier."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleRepositorySigning|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repository signing"
+msgstr "signature de dépôt"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleRepositorySigning|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The key signs the states of the account's repository. The role gives no authority to change the account's identity."
+msgstr "La clé signe les états du dépôt du compte. Le rôle ne donne aucune autorité pour modifier l’identité du compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleIdentityRecovery|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "identity recovery"
+msgstr "récupération d’identité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleIdentityRecovery|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The key can authorize a change of the account's identity: its keys, its handle and its hosting endpoint. AT Protocol names such a key a rotation key."
+msgstr "La clé peut autoriser un changement de l’identité du compte : ses clés, son nom d’utilisateur et son point de terminaison d’hébergement. AT Protocol nomme une telle clé une clé de rotation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleKeyEncapsulation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "key encapsulation"
+msgstr "encapsulation de clé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyRoleKeyEncapsulation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Others use the key to send a secret to the account. The key signs nothing."
+msgstr "D’autres utilisent la clé pour envoyer un secret au compte. La clé ne signe rien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keySchemeMultikey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Multikey"
+msgstr "Multikey"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keySchemeMultikey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A public key written as a multibase string whose first bytes name the key type. The same string is the publicKeyMultibase value of a DID document and the part of a did:key identifier after its prefix."
+msgstr "Une clé publique écrite comme une chaîne multibase dont les premiers octets nomment le type de clé. La même chaîne est la valeur publicKeyMultibase d’un document DID et la partie d’un identifiant did:key qui suit son préfixe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Identity Operation"
+msgstr "Opération d’identité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A signed record that changes the identity of an online account, such as its keys, handle or hosting endpoint, and names the key that authorized the change."
+msgstr "Un enregistrement signé qui change l’identité d’un compte en ligne, comme ses clés, son nom d’utilisateur ou son point de terminaison d’hébergement, et qui nomme la clé ayant autorisé le changement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation a gmeow:IdentityOperation ; gmeow:operationAccount ex:aliceAccount ; gmeow:authorizingKey ex:recoveryKey ; gmeow:endsClaim ex:oldBinding ; gmeow:startsClaim ex:newBinding ."
+msgstr "ex:rotation a gmeow:IdentityOperation ; gmeow:operationAccount ex:aliceAccount ; gmeow:authorizingKey ex:recoveryKey ; gmeow:endsClaim ex:oldBinding ; gmeow:startsClaim ex:newBinding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record a key rotation, a change of recovery key or another authorized change of an account's identity."
+msgstr "À utiliser pour consigner une rotation de clé, un changement de clé de récupération ou un autre changement autorisé de l’identité d’un compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a signed repository state, which changes content and not identity, and for the bindings that the operation starts or ends."
+msgstr "À éviter pour un état de dépôt signé, qui change le contenu et non l’identité, et pour les liens que l’opération fait commencer ou finir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the account, the authorizing key and the claims that start and end, and date the record with gmeow:dateCreated. Judge its authority by the bindings in force immediately before it; the first operation of an account is judged by the bindings that it starts."
+msgstr "Nommer le compte, la clé qui autorise et les affirmations qui commencent et finissent, et dater l’enregistrement avec gmeow:dateCreated. Juger son autorité selon les liens en vigueur immédiatement avant elle ; la première opération d’un compte est jugée selon les liens qu’elle fait commencer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operation account"
+msgstr "compte de l’opération"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an identity operation to the one online account whose identity it changes."
+msgstr "Relie une opération d’identité à l’unique compte en ligne dont elle change l’identité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation gmeow:operationAccount ex:aliceAccount ."
+msgstr "ex:rotation gmeow:operationAccount ex:aliceAccount ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every identity operation to name the account that it changes."
+msgstr "À utiliser sur chaque opération d’identité pour nommer le compte qu’elle change."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the agent that made or submitted the operation."
+msgstr "À éviter pour l’agent qui a fait ou soumis l’opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operationAccount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State exactly one account; a change to a second account is a second operation."
+msgstr "Indiquer exactement un compte ; un changement d’un second compte est une seconde opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "authorizing key"
+msgstr "clé d’autorisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an identity operation to the one key that is recorded as having authorized it."
+msgstr "Relie une opération d’identité à l’unique clé consignée comme l’ayant autorisée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation gmeow:authorizingKey ex:recoveryKey ."
+msgstr "ex:rotation gmeow:authorizingKey ex:recoveryKey ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which recovery key authorized a change of an account's identity."
+msgstr "À utiliser pour consigner quelle clé de récupération a autorisé un changement de l’identité d’un compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the key that a signature was made with, which is gmeow:signingKey on the signature, and avoid reading it as proof that the signature was verified."
+msgstr "À éviter pour la clé avec laquelle une signature a été faite, qui est gmeow:signingKey sur la signature, et éviter d’y lire la preuve que la signature a été vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizingKey|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State exactly one key, bound to the same account with the role gmeow:keyRoleIdentityRecovery. Where the signature is kept, attach it with gmeow:hasSignature; its gmeow:signingKey is the same key."
+msgstr "Indiquer exactement une clé, liée au même compte avec le rôle gmeow:keyRoleIdentityRecovery. Lorsque la signature est conservée, l’attacher avec gmeow:hasSignature ; son gmeow:signingKey est la même clé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "starts claim"
+msgstr "fait commencer l’affirmation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an identity operation to a time-scoped claim, the reifier of a statement about the account, whose period begins with the operation."
+msgstr "Relie une opération d’identité à une affirmation limitée dans le temps, le réificateur d’un énoncé sur le compte, dont la période commence avec l’opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation gmeow:startsClaim ex:newBinding ."
+msgstr "ex:rotation gmeow:startsClaim ex:newBinding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the key binding, handle or hosting endpoint that an operation brings into force."
+msgstr "À utiliser pour nommer le lien de clé, le nom d’utilisateur ou le point de terminaison d’hébergement qu’une opération met en vigueur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an operation that was not accepted, because such an operation brings nothing into force."
+msgstr "À éviter pour une opération qui n’a pas été acceptée, car une telle opération ne met rien en vigueur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/startsClaim|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point at the reifier, whose gmeow:validFrom equals the date of the operation."
+msgstr "Viser le réificateur, dont le gmeow:validFrom est égal à la date de l’opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ends claim"
+msgstr "met fin à l’affirmation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an identity operation to a time-scoped claim, the reifier of a statement about the account, whose period ends with the operation."
+msgstr "Relie une opération d’identité à une affirmation limitée dans le temps, le réificateur d’un énoncé sur le compte, dont la période finit avec l’opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rotation gmeow:endsClaim ex:oldBinding ."
+msgstr "ex:rotation gmeow:endsClaim ex:oldBinding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the key binding, handle or hosting endpoint that an operation takes out of force."
+msgstr "À utiliser pour nommer le lien de clé, le nom d’utilisateur ou le point de terminaison d’hébergement qu’une opération retire de vigueur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the withdrawal of a claim that was wrong; the ended claim was true for its period and stays on record."
+msgstr "À éviter pour le retrait d’une affirmation erronée ; l’affirmation terminée était vraie pour sa période et reste consignée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/endsClaim|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point at the reifier, whose gmeow:validUntil equals the date of the operation."
+msgstr "Viser le réificateur, dont le gmeow:validUntil est égal à la date de l’opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Identity operation authorization constraint"
+msgstr "Contrainte d’autorisation des opérations d’identité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: the gmeow:authorizingKey of an identity operation has a gmeow:boundToKey binding from the same account with the role gmeow:keyRoleIdentityRecovery. A key bound only for repository signing authorizes no operation."
+msgstr "Une contrainte d’intégrité en monde clos : la gmeow:authorizingKey d’une opération d’identité a un lien gmeow:boundToKey depuis le même compte avec le rôle gmeow:keyRoleIdentityRecovery. Une clé liée seulement pour la signature de dépôt n’autorise aucune opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint checks the account and the role, not the period. Whether the binding was in force when the operation was made is a comparison of timestamps, which a competency question of the accounts slice answers."
+msgstr "La contrainte vérifie le compte et le rôle, non la période. Savoir si le lien était en vigueur lorsque l’opération a été faite est une comparaison d’horodatages, à laquelle répond une question de compétence de la tranche accounts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject an identity operation whose authorizing key was never a recovery key of the account."
+msgstr "À utiliser pour rejeter une opération d’identité dont la clé d’autorisation n’a jamais été une clé de récupération du compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading conformance as proof that the key was a recovery key at that instant, or that a signature was verified."
+msgstr "Éviter de lire la conformité comme la preuve que la clé était une clé de récupération à cet instant, ou qu’une signature a été vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the binding of every recovery key on record after it ends, so that past operations still find it."
+msgstr "Conserver le lien de chaque clé de récupération après sa fin, afin que les opérations passées le trouvent encore."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IdentityOperationAuthorizationConstraint|https://blackcatinformatics.ca/logic/message"
+msgid "The gmeow:authorizingKey of a gmeow:IdentityOperation must be bound to the gmeow:operationAccount with gmeow:keyRole gmeow:keyRoleIdentityRecovery."
+msgstr "La gmeow:authorizingKey d’une gmeow:IdentityOperation doit être liée au gmeow:operationAccount avec le gmeow:keyRole gmeow:keyRoleIdentityRecovery."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/trust/tests/cqKeySchemes|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "GMEOW must model key schemes: PGP, X.509, SSH, Nostr, Multikey."
+msgstr "GMEOW doit modéliser les formats de clé : PGP, X.509, SSH, Nostr, Multikey."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/trust/tests/saKeyRolesOnBindings|https://blackcatinformatics.ca/gmeow/saRationale"
+msgid "The role of a key is a value on its time-scoped binding and not on the key, the three seeded roles exist, and a multibase public key has its own key scheme."
+msgstr "Le rôle d’une clé est une valeur portée par son lien borné dans le temps et non par la clé, les trois rôles fournis existent, et une clé publique multibase a son propre format de clé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/trust/tests/ecOperationByRecoveryKey|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "The authorizing key has a gmeow:boundToKey binding from the operation's account with the role gmeow:keyRoleIdentityRecovery."
+msgstr "La clé d’autorisation a un lien gmeow:boundToKey depuis le compte de l’opération avec le rôle gmeow:keyRoleIdentityRecovery."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/trust/tests/ecOperationBySigningKey|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "The authorizing key is bound to the account for repository signing only, so gmeow:IdentityOperationAuthorizationConstraint MUST report a violation."
+msgstr "La clé d’autorisation n’est liée au compte que pour la signature du dépôt ; gmeow:IdentityOperationAuthorizationConstraint DOIT donc signaler une violation."

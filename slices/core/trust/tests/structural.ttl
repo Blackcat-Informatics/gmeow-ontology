@@ -182,3 +182,16 @@ ASK { { VALUES ?kind { l:DatatypeProperty <http://www.w3.org/2002/07/owl#Datatyp
       UNION { ?r l:onProperty g:introducerAmount ; l:allValuesFrom xsd:integer } }
 """ ;
     gmeow:saRationale "Retirement forbids the bare integer amount path instead of silently retaining a second magnitude representation." .
+
+ex:saKeyRolesOnBindings a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:must ; gmeow:saScope gmeow:scopeModule ;
+    gmeow:saPattern """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+ASK {
+    gmeow:keyRole logic:domain gmeow:InformationObject ; logic:range gmeow:KeyRole .
+    gmeow:keyRoleRepositorySigning a gmeow:KeyRole .
+    gmeow:keyRoleIdentityRecovery  a gmeow:KeyRole .
+    gmeow:keyRoleKeyEncapsulation  a gmeow:KeyRole .
+    gmeow:keySchemeMultikey a gmeow:KeyScheme .
+}""" ;
+    gmeow:saRationale "The role of a key is a value on its time-scoped binding and not on the key, the three seeded roles exist, and a multibase public key has its own key scheme."@x-gmeow-english .

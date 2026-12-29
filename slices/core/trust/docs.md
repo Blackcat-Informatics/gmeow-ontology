@@ -39,7 +39,7 @@ differing formats and values, and those reports coexist (Principle 9).
 ### gmeow:KeyScheme
 
 The scheme/format of a key — `keySchemePGP`, `keySchemeX509`, `keySchemeSSH`,
-`keySchemeNostr` — a value vocabulary, never key subclasses: schemes are open-ended and
+`keySchemeNostr`, `keySchemeMultikey` — a value vocabulary, never key subclasses: schemes are open-ended and
 carry no distinct structure here, so a new scheme is a new individual (the standard
 open-vocabulary move). `gmeow:keyScheme` is functional: a key of a different scheme is a
 different key.
@@ -47,9 +47,26 @@ different key.
 ### gmeow:holdsKey · gmeow:accountKey
 
 The two possession seams: an Agent holds a key (tenure carried flat with
-`validFrom`/`validUntil` on the statement — the flat-first pattern); an OnlineAccount is
-identified by a key (`accountKey` joins a decentralized-identity account, e.g. a Nostr
-pubkey literal, to the key as a first-class entity).
+`validFrom`/`validUntil` on the statement — the flat-first pattern); an OnlineAccount whose
+identifier is a key, such as a Nostr account, points to it with `accountKey`. A key that an
+account can replace is a `boundToKey` binding instead.
+
+### gmeow:KeyRole · gmeow:keyRole
+
+What a key is bound to do: `keyRoleRepositorySigning`, `keyRoleIdentityRecovery` or
+`keyRoleKeyEncapsulation`, in an open value vocabulary. `keyRole` is on the binding, the reifier
+of a `boundToKey` statement, beside its period. A binding has at most one role; a key with two
+roles has two bindings. `keyPurpose` keeps a source's free text on the key.
+
+### gmeow:IdentityOperation · gmeow:operationAccount · gmeow:authorizingKey · gmeow:startsClaim · gmeow:endsClaim
+
+A signed record that changes the identity of an account and names the key that authorized the
+change. It has exactly one account and one authorizing key.
+`gmeow:IdentityOperationAuthorizationConstraint` requires that key to have a binding from the
+same account with the role `keyRoleIdentityRecovery`. The constraint does not compare the period
+of the binding with the date of the operation. The
+[accounts guide](../accounts/docs.md#five-things-and-their-periods) gives the whole model and the
+question that makes that comparison.
 
 ## Certification — the WoT edge
 
@@ -137,7 +154,7 @@ neither verifies signatures nor propagates their validity.
 
 ## Dependencies
 
-Depends on `accounts` (the OnlineAccount seam), `kernel`, `places` (the reference-frame owner), and `math` (the canonical quantity and dimension owners). Consumed wherever identity
+Depends on `accounts` (the OnlineAccount seam), `documents` (an `IdentityOperation` is a `CreativeWork`), `kernel`, `places` (the reference-frame owner), and `math` (the canonical quantity and dimension owners). Consumed wherever identity
 must be vouched for: contacts, accounts, email wire-authentication, and the GTS packages'
 COSE attestation chain (Principle 14).
 

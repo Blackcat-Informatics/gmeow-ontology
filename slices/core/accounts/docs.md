@@ -142,7 +142,7 @@ migration keeps the same account**: the hosting change adds one
 not functional, because successive endpoints of one account coexist.
 
 The handle (`gmeow:accountName`), the hosting endpoint, the repository signing key
-(`gmeow:boundToKey`, with `gmeow:keyPurpose` on the key) and each controlling agent
+(`gmeow:boundToKey`, with `gmeow:keyRole` on the binding) and each controlling agent
 (`gmeow:holdsAccount`) change on their own timelines. Each is a separate claim scoped by
 `gmeow:validFrom` and `gmeow:validUntil` on its statement or on its reifier. A controller
 is a separate agent from the account, and a custodian and an original holder can overlap.
@@ -175,6 +175,96 @@ does not show that an individual authored or endorsed the signed text, and it gr
 nothing: the relying policy checks the binding that applied at signing time. The worked
 example is `examples/atproto-identity.ttl`; its competency questions give the current and
 the historical answers for the handle, endpoint, key and signer.
+
+## Five things and their periods
+
+An AT Protocol account needs five things on record, each with the period over which it held.
+Every period is half-open: it includes `gmeow:validFrom` and excludes `gmeow:validUntil`. A
+period without `gmeow:validUntil` is still open.
+
+| Thing | Term path | Where its period is |
+|---|---|---|
+| Account | a `gmeow:OnlineAccount` node | `gmeow:existenceInterval`, to a `gmeow:TimeInterval` with `gmeow:validFrom` and `gmeow:validUntil` |
+| DID | `gmeow:accountDid` on the account | the period of the account; the DID statement has none of its own |
+| Handle | `gmeow:accountName` | on the reifier of the statement |
+| Signing key | `gmeow:boundToKey`, with `gmeow:keyRole gmeow:keyRoleRepositorySigning` on the binding | on the binding |
+| Recovery authority | `gmeow:boundToKey`, with `gmeow:keyRole gmeow:keyRoleIdentityRecovery` and `gmeow:entryOrdinal` on the binding | on the binding |
+
+A *binding* is the reifier of a `gmeow:boundToKey` statement.
+
+### What the DID identifies
+
+`gmeow:accountDid` is a literal value, and that value names one account. The IRI of the account
+node is a separate choice and need not be the DID. An account has at most one DID.
+`gmeow:AccountDidUniquenessConstraint` reports two account nodes that carry one DID; it does not
+merge them. The DID is not recorded a second time as a `gmeow:Identifier` with a
+`gmeow:identifierScheme`. That form holds external identifiers, such as a holder's WebID.
+
+No term here entails that two accounts, a handle and a WebID denote the same agent. A handle is a
+string on an account, a WebID is an identifier record, and `gmeow:holdsAccount` is a separate
+claim with its own period.
+
+### Which property joins an account to a key
+
+Use `gmeow:boundToKey` for each key that the account can replace. Use `gmeow:accountKey` only
+where the key is the account's identifier, as in Nostr: another key is then another account, so
+the statement has no period and no role.
+
+The role is on the binding because one key can hold two roles, and each role has its own period.
+`gmeow:keyPurpose` keeps a source's free text about a key; no question selects by it. A key in
+`did:key` or `publicKeyMultibase` form has the scheme `gmeow:keySchemeMultikey`, with the
+multibase string in `gmeow:keyMaterial`.
+
+### Recovery authority
+
+A recovery key can authorize a change of the account's identity. AT Protocol calls these keys
+[rotation keys](https://web.plc.directory/spec/v0.1/did-plc)<!-- cite:accounts-docs-did-plc -->
+and lists them in descending order of authority. `gmeow:entryOrdinal` on each binding is the
+zero-based position in that list. The party with recovery authority is the agent that
+`gmeow:holdsKey` relates to the key, with its own period.
+
+A `gmeow:IdentityOperation` records one change. It names the account (`gmeow:operationAccount`),
+the key that authorized the change (`gmeow:authorizingKey`), the claims that the change starts
+and ends (`gmeow:startsClaim`, `gmeow:endsClaim`) and its date (`gmeow:dateCreated`).
+
+```turtle
+ex:opChangeRecovery a gmeow:IdentityOperation ;
+    gmeow:operationAccount ex:account ;
+    gmeow:authorizingKey ex:recoveryOne ;
+    gmeow:dateCreated "2026-05-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:endsClaim ex:bindRecoveryOne ;
+    gmeow:startsClaim ex:bindRecoveryThree .
+```
+
+An operation is judged by the bindings in force immediately before it, so a recovery key can
+authorize its own replacement. The first operation of an account is judged by the bindings that
+it starts. Neither of the following two checks tests when the first operation was made, and
+neither reports an operation that has no `gmeow:dateCreated` as late. Two checks apply:
+
+- `gmeow:IdentityOperationAuthorizationConstraint` rejects an operation whose key was never bound
+  to the account for recovery, such as a signing key.
+- The competency question `cqOperationWithoutRecoveryAuthority` returns an operation whose key
+  was a recovery key at another time. This check compares timestamps, and no constraint makes it.
+
+The time limit within which a key of higher authority can reverse an operation is a rule of the
+DID method and is not modelled.
+
+### gmeow:AccountHostingState · gmeow:accountHostingState
+
+A server's state for an account: `hostingStateActive`, `hostingStateDeactivated`,
+`hostingStateSuspended` or `hostingStateTakenDown`, after the
+[AT Protocol hosting status](https://atproto.com/specs/account)<!-- cite:accounts-docs-at-account -->.
+The set is open. Each state is a claim with its own period, and `gmeow:accordingTo` names the
+server. It is separate from `gmeow:accountStatus`, which is the holder's own use of the account.
+A state does not end an account. The `gmeow:existenceInterval` closes only when a source states that
+the account ended. A per-host `deleted` status does not establish that, because the AT Protocol
+allows a deleted account to reactivate on the same or another host. The AT Protocol statuses
+`deleted`, `desynchronized` and `throttled` are not among the four states here.
+
+The worked example is `examples/atproto-recovery.ttl`. It has a rotation of the signing key
+authorized by a recovery key, a change of recovery key, and an operation by a key that was no
+longer a recovery key. Its competency questions give the handle, the signing key, the ordered
+recovery keys, the hosting state and the existing accounts, at a stated instant and now.
 
 ## Payment method vocabulary
 
