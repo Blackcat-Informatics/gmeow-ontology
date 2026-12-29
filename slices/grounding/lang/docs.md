@@ -100,3 +100,30 @@ report. They imply no global functionality. The report carries no structural
 slot identity, denotation, analyzer profile or evidence of an execution.
 Use `lang:FormSlot` for structural constituents and `lang:inAnalysis` for
 their membership in a parse.
+
+## Physical layouts and encoding rules
+
+A `lang:SerializationLayout` arranges the bytes of one serialization form. The form says what is
+written, and the layout says where each part is. `lang:layoutParts` lists the parts in written
+order. `lang:traversalParts` lists them in reading order where the two differ.
+
+| Question about a part | Term |
+| --- | --- |
+| How often does it occur? | `lang:minimumOccurs`, `lang:maximumOccurs`; no maximum means no bound |
+| Where does it end? | `lang:partExtent`, with a length, a stating part or a terminator |
+| Is its terminator part of its value? | `lang:extentTerminatedRetained` if so, `lang:extentTerminated` if not |
+| Within what is the order of its occurrences significant? | `lang:orderScope` |
+| Within what does its name or key identify an occurrence? | `lang:identityScope` |
+| What does a reader do with it? | `lang:partDisposition`: read, skip or refuse |
+
+`lang:unmatchedDisposition` gives the treatment of a member that no part describes.
+
+A `lang:EncodingRule` covers one part and one role, such as values or levels. It separates the
+encodings a reader accepts (`lang:admitsEncoding`) from those a writer produces
+(`lang:emitsEncoding`). An emitted encoding is also an admitted one. `lang:whenEncoding` limits a
+rule to a context, such as pages that use a dictionary. A publisher names its own encodings and
+roles; this slice lists none.
+
+The [framed record example](examples/physical-layout.ttl) reads its index before its records. The
+[competency questions](tests/competency.ttl) cover part treatment, reading order and encodings by
+role. The interchange slice binds a layout to a format revision and its operations.

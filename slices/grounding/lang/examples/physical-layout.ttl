@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A synthetic container of framed records. A fixed header comes first and an index comes
+# last. The reader visits the index before the records, because the index states where
+# each record ends. Padding is skipped, a script member is refused, and a member that no
+# declaration matches is skipped by an explicit rule.
+
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/lang/layout/> .
+
+ex:framedRecords a lang:SerializationForm ; rdfs:label "framed records" .
+ex:framedLayout a lang:SerializationLayout ;
+    lang:layoutOf ex:framedRecords ;
+    lang:layoutParts ( ex:header ex:record ex:padding ex:script ex:index ) ;
+    lang:traversalParts ( ex:header ex:index ex:record ex:padding ex:script ) ;
+    lang:unmatchedDisposition lang:partSkipped .
+ex:header a lang:LayoutPart ;
+    lang:partName "header" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentFixed ;
+    lang:extentLength "8"^^xsd:nonNegativeInteger ;
+    lang:partDisposition lang:partRead .
+ex:record a lang:LayoutPart ;
+    lang:partName "record" ;
+    lang:minimumOccurs "0"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentStated ;
+    lang:extentStatedBy ex:index ;
+    lang:orderScope ex:framedLayout ;
+    lang:identityScope ex:framedLayout ;
+    lang:partDisposition lang:partRead ;
+    lang:layoutParts ( ex:recordBody ex:recordChecksum ) ;
+    lang:traversalParts ( ex:recordChecksum ex:recordBody ) .
+ex:recordBody a lang:LayoutPart ;
+    lang:partName "record body" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentStated ;
+    lang:extentStatedBy ex:index ;
+    lang:partDisposition lang:partRead .
+ex:recordChecksum a lang:LayoutPart ;
+    lang:partName "record checksum" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentFixed ;
+    lang:extentLength "4"^^xsd:nonNegativeInteger ;
+    lang:partDisposition lang:partRead .
+ex:padding a lang:LayoutPart ;
+    lang:partName "padding" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentStated ;
+    lang:extentStatedBy ex:index ;
+    lang:partDisposition lang:partSkipped .
+ex:script a lang:LayoutPart ;
+    lang:partName "script" ;
+    lang:minimumOccurs "0"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentStated ;
+    lang:extentStatedBy ex:index ;
+    lang:partDisposition lang:partRefused .
+ex:index a lang:LayoutPart ;
+    lang:partName "index" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentToEnd ;
+    lang:partDisposition lang:partRead .
+
+ex:recordKind a lang:EncodingRole ; rdfs:label "record kind" .
+ex:recordValues a lang:EncodingRole ; rdfs:label "record values" .
+ex:narrowRecord a lang:PhysicalEncoding ; rdfs:label "narrow record" .
+ex:wideRecord a lang:PhysicalEncoding ; rdfs:label "wide record" .
+ex:littleEndian32 a lang:PhysicalEncoding ; rdfs:label "32-bit little-endian integers" .
+ex:littleEndian64 a lang:PhysicalEncoding ; rdfs:label "64-bit little-endian integers" .
+ex:recordKindRule a lang:EncodingRule ;
+    lang:encodingRuleOf ex:record ;
+    lang:encodedRole ex:recordKind ;
+    lang:admitsEncoding ex:narrowRecord , ex:wideRecord ;
+    lang:emitsEncoding ex:wideRecord .
+ex:narrowValuesRule a lang:EncodingRule ;
+    lang:encodingRuleOf ex:record ;
+    lang:encodedRole ex:recordValues ;
+    lang:whenEncoding ex:narrowRecord ;
+    lang:admitsEncoding ex:littleEndian32 .
+ex:wideValuesRule a lang:EncodingRule ;
+    lang:encodingRuleOf ex:record ;
+    lang:encodedRole ex:recordValues ;
+    lang:whenEncoding ex:wideRecord ;
+    lang:admitsEncoding ex:littleEndian64 ;
+    lang:emitsEncoding ex:littleEndian64 .

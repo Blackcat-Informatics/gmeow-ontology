@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Which definition and revision is this? Edition and language version are read apart.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX lang:  <https://blackcatinformatics.ca/lang/>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?revision ?definition ?number ?edition ?language WHERE {
+  ?binding gmeow:bindsRevision ?revision .
+  ?revision gmeow:versionOf ?definition ; gmeow:revisionNumber ?number .
+  FILTER (isIRI(?definition))
+  OPTIONAL { ?revision gmeow:cites/dcterms:hasVersion ?edition }
+  OPTIONAL { ?revision gmeow:profileContext ?context .
+    ?context a lang:SignSystem ; dcterms:hasVersion ?language } }

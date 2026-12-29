@@ -1,0 +1,265 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A definition of Parquet files that reads data pages of version 1 and version 2 and
+# writes version 1. Version 2 pages hold their levels uncompressed and apart from the
+# values; version 1 pages compress levels and values together. Page kind, levels,
+# values and compression therefore have separate, conditional rules. The receiver lacks
+# the operation for version 2 levels, so it can write and cannot read.
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ix:    <https://blackcatinformatics.ca/gmeow/examples/interchange/> .
+
+lang:parquetLogicalForm a lang:SerializationForm .
+
+<urn:example:parquet> a gmeow:InformationObject ;
+    rdfs:label "example Parquet definition" .
+ix:parquetSpecification a gmeow:CreativeWork ;
+    rdfs:label "Apache Parquet format specification" ;
+    dcterms:hasVersion "2.10.0" .
+ix:definitionLanguage a lang:SignSystem ;
+    rdfs:label "definition language" ;
+    dcterms:hasVersion "1" .
+ix:parquetR1 a gmeow:ProfileRevision ;
+    gmeow:versionOf <urn:example:parquet> ;
+    gmeow:revisionNumber "1"^^xsd:positiveInteger ;
+    gmeow:cites ix:parquetSpecification ;
+    gmeow:profileContext ix:definitionLanguage ;
+    gmeow:profileFormat lang:parquetLogicalForm ;
+    gmeow:profileScope "one file with one required or optional flat column" .
+
+# The parts stand in byte order. The traversal list gives the order in which a reader
+# checks them, beginning with the leading magic. The footer length and the footer are
+# located from the trailing octets, which the list reaches before the footer.
+ix:parquetLayout a lang:SerializationLayout ;
+    lang:layoutOf lang:parquetLogicalForm ;
+    lang:layoutParts ( ix:leadingMagic ix:columnChunk ix:columnIndex ix:footer ix:footerLength ix:trailingMagic ) ;
+    lang:traversalParts ( ix:leadingMagic ix:trailingMagic ix:footerLength ix:footer ix:columnChunk ix:columnIndex ) .
+ix:leadingMagic a lang:LayoutPart ;
+    lang:partName "leading magic" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentFixed ;
+    lang:extentLength "4"^^xsd:nonNegativeInteger ;
+    lang:partDisposition lang:partRead .
+ix:columnChunk a lang:LayoutPart ;
+    lang:partName "column chunk" ;
+    lang:minimumOccurs "0"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentStated ;
+    lang:extentStatedBy ix:footer ;
+    lang:orderScope ix:parquetLayout ;
+    lang:partDisposition lang:partRead ;
+    lang:layoutParts ( ix:dictionaryPage ix:dataPage ) .
+ix:dictionaryPage a lang:LayoutPart ;
+    lang:partName "dictionary page" ;
+    lang:minimumOccurs "0"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentSelfDelimiting ;
+    lang:partDisposition lang:partRead .
+ix:dataPage a lang:LayoutPart ;
+    lang:partName "data page" ;
+    lang:minimumOccurs "0"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentSelfDelimiting ;
+    lang:orderScope ix:columnChunk ;
+    lang:partDisposition lang:partRead ;
+    lang:layoutParts ( ix:pageHeader ix:pageBody ) .
+ix:pageHeader a lang:LayoutPart ;
+    lang:partName "page header" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentSelfDelimiting ;
+    lang:partDisposition lang:partRead .
+ix:pageBody a lang:LayoutPart ;
+    lang:partName "page body" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentStated ;
+    lang:extentStatedBy ix:pageHeader ;
+    lang:partDisposition lang:partRead .
+# A skipped part has an encoding rule and contributes no read variant.
+ix:columnIndex a lang:LayoutPart ;
+    lang:partName "column index" ;
+    lang:minimumOccurs "0"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentStated ;
+    lang:extentStatedBy ix:footer ;
+    lang:partDisposition lang:partSkipped .
+ix:footer a lang:LayoutPart ;
+    lang:partName "footer" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentStated ;
+    lang:extentStatedBy ix:footerLength ;
+    lang:partDisposition lang:partRead .
+ix:footerLength a lang:LayoutPart ;
+    lang:partName "footer length" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentFixed ;
+    lang:extentLength "4"^^xsd:nonNegativeInteger ;
+    lang:partDisposition lang:partRead .
+ix:trailingMagic a lang:LayoutPart ;
+    lang:partName "trailing magic" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentFixed ;
+    lang:extentLength "4"^^xsd:nonNegativeInteger ;
+    lang:partDisposition lang:partRead .
+
+# Roles and encodings belong to the publisher of the definition.
+ix:pageKind a lang:EncodingRole ; rdfs:label "page kind" .
+ix:levels a lang:EncodingRole ; rdfs:label "repetition and definition levels" .
+ix:values a lang:EncodingRole ; rdfs:label "values" .
+ix:compression a lang:EncodingRole ; rdfs:label "compression" .
+ix:dataPageV1 a lang:PhysicalEncoding ; rdfs:label "data page version 1" .
+ix:dataPageV2 a lang:PhysicalEncoding ; rdfs:label "data page version 2" .
+ix:prefixedRunLevels a lang:PhysicalEncoding ; rdfs:label "run-length levels after a length prefix" .
+ix:bareRunLevels a lang:PhysicalEncoding ; rdfs:label "run-length levels without a prefix" .
+ix:plainValues a lang:PhysicalEncoding ; rdfs:label "plain values" .
+ix:dictionaryValues a lang:PhysicalEncoding ; rdfs:label "dictionary indexes" .
+ix:uncompressed a lang:PhysicalEncoding ; rdfs:label "no compression" .
+ix:snappyBody a lang:PhysicalEncoding ; rdfs:label "levels and values compressed together with Snappy" .
+ix:snappyValues a lang:PhysicalEncoding ; rdfs:label "values alone compressed with Snappy" .
+
+ix:columnIndexRule a lang:EncodingRule ;
+    lang:encodingRuleOf ix:columnIndex ;
+    lang:encodedRole ix:values ;
+    lang:admitsEncoding ix:plainValues .
+ix:pageKindRule a lang:EncodingRule ;
+    lang:encodingRuleOf ix:dataPage ;
+    lang:encodedRole ix:pageKind ;
+    lang:admitsEncoding ix:dataPageV1 , ix:dataPageV2 ;
+    lang:emitsEncoding ix:dataPageV1 .
+ix:levelsRuleV1 a lang:EncodingRule ;
+    lang:encodingRuleOf ix:dataPage ;
+    lang:encodedRole ix:levels ;
+    lang:whenEncoding ix:dataPageV1 ;
+    lang:admitsEncoding ix:prefixedRunLevels ;
+    lang:emitsEncoding ix:prefixedRunLevels .
+ix:levelsRuleV2 a lang:EncodingRule ;
+    lang:encodingRuleOf ix:dataPage ;
+    lang:encodedRole ix:levels ;
+    lang:whenEncoding ix:dataPageV2 ;
+    lang:admitsEncoding ix:bareRunLevels .
+ix:valuesRuleV1 a lang:EncodingRule ;
+    lang:encodingRuleOf ix:dataPage ;
+    lang:encodedRole ix:values ;
+    lang:whenEncoding ix:dataPageV1 ;
+    lang:admitsEncoding ix:plainValues , ix:dictionaryValues ;
+    lang:emitsEncoding ix:plainValues .
+ix:valuesRuleV2 a lang:EncodingRule ;
+    lang:encodingRuleOf ix:dataPage ;
+    lang:encodedRole ix:values ;
+    lang:whenEncoding ix:dataPageV2 ;
+    lang:admitsEncoding ix:plainValues , ix:dictionaryValues .
+ix:compressionRuleV1 a lang:EncodingRule ;
+    lang:encodingRuleOf ix:dataPage ;
+    lang:encodedRole ix:compression ;
+    lang:whenEncoding ix:dataPageV1 ;
+    lang:admitsEncoding ix:uncompressed , ix:snappyBody ;
+    lang:emitsEncoding ix:snappyBody .
+ix:compressionRuleV2 a lang:EncodingRule ;
+    lang:encodingRuleOf ix:dataPage ;
+    lang:encodedRole ix:compression ;
+    lang:whenEncoding ix:dataPageV2 ;
+    lang:admitsEncoding ix:uncompressed , ix:snappyValues .
+
+ix:parquetBinding a gmeow:PhysicalBinding ;
+    gmeow:bindsRevision ix:parquetR1 ;
+    gmeow:usesLayout ix:parquetLayout ;
+    gmeow:describeSteps ( ix:footerUse ) ;
+    gmeow:readSteps ( ix:footerUse ix:pageUseV1 ix:pageUseV2 ix:valuesUseV1 ix:valuesUseV2 ) ;
+    gmeow:writeSteps ( ix:writePageUse ix:writeFooterUse ) .
+
+# Example signatures. Their names and parameters are invented for this file.
+ix:decodeFooter a logic:CallableSignature ; rdfs:label "decode footer" ;
+    logic:inputParameters ( ix:octetsIn ) ; logic:outputParameters ( ix:metadataOut ) .
+ix:decodeLevelsV1 a logic:CallableSignature ; rdfs:label "decode version 1 levels" ;
+    logic:inputParameters ( ix:octetsIn ) ; logic:outputParameters ( ix:valueOctetsOut ) .
+ix:decodeLevelsV2 a logic:CallableSignature ; rdfs:label "decode version 2 levels" ;
+    logic:inputParameters ( ix:octetsIn ) ; logic:outputParameters ( ix:valueOctetsOut ) .
+ix:decodeValues a logic:CallableSignature ; rdfs:label "decode values" ;
+    logic:inputParameters ( ix:octetsIn ) ; logic:outputParameters ( ix:metadataOut ) .
+ix:encodePageV1 a logic:CallableSignature ; rdfs:label "encode a version 1 page" ;
+    logic:inputParameters ( ix:octetsIn ) ; logic:outputParameters ( ix:valueOctetsOut ) .
+ix:encodeFooter a logic:CallableSignature ; rdfs:label "encode footer" ;
+    logic:inputParameters ( ix:octetsIn ) ; logic:outputParameters ( ix:valueOctetsOut ) .
+ix:octetsIn a logic:CallParameter ;
+    logic:parameterPredicate ix:octets ;
+    logic:parameterValueType xsd:hexBinary ;
+    logic:parameterRequired true .
+ix:metadataOut a logic:CallResult ;
+    logic:parameterPredicate ix:metadata ;
+    logic:parameterValueType rdfs:Resource .
+ix:valueOctetsOut a logic:CallResult ;
+    logic:parameterPredicate ix:octets ;
+    logic:parameterValueType xsd:hexBinary .
+
+ix:footerUse a gmeow:OperationUse ;
+    gmeow:requiresOperation ix:decodeFooter ;
+    gmeow:atPart ix:footer ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:octetsIn ;
+        gmeow:operandExtent ix:footer ] .
+ix:pageUseV1 a gmeow:OperationUse ;
+    gmeow:requiresOperation ix:decodeLevelsV1 ;
+    gmeow:atPart ix:dataPage ;
+    gmeow:repeatsOver ix:dataPage ;
+    lang:whenEncoding ix:dataPageV1 ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:octetsIn ;
+        gmeow:operandExtent ix:pageBody ] .
+ix:pageUseV2 a gmeow:OperationUse ;
+    gmeow:requiresOperation ix:decodeLevelsV2 ;
+    gmeow:atPart ix:dataPage ;
+    gmeow:repeatsOver ix:dataPage ;
+    lang:whenEncoding ix:dataPageV2 ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:octetsIn ;
+        gmeow:operandExtent ix:pageBody ] .
+ix:valuesUseV1 a gmeow:OperationUse ;
+    gmeow:requiresOperation ix:decodeValues ;
+    gmeow:atPart ix:dataPage ;
+    gmeow:repeatsOver ix:dataPage ;
+    lang:whenEncoding ix:dataPageV1 ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:octetsIn ;
+        gmeow:operandResult ix:valueOctetsOut ;
+        gmeow:resultOfUse ix:pageUseV1 ] .
+ix:valuesUseV2 a gmeow:OperationUse ;
+    gmeow:requiresOperation ix:decodeValues ;
+    gmeow:atPart ix:dataPage ;
+    gmeow:repeatsOver ix:dataPage ;
+    lang:whenEncoding ix:dataPageV2 ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:octetsIn ;
+        gmeow:operandResult ix:valueOctetsOut ;
+        gmeow:resultOfUse ix:pageUseV2 ] .
+ix:writePageUse a gmeow:OperationUse ;
+    gmeow:requiresOperation ix:encodePageV1 ;
+    gmeow:atPart ix:dataPage ;
+    gmeow:repeatsOver ix:dataPage ;
+    lang:whenEncoding ix:dataPageV1 ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:octetsIn ;
+        gmeow:operandDeclaration ix:writtenColumn ] .
+ix:writeFooterUse a gmeow:OperationUse ;
+    gmeow:requiresOperation ix:encodeFooter ;
+    gmeow:atPart ix:footer ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:octetsIn ;
+        gmeow:operandResult ix:valueOctetsOut ;
+        gmeow:resultOfUse ix:writePageUse ] .
+ix:writtenColumn a lang:ColumnForm ;
+    lang:physicalType lang:physicalInt32 ;
+    lang:repetitionMode lang:repetitionOptional .
+lang:physicalInt32 a lang:PhysicalType .
+lang:repetitionOptional a lang:RepetitionMode .
+
+ix:parquetReceiver a gmeow:AdapterCapability ;
+    gmeow:providesOperation ix:decodeFooter , ix:decodeLevelsV1 , ix:decodeValues ,
+        ix:encodePageV1 , ix:encodeFooter .

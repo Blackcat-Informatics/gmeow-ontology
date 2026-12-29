@@ -38,8 +38,8 @@ msgid "storage binding"
 msgstr "liaison de stockage"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/StorageBinding|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The assignment of a declared field to a physical carrier column, kept apart from the meaning of the field."
-msgstr "Affectation d’un champ déclaré à une colonne physique de support, séparée du sens du champ."
+msgid "The assignment of a declared field to its physical location, a carrier column or a part of a serialization layout, kept apart from the meaning of the field."
+msgstr "Affectation d’un champ déclaré à son emplacement physique, colonne de support ou partie d’une disposition de sérialisation, séparée du sens du champ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DirectionalMapping|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "directional mapping"
@@ -54,8 +54,8 @@ msgid "adapter capability"
 msgstr "capacité d’adaptateur"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AdapterCapability|http://www.w3.org/2004/02/skos/core#definition"
-msgid "What an adapter states it supports for a mapping. The statement is a description and confers no execution or retrieval authority."
-msgstr "Ce qu’un adaptateur déclare prendre en charge pour une correspondance. La déclaration est descriptive et ne confère aucun droit d’exécution ni de récupération."
+msgid "What an adapter states it supports for a mapping or for the operations of a physical binding. The statement is a description and confers no execution or retrieval authority."
+msgstr "Ce qu’un adaptateur déclare prendre en charge pour une correspondance ou pour les opérations d’une liaison physique. La déclaration est une description et ne confère aucun droit d’exécution ni de récupération."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/PreservationClaim|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "preservation claim"
@@ -1458,13 +1458,269 @@ msgid "GMEOW Interchange"
 msgstr "Échange de données GMEOW"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Versioned interchange profiles, directional mappings, preservation claims, loss ledgers, recovery obligations and conformance evidence."
-msgstr "Profils d’échange versionnés, correspondances orientées, affirmations de préservation, registres de pertes, obligations de récupération et preuves de conformité."
+msgid "Versioned interchange profiles, physical bindings, directional mappings, preservation claims, loss ledgers, recovery obligations and conformance evidence."
+msgstr "Profils d’échange versionnés, liaisons physiques, correspondances orientées, affirmations de préservation, registres de pertes, obligations de récupération et preuves de conformité."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Interchange records: versioned profiles, directional mappings, feature preservation claims, loss ledgers, recovery obligations, exchange reports and bounded conformance evidence."
-msgstr "Enregistrements d’échange : profils versionnés, correspondances orientées, affirmations de préservation par caractéristique, registres de pertes, obligations de récupération, rapports d’échange et preuves de conformité bornées."
+msgid "Interchange records: versioned profiles, physical bindings, directional mappings, feature preservation claims, loss ledgers, recovery obligations, exchange reports and bounded conformance evidence."
+msgstr "Enregistrements d’échange : profils versionnés, liaisons physiques, correspondances orientées, affirmations de préservation par caractéristique, registres de pertes, obligations de récupération, rapports d’échange et preuves de conformité bornées."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|https://blackcatinformatics.ca/gmeow/sliceConsumer"
-msgid "The isotrip fidelity contract, which names versioned profiles, directional mappings, preservation claims, loss ledgers and recovery witnesses for exchanges between tabular, JSON and columnar representations."
-msgstr "Le contrat de fidélité d’isotrip, qui nomme des profils versionnés, des correspondances orientées, des affirmations de préservation, des registres de pertes et des témoins de récupération pour les échanges entre représentations tabulaires, JSON et en colonnes."
+msgid "The isotrip project: its fidelity contract names versioned profiles, directional mappings, preservation claims, loss ledgers and recovery witnesses for exchanges between tabular, JSON and columnar representations, and its format definitions name physical bindings, plans and excluded features."
+msgstr "Le projet isotrip : son contrat de fidélité nomme des profils versionnés, des correspondances orientées, des affirmations de préservation, des registres de pertes et des témoins de récupération pour les échanges entre représentations tabulaires, JSON et en colonnes, et ses définitions de formats nomment des liaisons physiques, des plans et des fonctionnalités exclues."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PhysicalBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical binding"
+msgstr "liaison physique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PhysicalBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a profile revision to one layout and to its describe, read and write plans. The features that it excludes stay excluded for every receiver, whatever operations the receiver provides."
+msgstr "Relie une révision de profil à une disposition et à ses plans de description, de lecture et d’écriture. Les fonctionnalités qu’elle exclut restent exclues pour tout récepteur, quelles que soient les opérations qu’il fournit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FormatFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "format feature"
+msgstr "fonctionnalité de format"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FormatFeature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named construct or variant that data in a format can exhibit and that a definition can exclude. The publisher of the format may own its identifier."
+msgstr "Construction ou variante nommée que des données d’un format peuvent présenter et qu’une définition peut exclure. L’éditeur du format peut en posséder l’identifiant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationUse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operation use"
+msgstr "emploi d’opération"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationUse|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One bounded application of a versioned callable signature at a declared part, with a guard, a repetition bound and typed bindings. It states what is required and grants neither a resource ceiling nor permission to load code."
+msgstr "Application bornée d’une signature appelable versionnée à une partie déclarée, avec une garde, une borne de répétition et des liaisons typées. Elle énonce ce qui est requis et n’accorde ni plafond de ressources ni permission de charger du code."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand binding"
+msgstr "liaison d’opérande"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Connects a named parameter to a literal, an input extent, a schema value or an earlier result."
+msgstr "Relie un paramètre nommé à un littéral, à une étendue d’entrée, à une valeur de schéma ou à un résultat antérieur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revisionNumber|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "revision number"
+msgstr "numéro de révision"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revisionNumber|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The positive decimal number of a revision among the revisions of one definition, which gmeow:versionOf names by its absolute identifier. It is neither the edition of a cited specification nor the version of the language in which the definition is written."
+msgstr "Numéro décimal positif d’une révision parmi les révisions d’une même définition, que gmeow:versionOf nomme par son identifiant absolu. Ce n’est ni l’édition d’une spécification citée ni la version du langage dans lequel la définition est écrite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRevision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds revision"
+msgstr "lie la révision"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRevision|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the one profile revision that a physical binding serves."
+msgstr "Nomme l’unique révision de profil que sert une liaison physique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesLayout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uses layout"
+msgstr "utilise la disposition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesLayout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the layout of a physical binding."
+msgstr "Nomme la disposition d’une liaison physique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/whenFeatureObserved|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "when feature observed"
+msgstr "quand la fonctionnalité est observée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/whenFeatureObserved|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a format feature whose presence in the input selects an operation use. Without the feature the use does not apply, so a receiver that lacks the operation is refused only for inputs that exhibit the feature."
+msgstr "Nomme une fonctionnalité de format dont la présence dans l’entrée sélectionne un emploi d’opération. Sans cette fonctionnalité, l’emploi ne s’applique pas ; un récepteur dépourvu de l’opération n’est donc refusé que pour les entrées qui présentent la fonctionnalité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/whenFeatureObserved|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an operation use needed only by inputs that exhibit one feature, such as a final line that lacks its separator."
+msgstr "À utiliser pour un emploi d’opération requis seulement pour les entrées qui présentent une fonctionnalité, comme une dernière ligne sans son séparateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/excludesFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "excludes feature"
+msgstr "exclut la fonctionnalité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/excludesFeature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a feature that the bound revision forbids in every direction. A feature that no binding of a revision excludes is admitted by the definition, and a receiver still needs every operation that input with the feature requires. The exclusion belongs to the definition: it differs from an operation that a receiver lacks and from corrupt input, and no adapter capability lifts it."
+msgstr "Nomme une fonctionnalité que la révision liée interdit dans toutes les directions. Une fonctionnalité qu’aucune liaison d’une révision n’exclut est admise par la définition, et un récepteur a toujours besoin de chaque opération qu’exige une entrée présentant la fonctionnalité. L’exclusion appartient à la définition : elle diffère d’une opération qu’un récepteur ne possède pas et d’une entrée corrompue, et aucune capacité d’adaptateur ne la lève."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/describeSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "describe steps"
+msgstr "étapes de description"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/describeSteps|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered list of operation uses that describes data in the layout. Without it, describing is unavailable."
+msgstr "Liste ordonnée finie des emplois d’opérations qui décrit les données dans la disposition. Sans elle, la description est indisponible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/readSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "read steps"
+msgstr "étapes de lecture"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/readSteps|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered list of operation uses that reads data in the layout. Without it, reading is unavailable. Reading is an operational direction and not the return direction of a gmeow:DirectionalMapping."
+msgstr "Liste ordonnée finie des emplois d’opérations qui lit les données dans la disposition. Sans elle, la lecture est indisponible. La lecture est une direction opérationnelle et non la direction de retour d’un gmeow:DirectionalMapping."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writeSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "write steps"
+msgstr "étapes d’écriture"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writeSteps|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered list of operation uses that writes data in the layout. Without it, writing is unavailable. Writing is an operational direction and not the forward direction of a gmeow:DirectionalMapping."
+msgstr "Liste ordonnée finie des emplois d’opérations qui écrit les données dans la disposition. Sans elle, l’écriture est indisponible. L’écriture est une direction opérationnelle et non la direction aller d’un gmeow:DirectionalMapping."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds part"
+msgstr "lie la partie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the layout part of a storage binding whose location is not a column."
+msgstr "Nomme la partie de disposition d’une liaison de stockage dont l’emplacement n’est pas une colonne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requires operation"
+msgstr "requiert l’opération"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the callable signature that an operation use applies. A receiver without it loses only the directions whose plans need it."
+msgstr "Nomme la signature appelable qu’applique un emploi d’opération. Un récepteur qui en est dépourvu ne perd que les directions dont les plans en ont besoin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/atPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "at part"
+msgstr "à la partie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/atPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the declared part at which an operation use applies its signature."
+msgstr "Nomme la partie déclarée à laquelle un emploi d’opération applique sa signature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repeatsOver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repeats over"
+msgstr "se répète sur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repeatsOver|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the part whose occurrences bound the repetition: the operation applies once to each. Without it the operation applies once. The bound follows the data and is no resource limit."
+msgstr "Nomme la partie dont les occurrences bornent la répétition : l’opération s’applique une fois à chacune. Sans elle, l’opération s’applique une seule fois. La borne suit les données et n’est pas une limite de ressources."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsOperand|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds operand"
+msgstr "lie l’opérande"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsOperand|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an operation use to one of its operand bindings."
+msgstr "Relie un emploi d’opération à l’une de ses liaisons d’opérandes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds parameter"
+msgstr "lie le paramètre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the input parameter of the required signature that an operand binding fills."
+msgstr "Nomme le paramètre d’entrée de la signature requise que remplit une liaison d’opérande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandLiteral|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand literal"
+msgstr "littéral d’opérande"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandLiteral|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The constant value that an operand binding supplies."
+msgstr "Valeur constante que fournit une liaison d’opérande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand extent"
+msgstr "étendue d’opérande"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the part whose current occurrence supplies its octets as the operand."
+msgstr "Nomme la partie dont l’occurrence courante fournit ses octets comme opérande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandDeclaration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand declaration"
+msgstr "déclaration d’opérande"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandDeclaration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the schema declaration, such as a gmeow:FieldDeclaration or a lang:ColumnForm, whose declared value is the operand."
+msgstr "Nomme la déclaration de schéma, telle qu’une gmeow:FieldDeclaration ou une lang:ColumnForm, dont la valeur déclarée est l’opérande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand result"
+msgstr "résultat d’opérande"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandResult|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the output slot of an earlier operation use whose result is the operand."
+msgstr "Nomme le résultat d’un emploi d’opération antérieur qui sert d’opérande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resultOfUse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "result of use"
+msgstr "résultat de l’emploi"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resultOfUse|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the earlier operation use of the same plan that produced the operand result."
+msgstr "Nomme l’emploi d’opération antérieur du même plan qui a produit le résultat servant d’opérande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/providesOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "provides operation"
+msgstr "fournit l’opération"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/providesOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Connects an adapter capability to a callable signature that the adapter supports. Support is neither local permission to run it nor admission of a feature that a definition excludes."
+msgstr "Relie une capacité d’adaptateur à une signature appelable que l’adaptateur prend en charge. Cette prise en charge n’est ni une permission locale d’exécution ni l’admission d’une fonctionnalité exclue par une définition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BoundRevisionIsIdentifiedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bound revision is identified"
+msgstr "la révision liée est identifiée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BoundRevisionIsIdentifiedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A profile revision with a physical binding names its definition with gmeow:versionOf and its place there with gmeow:revisionNumber."
+msgstr "Une révision de profil dotée d’une liaison physique nomme sa définition par gmeow:versionOf et son rang par gmeow:revisionNumber."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RevisionNumberNamesOneRevisionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "revision number names one revision"
+msgstr "un numéro désigne une seule révision"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RevisionNumberNamesOneRevisionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Within one definition, a revision number belongs to one revision only."
+msgstr "Au sein d’une définition, un numéro de révision n’appartient qu’à une seule révision."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RevisionHasOnePhysicalBindingConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "one physical binding per revision"
+msgstr "une liaison physique par révision"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RevisionHasOnePhysicalBindingConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A profile revision has at most one physical binding, so that no second binding omits a feature that the first excludes."
+msgstr "Une révision de profil a au plus une liaison physique, de sorte qu’aucune seconde liaison n’omette une fonctionnalité que la première exclut."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageBindingNamesOneLocationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage binding names one location"
+msgstr "la liaison de stockage nomme un emplacement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageBindingNamesOneLocationConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A storage binding names either a column or a layout part, and not both."
+msgstr "Une liaison de stockage nomme soit une colonne, soit une partie de disposition, et non les deux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandHasOneSourceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand has one source"
+msgstr "l’opérande a une seule source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandHasOneSourceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operand binding takes its value from exactly one kind of source."
+msgstr "Une liaison d’opérande tire sa valeur d’exactement une sorte de source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandResultNamesItsUseConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand result names its use"
+msgstr "le résultat d’opérande nomme son emploi"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandResultNamesItsUseConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operand taken from an earlier result names the operation use that produced it."
+msgstr "Un opérande tiré d’un résultat antérieur nomme l’emploi d’opération qui l’a produit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionalReadSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conditional read steps"
+msgstr "étapes de lecture conditionnelles"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionalReadSteps|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ordered list of operation uses that a read applies only to input that shows a feature, each use naming its feature with gmeow:whenFeatureObserved. The list is not part of the read plan."
+msgstr "Liste ordonnée des emplois d’opération qu’une lecture n’applique qu’à une entrée présentant une fonctionnalité, chaque emploi nommant sa fonctionnalité avec gmeow:whenFeatureObserved. La liste ne fait pas partie du plan de lecture."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionalReadSteps|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state which conditional operation uses belong to reading a revision, so that a receiver which lacks one is found through its binding."
+msgstr "À utiliser pour indiquer quels emplois d’opération conditionnels appartiennent à la lecture d’une révision, afin de trouver par sa liaison un récepteur dépourvu de l’un d’eux."

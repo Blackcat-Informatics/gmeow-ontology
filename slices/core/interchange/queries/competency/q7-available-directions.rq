@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Which directions can a receiver run? A plan is present and lacks no operation.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX lang:  <https://blackcatinformatics.ca/lang/>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?revision ?receiver ?plan WHERE {
+  VALUES ?plan { gmeow:describeSteps gmeow:readSteps gmeow:writeSteps }
+  ?binding gmeow:bindsRevision ?revision ; ?plan ?steps .
+  ?receiver a gmeow:AdapterCapability .
+  FILTER NOT EXISTS {
+    ?steps rdf:rest*/rdf:first/gmeow:requiresOperation ?signature .
+    FILTER NOT EXISTS { ?receiver gmeow:providesOperation ?signature } } }

@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Which receiver that has the whole read plan refuses only input that shows a feature, and which conditional operation does it lack?
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?revision ?receiver ?feature ?signature WHERE {
+  ?binding gmeow:bindsRevision ?revision ; gmeow:readSteps ?steps ; gmeow:conditionalReadSteps ?guarded .
+  ?guarded rdf:rest*/rdf:first ?use .
+  ?use gmeow:whenFeatureObserved ?feature ; gmeow:requiresOperation ?signature .
+  ?receiver a gmeow:AdapterCapability .
+  FILTER NOT EXISTS { ?binding gmeow:excludesFeature ?feature }
+  FILTER NOT EXISTS { ?receiver gmeow:providesOperation ?signature }
+  FILTER NOT EXISTS {
+    ?steps rdf:rest*/rdf:first/gmeow:requiresOperation ?plain .
+    FILTER NOT EXISTS { ?receiver gmeow:providesOperation ?plain } } }

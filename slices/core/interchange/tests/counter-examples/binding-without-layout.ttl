@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A physical binding names no layout.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/interchange/conformance/> .
+
+ex:revision a gmeow:ProfileRevision ;
+    gmeow:versionOf ex:definition ;
+    gmeow:revisionNumber "1"^^xsd:positiveInteger .
+ex:binding a gmeow:PhysicalBinding ;
+    gmeow:bindsRevision ex:revision .

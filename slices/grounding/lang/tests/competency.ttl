@@ -541,3 +541,136 @@ ex:rowAnalysisUnderProfile a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "output" ; gmeow:cellValueIri exf:outputAttributed ] ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "profile" ; gmeow:cellValueIri exf:profileNfcEn ] ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "version" ; gmeow:cellValueLiteral "1.0.0" ] .
+
+# === Physical layouts and encoding rules ==================================== #
+
+ex:cqLayoutPartTreatment a gmeow:CompetencyQuestion ;
+    gmeow:cqExactRows true ;
+    gmeow:cqDataFile "examples/physical-layout.ttl" ;
+    gmeow:cqQueryFile "slices/grounding/lang/queries/competency/layout-part-treatment.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A required part can be skipped and an optional one refused, so presence and disposition are separate."@x-gmeow-english ;
+    gmeow:cqResultShape ex:cqLayoutPartTreatmentShape ;
+    gmeow:cqExpectRow ex:cqLayoutPartTreatmentRow0 , ex:cqLayoutPartTreatmentRow1 , ex:cqLayoutPartTreatmentRow2 , ex:cqLayoutPartTreatmentRow3 , ex:cqLayoutPartTreatmentRow4 , ex:cqLayoutPartTreatmentRow5 , ex:cqLayoutPartTreatmentRow6 .
+ex:cqLayoutPartTreatmentShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "whole" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "part" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "least" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "extent" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "disposition" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+ex:cqLayoutPartTreatmentRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/framedLayout> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/header> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "least" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/extentFixed> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "disposition" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/partRead> ] .
+ex:cqLayoutPartTreatmentRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/framedLayout> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/record> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "least" ; gmeow:cellValueLiteral "0"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/extentStated> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "disposition" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/partRead> ] .
+ex:cqLayoutPartTreatmentRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/framedLayout> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/padding> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "least" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/extentStated> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "disposition" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/partSkipped> ] .
+ex:cqLayoutPartTreatmentRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/framedLayout> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/script> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "least" ; gmeow:cellValueLiteral "0"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/extentStated> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "disposition" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/partRefused> ] .
+ex:cqLayoutPartTreatmentRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/framedLayout> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/index> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "least" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/extentToEnd> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "disposition" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/partRead> ] .
+
+ex:cqLayoutPartTreatmentRow5 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/record> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordBody> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "least" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/extentStated> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "disposition" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/partRead> ] .
+ex:cqLayoutPartTreatmentRow6 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/record> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordChecksum> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "least" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/extentFixed> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "disposition" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/partRead> ] .
+
+ex:cqLayoutTraversalOrder a gmeow:CompetencyQuestion ;
+    gmeow:cqExactRows true ;
+    gmeow:cqDataFile "examples/physical-layout.ttl" ;
+    gmeow:cqQueryFile "slices/grounding/lang/queries/competency/layout-traversal-order.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The index is last in the bytes and is visited before the parts that it locates."@x-gmeow-english ;
+    gmeow:cqResultShape ex:cqLayoutTraversalOrderShape ;
+    gmeow:cqExpectRow ex:cqLayoutTraversalOrderRow0 , ex:cqLayoutTraversalOrderRow1 , ex:cqLayoutTraversalOrderRow2 , ex:cqLayoutTraversalOrderRow3 .
+ex:cqLayoutTraversalOrderShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "whole" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "early" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "late" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+ex:cqLayoutTraversalOrderRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/framedLayout> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "early" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/index> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "late" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/record> ] .
+ex:cqLayoutTraversalOrderRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/framedLayout> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "early" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/index> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "late" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/padding> ] .
+ex:cqLayoutTraversalOrderRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/framedLayout> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "early" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/index> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "late" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/script> ] .
+
+ex:cqLayoutTraversalOrderRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "whole" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/record> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "early" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordChecksum> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "late" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordBody> ] .
+
+ex:cqEncodingRulesByRole a gmeow:CompetencyQuestion ;
+    gmeow:cqExactRows true ;
+    gmeow:cqDataFile "examples/physical-layout.ttl" ;
+    gmeow:cqQueryFile "slices/grounding/lang/queries/competency/encoding-rules-by-role.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Values have one rule for each record kind, so no undefined combination is admitted."@x-gmeow-english ;
+    gmeow:cqResultShape ex:cqEncodingRulesByRoleShape ;
+    gmeow:cqExpectRow ex:cqEncodingRulesByRoleRow0 , ex:cqEncodingRulesByRoleRow1 , ex:cqEncodingRulesByRoleRow2 , ex:cqEncodingRulesByRoleRow3 .
+ex:cqEncodingRulesByRoleShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "part" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "rule" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "role" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "condition" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "admitted" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "emitted" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] .
+ex:cqEncodingRulesByRoleRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/record> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordKindRule> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordKind> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "admitted" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/narrowRecord> ] .
+ex:cqEncodingRulesByRoleRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/record> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordKindRule> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordKind> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "admitted" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/wideRecord> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "emitted" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/wideRecord> ] .
+ex:cqEncodingRulesByRoleRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/record> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/narrowValuesRule> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordValues> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "condition" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/narrowRecord> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "admitted" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/littleEndian32> ] .
+ex:cqEncodingRulesByRoleRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/record> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/wideValuesRule> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/recordValues> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "condition" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/wideRecord> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "admitted" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/littleEndian64> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "emitted" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/lang/layout/littleEndian64> ] .

@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# One record per rule of physical bindings, storage bindings and operands.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/interchange/conformance/> .
+
+ex:definition a gmeow:InformationObject .
+ex:layout a lang:SerializationLayout ;
+    lang:layoutOf ex:form ;
+    lang:layoutParts ( ex:part ) .
+ex:form a lang:SerializationForm .
+ex:part a lang:LayoutPart ;
+    lang:partName "part" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentToEnd ;
+    lang:partDisposition lang:partRead .
+lang:extentToEnd a lang:ExtentRule .
+lang:partRead a lang:PartDisposition .
+ex:feature a gmeow:FormatFeature .
+
+# The revision states its number and no definition.
+ex:unidentified a gmeow:ProfileRevision ;
+    gmeow:revisionNumber "1"^^xsd:positiveInteger .
+ex:unidentifiedBinding a gmeow:PhysicalBinding ;
+    gmeow:bindsRevision ex:unidentified ;
+    gmeow:usesLayout ex:layout .
+
+# Two revisions carry one number.
+ex:first a gmeow:ProfileRevision ;
+    gmeow:versionOf ex:definition ;
+    gmeow:revisionNumber "2"^^xsd:positiveInteger .
+ex:second a gmeow:ProfileRevision ;
+    gmeow:versionOf ex:definition ;
+    gmeow:revisionNumber "2"^^xsd:positiveInteger .
+
+# A second binding of one revision leaves out the exclusion of the first.
+ex:strictBinding a gmeow:PhysicalBinding ;
+    gmeow:bindsRevision ex:first ;
+    gmeow:usesLayout ex:layout ;
+    gmeow:excludesFeature ex:feature .
+ex:looseBinding a gmeow:PhysicalBinding ;
+    gmeow:bindsRevision ex:first ;
+    gmeow:usesLayout ex:layout .
+
+ex:homeless a gmeow:StorageBinding .
+
+ex:signature a logic:CallableSignature ;
+    logic:inputParameters ( ex:parameter ) ;
+    logic:outputParameters ( ex:result ) .
+ex:parameter a logic:CallParameter .
+ex:result a logic:CallResult .
+ex:twoSources a gmeow:OperandBinding ;
+    gmeow:bindsParameter ex:parameter ;
+    gmeow:operandLiteral "0A"^^xsd:hexBinary ;
+    gmeow:operandExtent ex:part .
+ex:orphanResult a gmeow:OperandBinding ;
+    gmeow:bindsParameter ex:parameter ;
+    gmeow:operandResult ex:result .

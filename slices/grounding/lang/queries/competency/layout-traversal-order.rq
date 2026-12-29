@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Which parts stand later in the byte order than a part that a reader visits after them?
+PREFIX lang: <https://blackcatinformatics.ca/lang/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?whole ?early ?late WHERE {
+  ?whole lang:traversalParts/rdf:rest* ?visit ; lang:layoutParts/rdf:rest* ?place .
+  ?visit rdf:first ?early ; rdf:rest+/rdf:first ?late .
+  ?place rdf:first ?late ; rdf:rest+/rdf:first ?early }

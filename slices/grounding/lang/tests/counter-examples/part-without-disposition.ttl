@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A layout part does not say what is done with it.
+
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/lang/conformance/> .
+
+lang:extentToEnd a lang:ExtentRule .
+ex:part a lang:LayoutPart ;
+    lang:partName "part" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentToEnd .

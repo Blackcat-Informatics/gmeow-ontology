@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Which parts does a layout declare, must each occur, how does it end and what is done with it?
+PREFIX lang: <https://blackcatinformatics.ca/lang/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?whole ?part ?least ?extent ?disposition WHERE {
+  ?layout a lang:SerializationLayout ; (lang:layoutParts/rdf:rest*/rdf:first)* ?whole .
+  ?whole lang:layoutParts/rdf:rest*/rdf:first ?part .
+  ?part lang:minimumOccurs ?least ; lang:partExtent ?extent ; lang:partDisposition ?disposition }
