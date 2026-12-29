@@ -416,6 +416,14 @@ native closure and shares it with reasoned-graph verification, so `make check`
 never repeats the chase.
 Routine development and required CI therefore need no JVM or container.
 
+**Dependency skills** (trusted setup, outside `make check`): the reviewed skills of the locked Rust dependencies are installed with the RAF Census release that wrote the policy, cargo-raf-census 0.12.0:
+
+```bash
+cargo raf-census discovery-skills --workspace . --git https://github.com/Blackcat-Informatics/purrdf=<purrdf checkout at the locked commit> --sync
+```
+
+The approvals are the reviewed record in `raf-skills.ttl`. A repeat run leaves unchanged files untouched. The installed copies under `.agents/skills` and `.claude/skills` are local setup outputs and are not edited.
+
 ## The `gmeow.gts` bundle
 
 GTS exists because grounded memory cannot be just an RDF dump, a database export, or a
