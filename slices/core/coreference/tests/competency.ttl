@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Competency question for proposed groups of spellings, run over the asserted
+# example without reasoning.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/coreference/tests/> .
+@prefix pg:    <https://example.org/proposed-groupings/> .
+
+# What was decided about each proposed group of spellings?
+ex:cqProposalDecisions a gmeow:CompetencyQuestion ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqDataFile "examples/proposed-groupings.ttl" ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?proposal ?decision WHERE {
+    ?proposal a gmeow:CoreferenceProposal ;
+        gmeow:coreferenceDecision ?decision .
+}""" ;
+    gmeow:cqRationale "Each of the five decisions stays distinct, and the query returns no decision for a proposal that has none." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:cqProposalDecisionsShape ;
+    gmeow:cqExpectRow ex:rowGroupA , ex:rowGroupB , ex:rowGroupC , ex:rowGroupD , ex:rowGroupE .
+
+ex:cqProposalDecisionsShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "proposal" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "decision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowGroupA a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "proposal" ; gmeow:cellValueIri pg:groupA ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "decision" ; gmeow:cellValueIri gmeow:coreferenceDecisionAccepted ] .
+ex:rowGroupB a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "proposal" ; gmeow:cellValueIri pg:groupB ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "decision" ; gmeow:cellValueIri gmeow:coreferenceDecisionToRevise ] .
+ex:rowGroupC a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "proposal" ; gmeow:cellValueIri pg:groupC ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "decision" ; gmeow:cellValueIri gmeow:coreferenceDecisionRejected ] .
+ex:rowGroupD a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "proposal" ; gmeow:cellValueIri pg:proposalD ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "decision" ; gmeow:cellValueIri gmeow:coreferenceDecisionSameAsAnother ] .
+ex:rowGroupE a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "proposal" ; gmeow:cellValueIri pg:proposalE ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "decision" ; gmeow:cellValueIri gmeow:coreferenceDecisionOutOfScope ] .

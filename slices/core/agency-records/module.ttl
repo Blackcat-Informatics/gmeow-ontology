@@ -2091,7 +2091,7 @@ gmeow:invocationStateRunning
     rdfs:label "invocation running"@x-gmeow-english ;
     skos:definition "The source reports that the observed model invocation was still in progress when that reading was made. It supplies no terminal success or failure outcome."@x-gmeow-english ;
     gmeow:useWhen "Use only for an explicit in-progress report, including a record retained before the call returned."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid treating silence, a missing error, a queued request or a nonterminal trace event as evidence that a call was running."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating silence, a missing error or a nonterminal trace event as evidence that a call was running, and avoid it for a queued request, which invocationStateQueued reports."@x-gmeow-english ;
     gmeow:howToUse "Select this value through invocationState on the actual source observation. Keep any later succeeded or failed invocationOutcome as separate evidence about the same call."@x-gmeow-english ;
     skos:scopeNote "Running is not a permanent assertion about the invocation's entire lifetime. The value neither starts a model nor establishes that execution is currently continuing."@x-gmeow-english ;
     skos:example "Record the reported in-progress state: ex:earlyReading gmeow:invocationState gmeow:invocationStateRunning ."@x-gmeow-english .
@@ -4934,3 +4934,392 @@ gmeow:eventTypeAgentReasoningTrace
 [ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/thoughtText" ; logic:closureValue logic:ClosedWorldClosure ] .
 
 [ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/generationInputStateIdentity" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+# Endings of model calls, files of a call and repairs step by step.
+
+gmeow:invocationStateQueued
+    a gmeow:ModelInvocationState ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "invocation queued"@x-gmeow-english ;
+    skos:definition "The source reports that the observed model invocation was saved and had not started when that reading was made."@x-gmeow-english ;
+    gmeow:useWhen "Use for an explicit report that a call was waiting to start."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring it from a missing start time, a queue delay or a missing outcome, and avoid treating the call as one that later ran."@x-gmeow-english ;
+    gmeow:howToUse "Select this value through invocationState on the source's observation of the saved call. Keep a later running reading or a later outcome as separate evidence."@x-gmeow-english ;
+    skos:scopeNote "Queued says how the call stood at one reading. A call may leave the queue by starting or by being cancelled, and this value reports neither."@x-gmeow-english ;
+    skos:example "ex:savedReading gmeow:invocationState gmeow:invocationStateQueued ; gmeow:observedFeature ex:call ."@x-gmeow-english .
+
+gmeow:ModelInvocationFailureKind
+    a logic:AbstractIndividualType , logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Model Invocation Failure Kind"@x-gmeow-english ;
+    skos:definition "An open vocabulary for the kind of failure a source reports for a model invocation. It refines invocationOutcomeFailed and does not replace it."@x-gmeow-english ;
+    gmeow:useWhen "Use for what went wrong with a call that the source reports as failed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding these kinds to ModelInvocationOutcome, or sorting an error text into a kind by guesswork."@x-gmeow-english ;
+    gmeow:howToUse "Select a value through invocationFailureKind and state invocationOutcomeFailed on the same call."@x-gmeow-english ;
+    skos:example "gmeow:invocationFailureNoAnswerInTime a gmeow:ModelInvocationFailureKind ."@x-gmeow-english ;
+    logic:subClassOf logic:QualityValue .
+
+gmeow:invocationFailureKind
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "invocation failure kind"@x-gmeow-english ;
+    skos:definition "Relates a model invocation to the kind of failure that a source reports for it."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source reports how a failed call failed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it without invocationOutcomeFailed on the same call, and avoid inferring a kind from silence or elapsed time."@x-gmeow-english ;
+    gmeow:howToUse "Point from the ModelInvocation to each reported kind. Keep the source's wording in invocationError and its attribution on the exact statement."@x-gmeow-english ;
+    skos:scopeNote "Several kinds and several sources may stand on one call. A failed call without a kind is a failure of unknown kind."@x-gmeow-english ;
+    skos:example "ex:call gmeow:invocationOutcome gmeow:invocationOutcomeFailed ; gmeow:invocationFailureKind gmeow:invocationFailureNoAnswerInTime ."@x-gmeow-english ;
+    logic:domain gmeow:ModelInvocation ;
+    logic:range gmeow:ModelInvocationFailureKind .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/invocationFailureKind" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:invocationFailureNoAnswerInTime
+    a gmeow:ModelInvocationFailureKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "no answer in time"@x-gmeow-english ;
+    skos:definition "The source reports that the call failed because no answer came within the time allowed for it."@x-gmeow-english ;
+    gmeow:useWhen "Use when a time limit ended the wait for the answer."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a slow call that did answer, or because no end time is recorded."@x-gmeow-english ;
+    gmeow:howToUse "Select it through invocationFailureKind; the model may still have worked on the request."@x-gmeow-english ;
+    skos:example "ex:slowCall gmeow:invocationFailureKind gmeow:invocationFailureNoAnswerInTime ."@x-gmeow-english .
+
+gmeow:invocationFailureDeclinedByModel
+    a gmeow:ModelInvocationFailureKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "declined by the model"@x-gmeow-english ;
+    skos:definition "The source reports the call as failed because the model replied by declining the request."@x-gmeow-english ;
+    gmeow:useWhen "Use when the model itself declined to do what was requested."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the request never reached the model because the receiving service refused it."@x-gmeow-english ;
+    gmeow:howToUse "Select it only when the source counts the declined request as a failure, and keep the model's words as an output of the call."@x-gmeow-english ;
+    skos:example "ex:declinedCall gmeow:invocationFailureKind gmeow:invocationFailureDeclinedByModel ."@x-gmeow-english .
+
+gmeow:invocationFailureConnection
+    a gmeow:ModelInvocationFailureKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "connection error"@x-gmeow-english ;
+    skos:definition "The source reports that the call failed because the connection to the service could not be made or was lost."@x-gmeow-english ;
+    gmeow:useWhen "Use for a failure of the connection between caller and service."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the service was reached and returned an error."@x-gmeow-english ;
+    gmeow:howToUse "Select it through invocationFailureKind and keep the reported network error in invocationError."@x-gmeow-english ;
+    skos:example "ex:droppedCall gmeow:invocationFailureKind gmeow:invocationFailureConnection ."@x-gmeow-english .
+
+gmeow:invocationFailureUnreadableOutput
+    a gmeow:ModelInvocationFailureKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "unreadable output"@x-gmeow-english ;
+    skos:definition "The source reports that the call failed because its output could not be read in the expected format."@x-gmeow-english ;
+    gmeow:useWhen "Use when output came back and could not be decoded or parsed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for output that was read and then broke its schema."@x-gmeow-english ;
+    gmeow:howToUse "Select it through invocationFailureKind and keep the raw output when the source retains it."@x-gmeow-english ;
+    skos:example "ex:garbledCall gmeow:invocationFailureKind gmeow:invocationFailureUnreadableOutput ."@x-gmeow-english .
+
+gmeow:invocationFailureSchemaViolation
+    a gmeow:ModelInvocationFailureKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "output broke its schema"@x-gmeow-english ;
+    skos:definition "The source reports that the call failed because its output was read and did not satisfy the requested schema."@x-gmeow-english ;
+    gmeow:useWhen "Use when well-formed output lacked, added or mistyped what its schema requires."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the output could not be parsed at all, or when no schema was requested."@x-gmeow-english ;
+    gmeow:howToUse "Select it through invocationFailureKind and keep the validator's message in invocationError when supplied."@x-gmeow-english ;
+    skos:example "ex:misshapenCall gmeow:invocationFailureKind gmeow:invocationFailureSchemaViolation ."@x-gmeow-english .
+
+gmeow:invocationFailureRefusedByReceiver
+    a gmeow:ModelInvocationFailureKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "refused by the receiver"@x-gmeow-english ;
+    skos:definition "The source reports that the call failed because the service that received the request refused to accept it."@x-gmeow-english ;
+    gmeow:useWhen "Use for a request turned away by the receiving service, for example over its form, size, credentials or rate."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the model read the request and declined it."@x-gmeow-english ;
+    gmeow:howToUse "Select it through invocationFailureKind and keep the service's own reason in invocationError."@x-gmeow-english ;
+    skos:example "ex:refusedCall gmeow:invocationFailureKind gmeow:invocationFailureRefusedByReceiver ."@x-gmeow-english .
+
+gmeow:invocationFailureServiceUnavailable
+    a gmeow:ModelInvocationFailureKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "service unavailable"@x-gmeow-english ;
+    skos:definition "The source reports that the call failed because the service was away and could not take requests."@x-gmeow-english ;
+    gmeow:useWhen "Use when the service was down, overloaded or not running."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the source says only that the connection failed, without saying that the service was away."@x-gmeow-english ;
+    gmeow:howToUse "Select it through invocationFailureKind and keep the service's supplied status text in invocationError."@x-gmeow-english ;
+    skos:example "ex:unservedCall gmeow:invocationFailureKind gmeow:invocationFailureServiceUnavailable ."@x-gmeow-english .
+
+gmeow:invocationFailureCancelled
+    a gmeow:ModelInvocationFailureKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "cancelled"@x-gmeow-english ;
+    skos:definition "The source reports the call as failed because it was cancelled before it gave its answer."@x-gmeow-english ;
+    gmeow:useWhen "Use when someone or some program ended the call on purpose and the source counts that as a failure."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a time limit that ran out, or for a call abandoned without any report."@x-gmeow-english ;
+    gmeow:howToUse "Select it through invocationFailureKind. Name who cancelled only when the source does."@x-gmeow-english ;
+    skos:example "ex:stoppedCall gmeow:invocationFailureKind gmeow:invocationFailureCancelled ."@x-gmeow-english .
+
+gmeow:invocationFailureInternalFault
+    a gmeow:ModelInvocationFailureKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "fault inside the service"@x-gmeow-english ;
+    skos:definition "The source reports that the call failed because of a fault inside the service that ran it."@x-gmeow-english ;
+    gmeow:useWhen "Use when the service accepted the request and then broke down while handling it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it as a catch-all for a failure whose kind is not known; leave the kind out instead."@x-gmeow-english ;
+    gmeow:howToUse "Select it through invocationFailureKind and keep the reported fault in invocationError."@x-gmeow-english ;
+    skos:example "ex:crashedCall gmeow:invocationFailureKind gmeow:invocationFailureInternalFault ."@x-gmeow-english .
+
+gmeow:InvocationFailureKindOutcomeConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Invocation failure kind outcome constraint"@x-gmeow-english ;
+    skos:definition "A model invocation with an invocationFailureKind also states invocationOutcomeFailed, so that a question about failed calls finds it."@x-gmeow-english ;
+    gmeow:useWhen "Use to check records that say how a call failed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading it as a ban on other outcomes: another source may report that the same call succeeded."@x-gmeow-english ;
+    gmeow:howToUse "State both on the call, and attribute both to the source that reported the failure."@x-gmeow-english ;
+    skos:scopeNote "The rule runs one way. A failed call needs no kind."@x-gmeow-english ;
+    skos:example "gmeow:InvocationFailureKindOutcomeConstraint logic:formalizes gmeow:invocationFailureKind ."@x-gmeow-english ;
+    logic:message "A model invocation with an invocationFailureKind also states invocationOutcomeFailed."@x-gmeow-english ;
+    logic:formalizes gmeow:invocationFailureKind ;
+    logic:integrity [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "kind" ] ; logic:forall [ a logic:Formula ; logic:antecedent [ a logic:Formula ; logic:relation gmeow:invocationFailureKind ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "kind" ] ] ; logic:consequent [ a logic:Formula ; logic:relation gmeow:invocationOutcome ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termIri gmeow:invocationOutcomeFailed ] ] ] ] .
+
+gmeow:modelStopReason
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "model stop reason"@x-gmeow-english ;
+    skos:definition "The code the model or its service gave for why generation stopped, exactly as reported, for example length."@x-gmeow-english ;
+    gmeow:useWhen "Use for the stop code returned with a model's answer."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it as a failure kind or an outcome, since a call that stopped on length may count as successful, and avoid it for an attempt's stop, which attemptStop states."@x-gmeow-english ;
+    gmeow:howToUse "Keep the supplied xsd:string or xsd:token on the ModelInvocation without translating it."@x-gmeow-english ;
+    skos:scopeNote "Each provider defines its own codes, so equal codes from two providers need not mean the same. A missing code is unknown."@x-gmeow-english ;
+    skos:example "ex:call gmeow:modelStopReason \"length\" ."@x-gmeow-english ;
+    logic:domain gmeow:ModelInvocation ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/modelStopReason" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:invocationRequestFile
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "invocation request file"@x-gmeow-english ;
+    skos:definition "Relates a model invocation to a file, such as a picture, that the source reports was sent with its request."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source shows that the file was part of what the caller sent."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a file the call produced, which points back with wasGeneratedBy, and for a file merely stored beside the call."@x-gmeow-english ;
+    gmeow:howToUse "Point from the ModelInvocation to the file's InformationObject. Keep the words of the request as a Prompt through hasPrompt."@x-gmeow-english ;
+    skos:scopeNote "Sent does not mean that the model read the file or relied on it. State used as well only when the source reports that use."@x-gmeow-english ;
+    skos:example "ex:call gmeow:invocationRequestFile ex:photo ."@x-gmeow-english ;
+    logic:domain gmeow:ModelInvocation ;
+    logic:range gmeow:InformationObject .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/invocationRequestFile" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:invocationFileOfUnknownPart
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "invocation file of unknown part"@x-gmeow-english ;
+    skos:definition "Relates a model invocation to a file that the source keeps with the call without saying what part the file had in it."@x-gmeow-english ;
+    gmeow:useWhen "Use when an old record holds a picture beside a call and does not explain it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when nobody examined the source for the file's part, or when the source states that the file was sent or produced."@x-gmeow-english ;
+    gmeow:howToUse "Point from the ModelInvocation to the file and attribute the statement to whoever read the source."@x-gmeow-english ;
+    skos:scopeNote "The statement reports what the source leaves open. It does not say that the file had no part, and a better source may still settle the question."@x-gmeow-english ;
+    skos:example "ex:oldCall gmeow:invocationFileOfUnknownPart ex:pictureBesideCall ."@x-gmeow-english ;
+    logic:domain gmeow:ModelInvocation ;
+    logic:range gmeow:InformationObject .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/invocationFileOfUnknownPart" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:DefectRepair
+    a logic:Event , logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Defect Repair"@x-gmeow-english ;
+    skos:definition "An activity in which an agent or system met a defect and turned to one or more ways to put it right."@x-gmeow-english ;
+    gmeow:useWhen "Use to hold together the ways that were tried for one defect and how the whole effort ended."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a plan to repair something, and for a retry that a teller only infers from two calls, which HighFrictionCorrection reports."@x-gmeow-english ;
+    gmeow:howToUse "Name the defect with repairOfDefect, link each RepairAttempt to the repair with attemptOfRepair and state repairOutcome when the source does."@x-gmeow-english ;
+    skos:scopeNote "The activity records what was tried. It does not by itself say that the defect is fixed; defectFixedBy is a separate attributed statement."@x-gmeow-english ;
+    skos:example "ex:repair a gmeow:DefectRepair ; gmeow:repairOfDefect ex:cutOffReply ."@x-gmeow-english ;
+    logic:subClassOf gmeow:Activity .
+
+gmeow:RepairAttempt
+    a logic:Event , logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Repair Attempt"@x-gmeow-english ;
+    skos:definition "One way that was tried, or turned to and found unavailable, within a DefectRepair."@x-gmeow-english ;
+    gmeow:useWhen "Use once for each way tried, and again when the same way is tried a second time."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for pursuing an intention in general, which eventTypeAttempt classifies, and for ways that were only considered."@x-gmeow-english ;
+    gmeow:howToUse "Link it with attemptOfRepair, name the way with repairWay, order it with entryOrdinal and give its own repairOutcome."@x-gmeow-english ;
+    skos:scopeNote "Every attempt belongs to exactly one repair. Its order and its ending stay unknown when the source does not give them."@x-gmeow-english ;
+    skos:example "ex:first a gmeow:RepairAttempt ; gmeow:attemptOfRepair ex:repair ; gmeow:repairWay \"complete the reply\"@en ."@x-gmeow-english ;
+    logic:subClassOf gmeow:Activity .
+
+gmeow:RepairAttempt logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty gmeow:attemptOfRepair ; logic:allValuesFrom gmeow:DefectRepair ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:attemptOfRepair ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:entryOrdinal ; logic:allValuesFrom xsd:nonNegativeInteger ] .
+
+[ a logic:ClosureEntry ; logic:onClass gmeow:RepairAttempt ; logic:closureKey "https://blackcatinformatics.ca/gmeow/attemptOfRepair" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:repairOfDefect
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "repair of defect"@x-gmeow-english ;
+    skos:definition "Relates a DefectRepair to the record of the defect it set out to put right."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source identifies which defect the repair was for."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading it as success; it holds for a repair in which every way failed."@x-gmeow-english ;
+    gmeow:howToUse "Point to the same defect record that defectFixedBy would start from."@x-gmeow-english ;
+    skos:scopeNote "The defect record is an InformationObject, kept apart from the thing that is defective."@x-gmeow-english ;
+    skos:example "ex:repair gmeow:repairOfDefect ex:cutOffReply ."@x-gmeow-english ;
+    logic:domain gmeow:DefectRepair ;
+    logic:range gmeow:InformationObject .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/repairOfDefect" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:repairSuccessCondition
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "repair success condition"@x-gmeow-english ;
+    skos:definition "Relates a DefectRepair to a condition that, by the source's account, would have counted as success."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source states what the repair had to achieve."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid writing the condition afterwards from what happened, and avoid taking it as met."@x-gmeow-english ;
+    gmeow:howToUse "Point to a Condition with conditionText. State whether it held through repairOutcome or a ConditionEvaluation."@x-gmeow-english ;
+    skos:scopeNote "A Goal keeps its own conditions with hasSatisfactionCondition; a repair needs no Goal."@x-gmeow-english ;
+    skos:example "ex:repair gmeow:repairSuccessCondition ex:replyReachesItsEnd ."@x-gmeow-english ;
+    logic:domain gmeow:DefectRepair ;
+    logic:range gmeow:Condition .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/repairSuccessCondition" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:attemptOfRepair
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "attempt of repair"@x-gmeow-english ;
+    skos:definition "Relates a RepairAttempt to the DefectRepair in which that way was tried."@x-gmeow-english ;
+    gmeow:useWhen "Use on every attempt to name the one repair it belongs to."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid linking an attempt to the outer repair when it belongs to a smaller repair made along the way."@x-gmeow-english ;
+    gmeow:howToUse "Point from the attempt to its repair; the link also makes the attempt a subEventOf that repair."@x-gmeow-english ;
+    skos:scopeNote "Unlike subEventOf, this link names the direct repair only, so the attempts of one repair form one sequence."@x-gmeow-english ;
+    skos:example "ex:second gmeow:attemptOfRepair ex:repair ."@x-gmeow-english ;
+    logic:subPropertyOf gmeow:subEventOf ;
+    logic:domain gmeow:RepairAttempt ;
+    logic:range gmeow:DefectRepair .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/attemptOfRepair" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:repairWay
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "repair way"@x-gmeow-english ;
+    skos:definition "The way that this attempt tried, in the source's own words or code."@x-gmeow-english ;
+    gmeow:useWhen "Use to say what was tried, for example completing a reply or asking again."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid turning a source's code into a sentence, or describing the result of the attempt here."@x-gmeow-english ;
+    gmeow:howToUse "Write the supplied text on the RepairAttempt with its language and direction when given. Keep the calls made for it as sub-events of the attempt."@x-gmeow-english ;
+    skos:scopeNote "Equal wording in two sources need not mean the same way."@x-gmeow-english ;
+    skos:example "ex:second gmeow:repairWay \"ask again\"@en ."@x-gmeow-english ;
+    logic:domain gmeow:RepairAttempt ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/repairWay" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:RepairOutcome
+    a logic:AbstractIndividualType , logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Repair Outcome"@x-gmeow-english ;
+    skos:definition "An open vocabulary for how a repair, or one way tried within it, ended by the source's account."@x-gmeow-english ;
+    gmeow:useWhen "Use for endings reported of a DefectRepair or a RepairAttempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using these values for a model call or a tool call; those have their own outcome vocabularies."@x-gmeow-english ;
+    gmeow:howToUse "Select a value through repairOutcome, one for each attempt and one for the repair as a whole when the source gives them."@x-gmeow-english ;
+    skos:example "gmeow:repairOutcomeResolved a gmeow:RepairOutcome ."@x-gmeow-english ;
+    logic:subClassOf logic:QualityValue .
+
+gmeow:repairOutcome
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "repair outcome"@x-gmeow-english ;
+    skos:definition "Relates a repair, or one attempt within it, to how the source reports that it ended."@x-gmeow-english ;
+    gmeow:useWhen "Use on each attempt for its own ending and on the DefectRepair for the ending of the whole."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid working out the ending of the whole from the last attempt, or an attempt's ending from the next one."@x-gmeow-english ;
+    gmeow:howToUse "State the reported value and attribute it. Add defectFixedBy separately, with its own attribution, when the source reports a fix."@x-gmeow-english ;
+    skos:scopeNote "Sources may disagree, so the relation is nonfunctional. A missing ending is unknown."@x-gmeow-english ;
+    skos:example "ex:first gmeow:repairOutcome gmeow:repairOutcomeFailed . ex:second gmeow:repairOutcome gmeow:repairOutcomeResolved ."@x-gmeow-english ;
+    logic:domain [ a logic:Class ; logic:unionOf ( gmeow:DefectRepair gmeow:RepairAttempt ) ] ;
+    logic:range gmeow:RepairOutcome .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/repairOutcome" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:repairOutcomeResolved
+    a gmeow:RepairOutcome ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "repair resolved the defect"@x-gmeow-english ;
+    skos:definition "The source reports that this repair or attempt put the defect right."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source reports that the way worked, or that the repair as a whole did."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it because no further attempt is recorded."@x-gmeow-english ;
+    gmeow:howToUse "Select it through repairOutcome on the attempt that worked, and on the repair when the source reports that too."@x-gmeow-english ;
+    skos:example "ex:secondWay gmeow:repairOutcome gmeow:repairOutcomeResolved ."@x-gmeow-english .
+
+gmeow:repairOutcomeFailed
+    a gmeow:RepairOutcome ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "repair failed"@x-gmeow-english ;
+    skos:definition "The source reports that this repair or attempt was carried out and did not put the defect right."@x-gmeow-english ;
+    gmeow:useWhen "Use when a way was tried and did not work."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a way that could not be tried at all."@x-gmeow-english ;
+    gmeow:howToUse "Select it through repairOutcome on the attempt; a later attempt may still resolve the defect."@x-gmeow-english ;
+    skos:example "ex:firstWay gmeow:repairOutcome gmeow:repairOutcomeFailed ."@x-gmeow-english .
+
+gmeow:repairOutcomeUnavailable
+    a gmeow:RepairOutcome ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "repair way not available"@x-gmeow-english ;
+    skos:definition "The source reports that the way was turned to and could not be tried because it was not available."@x-gmeow-english ;
+    gmeow:useWhen "Use on an attempt whose way was missing, switched off or out of reach."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a way that ran and did not work, or for the repair as a whole."@x-gmeow-english ;
+    gmeow:howToUse "Select it through repairOutcome on that RepairAttempt and keep the source's explanation in statedRationale."@x-gmeow-english ;
+    skos:example "ex:missingWay gmeow:repairOutcome gmeow:repairOutcomeUnavailable ."@x-gmeow-english .
+
+gmeow:repairOutcomeExhausted
+    a gmeow:RepairOutcome ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "all repair ways used up"@x-gmeow-english ;
+    skos:definition "The source reports that the repair ended without success because no way was left to try."@x-gmeow-english ;
+    gmeow:useWhen "Use on a DefectRepair that the source reports as given up after its last way."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it on a single attempt, and avoid concluding it because every recorded attempt failed."@x-gmeow-english ;
+    gmeow:howToUse "Select it through repairOutcome on the repair and keep each attempt's own ending."@x-gmeow-english ;
+    skos:example "ex:givenUpRepair gmeow:repairOutcome gmeow:repairOutcomeExhausted ."@x-gmeow-english .
+
+gmeow:RepairAttemptOrderConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Repair attempt order constraint"@x-gmeow-english ;
+    skos:definition "Two different attempts of one DefectRepair do not have the same entryOrdinal position."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep the order of the ways tried readable from the record."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading it as a demand for a position: an attempt of unknown order carries none."@x-gmeow-english ;
+    gmeow:howToUse "Number the attempts of each repair from zero in the order in which the source reports they were tried."@x-gmeow-english ;
+    skos:scopeNote "Positions are compared as numbers and only within one repair. Gaps are allowed."@x-gmeow-english ;
+    skos:example "gmeow:RepairAttemptOrderConstraint logic:formalizes gmeow:attemptOfRepair ."@x-gmeow-english ;
+    logic:message "Two different attempts of one DefectRepair do not have the same entryOrdinal position."@x-gmeow-english ;
+    logic:formalizes gmeow:attemptOfRepair ;
+    logic:integrity [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "other" ], [ logic:termIndex 2 ; logic:termVariable "repair" ], [ logic:termIndex 3 ; logic:termVariable "position" ], [ logic:termIndex 4 ; logic:termVariable "otherPosition" ] ; logic:forall [ a logic:Formula ; logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:attemptOfRepair ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "repair" ] ], [ a logic:Formula ; logic:relation gmeow:attemptOfRepair ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ], [ logic:termIndex 1 ; logic:termVariable "repair" ] ], [ a logic:Formula ; logic:relation gmeow:entryOrdinal ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "position" ] ], [ a logic:Formula ; logic:relation gmeow:entryOrdinal ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ], [ logic:termIndex 1 ; logic:termVariable "otherPosition" ] ], [ a logic:Formula ; logic:relation logic:termEqual ; logic:argument [ logic:termIndex 0 ; logic:termVariable "position" ], [ logic:termIndex 1 ; logic:termVariable "otherPosition" ] ] ] ; logic:consequent [ a logic:Formula ; logic:relation logic:termEqual ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "other" ] ] ] ] .

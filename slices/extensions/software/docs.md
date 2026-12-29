@@ -106,7 +106,7 @@ diff derivation, Merkle re-hashing — belong to the solver layer (Principle 12)
 records the objects and their digests. Alignments are all by reference (Principle 5):
 git object model, Software Heritage (Content/Directory/Revision/Origin), ForgeFed, SLSA,
 PROV-O, and the DOAP downcast. Depends on `attestation`, `kernel`, `creative-works`,
-`entities`, `events`, `language`, `names`, `provenance`, `rights`, and `tags`.
+`entities`, `environment-records`, `events`, `language`, `names`, `provenance`, `rights`, and `tags`.
 
 ## Project homepage and language (project homepage and language)
 
@@ -190,7 +190,9 @@ historical `AuthorIdentity` record and has its own `taggerTime`, separate from
 commit author time and observation time. Tagger identity and timestamp occur
 together when that header is reported; no absent header is filled with invented
 values. `tagName` and `repositoryPath` specialize the domain-free
-`lang:literalValue` carrier without changing the subjects' sorts.
+`lang:literalValue` carrier without changing the subjects' sorts. `repositoryPath`
+also specializes the core `relativePath`, so a question about relative paths of any
+kind finds repository paths when subproperties are applied.
 
 `TagRef` is the distinct VCS reference. General `refTarget` admits every Git object
 sort above, and existing `pointsToCommit` specializes it only for direct commit

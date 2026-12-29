@@ -3062,7 +3062,7 @@ gmeow:ToolCallOutcome
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Tool Call Outcome"@x-gmeow-english ;
-    skos:definition "An open vocabulary for how a source reports a tool call ended, distinct from intended effects and verified postconditions."@x-gmeow-english ;
+    skos:definition "An open vocabulary for what a source reports about how a tool call ended, including that it shows no ending, distinct from intended effects and verified postconditions."@x-gmeow-english ;
     gmeow:useWhen "Use to classify tool call outcome values supplied by a source."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid replacing ToolCallOutcome individuals with event or object subclasses."@x-gmeow-english ;
     gmeow:howToUse "Attach a typed value through toolCallOutcome; keep independent attributed classifications."@x-gmeow-english ;
@@ -3075,7 +3075,7 @@ gmeow:toolCallOutcome
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "tool call outcome"@x-gmeow-english ;
-    skos:definition "Relates an actual ToolCall to its source-reported ending, distinct from intended effects and verified postconditions."@x-gmeow-english ;
+    skos:definition "Relates an actual ToolCall to its source-reported ending, or to the finding that the source shows no ending, distinct from intended effects and verified postconditions."@x-gmeow-english ;
     gmeow:useWhen "Use when the source supplies an outcome for a recorded tool call."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid treating completed, opened and ok as interchangeable or inferring rollback from error."@x-gmeow-english ;
     gmeow:howToUse "Attach every supplied ToolCallOutcome to the actual ToolCall and retain attribution on each statement."@x-gmeow-english ;
@@ -3583,3 +3583,136 @@ gmeow:tagTrick
     gmeow:howToUse "Link the actual Activity through hasTag to tagTrick. Preserve source evidence, recorder and declaring frame on the exact native RDF 1.2 statement reifier. Retain an independently supplied performer through wasAssociatedWith; put wasAttributedTo on the reifier, not the Activity."@x-gmeow-english ;
     skos:scopeNote "This is the exact tagTrick label identity, not an intention, outcome, causality claim or event-kind value. Several attributed tags may coexist. The tag alone identifies no performer, recipient or recorder and executes no provider; missing tagging remains unspecified."@x-gmeow-english ;
     skos:example "A source labels a retained act: ex:act gmeow:hasTag gmeow:tagTrick ."@x-gmeow-english .
+
+# Tool call endings, text shown to a caller, relative paths and workspace access.
+
+gmeow:toolCallOutcomeNotRecorded
+    a logic:NamedIndividual, gmeow:ToolCallOutcome ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "tool call ending not recorded"@x-gmeow-english ;
+    skos:definition "The source was read to its end and shows the start of the tool call and no ending for it."@x-gmeow-english ;
+    gmeow:useWhen "Use when a complete reading of the source finds the call's start and no ending."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the source was read only in part, when nobody looked for an ending, or as a guess that the call failed, hung or was cancelled."@x-gmeow-english ;
+    gmeow:howToUse "State it through toolCallOutcome and attribute the statement to whoever read the source, naming the source that was read."@x-gmeow-english ;
+    skos:scopeNote "A missing toolCallOutcome statement says nothing at all; this value says that the source was read and holds no ending. Another source may still report how the same call ended."@x-gmeow-english ;
+    skos:example "A log ends after a call was started: ex:call gmeow:toolCallOutcome gmeow:toolCallOutcomeNotRecorded ."@x-gmeow-english .
+
+gmeow:toolReportedCode
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "tool-reported code"@x-gmeow-english ;
+    skos:definition "A code that the tool itself reported about this call, such as its error code or a status code, exactly as the tool gave it."@x-gmeow-english ;
+    gmeow:useWhen "Use for the tool's own error, status or exit code for one call."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid translating the code into a shared vocabulary, writing a code the tool did not give, or reading success or failure from its spelling."@x-gmeow-english ;
+    gmeow:howToUse "Keep the supplied xsd:string or xsd:token on the ToolCall and state toolCallOutcome separately when the source gives one. When a tool reports a code for each part of its work, record each part as its own ToolCall under subEventOf if the source identifies it."@x-gmeow-english ;
+    skos:scopeNote "The code means what the tool's own documentation says. Equal codes from different tools are unrelated, several codes may stand on one call, and a missing code is unknown."@x-gmeow-english ;
+    skos:example "ex:call gmeow:toolCallOutcome gmeow:toolCallOutcomeError ; gmeow:toolReportedCode \"ENOENT\" ."@x-gmeow-english ;
+    logic:domain gmeow:ToolCall ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/toolReportedCode" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:toolOutputTruncated
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "tool output truncated"@x-gmeow-english ;
+    skos:definition "Whether the source reports that the output recorded for this tool call is only part of what the tool returned, because the recording cut it."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source reports that the recorded output was cut, or that it was kept whole."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring a cut from a short or oddly ending text, and avoid using it for a file that the tool left unfinished; artifactComplete states that."@x-gmeow-english ;
+    gmeow:howToUse "Put the source's boolean on the ToolCall whose toolResult or toolResultStructured holds the recorded output."@x-gmeow-english ;
+    skos:scopeNote "True says nothing about how much was lost or whether the call succeeded. A missing statement is unknown, not false."@x-gmeow-english ;
+    skos:example "ex:call gmeow:toolResult \"line 1\" ; gmeow:toolOutputTruncated true ."@x-gmeow-english ;
+    logic:domain gmeow:ToolCall ;
+    logic:range xsd:boolean .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/toolOutputTruncated" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:shownToCaller
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "shown to caller"@x-gmeow-english ;
+    skos:definition "The exact text about a call, or about a refusal to make one, that reached the agent who made or requested the call."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source keeps the words the calling agent actually received."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid copying toolResult into it without evidence that the caller received that text, and avoid minting a ToolCall for a request that was refused before any tool ran."@x-gmeow-english ;
+    gmeow:howToUse "Put the text on the ToolCall. For a refusal, put it on the Event of refusing or on the InformationObject that records the refusal. Keep language and direction as supplied."@x-gmeow-english ;
+    skos:scopeNote "toolResult is what the tool returned; this is what the caller was given, which may be a shortened, rewritten or entirely different text. It shows neither that the caller read the text nor that the text is true."@x-gmeow-english ;
+    skos:example "ex:refusal a gmeow:Event ; gmeow:shownToCaller \"This tool is not available in this session.\"@en ."@x-gmeow-english ;
+    logic:domain [ a logic:Class ; logic:unionOf ( gmeow:Event gmeow:InformationObject ) ] ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/shownToCaller" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:relativePath
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "relative path"@x-gmeow-english ;
+    skos:definition "A path below a root that the record or its source context identifies, exactly as the source wrote it. The subject is the information record that states the path: a description of the file, an entry standing at the path, or content read from the file."@x-gmeow-english ;
+    gmeow:useWhen "Use for a path below a root of any kind when neither worldFilePath nor repositoryPath fits."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for an absolute path, for a path whose root is not known, or as an identity: equal paths below different roots name different files."@x-gmeow-english ;
+    gmeow:howToUse "Keep case, spaces, Unicode, separators and dot segments. Name the root on the record, or scope the statement to the source whose root it is. Use xsd:hexBinary when the source gives path bytes instead of text."@x-gmeow-english ;
+    skos:scopeNote "worldFilePath and repositoryPath specialize this property and keep their own subjects and rules. The property is nonfunctional and proves neither that the file exists nor that the path resolves."@x-gmeow-english ;
+    skos:example "ex:fileRecord gmeow:relativePath \"notes/Quiet  Pier.md\" ."@x-gmeow-english ;
+    logic:domain gmeow:InformationObject ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token xsd:hexBinary ) ] .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/relativePath" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:worldFilePath logic:subPropertyOf gmeow:relativePath .
+
+gmeow:WorkspaceAccess
+    a logic:Class, logic:AbstractIndividualType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Workspace Access"@x-gmeow-english ;
+    skos:definition "A value vocabulary for what a source reports an agent may do to the files of a workspace. Its two values are read and change, and read without change."@x-gmeow-english ;
+    gmeow:useWhen "Use to classify the two reported kinds of access to a workspace's files."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a rule that grants or denies access, for access to one tool or service, or for a workspace whose files cannot be read."@x-gmeow-english ;
+    gmeow:howToUse "Select one of the two values through workspaceAccess."@x-gmeow-english ;
+    skos:scopeNote "A value reports access; it neither proves nor grants it."@x-gmeow-english ;
+    skos:example "gmeow:workspaceAccessReadOnly a gmeow:WorkspaceAccess ."@x-gmeow-english ;
+    logic:subClassOf logic:QualityValue .
+
+gmeow:workspaceAccess
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "workspace access"@x-gmeow-english ;
+    skos:definition "Relates a workspace to what a source reports its user may do to the workspace's files."@x-gmeow-english ;
+    gmeow:useWhen "Use when a source states whether the files of a workspace can be changed or only read."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid deriving it from a failed write, from file modes or from the absence of changes, and avoid treating it as permission."@x-gmeow-english ;
+    gmeow:howToUse "Put the value on the workspace itself. When the source reports access for one agent or one period, say so on the exact statement."@x-gmeow-english ;
+    skos:scopeNote "Reports may differ by agent, time and source, so the relation is nonfunctional. A missing statement leaves the access unknown."@x-gmeow-english ;
+    skos:example "ex:workspace gmeow:workspaceAccess gmeow:workspaceAccessReadWrite ."@x-gmeow-english ;
+    logic:domain gmeow:Entity ;
+    logic:range gmeow:WorkspaceAccess .
+
+[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/workspaceAccess" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:workspaceAccessReadWrite
+    a logic:NamedIndividual, gmeow:WorkspaceAccess ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "workspace files can be read and changed"@x-gmeow-english ;
+    skos:definition "The source reports that the files of the workspace can be read and changed."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source says that the user of the workspace may change its files as well as read them."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it as proof that any file was changed or that every write succeeds."@x-gmeow-english ;
+    gmeow:howToUse "Select it through workspaceAccess on the workspace."@x-gmeow-english ;
+    skos:scopeNote "The value says nothing about running programs, using a network or reaching files outside the workspace."@x-gmeow-english ;
+    skos:example "ex:draftFolder gmeow:workspaceAccess gmeow:workspaceAccessReadWrite ."@x-gmeow-english .
+
+gmeow:workspaceAccessReadOnly
+    a logic:NamedIndividual, gmeow:WorkspaceAccess ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/environment-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "workspace files can be read and not changed"@x-gmeow-english ;
+    skos:definition "The source reports that the files of the workspace can be read and cannot be changed."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source says that the user of the workspace may read its files and may not change them."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the source shows only that nothing was written, and avoid it for a read-only tool; tagReadOnlyAction describes a tool."@x-gmeow-english ;
+    gmeow:howToUse "Select it through workspaceAccess and keep the source of the report."@x-gmeow-english ;
+    skos:scopeNote "The report concerns the workspace's user. Another agent may still change the files."@x-gmeow-english ;
+    skos:example "ex:sharedFolder gmeow:workspaceAccess gmeow:workspaceAccessReadOnly ."@x-gmeow-english .

@@ -182,3 +182,38 @@ rip:rowWorkingReadme a gmeow:ExpectedRow ;
         [ a gmeow:ExpectedCell ; gmeow:cellVar "blob" ; gmeow:cellValueIri <https://example.org/read-in-place-git/readmeBlob> ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "mode" ; gmeow:cellValueLiteral "100644" ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "text" ; gmeow:cellValueLiteral "Archive notes for the read-in-place scene." ] .
+
+# --- Paths of a Git checkout asked for through the general relative path, over the
+#     same example with the subproperty axioms of the modules applied.
+
+rip:cqRelativePaths a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/read-in-place-git.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningRdfs ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?entry ?path WHERE {
+  ?entry a gmeow:WorkingTreeEntry ;
+         gmeow:relativePath ?path .
+}""" ;
+    gmeow:cqRationale "The example states every path through repositoryPath. A reader who asks for relative paths receives those stated through repositoryPath, including a path given as bytes."@x-gmeow-english ;
+    gmeow:cqResultShape rip:cqRelativePathsShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow rip:rowScratch , rip:rowDirty , rip:rowRawName , rip:rowReadme .
+
+rip:cqRelativePathsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "entry" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "path" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+
+rip:rowScratch a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://example.org/read-in-place-git/scratch> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "path" ; gmeow:cellValueLiteral "scratch.txt" ] .
+rip:rowDirty a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://example.org/read-in-place-git/dirty> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "path" ; gmeow:cellValueLiteral "a/f" ] .
+rip:rowRawName a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://example.org/read-in-place-git/rawName> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "path" ; gmeow:cellValueLiteral "FF2E747874"^^<http://www.w3.org/2001/XMLSchema#hexBinary> ] .
+rip:rowReadme a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://example.org/read-in-place-git/workingReadme> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "path" ; gmeow:cellValueLiteral "README" ] .

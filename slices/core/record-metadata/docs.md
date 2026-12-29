@@ -214,6 +214,23 @@ The [ordinary operation account](../agency-records/examples/stated-reasons-and-o
 keeps a record's rationale, an event's rationale and the source's competing
 operation reports separate.
 
+## Content left out of a record on purpose
+
+leavesOut relates a record to a LeftOutContent note for each piece of content that its
+writer saw and did not store. leftOutReason gives the reason. The open values are
+leftOutReasonPossiblePassword and leftOutReasonCookieValue. leftOutCharacterCount and
+leftOutByteCount give the length, each in the unit its name states. For example, a
+text of 12 characters was left out because it may be a password.
+
+Never store the content, a part of it or a digest of it on the note. Leave out the
+length too when it must stay hidden. A missing reason or length is unknown, and a
+record without a note says nothing about whether anything was left out.
+
+This differs from withholding stored content from a reader, which DisclosureOutcome
+describes, and from hiding a stored statement, whose reason suppressionReason keeps.
+The [left-out content scene](examples/content-left-out.ttl) shows a password, a cookie
+value and a piece without a stated reason.
+
 ## Producer-supplied structure names
 
 structureName retains the exact record-type tag supplied for a StructuredMap

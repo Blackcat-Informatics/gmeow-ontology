@@ -1819,6 +1819,7 @@ gmeow:TagRef logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:ref
 gmeow:Release logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:releaseRef ; logic:allValuesFrom gmeow:TagRef ] .
 
 gmeow:repositoryPath logic:subPropertyOf lang:literalValue .
+gmeow:repositoryPath logic:subPropertyOf gmeow:relativePath .
 gmeow:tagName logic:subPropertyOf lang:literalValue .
 gmeow:pointsToCommit logic:subPropertyOf gmeow:refTarget .
 gmeow:WorkingTreeEntry logic:disjointWith gmeow:TreeEntry .

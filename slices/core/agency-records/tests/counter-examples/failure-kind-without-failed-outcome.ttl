@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex: <https://blackcatinformatics.ca/gmeow/examples/agency-records/failure-kind/> .
+
+ex:model a gmeow:SoftwareAgent .
+
+# Valid neighbour: the kind stands beside the failed outcome.
+ex:completeRecord a gmeow:ModelInvocation ;
+    gmeow:usedModel ex:model ;
+    gmeow:invocationOutcome gmeow:invocationOutcomeFailed ;
+    gmeow:invocationFailureKind gmeow:invocationFailureConnection .
+
+# A question about failed calls would miss this one.
+ex:incompleteRecord a gmeow:ModelInvocation ;
+    gmeow:usedModel ex:model ;
+    gmeow:invocationFailureKind gmeow:invocationFailureConnection .

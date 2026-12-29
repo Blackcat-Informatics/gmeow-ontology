@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Competency question for tool call endings, run over the asserted example
+# without reasoning.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/environment-records/tests/> .
+@prefix tc:    <https://example.org/tool-call-endings/> .
+
+# For which calls was the source read to its end without finding an ending, and who read it?
+ex:cqEndingNotRecorded a gmeow:CompetencyQuestion ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqDataFile "examples/tool-call-endings-and-workspace-access.ttl" ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?call ?reader WHERE {
+    ?call gmeow:toolCallOutcome gmeow:toolCallOutcomeNotRecorded .
+    OPTIONAL { ?reading rdf:reifies <<( ?call gmeow:toolCallOutcome gmeow:toolCallOutcomeNotRecorded )>> ;
+        gmeow:wasAttributedTo ?reader }
+}""" ;
+    gmeow:cqRationale "The explicit finding that a source shows no ending is distinct from a missing outcome statement. The example also holds a call without any outcome statement, and that call must not be returned." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:cqEndingNotRecordedShape ;
+    gmeow:cqExpectRow ex:rowOpenCall .
+
+ex:cqEndingNotRecordedShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "call" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "reader" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowOpenCall a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "call" ; gmeow:cellValueIri tc:openCall ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "reader" ; gmeow:cellValueIri tc:reader ] .

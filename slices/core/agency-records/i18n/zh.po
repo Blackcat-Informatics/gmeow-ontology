@@ -3609,8 +3609,8 @@ msgid "Use only for an explicit in-progress report, including a record retained 
 msgstr "仅用于明确的进行中报告，包括调用返回之前保留的记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/invocationStateRunning|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid treating silence, a missing error, a queued request or a nonterminal trace event as evidence that a call was running."
-msgstr "避免把沉默、错误缺失、排队请求或非最终跟踪事件视为调用运行中的证据。"
+msgid "Avoid treating silence, a missing error or a nonterminal trace event as evidence that a call was running, and avoid it for a queued request, which invocationStateQueued reports."
+msgstr "避免将沉默、缺少错误或非终止的跟踪事件视为调用正在运行的证据；也不要用于已排队的请求，后者由 invocationStateQueued 报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/invocationStateRunning|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Select this value through invocationState on the actual source observation. Keep any later succeeded or failed invocationOutcome as separate evidence about the same call."
@@ -8146,3 +8146,763 @@ msgstr "保留观察的实际要素、视点、方法以及所提供的环境语
 msgctxt "https://blackcatinformatics.ca/gmeow/DefectResolutionAttributionConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Validate the actual source identities and evidence in the selected interpretation; preserve competing attributed records."
 msgstr "在所选解释中验证实际的来源身份与证据；保留相互竞争的归属记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationStateQueued|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "invocation queued"
+msgstr "调用已排队"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationStateQueued|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the observed model invocation was saved and had not started when that reading was made."
+msgstr "来源报告，在作出该读数时，所观察的模型调用已保存但尚未开始。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationStateQueued|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an explicit report that a call was waiting to start."
+msgstr "用于明确报告某次调用正在等待开始的情形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationStateQueued|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring it from a missing start time, a queue delay or a missing outcome, and avoid treating the call as one that later ran."
+msgstr "避免从缺少开始时间、排队延迟或缺少结果推断此状态，也不要认定该调用后来已运行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationStateQueued|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select this value through invocationState on the source's observation of the saved call. Keep a later running reading or a later outcome as separate evidence."
+msgstr "在来源对该已保存调用的观察上，通过 invocationState 选取此值。后来的运行中读数或结果应作为单独证据保留。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationStateQueued|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Queued says how the call stood at one reading. A call may leave the queue by starting or by being cancelled, and this value reports neither."
+msgstr "“已排队”说明调用在某次读数时的状况。调用可能因开始或被取消而离开队列，此值对两者均不作报告。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationStateQueued|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:savedReading gmeow:invocationState gmeow:invocationStateQueued ; gmeow:observedFeature ex:call ."
+msgstr "ex:savedReading gmeow:invocationState gmeow:invocationStateQueued ; gmeow:observedFeature ex:call ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ModelInvocationFailureKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Model Invocation Failure Kind"
+msgstr "模型调用失败类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ModelInvocationFailureKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An open vocabulary for the kind of failure a source reports for a model invocation. It refines invocationOutcomeFailed and does not replace it."
+msgstr "一个开放词汇，表示来源就模型调用所报告的失败类别。它细化 invocationOutcomeFailed，但不取代它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ModelInvocationFailureKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for what went wrong with a call that the source reports as failed."
+msgstr "用于说明来源报告为失败的调用出了什么问题。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ModelInvocationFailureKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid adding these kinds to ModelInvocationOutcome, or sorting an error text into a kind by guesswork."
+msgstr "避免将这些类别加入 ModelInvocationOutcome，或凭猜测将错误文本归入某一类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ModelInvocationFailureKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select a value through invocationFailureKind and state invocationOutcomeFailed on the same call."
+msgstr "通过 invocationFailureKind 选取取值，并在同一调用上陈述 invocationOutcomeFailed。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ModelInvocationFailureKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:invocationFailureNoAnswerInTime a gmeow:ModelInvocationFailureKind ."
+msgstr "gmeow:invocationFailureNoAnswerInTime a gmeow:ModelInvocationFailureKind ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "invocation failure kind"
+msgstr "调用失败类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a model invocation to the kind of failure that a source reports for it."
+msgstr "将模型调用与来源就其报告的失败类别相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source reports how a failed call failed."
+msgstr "当来源说明失败的调用是如何失败时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it without invocationOutcomeFailed on the same call, and avoid inferring a kind from silence or elapsed time."
+msgstr "同一调用上没有 invocationOutcomeFailed 时请勿使用，也不要从沉默或经过的时间推断类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the ModelInvocation to each reported kind. Keep the source's wording in invocationError and its attribution on the exact statement."
+msgstr "从 ModelInvocation 指向所报告的每个类别。来源的措辞保存在 invocationError 中，归属信息置于该确切陈述上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Several kinds and several sources may stand on one call. A failed call without a kind is a failure of unknown kind."
+msgstr "一次调用可有多个类别和多个来源。没有类别的失败调用即为类别未知的失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:call gmeow:invocationOutcome gmeow:invocationOutcomeFailed ; gmeow:invocationFailureKind gmeow:invocationFailureNoAnswerInTime ."
+msgstr "ex:call gmeow:invocationOutcome gmeow:invocationOutcomeFailed ; gmeow:invocationFailureKind gmeow:invocationFailureNoAnswerInTime ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureNoAnswerInTime|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "no answer in time"
+msgstr "未及时应答"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureNoAnswerInTime|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the call failed because no answer came within the time allowed for it."
+msgstr "来源报告该调用因在允许时间内没有应答而失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureNoAnswerInTime|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a time limit ended the wait for the answer."
+msgstr "当时间限制终止了对应答的等待时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureNoAnswerInTime|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a slow call that did answer, or because no end time is recorded."
+msgstr "请勿用于缓慢但已应答的调用，也不要仅因没有记录结束时间而使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureNoAnswerInTime|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through invocationFailureKind; the model may still have worked on the request."
+msgstr "通过 invocationFailureKind 选取；模型仍可能处理过该请求。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureNoAnswerInTime|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:slowCall gmeow:invocationFailureKind gmeow:invocationFailureNoAnswerInTime ."
+msgstr "ex:slowCall gmeow:invocationFailureKind gmeow:invocationFailureNoAnswerInTime ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureDeclinedByModel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declined by the model"
+msgstr "模型拒绝作答"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureDeclinedByModel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports the call as failed because the model replied by declining the request."
+msgstr "来源报告该调用失败，因为模型的回答是拒绝该请求。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureDeclinedByModel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the model itself declined to do what was requested."
+msgstr "当模型自身拒绝执行所求时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureDeclinedByModel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the request never reached the model because the receiving service refused it."
+msgstr "若请求因接收服务拒绝而从未到达模型，请勿使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureDeclinedByModel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it only when the source counts the declined request as a failure, and keep the model's words as an output of the call."
+msgstr "仅当来源将被拒请求计为失败时选取，并将模型的话作为该调用的输出保留。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureDeclinedByModel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declinedCall gmeow:invocationFailureKind gmeow:invocationFailureDeclinedByModel ."
+msgstr "ex:declinedCall gmeow:invocationFailureKind gmeow:invocationFailureDeclinedByModel ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureConnection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "connection error"
+msgstr "连接错误"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureConnection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the call failed because the connection to the service could not be made or was lost."
+msgstr "来源报告该调用因无法建立或丢失与服务的连接而失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureConnection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a failure of the connection between caller and service."
+msgstr "用于调用方与服务之间连接的故障。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureConnection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the service was reached and returned an error."
+msgstr "若已连上服务且其返回错误，请勿使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureConnection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through invocationFailureKind and keep the reported network error in invocationError."
+msgstr "通过 invocationFailureKind 选取，并将所报告的网络错误保存在 invocationError 中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureConnection|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:droppedCall gmeow:invocationFailureKind gmeow:invocationFailureConnection ."
+msgstr "ex:droppedCall gmeow:invocationFailureKind gmeow:invocationFailureConnection ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureUnreadableOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unreadable output"
+msgstr "输出无法读取"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureUnreadableOutput|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the call failed because its output could not be read in the expected format."
+msgstr "来源报告该调用因其输出无法按预期格式读取而失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureUnreadableOutput|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when output came back and could not be decoded or parsed."
+msgstr "当返回了输出但无法解码或解析时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureUnreadableOutput|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for output that was read and then broke its schema."
+msgstr "请勿用于已读取但随后违反其模式的输出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureUnreadableOutput|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through invocationFailureKind and keep the raw output when the source retains it."
+msgstr "通过 invocationFailureKind 选取；若来源保留了原始输出，则一并保留。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureUnreadableOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:garbledCall gmeow:invocationFailureKind gmeow:invocationFailureUnreadableOutput ."
+msgstr "ex:garbledCall gmeow:invocationFailureKind gmeow:invocationFailureUnreadableOutput ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureSchemaViolation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "output broke its schema"
+msgstr "输出违反模式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureSchemaViolation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the call failed because its output was read and did not satisfy the requested schema."
+msgstr "来源报告该调用失败，因为其输出虽已读取，但不满足所要求的模式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureSchemaViolation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when well-formed output lacked, added or mistyped what its schema requires."
+msgstr "当格式良好的输出缺少、多出或错误标注了模式所要求的内容类型时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureSchemaViolation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the output could not be parsed at all, or when no schema was requested."
+msgstr "若输出完全无法解析，或并未要求任何模式，请勿使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureSchemaViolation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through invocationFailureKind and keep the validator's message in invocationError when supplied."
+msgstr "通过 invocationFailureKind 选取；若提供了校验器消息，则保存在 invocationError 中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureSchemaViolation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:misshapenCall gmeow:invocationFailureKind gmeow:invocationFailureSchemaViolation ."
+msgstr "ex:misshapenCall gmeow:invocationFailureKind gmeow:invocationFailureSchemaViolation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureRefusedByReceiver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refused by the receiver"
+msgstr "接收方拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureRefusedByReceiver|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the call failed because the service that received the request refused to accept it."
+msgstr "来源报告该调用因接收请求的服务拒绝受理而失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureRefusedByReceiver|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a request turned away by the receiving service, for example over its form, size, credentials or rate."
+msgstr "用于被接收服务拒之门外的请求，例如因格式、大小、凭据或频率。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureRefusedByReceiver|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the model read the request and declined it."
+msgstr "若模型已读取请求并拒绝作答，请勿使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureRefusedByReceiver|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through invocationFailureKind and keep the service's own reason in invocationError."
+msgstr "通过 invocationFailureKind 选取，并将服务自身给出的理由保存在 invocationError 中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureRefusedByReceiver|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:refusedCall gmeow:invocationFailureKind gmeow:invocationFailureRefusedByReceiver ."
+msgstr "ex:refusedCall gmeow:invocationFailureKind gmeow:invocationFailureRefusedByReceiver ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureServiceUnavailable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "service unavailable"
+msgstr "服务不可用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureServiceUnavailable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the call failed because the service was away and could not take requests."
+msgstr "来源报告该调用因服务不在线、无法受理请求而失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureServiceUnavailable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the service was down, overloaded or not running."
+msgstr "当服务停机、过载或未运行时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureServiceUnavailable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the source says only that the connection failed, without saying that the service was away."
+msgstr "若来源只说连接失败而未说服务不在线，请勿使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureServiceUnavailable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through invocationFailureKind and keep the service's supplied status text in invocationError."
+msgstr "通过 invocationFailureKind 选取，并将服务所提供的状态文本保存在 invocationError 中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureServiceUnavailable|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:unservedCall gmeow:invocationFailureKind gmeow:invocationFailureServiceUnavailable ."
+msgstr "ex:unservedCall gmeow:invocationFailureKind gmeow:invocationFailureServiceUnavailable ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureCancelled|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cancelled"
+msgstr "已取消"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureCancelled|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports the call as failed because it was cancelled before it gave its answer."
+msgstr "来源报告该调用失败，因为它在给出应答之前被取消。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureCancelled|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when someone or some program ended the call on purpose and the source counts that as a failure."
+msgstr "当某人或某程序有意终止调用，且来源将其计为失败时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureCancelled|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a time limit that ran out, or for a call abandoned without any report."
+msgstr "请勿用于超过时间限制，或没有任何报告即被放弃的调用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureCancelled|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through invocationFailureKind. Name who cancelled only when the source does."
+msgstr "通过 invocationFailureKind 选取。仅当来源指明取消者时才记录取消者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureCancelled|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:stoppedCall gmeow:invocationFailureKind gmeow:invocationFailureCancelled ."
+msgstr "ex:stoppedCall gmeow:invocationFailureKind gmeow:invocationFailureCancelled ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureInternalFault|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fault inside the service"
+msgstr "服务内部故障"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureInternalFault|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the call failed because of a fault inside the service that ran it."
+msgstr "来源报告该调用因执行它的服务内部发生故障而失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureInternalFault|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the service accepted the request and then broke down while handling it."
+msgstr "当服务受理请求后在处理过程中发生故障时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureInternalFault|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as a catch-all for a failure whose kind is not known; leave the kind out instead."
+msgstr "请勿将其用作类别未知之失败的笼统归类；此时应不写类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureInternalFault|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through invocationFailureKind and keep the reported fault in invocationError."
+msgstr "通过 invocationFailureKind 选取，并将所报告的故障保存在 invocationError 中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFailureInternalFault|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:crashedCall gmeow:invocationFailureKind gmeow:invocationFailureInternalFault ."
+msgstr "ex:crashedCall gmeow:invocationFailureKind gmeow:invocationFailureInternalFault ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InvocationFailureKindOutcomeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Invocation failure kind outcome constraint"
+msgstr "调用失败类别结果约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InvocationFailureKindOutcomeConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A model invocation with an invocationFailureKind also states invocationOutcomeFailed, so that a question about failed calls finds it."
+msgstr "带有 invocationFailureKind 的模型调用也须陈述 invocationOutcomeFailed，以便针对失败调用的查询能够找到它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InvocationFailureKindOutcomeConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to check records that say how a call failed."
+msgstr "用于检查说明调用如何失败的记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InvocationFailureKindOutcomeConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as a ban on other outcomes: another source may report that the same call succeeded."
+msgstr "请勿将其解读为禁止其他结果：另一来源可能报告同一调用成功。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InvocationFailureKindOutcomeConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State both on the call, and attribute both to the source that reported the failure."
+msgstr "在调用上同时陈述两者，并都归属于报告该失败的来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InvocationFailureKindOutcomeConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The rule runs one way. A failed call needs no kind."
+msgstr "该规则是单向的。失败的调用不必带有类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InvocationFailureKindOutcomeConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:InvocationFailureKindOutcomeConstraint logic:formalizes gmeow:invocationFailureKind ."
+msgstr "gmeow:InvocationFailureKindOutcomeConstraint logic:formalizes gmeow:invocationFailureKind ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/InvocationFailureKindOutcomeConstraint|https://blackcatinformatics.ca/logic/message"
+msgid "A model invocation with an invocationFailureKind also states invocationOutcomeFailed."
+msgstr "带有 invocationFailureKind 的模型调用也须陈述 invocationOutcomeFailed。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modelStopReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "model stop reason"
+msgstr "模型停止原因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modelStopReason|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The code the model or its service gave for why generation stopped, exactly as reported, for example length."
+msgstr "模型或其服务就生成为何停止所给出的代码，与报告完全一致，例如 length。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modelStopReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the stop code returned with a model's answer."
+msgstr "用于随模型应答返回的停止代码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modelStopReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it as a failure kind or an outcome, since a call that stopped on length may count as successful, and avoid it for an attempt's stop, which attemptStop states."
+msgstr "请勿将其用作失败类别或结果，因为以 length 停止的调用可能被计为成功；也不要用于尝试的停止，该情形由 attemptStop 陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modelStopReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the supplied xsd:string or xsd:token on the ModelInvocation without translating it."
+msgstr "在 ModelInvocation 上保留所提供的 xsd:string 或 xsd:token，不作翻译。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modelStopReason|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each provider defines its own codes, so equal codes from two providers need not mean the same. A missing code is unknown."
+msgstr "各提供方自行定义代码，因此两个提供方的相同代码未必同义。缺少代码即为未知。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/modelStopReason|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:call gmeow:modelStopReason \"length\" ."
+msgstr "ex:call gmeow:modelStopReason \"length\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationRequestFile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "invocation request file"
+msgstr "调用请求文件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationRequestFile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a model invocation to a file, such as a picture, that the source reports was sent with its request."
+msgstr "将模型调用与来源报告随其请求发送的文件（例如图片）相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationRequestFile|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source shows that the file was part of what the caller sent."
+msgstr "当来源表明该文件是调用方所发送内容的一部分时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationRequestFile|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a file the call produced, which points back with wasGeneratedBy, and for a file merely stored beside the call."
+msgstr "请勿用于调用所产生的文件（该文件以 wasGeneratedBy 回指），也不要用于仅存放在调用旁边的文件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationRequestFile|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the ModelInvocation to the file's InformationObject. Keep the words of the request as a Prompt through hasPrompt."
+msgstr "从 ModelInvocation 指向该文件的 InformationObject。请求的文字则作为 Prompt 通过 hasPrompt 保留。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationRequestFile|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Sent does not mean that the model read the file or relied on it. State used as well only when the source reports that use."
+msgstr "已发送并不表示模型读取或依赖了该文件。仅当来源报告了使用时才另行陈述 used。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationRequestFile|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:call gmeow:invocationRequestFile ex:photo ."
+msgstr "ex:call gmeow:invocationRequestFile ex:photo ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFileOfUnknownPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "invocation file of unknown part"
+msgstr "作用不明的调用文件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFileOfUnknownPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a model invocation to a file that the source keeps with the call without saying what part the file had in it."
+msgstr "将模型调用与来源随该调用一并保存、但未说明其在调用中起何作用的文件相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFileOfUnknownPart|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an old record holds a picture beside a call and does not explain it."
+msgstr "当旧记录在某次调用旁保存了图片却未加解释时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFileOfUnknownPart|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when nobody examined the source for the file's part, or when the source states that the file was sent or produced."
+msgstr "若无人在来源中查考过该文件的作用，或来源说明该文件是被发送或产生的，请勿使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFileOfUnknownPart|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the ModelInvocation to the file and attribute the statement to whoever read the source."
+msgstr "从 ModelInvocation 指向该文件，并将该陈述归属于读取来源者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFileOfUnknownPart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The statement reports what the source leaves open. It does not say that the file had no part, and a better source may still settle the question."
+msgstr "该陈述报告来源未说明之处。它不表示该文件不起作用，更好的来源仍可解决此问题。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/invocationFileOfUnknownPart|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:oldCall gmeow:invocationFileOfUnknownPart ex:pictureBesideCall ."
+msgstr "ex:oldCall gmeow:invocationFileOfUnknownPart ex:pictureBesideCall ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectRepair|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Defect Repair"
+msgstr "缺陷修复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectRepair|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An activity in which an agent or system met a defect and turned to one or more ways to put it right."
+msgstr "主体或系统遇到缺陷并转而采用一种或多种方式加以纠正的活动。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectRepair|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to hold together the ways that were tried for one defect and how the whole effort ended."
+msgstr "用于将针对某一缺陷所尝试的各种方式及整体结局汇集在一起。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectRepair|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a plan to repair something, and for a retry that a teller only infers from two calls, which HighFrictionCorrection reports."
+msgstr "请勿用于修复计划，也不要用于叙述者仅从两次调用推断出的重试，后者由 HighFrictionCorrection 报告。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectRepair|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the defect with repairOfDefect, link each RepairAttempt to the repair with attemptOfRepair and state repairOutcome when the source does."
+msgstr "用 repairOfDefect 指明缺陷，用 attemptOfRepair 将每个 RepairAttempt 与修复相连；来源说明结局时陈述 repairOutcome。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectRepair|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The activity records what was tried. It does not by itself say that the defect is fixed; defectFixedBy is a separate attributed statement."
+msgstr "该活动记录所尝试的内容，本身并不表示缺陷已修复；defectFixedBy 是另一项带归属的陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DefectRepair|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:repair a gmeow:DefectRepair ; gmeow:repairOfDefect ex:cutOffReply ."
+msgstr "ex:repair a gmeow:DefectRepair ; gmeow:repairOfDefect ex:cutOffReply ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttempt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Repair Attempt"
+msgstr "修复尝试"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttempt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One way that was tried, or turned to and found unavailable, within a DefectRepair."
+msgstr "DefectRepair 中所尝试的一种方式，或已转向但发现不可用的一种方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use once for each way tried, and again when the same way is tried a second time."
+msgstr "每尝试一种方式使用一次；同一方式再次尝试时另用一次。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for pursuing an intention in general, which eventTypeAttempt classifies, and for ways that were only considered."
+msgstr "请勿用于一般的意图追求（由 eventTypeAttempt 分类），也不要用于仅考虑过的方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link it with attemptOfRepair, name the way with repairWay, order it with entryOrdinal and give its own repairOutcome."
+msgstr "用 attemptOfRepair 连接，用 repairWay 说明方式，用 entryOrdinal 排序，并给出其自身的 repairOutcome。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttempt|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Every attempt belongs to exactly one repair. Its order and its ending stay unknown when the source does not give them."
+msgstr "每次尝试恰属于一次修复。来源未给出时，其次序与结局均为未知。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttempt|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:first a gmeow:RepairAttempt ; gmeow:attemptOfRepair ex:repair ; gmeow:repairWay \"complete the reply\"@en ."
+msgstr "ex:first a gmeow:RepairAttempt ; gmeow:attemptOfRepair ex:repair ; gmeow:repairWay \"补全回复\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOfDefect|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repair of defect"
+msgstr "所修复的缺陷"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOfDefect|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a DefectRepair to the record of the defect it set out to put right."
+msgstr "将 DefectRepair 与其旨在纠正之缺陷的记录相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOfDefect|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source identifies which defect the repair was for."
+msgstr "当来源说明该修复针对哪个缺陷时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOfDefect|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as success; it holds for a repair in which every way failed."
+msgstr "请勿将其解读为成功；即便所有方式都失败，该关系依然成立。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOfDefect|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point to the same defect record that defectFixedBy would start from."
+msgstr "指向 defectFixedBy 将以之为起点的同一缺陷记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOfDefect|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The defect record is an InformationObject, kept apart from the thing that is defective."
+msgstr "缺陷记录是 InformationObject，与有缺陷的事物本身相区分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOfDefect|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:repair gmeow:repairOfDefect ex:cutOffReply ."
+msgstr "ex:repair gmeow:repairOfDefect ex:cutOffReply ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairSuccessCondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repair success condition"
+msgstr "修复成功条件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairSuccessCondition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a DefectRepair to a condition that, by the source's account, would have counted as success."
+msgstr "将 DefectRepair 与来源所述、满足即算成功的条件相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairSuccessCondition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source states what the repair had to achieve."
+msgstr "当来源说明修复须达到什么时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairSuccessCondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid writing the condition afterwards from what happened, and avoid taking it as met."
+msgstr "避免事后根据所发生的情况编写条件，也不要认为条件已满足。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairSuccessCondition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point to a Condition with conditionText. State whether it held through repairOutcome or a ConditionEvaluation."
+msgstr "指向带有 conditionText 的 Condition。条件是否成立通过 repairOutcome 或 ConditionEvaluation 陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairSuccessCondition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A Goal keeps its own conditions with hasSatisfactionCondition; a repair needs no Goal."
+msgstr "Goal 以 hasSatisfactionCondition 保存自身的条件；修复不需要 Goal。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairSuccessCondition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:repair gmeow:repairSuccessCondition ex:replyReachesItsEnd ."
+msgstr "ex:repair gmeow:repairSuccessCondition ex:replyReachesItsEnd ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attemptOfRepair|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attempt of repair"
+msgstr "所属修复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attemptOfRepair|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a RepairAttempt to the DefectRepair in which that way was tried."
+msgstr "将 RepairAttempt 与尝试该方式的 DefectRepair 相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attemptOfRepair|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every attempt to name the one repair it belongs to."
+msgstr "在每次尝试上使用，以指明其所属的唯一修复。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attemptOfRepair|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid linking an attempt to the outer repair when it belongs to a smaller repair made along the way."
+msgstr "若尝试属于途中进行的较小修复，请勿将其与外层修复相连。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attemptOfRepair|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the attempt to its repair; the link also makes the attempt a subEventOf that repair."
+msgstr "从尝试指向其修复；该关联也使尝试成为该修复的 subEventOf。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attemptOfRepair|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Unlike subEventOf, this link names the direct repair only, so the attempts of one repair form one sequence."
+msgstr "与 subEventOf 不同，此关联只指明直接所属的修复，因此同一修复的各次尝试构成一个序列。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/attemptOfRepair|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:second gmeow:attemptOfRepair ex:repair ."
+msgstr "ex:second gmeow:attemptOfRepair ex:repair ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairWay|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repair way"
+msgstr "修复方式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairWay|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The way that this attempt tried, in the source's own words or code."
+msgstr "此次尝试所用的方式，以来源自身的文字或代码表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairWay|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say what was tried, for example completing a reply or asking again."
+msgstr "用于说明尝试了什么，例如补全回复或再次询问。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairWay|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid turning a source's code into a sentence, or describing the result of the attempt here."
+msgstr "避免将来源的代码改写为句子，也不要在此描述尝试的结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairWay|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write the supplied text on the RepairAttempt with its language and direction when given. Keep the calls made for it as sub-events of the attempt."
+msgstr "将所提供的文本写在 RepairAttempt 上，并在给出时保留语言与文字方向。为其所作的调用保留为该尝试的子事件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairWay|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Equal wording in two sources need not mean the same way."
+msgstr "两个来源中相同的措辞未必指同一方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairWay|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:second gmeow:repairWay \"ask again\"@en ."
+msgstr "ex:second gmeow:repairWay \"重新请求\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairOutcome|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Repair Outcome"
+msgstr "修复结果"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairOutcome|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An open vocabulary for how a repair, or one way tried within it, ended by the source's account."
+msgstr "一个开放词汇，表示据来源所述，某次修复或其中所试的一种方式如何结束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for endings reported of a DefectRepair or a RepairAttempt."
+msgstr "用于所报告的 DefectRepair 或 RepairAttempt 的结局。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using these values for a model call or a tool call; those have their own outcome vocabularies."
+msgstr "请勿将这些取值用于模型调用或工具调用，两者各有自己的结果词汇。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select a value through repairOutcome, one for each attempt and one for the repair as a whole when the source gives them."
+msgstr "通过 repairOutcome 选取取值；来源给出时，每次尝试各取一个，修复整体另取一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairOutcome|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:repairOutcomeResolved a gmeow:RepairOutcome ."
+msgstr "gmeow:repairOutcomeResolved a gmeow:RepairOutcome ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcome|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repair outcome"
+msgstr "修复结果"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcome|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a repair, or one attempt within it, to how the source reports that it ended."
+msgstr "将修复或其中的一次尝试与来源所报告的结局相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on each attempt for its own ending and on the DefectRepair for the ending of the whole."
+msgstr "用于每次尝试表示其自身结局，用于 DefectRepair 表示整体结局。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid working out the ending of the whole from the last attempt, or an attempt's ending from the next one."
+msgstr "避免由最后一次尝试推断整体结局，或由下一次尝试推断前一次的结局。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the reported value and attribute it. Add defectFixedBy separately, with its own attribution, when the source reports a fix."
+msgstr "陈述所报告的取值并注明归属。来源报告已修复时，另以带有自身归属的 defectFixedBy 陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcome|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Sources may disagree, so the relation is nonfunctional. A missing ending is unknown."
+msgstr "来源可能不一致，因此该关系非函数性。缺少结局即为未知。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcome|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:first gmeow:repairOutcome gmeow:repairOutcomeFailed . ex:second gmeow:repairOutcome gmeow:repairOutcomeResolved ."
+msgstr "ex:first gmeow:repairOutcome gmeow:repairOutcomeFailed . ex:second gmeow:repairOutcome gmeow:repairOutcomeResolved ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeResolved|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repair resolved the defect"
+msgstr "修复解决了缺陷"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeResolved|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that this repair or attempt put the defect right."
+msgstr "来源报告此次修复或尝试纠正了缺陷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeResolved|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source reports that the way worked, or that the repair as a whole did."
+msgstr "当来源说明该方式奏效，或修复整体奏效时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeResolved|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it because no further attempt is recorded."
+msgstr "请勿仅因没有记录后续尝试而使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeResolved|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through repairOutcome on the attempt that worked, and on the repair when the source reports that too."
+msgstr "在奏效的尝试上通过 repairOutcome 选取；来源亦就修复作此报告时，在修复上同样选取。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeResolved|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:secondWay gmeow:repairOutcome gmeow:repairOutcomeResolved ."
+msgstr "ex:secondWay gmeow:repairOutcome gmeow:repairOutcomeResolved ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeFailed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repair failed"
+msgstr "修复失败"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeFailed|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that this repair or attempt was carried out and did not put the defect right."
+msgstr "来源报告此次修复或尝试已进行，但未纠正缺陷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeFailed|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a way was tried and did not work."
+msgstr "当某种方式已尝试但未奏效时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeFailed|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a way that could not be tried at all."
+msgstr "请勿用于根本无法尝试的方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeFailed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through repairOutcome on the attempt; a later attempt may still resolve the defect."
+msgstr "在该尝试上通过 repairOutcome 选取；后来的尝试仍可能解决缺陷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeFailed|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:firstWay gmeow:repairOutcome gmeow:repairOutcomeFailed ."
+msgstr "ex:firstWay gmeow:repairOutcome gmeow:repairOutcomeFailed ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeUnavailable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repair way not available"
+msgstr "修复方式不可用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeUnavailable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the way was turned to and could not be tried because it was not available."
+msgstr "来源报告已转向该方式，但因其不可用而未能尝试。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeUnavailable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on an attempt whose way was missing, switched off or out of reach."
+msgstr "用于其方式缺失、已停用或无法触及的尝试。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeUnavailable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a way that ran and did not work, or for the repair as a whole."
+msgstr "请勿用于已执行但未奏效的方式，也不要用于修复整体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeUnavailable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through repairOutcome on that RepairAttempt and keep the source's explanation in statedRationale."
+msgstr "在该 RepairAttempt 上通过 repairOutcome 选取，并将来源的解释保存在 statedRationale 中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeUnavailable|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:missingWay gmeow:repairOutcome gmeow:repairOutcomeUnavailable ."
+msgstr "ex:missingWay gmeow:repairOutcome gmeow:repairOutcomeUnavailable ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeExhausted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "all repair ways used up"
+msgstr "修复方式已用尽"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeExhausted|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the repair ended without success because no way was left to try."
+msgstr "来源报告修复因已无方式可试而未获成功即告结束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeExhausted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on a DefectRepair that the source reports as given up after its last way."
+msgstr "用于来源报告在最后一种方式之后放弃的 DefectRepair。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeExhausted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it on a single attempt, and avoid concluding it because every recorded attempt failed."
+msgstr "请勿用于单次尝试，也不要因所有已记录的尝试都失败而得出此结论。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeExhausted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through repairOutcome on the repair and keep each attempt's own ending."
+msgstr "在修复上通过 repairOutcome 选取，并保留每次尝试自身的结局。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repairOutcomeExhausted|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:givenUpRepair gmeow:repairOutcome gmeow:repairOutcomeExhausted ."
+msgstr "ex:givenUpRepair gmeow:repairOutcome gmeow:repairOutcomeExhausted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttemptOrderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Repair attempt order constraint"
+msgstr "修复尝试次序约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttemptOrderConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Two different attempts of one DefectRepair do not have the same entryOrdinal position."
+msgstr "同一 DefectRepair 的两次不同尝试不具有相同的 entryOrdinal 位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttemptOrderConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to keep the order of the ways tried readable from the record."
+msgstr "用于确保可从记录中读出各种方式的尝试次序。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttemptOrderConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as a demand for a position: an attempt of unknown order carries none."
+msgstr "请勿将其解读为必须给出位置：次序未知的尝试不带位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttemptOrderConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Number the attempts of each repair from zero in the order in which the source reports they were tried."
+msgstr "按来源所述的尝试次序，从零开始为每次修复的各次尝试编号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttemptOrderConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Positions are compared as numbers and only within one repair. Gaps are allowed."
+msgstr "位置按数值比较，且仅限同一修复之内。允许有间断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttemptOrderConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:RepairAttemptOrderConstraint logic:formalizes gmeow:attemptOfRepair ."
+msgstr "gmeow:RepairAttemptOrderConstraint logic:formalizes gmeow:attemptOfRepair ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RepairAttemptOrderConstraint|https://blackcatinformatics.ca/logic/message"
+msgid "Two different attempts of one DefectRepair do not have the same entryOrdinal position."
+msgstr "同一 DefectRepair 的两次不同尝试不具有相同的 entryOrdinal 位置。"

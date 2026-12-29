@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Competency questions for the endings of model calls, the files of a call and
+# repairs, run over the asserted example without reasoning.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/agency-records/tests/> .
+@prefix ce:    <https://example.org/call-endings-and-repairs/> .
+
+# Which calls failed?
+ex:cqFailedCalls a gmeow:CompetencyQuestion ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqDataFile "examples/call-endings-and-repairs.ttl" ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?call WHERE { ?call gmeow:invocationOutcome gmeow:invocationOutcomeFailed . }""" ;
+    gmeow:cqRationale "A caller that asks only whether a call failed finds a call whose kind of failure is stated and a call whose kind is unknown, without naming any kind." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:cqFailedCallsShape ;
+    gmeow:cqExpectRow ex:rowSlowCall , ex:rowPlainFailure .
+
+ex:cqFailedCallsShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "call" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowSlowCall a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "call" ; gmeow:cellValueIri ce:slowCall ] .
+ex:rowPlainFailure a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "call" ; gmeow:cellValueIri ce:plainFailure ] .
+
+# Which ways were tried to repair the cut-off reply, and how did each one end?
+ex:cqRepairWays a gmeow:CompetencyQuestion ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqDataFile "examples/call-endings-and-repairs.ttl" ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ce: <https://example.org/call-endings-and-repairs/>
+SELECT ?repair ?attempt ?position ?way ?ending WHERE {
+    ?repair gmeow:repairOfDefect ce:cutOffReply .
+    ?attempt gmeow:attemptOfRepair ?repair .
+    OPTIONAL { ?attempt gmeow:entryOrdinal ?position }
+    OPTIONAL { ?attempt gmeow:repairWay ?way }
+    OPTIONAL { ?attempt gmeow:repairOutcome ?ending }
+} ORDER BY ?repair ?position""" ;
+    gmeow:cqRationale "Each way keeps its own position and ending, so the record shows that the first way failed and the second resolved the defect. One ending for the whole repair could not show that. An attempt whose order and ending are unknown is returned too, and the repair keeps the sequences of two repairs apart." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:cqRepairWaysShape ;
+    gmeow:cqExpectRow ex:rowCompleteReply , ex:rowAskAgain , ex:rowOtherTry .
+
+ex:cqRepairWaysShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "repair" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "attempt" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "position" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] ,
+        [ logic:columnVariable "way" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] ,
+        [ logic:columnVariable "ending" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowCompleteReply a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "repair" ; gmeow:cellValueIri ce:repair ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "attempt" ; gmeow:cellValueIri ce:completeReply ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "position" ; gmeow:cellValueLiteral "0"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "way" ; gmeow:cellValueLiteral "complete the reply"@en ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "ending" ; gmeow:cellValueIri gmeow:repairOutcomeFailed ] .
+ex:rowAskAgain a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "repair" ; gmeow:cellValueIri ce:repair ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "attempt" ; gmeow:cellValueIri ce:askAgain ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "position" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "way" ; gmeow:cellValueLiteral "ask again"@en ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "ending" ; gmeow:cellValueIri gmeow:repairOutcomeResolved ] .
+
+ex:rowOtherTry a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "repair" ; gmeow:cellValueIri ce:repair ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "attempt" ; gmeow:cellValueIri ce:otherTry ] .
+
+# Which files does a source keep with a call without saying what part they had?
+ex:cqFileOfUnknownPart a gmeow:CompetencyQuestion ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqDataFile "examples/call-endings-and-repairs.ttl" ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?call ?file WHERE { ?call gmeow:invocationFileOfUnknownPart ?file . }""" ;
+    gmeow:cqRationale "An unknown part is an explicit statement. The picture that was sent with a request is not returned, and neither is a call without files." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:cqFileOfUnknownPartShape ;
+    gmeow:cqExpectRow ex:rowOldCall .
+
+ex:cqFileOfUnknownPartShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "call" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "file" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowOldCall a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "call" ; gmeow:cellValueIri ce:oldCall ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "file" ; gmeow:cellValueIri ce:pictureBesideCall ] .

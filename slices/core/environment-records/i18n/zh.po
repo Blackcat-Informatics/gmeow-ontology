@@ -5086,8 +5086,8 @@ msgid "Tool Call Outcome"
 msgstr "工具调用结果"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ToolCallOutcome|http://www.w3.org/2004/02/skos/core#definition"
-msgid "An open vocabulary for how a source reports a tool call ended, distinct from intended effects and verified postconditions."
-msgstr "来源报告工具调用如何结束的开放词汇表，区别于预期效果和已验证后置条件。"
+msgid "An open vocabulary for what a source reports about how a tool call ended, including that it shows no ending, distinct from intended effects and verified postconditions."
+msgstr "一个开放词汇，表示来源就工具调用如何结束所作的报告，包括其未显示任何结束；它有别于预期效果和经验证的后置条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ToolCallOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to classify tool call outcome values supplied by a source."
@@ -5114,8 +5114,8 @@ msgid "tool call outcome"
 msgstr "工具调用结果"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolCallOutcome|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates an actual ToolCall to its source-reported ending, distinct from intended effects and verified postconditions."
-msgstr "将实际 ToolCall 关联到来源报告的结束结果，区别于预期效果和已验证后置条件。"
+msgid "Relates an actual ToolCall to its source-reported ending, or to the finding that the source shows no ending, distinct from intended effects and verified postconditions."
+msgstr "将实际的 ToolCall 与来源所报告的结束，或与来源未显示结束这一认定相关联；它有别于预期效果和经验证的后置条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/toolCallOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use when the source supplies an outcome for a recorded tool call."
@@ -6166,3 +6166,255 @@ msgstr "这是 tagTrick 标签的精确身份，不是意图、结果、因果�
 msgctxt "https://blackcatinformatics.ca/gmeow/tagTrick|http://www.w3.org/2004/02/skos/core#example"
 msgid "A source labels a retained act: ex:act gmeow:hasTag gmeow:tagTrick ."
 msgstr "来源为保留的行为加标签：ex:act gmeow:hasTag gmeow:tagTrick ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolCallOutcomeNotRecorded|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tool call ending not recorded"
+msgstr "工具调用结束未记录"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolCallOutcomeNotRecorded|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source was read to its end and shows the start of the tool call and no ending for it."
+msgstr "来源已读至末尾，其中显示该工具调用的开始，但没有显示它的结束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolCallOutcomeNotRecorded|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a complete reading of the source finds the call's start and no ending."
+msgstr "当完整读完来源后找到调用的开始却找不到结束时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolCallOutcomeNotRecorded|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the source was read only in part, when nobody looked for an ending, or as a guess that the call failed, hung or was cancelled."
+msgstr "若来源只读了一部分、无人查找过结束，或只是猜测调用失败、挂起或被取消，请勿使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolCallOutcomeNotRecorded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it through toolCallOutcome and attribute the statement to whoever read the source, naming the source that was read."
+msgstr "通过 toolCallOutcome 陈述，并将该陈述归属于读取来源者，同时指明所读的来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolCallOutcomeNotRecorded|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A missing toolCallOutcome statement says nothing at all; this value says that the source was read and holds no ending. Another source may still report how the same call ended."
+msgstr "缺少 toolCallOutcome 陈述不表示任何内容；此值则表示来源已读且其中没有结束记录。另一来源仍可报告同一调用如何结束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolCallOutcomeNotRecorded|http://www.w3.org/2004/02/skos/core#example"
+msgid "A log ends after a call was started: ex:call gmeow:toolCallOutcome gmeow:toolCallOutcomeNotRecorded ."
+msgstr "日志在某次调用开始后即终止：ex:call gmeow:toolCallOutcome gmeow:toolCallOutcomeNotRecorded ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolReportedCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tool-reported code"
+msgstr "工具报告的代码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolReportedCode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A code that the tool itself reported about this call, such as its error code or a status code, exactly as the tool gave it."
+msgstr "工具自身就此次调用报告的代码，例如其错误代码或状态代码，与工具给出的完全一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolReportedCode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the tool's own error, status or exit code for one call."
+msgstr "用于某次调用中工具自己的错误、状态或退出代码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolReportedCode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid translating the code into a shared vocabulary, writing a code the tool did not give, or reading success or failure from its spelling."
+msgstr "避免将代码译入共享词汇、写入工具未给出的代码，或从其拼写推断成功或失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolReportedCode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the supplied xsd:string or xsd:token on the ToolCall and state toolCallOutcome separately when the source gives one. When a tool reports a code for each part of its work, record each part as its own ToolCall under subEventOf if the source identifies it."
+msgstr "在 ToolCall 上保留所提供的 xsd:string 或 xsd:token，来源给出结果时另以 toolCallOutcome 陈述。若工具为其工作的每一部分分别报告代码，且来源能识别各部分，则将每一部分记录为经 subEventOf 关联的独立 ToolCall。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolReportedCode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The code means what the tool's own documentation says. Equal codes from different tools are unrelated, several codes may stand on one call, and a missing code is unknown."
+msgstr "代码的含义以工具自身文档为准。不同工具的相同代码互不相关，一次调用可带多个代码，缺少代码则为未知。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolReportedCode|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:call gmeow:toolCallOutcome gmeow:toolCallOutcomeError ; gmeow:toolReportedCode \"ENOENT\" ."
+msgstr "ex:call gmeow:toolCallOutcome gmeow:toolCallOutcomeError ; gmeow:toolReportedCode \"ENOENT\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolOutputTruncated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tool output truncated"
+msgstr "工具输出被截断"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolOutputTruncated|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether the source reports that the output recorded for this tool call is only part of what the tool returned, because the recording cut it."
+msgstr "来源报告此次工具调用所记录的输出只是工具返回内容的一部分、且由记录过程截断时为真。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolOutputTruncated|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source reports that the recorded output was cut, or that it was kept whole."
+msgstr "当来源说明所记录的输出被截断，或说明其完整保留时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolOutputTruncated|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a cut from a short or oddly ending text, and avoid using it for a file that the tool left unfinished; artifactComplete states that."
+msgstr "避免仅凭文本较短或结尾异常推断截断；也不要用于工具未完成的文件，该情形由 artifactComplete 陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolOutputTruncated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put the source's boolean on the ToolCall whose toolResult or toolResultStructured holds the recorded output."
+msgstr "将来源给出的布尔值置于以 toolResult 或 toolResultStructured 保存所记录输出的 ToolCall 上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolOutputTruncated|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "True says nothing about how much was lost or whether the call succeeded. A missing statement is unknown, not false."
+msgstr "真值不说明丢失了多少，也不说明调用是否成功。缺少陈述为未知，而非假。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/toolOutputTruncated|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:call gmeow:toolResult \"line 1\" ; gmeow:toolOutputTruncated true ."
+msgstr "ex:call gmeow:toolResult \"line 1\" ; gmeow:toolOutputTruncated true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shownToCaller|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "shown to caller"
+msgstr "向调用者显示的文本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shownToCaller|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact text about a call, or about a refusal to make one, that reached the agent who made or requested the call."
+msgstr "关于某次调用或拒绝执行某次调用、实际到达发出或请求该调用之主体的确切文本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shownToCaller|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source keeps the words the calling agent actually received."
+msgstr "当来源保留了调用主体实际收到的文字时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shownToCaller|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid copying toolResult into it without evidence that the caller received that text, and avoid minting a ToolCall for a request that was refused before any tool ran."
+msgstr "若无证据表明调用者收到该文本，请勿将 toolResult 复制到此；对于在任何工具运行之前即被拒绝的请求，请勿创建 ToolCall。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shownToCaller|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put the text on the ToolCall. For a refusal, put it on the Event of refusing or on the InformationObject that records the refusal. Keep language and direction as supplied."
+msgstr "将文本置于 ToolCall 上。若为拒绝，则置于表示拒绝的 Event，或置于记录该拒绝的 InformationObject 上。按来源保留语言与文字方向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shownToCaller|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "toolResult is what the tool returned; this is what the caller was given, which may be a shortened, rewritten or entirely different text. It shows neither that the caller read the text nor that the text is true."
+msgstr "toolResult 是工具返回的内容；此处则是交给调用者的内容，可能经过缩短、改写或完全不同。它既不表明调用者读过该文本，也不表明文本属实。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/shownToCaller|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:refusal a gmeow:Event ; gmeow:shownToCaller \"This tool is not available in this session.\"@en ."
+msgstr "ex:refusal a gmeow:Event ; gmeow:shownToCaller \"本会话中无法使用此工具。\"@en ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relativePath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relative path"
+msgstr "相对路径"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relativePath|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A path below a root that the record or its source context identifies, exactly as the source wrote it. The subject is the information record that states the path: a description of the file, an entry standing at the path, or content read from the file."
+msgstr "位于某个根之下的路径，该根由记录或其来源上下文指明，路径与来源所写完全一致。主语是陈述该路径的信息记录：对文件的描述、位于该路径的条目，或从该文件读出的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relativePath|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a path below a root of any kind when neither worldFilePath nor repositoryPath fits."
+msgstr "当 worldFilePath 与 repositoryPath 都不适用时，用于任意类型根之下的路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relativePath|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an absolute path, for a path whose root is not known, or as an identity: equal paths below different roots name different files."
+msgstr "请勿用于绝对路径、根未知的路径，也不要当作标识：不同根之下的相同路径指不同的文件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relativePath|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep case, spaces, Unicode, separators and dot segments. Name the root on the record, or scope the statement to the source whose root it is. Use xsd:hexBinary when the source gives path bytes instead of text."
+msgstr "保留大小写、空格、Unicode、分隔符与点段。在记录上指明根，或将陈述限定于该根所属的来源。来源给出路径字节而非文本时使用 xsd:hexBinary。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relativePath|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "worldFilePath and repositoryPath specialize this property and keep their own subjects and rules. The property is nonfunctional and proves neither that the file exists nor that the path resolves."
+msgstr "worldFilePath 与 repositoryPath 是此属性的特化，并保留各自的主语与规则。此属性非函数性，既不证明文件存在，也不证明路径可解析。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relativePath|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:fileRecord gmeow:relativePath \"notes/Quiet  Pier.md\" ."
+msgstr "ex:fileRecord gmeow:relativePath \"notes/Quiet  Pier.md\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WorkspaceAccess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Workspace Access"
+msgstr "工作区访问方式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WorkspaceAccess|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A value vocabulary for what a source reports an agent may do to the files of a workspace. Its two values are read and change, and read without change."
+msgstr "一个取值词汇，表示来源所报告的主体可对工作区文件进行的操作。其两个取值为“可读可改”与“可读不可改”。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WorkspaceAccess|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to classify the two reported kinds of access to a workspace's files."
+msgstr "用于对所报告的两种工作区文件访问方式进行分类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WorkspaceAccess|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a rule that grants or denies access, for access to one tool or service, or for a workspace whose files cannot be read."
+msgstr "请勿用于授予或拒绝访问的规则、对单个工具或服务的访问，或文件不可读的工作区。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WorkspaceAccess|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select one of the two values through workspaceAccess."
+msgstr "通过 workspaceAccess 选取两个取值之一。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WorkspaceAccess|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A value reports access; it neither proves nor grants it."
+msgstr "取值仅报告访问方式，既不证明也不授予访问权。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/WorkspaceAccess|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:workspaceAccessReadOnly a gmeow:WorkspaceAccess ."
+msgstr "gmeow:workspaceAccessReadOnly a gmeow:WorkspaceAccess ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccess|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "workspace access"
+msgstr "工作区访问方式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccess|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a workspace to what a source reports its user may do to the workspace's files."
+msgstr "将工作区与来源所报告的其使用者可对该工作区文件进行的操作相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccess|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a source states whether the files of a workspace can be changed or only read."
+msgstr "当来源说明工作区文件可以更改还是只能读取时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccess|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid deriving it from a failed write, from file modes or from the absence of changes, and avoid treating it as permission."
+msgstr "避免从写入失败、文件模式或没有更改推断此值，也不要将其视为许可。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccess|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Put the value on the workspace itself. When the source reports access for one agent or one period, say so on the exact statement."
+msgstr "将取值置于工作区本身。若来源仅就某一主体或某一时期报告访问方式，请在该确切陈述上注明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccess|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Reports may differ by agent, time and source, so the relation is nonfunctional. A missing statement leaves the access unknown."
+msgstr "报告可因主体、时间与来源而异，因此该关系非函数性。缺少陈述时访问方式未知。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccess|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:workspace gmeow:workspaceAccess gmeow:workspaceAccessReadWrite ."
+msgstr "ex:workspace gmeow:workspaceAccess gmeow:workspaceAccessReadWrite ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadWrite|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "workspace files can be read and changed"
+msgstr "工作区文件可读可改"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadWrite|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the files of the workspace can be read and changed."
+msgstr "来源报告该工作区的文件可以读取和更改。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadWrite|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source says that the user of the workspace may change its files as well as read them."
+msgstr "当来源说明工作区使用者除读取外还可更改文件时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadWrite|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as proof that any file was changed or that every write succeeds."
+msgstr "请勿将其当作某文件已被更改或每次写入都会成功的证明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadWrite|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through workspaceAccess on the workspace."
+msgstr "在工作区上通过 workspaceAccess 选取。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadWrite|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value says nothing about running programs, using a network or reaching files outside the workspace."
+msgstr "该取值不涉及运行程序、使用网络或访问工作区以外的文件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadWrite|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:draftFolder gmeow:workspaceAccess gmeow:workspaceAccessReadWrite ."
+msgstr "ex:draftFolder gmeow:workspaceAccess gmeow:workspaceAccessReadWrite ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadOnly|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "workspace files can be read and not changed"
+msgstr "工作区文件可读不可改"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadOnly|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The source reports that the files of the workspace can be read and cannot be changed."
+msgstr "来源报告该工作区的文件可以读取，但不能更改。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadOnly|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source says that the user of the workspace may read its files and may not change them."
+msgstr "当来源说明工作区使用者可以读取文件但不可更改时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadOnly|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the source shows only that nothing was written, and avoid it for a read-only tool; tagReadOnlyAction describes a tool."
+msgstr "若来源仅显示没有写入，请勿使用；也不要用于只读工具，描述工具应使用 tagReadOnlyAction。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadOnly|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through workspaceAccess and keep the source of the report."
+msgstr "通过 workspaceAccess 选取，并保留该报告的来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadOnly|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The report concerns the workspace's user. Another agent may still change the files."
+msgstr "该报告只涉及工作区的使用者，其他主体仍可能更改这些文件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/workspaceAccessReadOnly|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sharedFolder gmeow:workspaceAccess gmeow:workspaceAccessReadOnly ."
+msgstr "ex:sharedFolder gmeow:workspaceAccess gmeow:workspaceAccessReadOnly ."

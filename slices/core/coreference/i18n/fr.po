@@ -548,3 +548,263 @@ msgstr "coréférence"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/coreference|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The coreference slice of the GMEOW ontology (core tier): GMEOW Coreference Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
 msgstr "La tranche « coreference » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Coréférence. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coreference Proposal"
+msgstr "Proposition de coréférence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A record in which a program or person proposes that a group of spellings names one person or thing. The proposal itself asserts no identity."
+msgstr "Un enregistrement dans lequel un programme ou une personne propose qu’un groupe de graphies nomme une seule personne ou chose. La proposition elle-même n’affirme aucune identité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each group of spellings put forward for a decision."
+msgstr "Utiliser pour chaque groupe de graphies soumis à une décision."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a reference that is already resolved, which corefDenotation states, and for the target one occurrence was read as, which a Refinement keeps."
+msgstr "Éviter pour une référence déjà résolue, qu’énonce corefDenotation, et pour la cible attribuée à une occurrence, que conserve une Refinement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List every spelling with proposedSpelling, attribute the record to its proposer and state each decision with coreferenceDecision."
+msgstr "Énumérer chaque graphie par proposedSpelling, attribuer l’enregistrement à son auteur et énoncer chaque décision par coreferenceDecision."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A proposal without a decision is undecided as far as the record shows. It is not thereby accepted or rejected."
+msgstr "Une proposition sans décision est indécise pour autant que l’enregistrement le montre. Elle n’est de ce fait ni acceptée ni rejetée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceProposal|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposal a gmeow:CoreferenceProposal ; gmeow:proposedSpelling \"Jon Ash\" , \"J. Ash\" ."
+msgstr "ex:proposal a gmeow:CoreferenceProposal ; gmeow:proposedSpelling \"Jon Ash\" , \"J. Ash\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposed spelling"
+msgstr "graphie proposée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One spelling that a CoreferenceProposal places in its group, exactly as the proposal gives it."
+msgstr "Une graphie qu’une CoreferenceProposal place dans son groupe, exactement telle que la proposition la donne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each spelling of the group, including spellings that differ only in case or spacing."
+msgstr "Utiliser pour chaque graphie du groupe, y compris celles qui ne diffèrent que par la casse ou l’espacement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid ranking the spellings, choosing one as correct or stating them as names of an entity before a decision supports that."
+msgstr "Éviter de classer les graphies, d’en choisir une comme correcte ou de les énoncer comme noms d’une entité avant qu’une décision ne l’appuie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Repeat the property on the proposal, once for each spelling, and keep supplied language and direction."
+msgstr "Répéter la propriété sur la proposition, une fois par graphie, en gardant la langue et la direction fournies."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The values form an unordered group. The same spelling in two proposals does not join the proposals."
+msgstr "Les valeurs forment un groupe non ordonné. La même graphie dans deux propositions ne les réunit pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/proposedSpelling|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposal gmeow:proposedSpelling \"jon ash\" ."
+msgstr "ex:proposal gmeow:proposedSpelling \"jon ash\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Coreference Decision"
+msgstr "Décision de coréférence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An open vocabulary of what was decided about a proposed group of spellings."
+msgstr "Un vocabulaire ouvert de ce qui a été décidé au sujet d’un groupe de graphies proposé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the kinds of decision a reviewer or program can reach on a CoreferenceProposal."
+msgstr "Utiliser pour les sortes de décision auxquelles un relecteur ou un programme peut parvenir sur une CoreferenceProposal."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid EvaluationVerdict for this, which says whether a condition holds, and CandidateLifecycleState, which governs formalization candidates."
+msgstr "Éviter pour cela EvaluationVerdict, qui dit si une condition est remplie, et CandidateLifecycleState, qui régit les candidats à la formalisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select a value through coreferenceDecision and attribute the exact statement to whoever decided."
+msgstr "Choisir une valeur par coreferenceDecision et attribuer l’énoncé exact à celui qui a décidé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value kinds carry no order and no process. Absence supplies no value."
+msgstr "Les sortes de valeurs n’impliquent ni ordre ni procédure. L’absence ne fournit aucune valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CoreferenceDecision|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:coreferenceDecisionRejected a gmeow:CoreferenceDecision ."
+msgstr "gmeow:coreferenceDecisionRejected a gmeow:CoreferenceDecision ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "coreference decision"
+msgstr "décision de coréférence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a CoreferenceProposal to a decision that someone or some program reached about it."
+msgstr "Relie une CoreferenceProposal à une décision à laquelle quelqu’un ou un programme est parvenu à son sujet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the source states what was decided about the proposed group."
+msgstr "Utiliser lorsque la source énonce ce qui a été décidé au sujet du groupe proposé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid deriving a decision from a later merge, a missing objection or a score."
+msgstr "Éviter de déduire une décision d’une fusion ultérieure, d’une objection absente ou d’un score."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the value on the proposal and reify that statement with its decider, time and reason when they are supplied."
+msgstr "Énoncer la valeur sur la proposition et réifier cet énoncé avec son décideur, son moment et son motif lorsqu’ils sont fournis."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Several deciders may disagree and a later decision does not erase an earlier one, so the relation is nonfunctional."
+msgstr "Plusieurs décideurs peuvent être en désaccord et une décision ultérieure n’efface pas la précédente ; la relation n’est donc pas fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecision|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposal gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."
+msgstr "ex:proposal gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposal accepted"
+msgstr "proposition acceptée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider agrees that the group's spellings name one person or thing."
+msgstr "Le décideur convient que les graphies du groupe nomment une seule personne ou chose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the group is accepted as proposed."
+msgstr "Utiliser lorsque le groupe est accepté tel que proposé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid taking it as a merge of records or as the decision of anyone but the decider."
+msgstr "Éviter d’y voir une fusion d’enregistrements ou la décision d’un autre que le décideur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal. State any resulting name or denotation of the entity separately."
+msgstr "L’énoncer sur la proposition. Énoncer séparément tout nom ou dénotation de l’entité qui en résulte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionAccepted|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:groupA gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."
+msgstr "ex:groupA gmeow:coreferenceDecision gmeow:coreferenceDecisionAccepted ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposal to be revised"
+msgstr "proposition à réviser"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider sends the group back to be changed before it can be accepted or rejected."
+msgstr "Le décideur renvoie le groupe pour modification avant qu’il puisse être accepté ou rejeté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a spelling must be added, removed or corrected first."
+msgstr "Utiliser lorsqu’une graphie doit d’abord être ajoutée, retirée ou corrigée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a proposal that nobody has decided on yet."
+msgstr "Éviter pour une proposition sur laquelle personne n’a encore statué."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal as it stood, and record the changed group as a new proposal that replaces the previous group."
+msgstr "L’énoncer sur la proposition telle qu’elle était, et consigner le groupe modifié comme une nouvelle proposition qui remplace le groupe précédent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionToRevise|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:groupB gmeow:coreferenceDecision gmeow:coreferenceDecisionToRevise ."
+msgstr "ex:groupB gmeow:coreferenceDecision gmeow:coreferenceDecisionToRevise ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposal rejected"
+msgstr "proposition rejetée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider does not accept that the group's spellings name one person or thing."
+msgstr "Le décideur n’accepte pas que les graphies du groupe nomment une seule personne ou chose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the group is refused as proposed."
+msgstr "Utiliser lorsque le groupe est refusé tel que proposé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid concluding that every pair of its spellings names different things."
+msgstr "Éviter d’en conclure que chaque paire de ses graphies nomme des choses différentes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal and keep the rejected proposal in the record."
+msgstr "L’énoncer sur la proposition et conserver la proposition rejetée dans les archives."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionRejected|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:groupC gmeow:coreferenceDecision gmeow:coreferenceDecisionRejected ."
+msgstr "ex:groupC gmeow:coreferenceDecision gmeow:coreferenceDecisionRejected ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "same as another proposal"
+msgstr "identique à une autre proposition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider finds that the proposal is about the same person or thing as another proposal."
+msgstr "Le décideur constate que la proposition porte sur la même personne ou chose qu’une autre proposition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the group is settled by pointing at another proposal."
+msgstr "Utiliser lorsque le groupe est réglé par renvoi à une autre proposition."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for two entities outside the proposals, which counterpartOf relates."
+msgstr "Éviter pour deux entités extérieures aux propositions, que relie counterpartOf."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal and name the other one with sameReferentAsProposal when the source identifies it."
+msgstr "L’énoncer sur la proposition et nommer l’autre par sameReferentAsProposal lorsque la source l’identifie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionSameAsAnother|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposalD gmeow:coreferenceDecision gmeow:coreferenceDecisionSameAsAnother ; gmeow:sameReferentAsProposal ex:groupA ."
+msgstr "ex:proposalD gmeow:coreferenceDecision gmeow:coreferenceDecisionSameAsAnother ; gmeow:sameReferentAsProposal ex:groupA ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "proposal out of scope"
+msgstr "proposition hors périmètre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decider sets the proposal aside because its spellings are not of a kind this review decides about."
+msgstr "Le décideur écarte la proposition parce que ses graphies ne sont pas d’une sorte sur laquelle cet examen statue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the review declines to decide because the group lies outside what it covers."
+msgstr "Utiliser lorsque l’examen refuse de statuer parce que le groupe sort de ce qu’il couvre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as agreement or refusal: whether the spellings name one thing stays open."
+msgstr "Éviter d’y lire un accord ou un refus : la question de savoir si les graphies nomment une seule chose reste ouverte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State it on the proposal and give the decider's reason with statedRationale on the exact statement."
+msgstr "L’énoncer sur la proposition et donner le motif du décideur par statedRationale sur l’énoncé exact."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/coreferenceDecisionOutOfScope|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposalE gmeow:coreferenceDecision gmeow:coreferenceDecisionOutOfScope ."
+msgstr "ex:proposalE gmeow:coreferenceDecision gmeow:coreferenceDecisionOutOfScope ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "same referent as proposal"
+msgstr "même référent que la proposition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a CoreferenceProposal to another proposal that a decider found to be about the same person or thing."
+msgstr "Relie une CoreferenceProposal à une autre proposition dont un décideur a constaté qu’elle porte sur la même personne ou chose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the other proposal behind the decision coreferenceDecisionSameAsAnother."
+msgstr "Utiliser pour nommer l’autre proposition derrière la décision coreferenceDecisionSameAsAnother."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid adding it because two groups share a spelling, and avoid it for a corrected version, which gmeow:supersedes relates."
+msgstr "Éviter de l’ajouter parce que deux groupes partagent une graphie, et pour une version corrigée, que relie gmeow:supersedes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the proposal that was decided on to the other one, and attribute the statement to the decider."
+msgstr "Pointer de la proposition sur laquelle il a été statué vers l’autre, et attribuer l’énoncé au décideur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The link does not say that the other proposal was accepted, and it merges neither the proposals nor their spellings."
+msgstr "Le lien ne dit pas que l’autre proposition a été acceptée, et il ne fusionne ni les propositions ni leurs graphies."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sameReferentAsProposal|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:proposalD gmeow:sameReferentAsProposal ex:groupA ."
+msgstr "ex:proposalD gmeow:sameReferentAsProposal ex:groupA ."

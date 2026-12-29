@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex: <https://example.org/content-left-out/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Ordinary illustrative records. The content that was left out appears nowhere,
+# not even as a digest.
+ex:recorder a gmeow:SoftwareAgent .
+
+# A typed text of 12 characters was left out because it may be a password.
+ex:typingRecord a gmeow:InformationObject ;
+    gmeow:description "A text was typed into the form."@en ;
+    gmeow:wasAttributedTo ex:recorder ;
+    gmeow:leavesOut ex:typedText .
+ex:typedText a gmeow:LeftOutContent ;
+    gmeow:leftOutReason gmeow:leftOutReasonPossiblePassword ;
+    gmeow:leftOutCharacterCount "12"^^xsd:nonNegativeInteger .
+
+# The length of this text stays hidden, so none is stated.
+ex:pinRecord a gmeow:InformationObject ;
+    gmeow:wasAttributedTo ex:recorder ;
+    gmeow:leavesOut ex:typedPin .
+ex:typedPin a gmeow:LeftOutContent ;
+    gmeow:leftOutReason gmeow:leftOutReasonPossiblePassword .
+
+# One record can leave out several pieces, each with its own reason and length.
+ex:pageRecord a gmeow:InformationObject ;
+    gmeow:wasAttributedTo ex:recorder ;
+    gmeow:leavesOut ex:sessionCookie , ex:unexplainedPiece .
+ex:sessionCookie a gmeow:LeftOutContent ;
+    gmeow:leftOutReason gmeow:leftOutReasonCookieValue ;
+    gmeow:leftOutByteCount "96"^^xsd:nonNegativeInteger .
+
+# The recorder left this piece out and gave neither a reason nor a length.
+ex:unexplainedPiece a gmeow:LeftOutContent .

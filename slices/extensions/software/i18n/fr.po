@@ -2326,3 +2326,7 @@ msgstr "Le blob README de la scène de lecture sur place porte son texte avec gm
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/read-in-place/tests/cqTextAtPath|https://blackcatinformatics.ca/gmeow/cqRationale"
 msgid "A committed path and a checkout path each name the blob standing there and its mode, and the text is read once from the blob. A blob that carries no text answers no row, so the paths at which it stands are not returned."
 msgstr "Un chemin validé et un chemin d’extraction nomment chacun le blob qui s’y trouve et son mode, et le texte se lit une seule fois sur le blob. Un blob sans texte ne donne aucune ligne, de sorte que les chemins où il se trouve ne sont pas renvoyés."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/read-in-place/tests/cqRelativePaths|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The example states every path through repositoryPath. A reader who asks for relative paths receives those stated through repositoryPath, including a path given as bytes."
+msgstr "L’exemple énonce chaque chemin par repositoryPath. Un lecteur qui demande les chemins relatifs reçoit ceux énoncés par repositoryPath, y compris un chemin donné en octets."

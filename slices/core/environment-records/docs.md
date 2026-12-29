@@ -166,6 +166,13 @@ standpoint. A path is neither a global file identity nor a ledger event.
 Several source paths can coexist; the property is not required everywhere and
 has no functionality or normalization rule.
 
+worldFilePath specializes relativePath, which states a path below any root that the
+record or its source context identifies. The software extension's repositoryPath
+specializes it too, so a question about relativePath finds paths of both kinds when
+subproperties are applied. The subject is always the information record that states
+the path. Use relativePath directly when neither narrower property fits. Text is kept
+as xsd:string or xsd:token, and path bytes as xsd:hexBinary.
+
 RetiredWorldProjection is the reader's role classification of an unmaintained
 ledger-derived snapshot or rendering. Keep the file's existing identity.
 Reify the exact native RDF 1.2 type assertion with accordingTo naming the actual
@@ -301,6 +308,31 @@ toolCallOutcome belongs to the actual ToolCall with its actual usedTool.
 The source values ok, completed, opened and error remain distinct. Completion
 is not proof of success; an error does not prove rollback or absence of partial
 effects. No outcome is inferred from a missing field.
+
+toolCallOutcomeNotRecorded states that the source was read to its end and shows the
+call's start and no ending. It is a finding by a reader, so attribute it. A call
+without any toolCallOutcome statement has not been reported on at all.
+
+toolReportedCode keeps the error, status or exit code that the tool itself gave,
+exactly as written. Equal codes from different tools are unrelated.
+toolOutputTruncated says whether the recorded output was cut. It differs from
+artifactComplete, which is about an artifact's content.
+
+shownToCaller keeps the exact text that reached the agent who made or asked for the
+call. toolResult is what the tool returned, and the two can differ. A request refused
+before any tool ran has no ToolCall: put the text on the Event of refusing or on its
+record.
+
+The [tool ending scene](examples/tool-call-endings-and-workspace-access.ttl) shows
+each of these.
+
+## Reported access to a workspace
+
+workspaceAccess relates a workspace to one of two values. workspaceAccessReadWrite
+reports that its files can be read and changed. workspaceAccessReadOnly reports that
+they can be read and not changed. A report is neither proof nor a grant, and a missing
+statement leaves the access unknown. A rule that permits or forbids an action belongs
+to the policy vocabulary.
 
 fulfilsOffering links a reported fulfillment Activity to the actual existing
 Offering, distinct from the offered item, a WorldObjectRequest and an acceptance

@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex: <https://example.org/tool-call-endings/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# Ordinary illustrative source records. No tool ran to produce them.
+ex:agent a gmeow:SoftwareAgent .
+ex:reader a gmeow:SoftwareAgent .
+ex:searchTool a gmeow:SoftwareAgent .
+ex:fileTool a gmeow:SoftwareAgent .
+ex:guard a gmeow:SoftwareAgent .
+ex:sessionLog a gmeow:InformationObject .
+
+# The reader went through the whole log. It shows this call's start and no end.
+ex:openCall a gmeow:ToolCall ;
+    gmeow:usedTool ex:searchTool ;
+    gmeow:wasAssociatedWith ex:agent ;
+    gmeow:toolCallOutcome gmeow:toolCallOutcomeNotRecorded .
+ex:openCallReading rdf:reifies <<( ex:openCall gmeow:toolCallOutcome gmeow:toolCallOutcomeNotRecorded )>> ;
+    gmeow:wasAttributedTo ex:reader ;
+    gmeow:wasDerivedFrom ex:sessionLog .
+
+# Nobody reported on the ending of this call, so nothing is stated about it.
+ex:unexaminedCall a gmeow:ToolCall ;
+    gmeow:usedTool ex:searchTool ;
+    gmeow:wasAssociatedWith ex:agent .
+
+# The tool's own code stays as written beside the reported ending.
+ex:failedCall a gmeow:ToolCall ;
+    gmeow:usedTool ex:fileTool ;
+    gmeow:wasAssociatedWith ex:agent ;
+    gmeow:toolCallOutcome gmeow:toolCallOutcomeError ;
+    gmeow:toolReportedCode "ENOENT" ;
+    gmeow:shownToCaller "The file was not found. Check the path."@en .
+
+# The recorded output was cut, and the caller received a different text again.
+ex:longCall a gmeow:ToolCall ;
+    gmeow:usedTool ex:searchTool ;
+    gmeow:wasAssociatedWith ex:agent ;
+    gmeow:toolCallOutcome gmeow:toolCallOutcomeOk ;
+    gmeow:toolResult "result 1 of 900" ;
+    gmeow:toolOutputTruncated true ;
+    gmeow:shownToCaller "900 results. The first is listed."@en .
+
+# A request was refused before any tool ran. The refusal is an activity of the
+# guard. No ToolCall is stated, because no call was performed.
+ex:refusal a gmeow:Activity ;
+    gmeow:wasAssociatedWith ex:guard ;
+    gmeow:shownToCaller "This tool is not available in this session."@en .
+
+# What the source reports about two workspaces. Neither statement grants access.
+ex:draftWorkspace a gmeow:Entity ;
+    gmeow:workspaceAccess gmeow:workspaceAccessReadWrite .
+ex:referenceWorkspace a gmeow:Entity ;
+    gmeow:workspaceAccess gmeow:workspaceAccessReadOnly .
+
+# A path below the root of the draft workspace, kept as the source wrote it.
+ex:noteFile a gmeow:InformationObject ;
+    gmeow:partOf ex:draftWorkspace ;
+    gmeow:relativePath "notes/Quiet  Pier.md" .

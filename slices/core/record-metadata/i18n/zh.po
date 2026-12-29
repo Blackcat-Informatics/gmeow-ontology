@@ -1249,3 +1249,219 @@ msgstr "无定义域且非函数性。保留词法形式和数据类型，不做
 msgctxt "https://blackcatinformatics.ca/gmeow/receivedViaCode|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:reception gmeow:receivedViaCode \"room relay\" ."
 msgstr "ex:reception gmeow:receivedViaCode \"room relay\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutContent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Left-out Content"
+msgstr "略去的内容"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutContent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A note that one piece of content was seen while a record was written and was left out of that record on purpose. It stands for the content without repeating it."
+msgstr "一条说明，指出在写入记录时见到某段内容并有意将其略去。它代表该内容，但不重复内容本身。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutContent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use once for each piece of content that the writer of a record reports leaving out on purpose."
+msgstr "记录撰写者报告有意略去的每段内容各使用一次。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutContent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for content that was never seen, was lost or was cut by a limit, and for content that is stored but withheld from a reader; DisclosureOutcome covers the last case."
+msgstr "请勿用于从未见到、已丢失或因限制被截断的内容，也不要用于已存储但不向读者提供的内容；后者由 DisclosureOutcome 处理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutContent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the record to it with leavesOut, then give leftOutReason and a count when the writer states them."
+msgstr "用 leavesOut 将记录与其关联；撰写者有所说明时再给出 leftOutReason 与计数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutContent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Never put the content, a part of it or its digest on the note: a digest of a short secret reveals the secret. A record without such a note leaves open whether something was left out."
+msgstr "切勿将内容、其片段或其摘要写在说明上：短秘密的摘要会泄露秘密。没有此类说明的记录，是否略去了内容仍无定论。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutContent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:typingRecord gmeow:leavesOut ex:leftOut . ex:leftOut a gmeow:LeftOutContent ."
+msgstr "ex:typingRecord gmeow:leavesOut ex:leftOut . ex:leftOut a gmeow:LeftOutContent ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Left-out Reason"
+msgstr "略去原因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutReason|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An open vocabulary of the reasons a writer gives for leaving content out of a record."
+msgstr "一个开放词汇，表示撰写者将内容略去于记录之外所给出的原因。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the kind of reason that led a writer to keep content out of storage."
+msgstr "用于表示促使撰写者不存储某内容的原因类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the reason a stored statement is hidden from display, which suppressionReason keeps."
+msgstr "请勿用于已存储陈述不予显示的原因，该原因由 suppressionReason 保存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select a value through leftOutReason. Define a further value when a source gives a reason that none of the present values states."
+msgstr "通过 leftOutReason 选取取值。若来源给出的原因不在现有取值之列，则另行定义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutReason|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A value names what the writer took the content to be. It does not say that the writer was right."
+msgstr "取值说明撰写者认为该内容是什么，并不表示其判断正确。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LeftOutReason|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:leftOutReasonCookieValue a gmeow:LeftOutReason ."
+msgstr "gmeow:leftOutReasonCookieValue a gmeow:LeftOutReason ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leavesOut|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "leaves out"
+msgstr "略去"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leavesOut|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a record to a note of content that its writer saw and left out of it on purpose."
+msgstr "将记录与一条说明相关联，该说明指出其撰写者见到并有意略去的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leavesOut|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the record from which the content is missing."
+msgstr "用于缺少该内容的记录上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leavesOut|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid adding it to a record merely because a field is empty or seems too short."
+msgstr "请勿仅因字段为空或看似过短就在记录上添加此关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leavesOut|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the InformationObject or recorded Event to one LeftOutContent for each piece."
+msgstr "从 InformationObject 或所记录的 Event 指向每段内容各自的 LeftOutContent。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leavesOut|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The notes listed are those that were stated. They are not a complete account of everything missing."
+msgstr "所列说明只是已作陈述者，并非全部缺失内容的完整清单。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leavesOut|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pageVisit gmeow:leavesOut ex:leftOutCookie ."
+msgstr "ex:pageVisit gmeow:leavesOut ex:leftOutCookie ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReason|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "left-out reason"
+msgstr "略去原因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReason|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The reason the writer of the record gives for leaving this content out."
+msgstr "记录撰写者就略去此内容所给出的原因。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReason|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the writer states why this one piece of content was not stored."
+msgstr "当撰写者说明为何未存储这一段内容时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid guessing the reason from the place, name or length of the missing content."
+msgstr "避免根据缺失内容的位置、名称或长度猜测原因。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReason|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the LeftOutContent to a LeftOutReason; add statedRationale when the writer's own words are kept."
+msgstr "从 LeftOutContent 指向 LeftOutReason；若保留了撰写者的原话，则加上 statedRationale。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReason|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Several reasons may stand on one note. A note without a reason leaves the reason unknown."
+msgstr "一条说明可有多个原因。没有原因的说明表示原因未知。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReason|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:leftOut gmeow:leftOutReason gmeow:leftOutReasonPossiblePassword ."
+msgstr "ex:leftOut gmeow:leftOutReason gmeow:leftOutReasonPossiblePassword ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonPossiblePassword|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "possible password"
+msgstr "可能是密码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonPossiblePassword|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The writer left the content out because it may be a password."
+msgstr "撰写者因该内容可能是密码而将其略去。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonPossiblePassword|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the writer reports that a text was kept out because it could be a password."
+msgstr "当撰写者报告某文本因可能是密码而被略去时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonPossiblePassword|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading it as a finding that the content was a password."
+msgstr "请勿将其解读为已认定该内容就是密码。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonPossiblePassword|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through leftOutReason on the note for that text."
+msgstr "在该文本的说明上通过 leftOutReason 选取。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonPossiblePassword|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:typedText gmeow:leftOutReason gmeow:leftOutReasonPossiblePassword ."
+msgstr "ex:typedText gmeow:leftOutReason gmeow:leftOutReasonPossiblePassword ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonCookieValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "cookie value"
+msgstr "Cookie 值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonCookieValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The writer left the content out because it is the value of a cookie."
+msgstr "撰写者因该内容是 Cookie 的值而将其略去。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonCookieValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the writer reports keeping a cookie's value out of the record."
+msgstr "当撰写者报告未将某 Cookie 的值写入记录时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonCookieValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a cookie's name or for other request headers."
+msgstr "请勿用于 Cookie 的名称或其他请求标头。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonCookieValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select it through leftOutReason; the record itself may still name the cookie."
+msgstr "通过 leftOutReason 选取；记录本身仍可写出该 Cookie 的名称。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutReasonCookieValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:leftOutCookie gmeow:leftOutReason gmeow:leftOutReasonCookieValue ."
+msgstr "ex:leftOutCookie gmeow:leftOutReason gmeow:leftOutReasonCookieValue ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutCharacterCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "left-out character count"
+msgstr "略去的字符数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutCharacterCount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The length of the left-out content in characters, as the writer counted them."
+msgstr "略去内容的长度，以撰写者所计的字符数表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutCharacterCount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the writer gives the length as a number of characters."
+msgstr "当撰写者以字符数给出长度时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutCharacterCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid converting a number of bytes, words or tokens into it, and avoid writing zero for an unknown length."
+msgstr "避免将字节数、词数或词元数换算为此值，也不要为未知长度写零。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutCharacterCount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write the supplied nonNegativeInteger on the LeftOutContent. Leave it out when the length itself must stay hidden."
+msgstr "在 LeftOutContent 上写入所提供的 nonNegativeInteger。若长度本身必须保密，则不写。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutCharacterCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unit is the character. Programs count characters in different ways, so two counts of one text can differ."
+msgstr "单位为字符。各程序的字符计数方式不同，因此同一文本的两个计数可能不一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutCharacterCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:typedText gmeow:leftOutCharacterCount \"12\"^^xsd:nonNegativeInteger ."
+msgstr "ex:typedText gmeow:leftOutCharacterCount \"12\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutByteCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "left-out byte count"
+msgstr "略去的字节数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutByteCount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The length of the left-out content in bytes, as the writer counted them."
+msgstr "略去内容的长度，以撰写者所计的字节数表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutByteCount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the writer gives the length as a number of bytes."
+msgstr "当撰写者以字节数给出长度时使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutByteCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the size of a stored artifact, which encodedByteLength states, and avoid deriving it from a character count."
+msgstr "请勿用于已存储制品的大小（由 encodedByteLength 陈述），也不要由字符数推算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutByteCount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write the supplied nonNegativeInteger on the note. Keep a character count beside it when the writer gives both."
+msgstr "在说明上写入所提供的 nonNegativeInteger。若撰写者两者都给出，则同时保留字符数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutByteCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unit is the byte. The count belongs to content that this record does not hold."
+msgstr "单位为字节。该计数所指的内容并不在此记录中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/leftOutByteCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:leftOutCookie gmeow:leftOutByteCount \"96\"^^xsd:nonNegativeInteger ."
+msgstr "ex:leftOutCookie gmeow:leftOutByteCount \"96\"^^xsd:nonNegativeInteger ."

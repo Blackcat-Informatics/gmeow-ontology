@@ -28,4 +28,5 @@
         <https://blackcatinformatics.ca/gmeow/slices/concepts>,
         <https://blackcatinformatics.ca/gmeow/slices/sources>,
         <https://blackcatinformatics.ca/gmeow/slices/notes>,
-        <https://blackcatinformatics.ca/gmeow/slices/documents> .
+        <https://blackcatinformatics.ca/gmeow/slices/documents>,
+        <https://blackcatinformatics.ca/gmeow/slices/events> .

@@ -65,7 +65,9 @@ terminal mapping for the same represented path literal under one root.
 
 Path and tag-name literals specialize the existing lang:literalValue property,
 whose domain is open and whose range is a complete RDF literal. This introduces
-no linguistic Form type. The allowed path/name representations are UTF-8 strings
+no linguistic Form type. repositoryPath also specializes the core relativePath, whose
+InformationObject domain covers TreePathOccurrence and WorkingTreeEntry and whose range
+admits both path encodings; the root tree or checkout is the root it requires. The allowed path/name representations are UTF-8 strings
 and hexBinary byte values. Literal bytes are not trimmed, case-folded, Unicode
 normalized or resolved through dot-segment filesystem rules. Path admission
 rejects a leading solidus, NUL and empty segments in the decoded byte path.

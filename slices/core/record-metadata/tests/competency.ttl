@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Competency question for content left out of a record, run over the asserted
+# example without reasoning.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/record-metadata/tests/> .
+@prefix lo:    <https://example.org/content-left-out/> .
+
+# Which records leave content out because it may be a password, and how long was it?
+ex:cqPossiblePasswordLeftOut a gmeow:CompetencyQuestion ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqDataFile "examples/content-left-out.ttl" ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?record ?characters ?bytes WHERE {
+    ?record gmeow:leavesOut ?content .
+    ?content gmeow:leftOutReason gmeow:leftOutReasonPossiblePassword .
+    OPTIONAL { ?content gmeow:leftOutCharacterCount ?characters }
+    OPTIONAL { ?content gmeow:leftOutByteCount ?bytes }
+}""" ;
+    gmeow:cqRationale "The reason and the lengths belong to one left-out piece, so the answer never gives the length of another piece. A record is returned also when the length of the piece stays hidden." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:cqPossiblePasswordLeftOutShape ;
+    gmeow:cqExpectRow ex:rowTypingRecord , ex:rowPinRecord .
+
+ex:cqPossiblePasswordLeftOutShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "record" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "characters" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] ,
+        [ logic:columnVariable "bytes" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowTypingRecord a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "record" ; gmeow:cellValueIri lo:typingRecord ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "characters" ; gmeow:cellValueLiteral "12"^^xsd:nonNegativeInteger ] .
+ex:rowPinRecord a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "record" ; gmeow:cellValueIri lo:pinRecord ] .
