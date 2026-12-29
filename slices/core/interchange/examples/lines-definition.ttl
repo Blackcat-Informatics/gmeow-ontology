@@ -1,0 +1,197 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Two revisions of one definition of separated lines. They share the language, the
+# cited edition, the layout, the model and the operations. Revision 2 alone excludes
+# an unterminated last line. The receivers differ only in the operations they
+# provide, which changes availability and never the exclusion.
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ix:    <https://blackcatinformatics.ca/gmeow/examples/interchange/> .
+
+math:sequenceConstructor a math:DomainConstructor .
+ix:utf8LineDomain a math:ValueDomain ;
+    rdfs:label "UTF-8 text line" .
+
+# Four separate identities: the definition, the revision within it, the edition of the
+# cited specification and the version of the language the definition is written in.
+<urn:example:lines> a gmeow:InformationObject ;
+    rdfs:label "example lines definition" .
+ix:linesSpecification a gmeow:CreativeWork ;
+    rdfs:label "example lines specification" ;
+    dcterms:hasVersion "lines-1" .
+ix:definitionLanguage a lang:SignSystem ;
+    rdfs:label "definition language" ;
+    dcterms:hasVersion "1" .
+
+# The application names its own serialization form. Each line keeps its separator, and
+# only the last line may lack it. The line domain is UTF-8 text, stated by the field.
+ix:separatedLines a lang:SerializationForm ;
+    rdfs:label "separated lines" ;
+    skos:definition "Text lines written one after another, each carrying its separator; only the last line may lack it." .
+ix:linesField a gmeow:FieldDeclaration ;
+    gmeow:fieldName "lines" ;
+    gmeow:fieldDomain math:sequenceConstructor ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:elementDeclaration ix:lineField .
+ix:lineField a gmeow:FieldDeclaration ;
+    gmeow:fieldName "line" ;
+    gmeow:fieldDomain ix:utf8LineDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:lineStorage a gmeow:StorageBinding ;
+    gmeow:bindsField ix:lineField ;
+    gmeow:bindsPart ix:linePart .
+
+ix:linesLayout a lang:SerializationLayout ;
+    lang:layoutOf ix:separatedLines ;
+    lang:layoutParts ( ix:linesPrimary ) .
+ix:linesPrimary a lang:LayoutPart ;
+    lang:partName "primary" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentToEnd ;
+    lang:partDisposition lang:partRead ;
+    lang:layoutParts ( ix:linePart ) .
+# The terminator is the last octets of each line's value, so a final LF and no final LF
+# stay distinct in the stored value. The envelope does not hold it.
+ix:linePart a lang:LayoutPart ;
+    lang:partName "line" ;
+    lang:minimumOccurs "0"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentTerminatedRetained ;
+    lang:extentTerminator "0A"^^xsd:hexBinary ;
+    lang:orderScope ix:linesPrimary ;
+    lang:partDisposition lang:partRead .
+
+<https://example.org/format/feature/unterminated-line> a gmeow:FormatFeature ;
+    rdfs:label "unterminated line" ;
+    skos:definition "A last line that ends with the data and not with a separator." .
+
+ix:linesR1 a gmeow:ProfileRevision ;
+    gmeow:versionOf <urn:example:lines> ;
+    gmeow:revisionNumber "1"^^xsd:positiveInteger ;
+    gmeow:cites ix:linesSpecification ;
+    gmeow:profileContext ix:definitionLanguage ;
+    gmeow:profileFormat ix:separatedLines ;
+    gmeow:profileScope "one ordered sequence of UTF-8 text lines" ;
+    dcterms:conformsTo <https://isotrip.dev/model/ordered-lines/1> ;
+    gmeow:declaresField ix:linesField .
+ix:linesR2 a gmeow:ProfileRevision ;
+    gmeow:versionOf <urn:example:lines> ;
+    gmeow:revisionNumber "2"^^xsd:positiveInteger ;
+    gmeow:cites ix:linesSpecification ;
+    gmeow:profileContext ix:definitionLanguage ;
+    gmeow:profileFormat ix:separatedLines ;
+    gmeow:profileScope "one ordered sequence of UTF-8 text lines" ;
+    dcterms:conformsTo <https://isotrip.dev/model/ordered-lines/1> ;
+    gmeow:declaresField ix:linesField .
+
+# Without an exclusion the feature is admitted, so revision 1 accepts a last line that
+# has no separator. Both bindings use the same layout and the same operation uses.
+ix:linesBindingR1 a gmeow:PhysicalBinding ;
+    gmeow:bindsRevision ix:linesR1 ;
+    gmeow:usesLayout ix:linesLayout ;
+    gmeow:readSteps ( ix:readLinesUse ) ;
+    gmeow:writeSteps ( ix:writeLinesUse ) ;
+    gmeow:conditionalReadSteps ( ix:readFinalLineUse ) .
+ix:linesBindingR2 a gmeow:PhysicalBinding ;
+    gmeow:bindsRevision ix:linesR2 ;
+    gmeow:usesLayout ix:linesLayout ;
+    gmeow:excludesFeature <https://example.org/format/feature/unterminated-line> ;
+    gmeow:readSteps ( ix:readLinesUse ) ;
+    gmeow:writeSteps ( ix:writeLinesUse ) ;
+    gmeow:conditionalReadSteps ( ix:readFinalLineUse ) .
+
+# The digest identifies the exact octets of each portable compiled definition. The values are
+# those of the IsoTrip files examples/definitions/text-lines.cbor (revision 1) and
+# examples/definitions/ended-lines.cbor (revision 2).
+ix:linesArtifactR1 a gmeow:InformationObject ;
+    gmeow:wasDerivedFrom ix:linesR1 ;
+    gmeow:contentDigest "dfbcd8f73625909eb0b686f4c59d843fe1de3ba650078001fd58054a607abd88"^^gmeow:sha256Digest .
+ix:linesArtifactR2 a gmeow:InformationObject ;
+    gmeow:wasDerivedFrom ix:linesR2 ;
+    gmeow:contentDigest "dafb6bbce08c5cc7a0873babc0233de44a007cd58422f3f2e23dfbb4adda7238"^^gmeow:sha256Digest .
+
+# Operation signatures, whose IRIs are invented for this example and name no published operation. The read and write
+# plans are the Lines operation in each direction. FinalLine is read-only and is selected
+# only for input with the unterminated-line feature, through gmeow:whenFeatureObserved, and is listed in gmeow:conditionalReadSteps.
+<https://example.org/format/operation/lines/1/read> a logic:CallableSignature ;
+    rdfs:label "lines read" ;
+    logic:inputParameters ( ix:readSource ix:readSeparator ) ;
+    logic:outputParameters ( ix:readResult ) .
+ix:readSource a logic:CallParameter ;
+    logic:parameterPredicate ix:source ;
+    logic:parameterValueType xsd:hexBinary ;
+    logic:parameterRequired true .
+ix:readSeparator a logic:CallParameter ;
+    logic:parameterPredicate ix:separator ;
+    logic:parameterValueType xsd:hexBinary ;
+    logic:parameterRequired true .
+ix:readResult a logic:CallResult ;
+    logic:parameterPredicate ix:lines ;
+    logic:parameterValueType xsd:string .
+<https://example.org/format/operation/lines/1/write> a logic:CallableSignature ;
+    rdfs:label "lines write" ;
+    logic:inputParameters ( ix:writeLines ix:writeSeparator ) ;
+    logic:outputParameters ( ix:writeResult ) .
+ix:writeLines a logic:CallParameter ;
+    logic:parameterPredicate ix:lines ;
+    logic:parameterValueType xsd:string ;
+    logic:parameterRequired true .
+ix:writeSeparator a logic:CallParameter ;
+    logic:parameterPredicate ix:separator ;
+    logic:parameterValueType xsd:hexBinary ;
+    logic:parameterRequired true .
+ix:writeResult a logic:CallResult ;
+    logic:parameterPredicate ix:source ;
+    logic:parameterValueType xsd:hexBinary .
+<https://example.org/format/operation/final-line/1> a logic:CallableSignature ;
+    rdfs:label "final line" ;
+    logic:inputParameters ( ix:readSource ix:readSeparator ) ;
+    logic:outputParameters ( ix:readResult ) .
+
+ix:readLinesUse a gmeow:OperationUse ;
+    gmeow:requiresOperation <https://example.org/format/operation/lines/1/read> ;
+    gmeow:atPart ix:linesPrimary ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:readSource ;
+        gmeow:operandExtent ix:linesPrimary ] , [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:readSeparator ;
+        gmeow:operandLiteral "0A"^^xsd:hexBinary ] .
+# FinalLine is not a plan step: the compiled plan of each revision is the Lines
+# operation alone. It is an extension that applies only to inputs that exhibit the
+# unterminated-line feature, through gmeow:whenFeatureObserved. A receiver that lacks it
+# is refused only for such input, and a revision that excludes the feature refuses it
+# before any operation.
+ix:readFinalLineUse a gmeow:OperationUse ;
+    gmeow:requiresOperation <https://example.org/format/operation/final-line/1> ;
+    gmeow:whenFeatureObserved <https://example.org/format/feature/unterminated-line> ;
+    gmeow:atPart ix:linesPrimary ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:readSource ;
+        gmeow:operandExtent ix:linesPrimary ] , [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:readSeparator ;
+        gmeow:operandLiteral "0A"^^xsd:hexBinary ] .
+# Write takes the whole ordered sequence once and joins it unchanged; the separator
+# operand is used to check each line, and no line is repeated.
+ix:writeLinesUse a gmeow:OperationUse ;
+    gmeow:requiresOperation <https://example.org/format/operation/lines/1/write> ;
+    gmeow:atPart ix:linesPrimary ;
+    gmeow:bindsOperand [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:writeLines ;
+        gmeow:operandDeclaration ix:linesField ] , [ a gmeow:OperandBinding ;
+        gmeow:bindsParameter ix:writeSeparator ;
+        gmeow:operandLiteral "0A"^^xsd:hexBinary ] .
+
+ix:linesReceiver a gmeow:AdapterCapability ;
+    gmeow:providesOperation <https://example.org/format/operation/lines/1/read> , <https://example.org/format/operation/lines/1/write> .
+ix:linesReceiverWithRepair a gmeow:AdapterCapability ;
+    gmeow:providesOperation <https://example.org/format/operation/lines/1/read> , <https://example.org/format/operation/lines/1/write> , <https://example.org/format/operation/final-line/1> .
+ix:linesReceiverWithoutSplit a gmeow:AdapterCapability ;
+    gmeow:providesOperation <https://example.org/format/operation/lines/1/write> .

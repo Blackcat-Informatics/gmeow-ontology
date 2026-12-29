@@ -14,7 +14,7 @@
     a logic:Ontology ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
     rdfs:label "interchange"@x-gmeow-english ;
-    skos:definition "Versioned interchange profiles, directional mappings, preservation claims, loss ledgers, recovery obligations and conformance evidence."@x-gmeow-english ;
+    skos:definition "Versioned interchange profiles, physical bindings, directional mappings, preservation claims, loss ledgers, recovery obligations and conformance evidence."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxConfigBox , gmeow:boxTBox .
 
 gmeow:ProfileRevision
@@ -46,7 +46,7 @@ gmeow:StorageBinding
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "storage binding"@x-gmeow-english ;
-    skos:definition "The assignment of a declared field to a physical carrier column, kept apart from the meaning of the field."@x-gmeow-english ;
+    skos:definition "The assignment of a declared field to its physical location, a carrier column or a part of a serialization layout, kept apart from the meaning of the field."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
 
 gmeow:DirectionalMapping
@@ -62,7 +62,7 @@ gmeow:AdapterCapability
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "adapter capability"@x-gmeow-english ;
-    skos:definition "What an adapter states it supports for a mapping. The statement is a description and confers no execution or retrieval authority."@x-gmeow-english ;
+    skos:definition "What an adapter states it supports for a mapping or for the operations of a physical binding. The statement is a description and confers no execution or retrieval authority."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
 
 gmeow:PreservationClaim
@@ -764,7 +764,8 @@ gmeow:bindsColumn
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "binds column"@x-gmeow-english ;
     skos:definition "Names the physical column of a storage binding."@x-gmeow-english ;
-    logic:domain gmeow:StorageBinding .
+    logic:domain gmeow:StorageBinding ;
+    logic:range lang:ColumnForm .
 
 gmeow:schemaText
     a logic:DatatypeProperty ;
@@ -1298,6 +1299,229 @@ gmeow:instrumentCalibration
     rdfs:label "instrument calibration"@x-gmeow-english ;
     skos:definition "Relates an observation to the calibration record its value depends on."@x-gmeow-english .
 
+# Physical bindings: the layout, plans, operations and excluded features of a revision.
+
+gmeow:PhysicalBinding
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "physical binding"@x-gmeow-english ;
+    skos:definition "Relates a profile revision to one layout and to its describe, read and write plans. The features that it excludes stay excluded for every receiver, whatever operations the receiver provides."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:FormatFeature
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "format feature"@x-gmeow-english ;
+    skos:definition "A named construct or variant that data in a format can exhibit and that a definition can exclude. The publisher of the format may own its identifier."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:OperationUse
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "operation use"@x-gmeow-english ;
+    skos:definition "One bounded application of a versioned callable signature at a declared part, with a guard, a repetition bound and typed bindings. It states what is required and grants neither a resource ceiling nor permission to load code."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:OperandBinding
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "operand binding"@x-gmeow-english ;
+    skos:definition "Connects a named parameter to a literal, an input extent, a schema value or an earlier result."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:revisionNumber
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "revision number"@x-gmeow-english ;
+    skos:definition "The positive decimal number of a revision among the revisions of one definition, which gmeow:versionOf names by its absolute identifier. It is neither the edition of a cited specification nor the version of the language in which the definition is written."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision ;
+    logic:range xsd:positiveInteger .
+
+gmeow:bindsRevision
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "binds revision"@x-gmeow-english ;
+    skos:definition "Names the one profile revision that a physical binding serves."@x-gmeow-english ;
+    logic:domain gmeow:PhysicalBinding ;
+    logic:range gmeow:ProfileRevision .
+
+gmeow:usesLayout
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "uses layout"@x-gmeow-english ;
+    skos:definition "Names the layout of a physical binding."@x-gmeow-english ;
+    logic:domain gmeow:PhysicalBinding ;
+    logic:range lang:SerializationLayout .
+
+gmeow:excludesFeature
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "excludes feature"@x-gmeow-english ;
+    skos:definition "Names a feature that the bound revision forbids in every direction. A feature that no binding of a revision excludes is admitted by the definition, and a receiver still needs every operation that input with the feature requires. The exclusion belongs to the definition: it differs from an operation that a receiver lacks and from corrupt input, and no adapter capability lifts it."@x-gmeow-english ;
+    logic:domain gmeow:PhysicalBinding ;
+    logic:range gmeow:FormatFeature .
+
+gmeow:whenFeatureObserved
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "when feature observed"@x-gmeow-english ;
+    skos:definition "Names a format feature whose presence in the input selects an operation use. Without the feature the use does not apply, so a receiver that lacks the operation is refused only for inputs that exhibit the feature."@x-gmeow-english ;
+    gmeow:useWhen "Use for an operation use needed only by inputs that exhibit one feature, such as a final line that lacks its separator."@x-gmeow-english ;
+    logic:domain gmeow:OperationUse ;
+    logic:range gmeow:FormatFeature .
+
+gmeow:conditionalReadSteps
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "conditional read steps"@x-gmeow-english ;
+    skos:definition "The ordered list of operation uses that a read applies only to input that shows a feature, each use naming its feature with gmeow:whenFeatureObserved. The list is not part of the read plan."@x-gmeow-english ;
+    gmeow:useWhen "Use to state which conditional operation uses belong to reading a revision, so that a receiver which lacks one is found through its binding."@x-gmeow-english ;
+    logic:domain gmeow:PhysicalBinding ;
+    logic:range rdf:List .
+
+gmeow:describeSteps
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "describe steps"@x-gmeow-english ;
+    skos:definition "The finite ordered list of operation uses that describes data in the layout. Without it, describing is unavailable."@x-gmeow-english ;
+    logic:domain gmeow:PhysicalBinding ;
+    logic:range rdf:List .
+
+gmeow:readSteps
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "read steps"@x-gmeow-english ;
+    skos:definition "The finite ordered list of operation uses that reads data in the layout. Without it, reading is unavailable. Reading is an operational direction and not the return direction of a gmeow:DirectionalMapping."@x-gmeow-english ;
+    logic:domain gmeow:PhysicalBinding ;
+    logic:range rdf:List .
+
+gmeow:writeSteps
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "write steps"@x-gmeow-english ;
+    skos:definition "The finite ordered list of operation uses that writes data in the layout. Without it, writing is unavailable. Writing is an operational direction and not the forward direction of a gmeow:DirectionalMapping."@x-gmeow-english ;
+    logic:domain gmeow:PhysicalBinding ;
+    logic:range rdf:List .
+
+gmeow:bindsPart
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "binds part"@x-gmeow-english ;
+    skos:definition "Names the layout part of a storage binding whose location is not a column."@x-gmeow-english ;
+    logic:domain gmeow:StorageBinding ;
+    logic:range lang:LayoutPart .
+
+gmeow:requiresOperation
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "requires operation"@x-gmeow-english ;
+    skos:definition "Names the callable signature that an operation use applies. A receiver without it loses only the directions whose plans need it."@x-gmeow-english ;
+    logic:domain gmeow:OperationUse ;
+    logic:range logic:CallableSignature .
+
+gmeow:atPart
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "at part"@x-gmeow-english ;
+    skos:definition "Names the declared part at which an operation use applies its signature."@x-gmeow-english ;
+    logic:domain gmeow:OperationUse ;
+    logic:range lang:LayoutPart .
+
+gmeow:repeatsOver
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "repeats over"@x-gmeow-english ;
+    skos:definition "Names the part whose occurrences bound the repetition: the operation applies once to each. Without it the operation applies once. The bound follows the data and is no resource limit."@x-gmeow-english ;
+    logic:domain gmeow:OperationUse ;
+    logic:range lang:LayoutPart .
+
+gmeow:bindsOperand
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "binds operand"@x-gmeow-english ;
+    skos:definition "Relates an operation use to one of its operand bindings."@x-gmeow-english ;
+    logic:domain gmeow:OperationUse ;
+    logic:range gmeow:OperandBinding .
+
+gmeow:bindsParameter
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "binds parameter"@x-gmeow-english ;
+    skos:definition "Names the input parameter of the required signature that an operand binding fills."@x-gmeow-english ;
+    logic:domain gmeow:OperandBinding ;
+    logic:range logic:CallParameter .
+
+gmeow:operandLiteral
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "operand literal"@x-gmeow-english ;
+    skos:definition "The constant value that an operand binding supplies."@x-gmeow-english ;
+    logic:domain gmeow:OperandBinding .
+
+gmeow:operandExtent
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "operand extent"@x-gmeow-english ;
+    skos:definition "Names the part whose current occurrence supplies its octets as the operand."@x-gmeow-english ;
+    logic:domain gmeow:OperandBinding ;
+    logic:range lang:LayoutPart .
+
+gmeow:operandDeclaration
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "operand declaration"@x-gmeow-english ;
+    skos:definition "Names the schema declaration, such as a gmeow:FieldDeclaration or a lang:ColumnForm, whose declared value is the operand."@x-gmeow-english ;
+    logic:domain gmeow:OperandBinding .
+
+gmeow:operandResult
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "operand result"@x-gmeow-english ;
+    skos:definition "Names the output slot of an earlier operation use whose result is the operand."@x-gmeow-english ;
+    logic:domain gmeow:OperandBinding ;
+    logic:range logic:CallResult .
+
+gmeow:resultOfUse
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "result of use"@x-gmeow-english ;
+    skos:definition "Names the earlier operation use of the same plan that produced the operand result."@x-gmeow-english ;
+    logic:domain gmeow:OperandBinding ;
+    logic:range gmeow:OperationUse .
+
+gmeow:providesOperation
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "provides operation"@x-gmeow-english ;
+    skos:definition "Connects an adapter capability to a callable signature that the adapter supports. Support is neither local permission to run it nor admission of a feature that a definition excludes."@x-gmeow-english ;
+    logic:domain gmeow:AdapterCapability ;
+    logic:range logic:CallableSignature .
+
 # Required paths, closed over the recorded graph.
 
 gmeow:DirectionalMapping logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:mappingSource ; logic:allValuesFrom gmeow:ProfileRevision ] .
@@ -1338,6 +1562,53 @@ gmeow:FidelityLossEntry logic:subClassOf [ a logic:Restriction ; logic:onPropert
 
 gmeow:ExchangeReport logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:reportStatus ; logic:allValuesFrom gmeow:ReportStatus ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:ExchangeReport ; logic:closureKey "https://blackcatinformatics.ca/gmeow/reportStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:ProfileRevision logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:revisionNumber ; logic:allValuesFrom xsd:positiveInteger ] .
+gmeow:ProfileRevision logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:revisionNumber ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:positiveInteger ] .
+
+gmeow:PhysicalBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:bindsRevision ; logic:allValuesFrom gmeow:ProfileRevision ] .
+gmeow:PhysicalBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:bindsRevision ; logic:maxQualifiedCardinality 1 ; logic:onClass gmeow:ProfileRevision ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:PhysicalBinding ; logic:closureKey "https://blackcatinformatics.ca/gmeow/bindsRevision" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:PhysicalBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:usesLayout ; logic:allValuesFrom lang:SerializationLayout ] .
+gmeow:PhysicalBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:usesLayout ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:SerializationLayout ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:PhysicalBinding ; logic:closureKey "https://blackcatinformatics.ca/gmeow/usesLayout" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:PhysicalBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:describeSteps ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+gmeow:PhysicalBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:readSteps ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+gmeow:PhysicalBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:writeSteps ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+gmeow:PhysicalBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:conditionalReadSteps ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+
+gmeow:PhysicalBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:excludesFeature ; logic:allValuesFrom gmeow:FormatFeature ] .
+
+gmeow:StorageBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:bindsPart ; logic:allValuesFrom lang:LayoutPart ] .
+
+gmeow:OperationUse logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:requiresOperation ; logic:allValuesFrom logic:CallableSignature ] .
+gmeow:OperationUse logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:requiresOperation ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:CallableSignature ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:OperationUse ; logic:closureKey "https://blackcatinformatics.ca/gmeow/requiresOperation" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:OperationUse logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:atPart ; logic:allValuesFrom lang:LayoutPart ] .
+gmeow:OperationUse logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:atPart ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:LayoutPart ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:OperationUse ; logic:closureKey "https://blackcatinformatics.ca/gmeow/atPart" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:OperationUse logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:repeatsOver ; logic:allValuesFrom lang:LayoutPart ] .
+gmeow:OperationUse logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:repeatsOver ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:LayoutPart ] .
+
+gmeow:OperationUse logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:bindsOperand ; logic:allValuesFrom gmeow:OperandBinding ] .
+
+gmeow:OperationUse logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:whenEncoding ; logic:allValuesFrom lang:PhysicalEncoding ] .
+
+gmeow:OperandBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:bindsParameter ; logic:allValuesFrom logic:CallParameter ] .
+gmeow:OperandBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:bindsParameter ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:CallParameter ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:OperandBinding ; logic:closureKey "https://blackcatinformatics.ca/gmeow/bindsParameter" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:OperandBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:operandResult ; logic:allValuesFrom logic:CallResult ] .
+gmeow:OperandBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:operandResult ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:CallResult ] .
+
+gmeow:OperandBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:resultOfUse ; logic:allValuesFrom gmeow:OperationUse ] .
+gmeow:OperandBinding logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:resultOfUse ; logic:maxQualifiedCardinality 1 ; logic:onClass gmeow:OperationUse ] .
+
+gmeow:AdapterCapability logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:providesOperation ; logic:allValuesFrom logic:CallableSignature ] .
 
 # Closed-world integrity constraints.
 
@@ -1625,3 +1896,84 @@ gmeow:FieldNamesADomainConstraint
         logic:forall [ a logic:Formula ;
             logic:antecedent [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:FieldDeclaration ] ] ;
             logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "domain" ] ; logic:exists [ a logic:Formula ; logic:relation gmeow:fieldDomain ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "domain" ] ] ] ] ] .
+
+gmeow:BoundRevisionIsIdentifiedConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "bound revision is identified"@x-gmeow-english ;
+    skos:definition "A profile revision with a physical binding names its definition with gmeow:versionOf and its place there with gmeow:revisionNumber."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:PhysicalBinding ;
+    logic:message "A physical binding serves a revision without a definition identifier or a revision number." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:PhysicalBinding ] ] , [ a logic:Formula ; logic:relation gmeow:bindsRevision ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "revision" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "definition" ] , [ logic:termIndex 1 ; logic:termVariable "number" ] ; logic:exists [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:versionOf ; logic:argument [ logic:termIndex 0 ; logic:termVariable "revision" ] , [ logic:termIndex 1 ; logic:termVariable "definition" ] ] , [ a logic:Formula ; logic:relation gmeow:revisionNumber ; logic:argument [ logic:termIndex 0 ; logic:termVariable "revision" ] , [ logic:termIndex 1 ; logic:termVariable "number" ] ] ] ] ] ] .
+
+gmeow:RevisionNumberNamesOneRevisionConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "revision number names one revision"@x-gmeow-english ;
+    skos:definition "Within one definition, a revision number belongs to one revision only."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:ProfileRevision ;
+    logic:message "Two revisions of one definition carry the same revision number." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ProfileRevision ] ] , [ a logic:Formula ; logic:relation gmeow:versionOf ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "definition" ] ] , [ a logic:Formula ; logic:relation gmeow:revisionNumber ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "number" ] ] , [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ProfileRevision ] ] , [ a logic:Formula ; logic:relation gmeow:versionOf ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termVariable "definition" ] ] , [ a logic:Formula ; logic:relation gmeow:revisionNumber ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termVariable "number" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:relation logic:termEqual ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "other" ] ] ] ] .
+
+gmeow:RevisionHasOnePhysicalBindingConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "one physical binding per revision"@x-gmeow-english ;
+    skos:definition "A profile revision has at most one physical binding, so that no second binding omits a feature that the first excludes."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:PhysicalBinding ;
+    logic:message "Two physical bindings serve one profile revision." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:PhysicalBinding ] ] , [ a logic:Formula ; logic:relation gmeow:bindsRevision ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "revision" ] ] , [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termIri gmeow:PhysicalBinding ] ] , [ a logic:Formula ; logic:relation gmeow:bindsRevision ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termVariable "revision" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:relation logic:termEqual ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "other" ] ] ] ] .
+
+gmeow:StorageBindingNamesOneLocationConstraint
+    a logic:ChoiceGroupConstraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "storage binding names one location"@x-gmeow-english ;
+    skos:definition "A storage binding names either a column or a layout part, and not both."@x-gmeow-english ;
+    logic:onClass gmeow:StorageBinding ;
+    logic:choicePredicate gmeow:bindsColumn , gmeow:bindsPart ;
+    logic:choiceMode "exactly-one" ;
+    logic:formalizes gmeow:StorageBinding ;
+    logic:message "A storage binding names no location, or both a column and a layout part." .
+
+gmeow:OperandHasOneSourceConstraint
+    a logic:ChoiceGroupConstraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "operand has one source"@x-gmeow-english ;
+    skos:definition "An operand binding takes its value from exactly one kind of source."@x-gmeow-english ;
+    logic:onClass gmeow:OperandBinding ;
+    logic:choicePredicate gmeow:operandLiteral , gmeow:operandExtent , gmeow:operandDeclaration , gmeow:operandResult ;
+    logic:choiceMode "exactly-one" ;
+    logic:formalizes gmeow:OperandBinding ;
+    logic:message "An operand binding has no source, or more than one kind of source." .
+
+gmeow:OperandResultNamesItsUseConstraint
+    a logic:GuardedImplicationConstraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "operand result names its use"@x-gmeow-english ;
+    skos:definition "An operand taken from an earlier result names the operation use that produced it."@x-gmeow-english ;
+    logic:onClass gmeow:OperandBinding ;
+    logic:trigger gmeow:operandResult ;
+    logic:requires gmeow:resultOfUse ;
+    logic:formalizes gmeow:OperandBinding ;
+    logic:message "An operand takes an earlier result without naming the operation use that produced it." .

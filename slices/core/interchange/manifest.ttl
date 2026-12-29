@@ -10,13 +10,14 @@
     a gmeow:Slice ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
     rdfs:label "interchange"@x-gmeow-english ;
-    skos:definition "Interchange records: versioned profiles, directional mappings, feature preservation claims, loss ledgers, recovery obligations, exchange reports and bounded conformance evidence."@x-gmeow-english ;
+    skos:definition "Interchange records: versioned profiles, physical bindings, directional mappings, feature preservation claims, loss ledgers, recovery obligations, exchange reports and bounded conformance evidence."@x-gmeow-english ;
     dcterms:title "GMEOW Interchange"@x-gmeow-english ;
     dcterms:creator "Blackcat Informatics® Inc." ;
     gmeow:sliceTier gmeow:tierCore ;
     gmeow:sliceDependsOn
+        <https://blackcatinformatics.ca/gmeow/slices/coreference> ,
         <https://blackcatinformatics.ca/gmeow/slices/kernel> ,
         <https://blackcatinformatics.ca/gmeow/slices/lang> ,
         <https://blackcatinformatics.ca/gmeow/slices/logic> ,
         <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    gmeow:sliceConsumer "The isotrip fidelity contract, which names versioned profiles, directional mappings, preservation claims, loss ledgers and recovery witnesses for exchanges between tabular, JSON and columnar representations."@x-gmeow-english .
+    gmeow:sliceConsumer "The isotrip project: its fidelity contract names versioned profiles, directional mappings, preservation claims, loss ledgers and recovery witnesses for exchanges between tabular, JSON and columnar representations, and its format definitions name physical bindings, plans and excluded features."@x-gmeow-english .

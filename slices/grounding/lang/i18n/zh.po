@@ -12123,3 +12123,1151 @@ msgstr "gmn 导入平面版本闭合"
 msgctxt "https://blackcatinformatics.ca/lang/gmnImportedPlaneVersionClosure|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The class-scoped closed-world authority requiring every lang:GmnImportedPlane to carry dcterms:hasVersion; its paired universal restriction makes the version a literal without creating an existential witness."
 msgstr "以类为作用域的闭世界权威：要求每个 lang:GmnImportedPlane 都携带 dcterms:hasVersion；与之配对的全称限制规定版本为字面量，而不产生存在性见证。"
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationLayout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "serialization layout"
+msgstr "序列化布局"
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationLayout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A physical arrangement of one serialization form, including its envelope."
+msgstr "一种序列化形式的物理编排，包括其封装。"
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationLayout|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "One form may have several layouts. A layout states where octets stand and not what their values mean."
+msgstr "一种形式可以有多个布局。布局说明八位组位于何处，而不说明其值的含义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationLayout|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:framedLayout a lang:SerializationLayout ; lang:layoutOf ex:framedRecords ; lang:layoutParts ( ex:header ex:body ) ."
+msgstr "ex:framedLayout a lang:SerializationLayout ; lang:layoutOf ex:framedRecords ; lang:layoutParts ( ex:header ex:body ) ."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationLayout|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare how the files or streams of a format are divided into bounded parts."
+msgstr "用于声明某格式的文件或流如何划分为有界部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationLayout|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the abstract syntax itself, which is a lang:SerializationForm, and for one concrete file, which holds lang:SerializedOccurrence records."
+msgstr "不要用于抽象语法本身（那是 lang:SerializationForm），也不要用于某个具体文件（其中是 lang:SerializedOccurrence 记录）。"
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationLayout|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the arranged form with lang:layoutOf and list the top-level parts in byte order with lang:layoutParts."
+msgstr "用 lang:layoutOf 指明被编排的形式，并用 lang:layoutParts 按字节顺序列出顶层部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/LayoutPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "layout part"
+msgstr "布局部分"
+
+msgctxt "https://blackcatinformatics.ca/lang/LayoutPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A declaration of one role in a layout, such as a header, payload, repeated page, footer or companion file."
+msgstr "布局中一个角色的声明，例如头部、载荷、重复页、尾部或伴随文件。"
+
+msgctxt "https://blackcatinformatics.ca/lang/LayoutPart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The declaration covers every occurrence of the role. A grammar production stays a lang:GrammarRule and an actual instance stays a lang:SerializedOccurrence."
+msgstr "该声明涵盖此角色的所有出现处。文法产生式仍是 lang:GrammarRule，实际实例仍是 lang:SerializedOccurrence。"
+
+msgctxt "https://blackcatinformatics.ca/lang/LayoutPart|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:footer a lang:LayoutPart ; lang:partName \"footer\" ; lang:minimumOccurs \"1\"^^xsd:nonNegativeInteger ; lang:maximumOccurs \"1\"^^xsd:nonNegativeInteger ; lang:partExtent lang:extentToEnd ; lang:partDisposition lang:partRead ."
+msgstr "ex:footer a lang:LayoutPart ; lang:partName \"footer\" ; lang:minimumOccurs \"1\"^^xsd:nonNegativeInteger ; lang:maximumOccurs \"1\"^^xsd:nonNegativeInteger ; lang:partExtent lang:extentToEnd ; lang:partDisposition lang:partRead ."
+
+msgctxt "https://blackcatinformatics.ca/lang/LayoutPart|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each region or member that a reader has to find, bound and either read, skip or refuse."
+msgstr "用于读取方必须定位、界定并读取、跳过或拒绝的每个区域或成员。"
+
+msgctxt "https://blackcatinformatics.ca/lang/LayoutPart|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a column of a columnar schema, which is a lang:ColumnForm."
+msgstr "不要用于列式模式中的列，那是 lang:ColumnForm。"
+
+msgctxt "https://blackcatinformatics.ca/lang/LayoutPart|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the local name, the least number of occurrences, the extent rule and the disposition; nest parts with lang:layoutParts."
+msgstr "说明局部名称、最少出现次数、范围规则和处置方式；用 lang:layoutParts 嵌套各部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PartDisposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "part disposition kind"
+msgstr "部分处置类别"
+
+msgctxt "https://blackcatinformatics.ca/lang/PartDisposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What a definition does with the content of a declared part: read, skip or refuse it."
+msgstr "定义对已声明部分的内容所做的处理：读取、跳过或拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PartDisposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Its three values are lang:partRead, lang:partSkipped and lang:partRefused. Whether the part must occur is a separate statement."
+msgstr "它的三个值为 lang:partRead、lang:partSkipped 和 lang:partRefused。该部分是否必须出现是另一项陈述。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PartDisposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "lang:partSkipped a lang:PartDisposition ."
+msgstr "lang:partSkipped a lang:PartDisposition ."
+
+msgctxt "https://blackcatinformatics.ca/lang/PartDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the type of the treatment that a layout assigns to a part or to unmatched members."
+msgstr "用作布局赋予某部分或未匹配成员的处理方式的类型。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PartDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the outcome of one conformance case, which judges an input and not a declaration."
+msgstr "不要用于单个一致性用例的结果，它评判的是输入而非声明。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PartDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select one of the three published values and mint no further one."
+msgstr "从已发布的三个值中选择一个，不要另行创建。"
+
+msgctxt "https://blackcatinformatics.ca/lang/ExtentRule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extent rule"
+msgstr "范围规则"
+
+msgctxt "https://blackcatinformatics.ca/lang/ExtentRule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "How a reader finds where one occurrence of a layout part ends."
+msgstr "读取方如何确定布局部分的一次出现在何处结束。"
+
+msgctxt "https://blackcatinformatics.ca/lang/ExtentRule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The rule describes structure. It grants no resource ceiling, which only the caller sets."
+msgstr "该规则描述结构，不授予任何资源上限；上限只由调用方设定。"
+
+msgctxt "https://blackcatinformatics.ca/lang/ExtentRule|http://www.w3.org/2004/02/skos/core#example"
+msgid "lang:extentTerminated a lang:ExtentRule ."
+msgstr "lang:extentTerminated a lang:ExtentRule ."
+
+msgctxt "https://blackcatinformatics.ca/lang/ExtentRule|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the type of the end-finding method of a part."
+msgstr "用作确定某部分结束位置的方法的类型。"
+
+msgctxt "https://blackcatinformatics.ca/lang/ExtentRule|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the number of occurrences, which lang:minimumOccurs and lang:maximumOccurs state."
+msgstr "不要用于出现次数，那由 lang:minimumOccurs 和 lang:maximumOccurs 说明。"
+
+msgctxt "https://blackcatinformatics.ca/lang/ExtentRule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select a published rule with lang:partExtent and add the property that the rule needs, such as a terminator."
+msgstr "用 lang:partExtent 选择一条已发布的规则，并补充该规则所需的属性，例如终止符。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalEncoding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical encoding"
+msgstr "物理编码"
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalEncoding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An identified convention for representing the content of a part in bytes or bits."
+msgstr "用字节或位表示某部分内容的一种有标识的约定。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalEncoding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each convention is an individual that its publisher may own; there is no class per codec. Character encoding of text stays with lang:encoding."
+msgstr "每种约定都是一个个体，可归其发布者所有；不为每个编解码器设类。文本的字符编码仍由 lang:encoding 表示。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalEncoding|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:littleEndian32 a lang:PhysicalEncoding ."
+msgstr "ex:littleEndian32 a lang:PhysicalEncoding ."
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalEncoding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name a page variant, value representation or compression that a format can select."
+msgstr "用于命名格式可以选择的页变体、值表示或压缩方式。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalEncoding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the storage primitive of a column, which is a lang:PhysicalType, and for the operation that decodes the bytes."
+msgstr "不要用于列的存储原语（那是 lang:PhysicalType），也不要用于解码字节的操作。"
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalEncoding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give the convention its own IRI, label and definition, and refer to it from a lang:EncodingRule."
+msgstr "为该约定赋予自己的 IRI、标签和定义，并从 lang:EncodingRule 引用它。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encoding role"
+msgstr "编码角色"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One aspect of a part whose representation is chosen on its own, such as page kind, levels, values or compression."
+msgstr "某部分中可单独选择表示方式的一个方面，例如页类型、层级、值或压缩。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRole|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Separate roles keep a flat list of encodings from authorizing a combination that the format does not define."
+msgstr "分开的角色可防止扁平的编码列表授权格式未定义的组合。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lengthPrefix a lang:EncodingRole ."
+msgstr "ex:lengthPrefix a lang:EncodingRole ."
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when two aspects of one part vary independently or under different conditions."
+msgstr "当同一部分的两个方面独立变化或在不同条件下变化时使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a separately bounded region of bytes, which is a lang:LayoutPart."
+msgstr "不要用于单独界定的字节区域，那是 lang:LayoutPart。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Let the format publisher name the role and bind it with lang:encodedRole."
+msgstr "由格式发布者命名该角色，并用 lang:encodedRole 绑定。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encoding rule"
+msgstr "编码规则"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Binds one role and condition within a layout part to the encodings permitted there."
+msgstr "将布局部分中的一个角色和条件绑定到该处允许的编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An encoding that no applicable rule admits is not permitted for that role. A rule without lang:emitsEncoding serves reading only."
+msgstr "没有任何适用规则接纳的编码在该角色中不被允许。没有 lang:emitsEncoding 的规则仅供读取。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRule|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lengthRule a lang:EncodingRule ; lang:encodingRuleOf ex:header ; lang:encodedRole ex:lengthPrefix ; lang:admitsEncoding ex:littleEndian32 ."
+msgstr "ex:lengthRule a lang:EncodingRule ; lang:encodingRuleOf ex:header ; lang:encodedRole ex:lengthPrefix ; lang:admitsEncoding ex:littleEndian32 ."
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRule|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use once for each role of a part, and once more for each condition that changes the choice."
+msgstr "对某部分的每个角色使用一次，对每个改变选择的条件再使用一次。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRule|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid merging levels, values and compression into one rule, which would admit undefined combinations."
+msgstr "不要把层级、值和压缩合并为一条规则，否则会接纳未定义的组合。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EncodingRule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the part, the role and every admitted encoding; add lang:whenEncoding for a conditional rule and lang:emitsEncoding for the writer’s choice."
+msgstr "指明部分、角色和每个可接纳的编码；条件规则加 lang:whenEncoding，写入方的选择加 lang:emitsEncoding。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRead|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "read part"
+msgstr "读取部分"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRead|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The values of the part are read."
+msgstr "读取该部分的值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRead|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Reading a part does not by itself claim that every distinction in it survives."
+msgstr "读取某部分本身并不声称其中的所有区别都得以保留。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRead|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:header lang:partDisposition lang:partRead ."
+msgstr "ex:header lang:partDisposition lang:partRead ."
+
+msgctxt "https://blackcatinformatics.ca/lang/partRead|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the definition takes information from the part."
+msgstr "当定义从该部分获取信息时使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRead|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when only the length of the part is checked, which is lang:partSkipped."
+msgstr "若只检查该部分的长度则不要使用，那是 lang:partSkipped。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRead|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it as the value of lang:partDisposition on the part."
+msgstr "将其作为该部分的 lang:partDisposition 的值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partSkipped|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skipped part"
+msgstr "跳过部分"
+
+msgctxt "https://blackcatinformatics.ca/lang/partSkipped|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The extent of the part is checked and its content is passed over without a preservation claim."
+msgstr "检查该部分的范围，并越过其内容，不作任何保留声明。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partSkipped|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A corrupt extent is still an error in a skipped part."
+msgstr "即使在跳过的部分中，损坏的范围仍是错误。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partSkipped|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:padding lang:partDisposition lang:partSkipped ."
+msgstr "ex:padding lang:partDisposition lang:partSkipped ."
+
+msgctxt "https://blackcatinformatics.ca/lang/partSkipped|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a reader may continue past the part without its values."
+msgstr "当读取方可以不取其值而越过该部分继续时使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partSkipped|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the presence of the part has to stop the reader, which is lang:partRefused."
+msgstr "若该部分的出现必须使读取方停止则不要使用，那是 lang:partRefused。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partSkipped|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it on the part or as lang:unmatchedDisposition, and keep a usable extent rule beside it."
+msgstr "在该部分上或作为 lang:unmatchedDisposition 使用，并同时保留可用的范围规则。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRefused|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refused part"
+msgstr "拒绝部分"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRefused|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An occurrence of the part makes the definition refuse the input."
+msgstr "该部分一旦出现，定义即拒绝该输入。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRefused|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The refusal comes from the definition and holds for every reader, whatever operations it supports."
+msgstr "拒绝来自定义，对任何读取方都成立，无论其支持哪些操作。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRefused|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:macroStream lang:partDisposition lang:partRefused ."
+msgstr "ex:macroStream lang:partDisposition lang:partRefused ."
+
+msgctxt "https://blackcatinformatics.ca/lang/partRefused|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the syntax knows the part and the definition does not accept it."
+msgstr "当语法认识该部分而定义不接受它时使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRefused|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a part that a particular receiver merely lacks an operation for."
+msgstr "不要用于仅因某个接收方缺少操作而无法处理的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partRefused|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it on the part, with a least occurrence count of zero."
+msgstr "在该部分上使用，并将最少出现次数设为零。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentFixed|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixed extent"
+msgstr "固定范围"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentFixed|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every occurrence has the same declared number of octets."
+msgstr "每次出现都具有相同的已声明八位组数。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentFixed|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The number is part of the format structure and is given by lang:extentLength."
+msgstr "该数目属于格式结构，由 lang:extentLength 给出。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentFixed|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:header lang:partExtent lang:extentFixed ; lang:extentLength \"8\"^^xsd:nonNegativeInteger ."
+msgstr "ex:header lang:partExtent lang:extentFixed ; lang:extentLength \"8\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/lang/extentFixed|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for magic numbers and fixed headers."
+msgstr "用于魔数和固定头部。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentFixed|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when a field in the data gives the length, which is lang:extentStated."
+msgstr "若长度由数据中的字段给出则不要使用，那是 lang:extentStated。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentFixed|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with one lang:extentLength value."
+msgstr "与一个 lang:extentLength 值配对使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stated extent"
+msgstr "声明范围"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStated|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Another part of the same data states the length or the end of the occurrence."
+msgstr "同一数据的另一部分说明该次出现的长度或结束位置。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStated|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The stating part has to be read before the part that it bounds, so the traversal order can differ from the byte order."
+msgstr "说明范围的部分必须先于其所界定的部分读取，因此遍历顺序可能不同于字节顺序。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStated|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:record lang:partExtent lang:extentStated ; lang:extentStatedBy ex:footer ."
+msgstr "ex:record lang:partExtent lang:extentStated ; lang:extentStatedBy ex:footer ."
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStated|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for length prefixes, and for indexes and footers that hold offsets."
+msgstr "用于长度前缀，以及保存偏移量的索引和尾部。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStated|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the definition itself fixes the length, which is lang:extentFixed."
+msgstr "若长度由定义本身固定则不要使用，那是 lang:extentFixed。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with lang:extentStatedBy, naming the part that carries the statement."
+msgstr "与 lang:extentStatedBy 配对使用，指明承载该说明的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "terminated extent"
+msgstr "终止符范围"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminated|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The occurrence runs up to a declared octet sequence."
+msgstr "该次出现一直延续到某个已声明的八位组序列。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminated|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Whether the last occurrence may lack the terminator is a named feature of the definition and no part of this rule."
+msgstr "最后一次出现是否可以缺少终止符，是定义的一个具名特性，不属于本规则。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminated|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:line lang:partExtent lang:extentTerminated ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+msgstr "ex:line lang:partExtent lang:extentTerminated ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminated|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for lines, records and strings that end at a separator."
+msgstr "用于以分隔符结束的行、记录和字符串。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminated|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the ending that one concrete record exhibited, which lang:recordEnding states."
+msgstr "不要用于某条具体记录实际呈现的结束方式，那由 lang:recordEnding 说明。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with one lang:extentTerminator value."
+msgstr "与一个 lang:extentTerminator 值配对使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentSelfDelimiting|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "self-delimiting extent"
+msgstr "自定界范围"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentSelfDelimiting|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The content of the occurrence itself shows where it ends."
+msgstr "该次出现的内容本身表明其结束位置。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentSelfDelimiting|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The end becomes known only by decoding the content, so skipping such a part still runs its decoder."
+msgstr "只有解码内容才能得知结束位置，因此跳过此类部分仍需运行其解码器。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentSelfDelimiting|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:metadata lang:partExtent lang:extentSelfDelimiting ."
+msgstr "ex:metadata lang:partExtent lang:extentSelfDelimiting ."
+
+msgctxt "https://blackcatinformatics.ca/lang/extentSelfDelimiting|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for balanced structures and for codes that carry an end mark inside their own syntax."
+msgstr "用于成对嵌套的结构，以及在自身语法中带有结束标记的编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentSelfDelimiting|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when a separate octet sequence follows the content, which is lang:extentTerminated."
+msgstr "若内容之后另有八位组序列则不要使用，那是 lang:extentTerminated。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentSelfDelimiting|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it alone; it takes no further extent property."
+msgstr "单独使用；它不需要其他范围属性。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentToEnd|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extent to the end"
+msgstr "直至末尾的范围"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentToEnd|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The occurrence takes all octets that remain in its enclosing part or source."
+msgstr "该次出现占据其外层部分或来源中剩余的全部八位组。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentToEnd|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Truncation cannot be seen from this rule alone."
+msgstr "仅凭此规则无法发现截断。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentToEnd|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:payload lang:partExtent lang:extentToEnd ."
+msgstr "ex:payload lang:partExtent lang:extentToEnd ."
+
+msgctxt "https://blackcatinformatics.ca/lang/extentToEnd|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a last part, or for a source that is one part."
+msgstr "用于最后一个部分，或仅由一个部分构成的来源。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentToEnd|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a part that can repeat, because the first occurrence would take the rest."
+msgstr "不要用于可重复的部分，因为第一次出现会占据其余全部内容。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentToEnd|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name it alone, on a part that occurs at most once in its parent."
+msgstr "单独使用，且仅用于在其父级中至多出现一次的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "layout of form"
+msgstr "所属形式的布局"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the serialization form that a layout arranges."
+msgstr "指明布局所编排的序列化形式。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A layout arranges exactly one form. The form stays separate from the model that a profile reads into."
+msgstr "一个布局恰好编排一种形式。该形式与规范集读入的模型保持分离。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:framedLayout lang:layoutOf ex:framedRecords ."
+msgstr "ex:framedLayout lang:layoutOf ex:framedRecords ."
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every layout; an application may name its own instance of lang:SerializationForm."
+msgstr "用于每个布局；应用可以命名自己的 lang:SerializationForm 实例。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing it at a data model, a grammar or a concrete file."
+msgstr "不要让它指向数据模型、文法或具体文件。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it once, from the layout to the form."
+msgstr "从布局指向形式，断言一次。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutParts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "layout parts"
+msgstr "布局的各部分"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutParts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered list of part declarations of a layout or of a nested part."
+msgstr "布局或嵌套部分的有限有序部分声明列表。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutParts|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The list order is the byte order. Its subject is a lang:SerializationLayout or a lang:LayoutPart."
+msgstr "列表顺序即字节顺序。其主语为 lang:SerializationLayout 或 lang:LayoutPart。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutParts|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:framedLayout lang:layoutParts ( ex:header ex:record ex:footer ) ."
+msgstr "ex:framedLayout lang:layoutParts ( ex:header ex:record ex:footer ) ."
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutParts|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every layout, and on a part that contains other declared parts."
+msgstr "用于每个布局，以及包含其他已声明部分的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutParts|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the order in which a reader visits the parts when it differs; lang:traversalParts states that."
+msgstr "若读取方访问各部分的顺序不同，则不要用它表示；那由 lang:traversalParts 说明。"
+
+msgctxt "https://blackcatinformatics.ca/lang/layoutParts|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give one RDF list whose members are lang:LayoutPart declarations, each listed once."
+msgstr "给出一个 RDF 列表，其成员为 lang:LayoutPart 声明，每个只列一次。"
+
+msgctxt "https://blackcatinformatics.ca/lang/traversalParts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "traversal order of parts"
+msgstr "部分的遍历顺序"
+
+msgctxt "https://blackcatinformatics.ca/lang/traversalParts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered list of the same parts in the order in which a reader visits them."
+msgstr "同一组部分按读取方访问顺序排列的有限有序列表。"
+
+msgctxt "https://blackcatinformatics.ca/lang/traversalParts|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Without this list a reader visits the parts in byte order."
+msgstr "若无此列表，读取方按字节顺序访问各部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/traversalParts|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:framedLayout lang:traversalParts ( ex:header ex:footer ex:record ) ."
+msgstr "ex:framedLayout lang:traversalParts ( ex:header ex:footer ex:record ) ."
+
+msgctxt "https://blackcatinformatics.ca/lang/traversalParts|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a trailing part, such as a footer or directory, has to be read before what it locates."
+msgstr "当尾部或目录等后置部分必须先于其所定位的内容读取时使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/traversalParts|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid repeating a list that equals lang:layoutParts."
+msgstr "不要重复一个与 lang:layoutParts 相同的列表。"
+
+msgctxt "https://blackcatinformatics.ca/lang/traversalParts|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "List every member of lang:layoutParts once, in reading order, on the same layout or part."
+msgstr "在同一布局或部分上，按读取顺序将 lang:layoutParts 的每个成员列出一次。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "part name"
+msgstr "部分名称"
+
+msgctxt "https://blackcatinformatics.ca/lang/partName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The local name of a part inside its definition."
+msgstr "某部分在其定义内的局部名称。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partName|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The name comes from the definition and not from a host path or from the data."
+msgstr "名称来自定义，而非宿主路径或数据。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partName|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:footer lang:partName \"footer\" ."
+msgstr "ex:footer lang:partName \"footer\" ."
+
+msgctxt "https://blackcatinformatics.ca/lang/partName|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to refer to a part in reports and in other declarations of the same definition."
+msgstr "用于在报告和同一定义的其他声明中引用某部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partName|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the member name found in a concrete archive or object, which lang:decodedMemberName records."
+msgstr "不要用于在具体归档或对象中发现的成员名，那由 lang:decodedMemberName 记录。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partName|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give one plain string that no sibling part repeats."
+msgstr "给出一个同级部分不重复的纯字符串。"
+
+msgctxt "https://blackcatinformatics.ca/lang/minimumOccurs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "least occurrences"
+msgstr "最少出现次数"
+
+msgctxt "https://blackcatinformatics.ca/lang/minimumOccurs|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The least number of occurrences of a part in each occurrence of its parent."
+msgstr "某部分在其父级每次出现中的最少出现次数。"
+
+msgctxt "https://blackcatinformatics.ca/lang/minimumOccurs|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Zero makes the part optional. A required part can still be skipped, because its disposition is stated separately."
+msgstr "零表示该部分可选。必需的部分仍可跳过，因为其处置方式另行说明。"
+
+msgctxt "https://blackcatinformatics.ca/lang/minimumOccurs|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:record lang:minimumOccurs \"0\"^^xsd:nonNegativeInteger ."
+msgstr "ex:record lang:minimumOccurs \"0\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/lang/minimumOccurs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every part to say whether it must occur."
+msgstr "用于每个部分，说明其是否必须出现。"
+
+msgctxt "https://blackcatinformatics.ca/lang/minimumOccurs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the repetition of a column, which lang:repetitionMode names."
+msgstr "不要用于列的重复方式，那由 lang:repetitionMode 指明。"
+
+msgctxt "https://blackcatinformatics.ca/lang/minimumOccurs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give one non-negative integer, not above lang:maximumOccurs where that is stated."
+msgstr "给出一个非负整数；若已说明 lang:maximumOccurs，则不得超过它。"
+
+msgctxt "https://blackcatinformatics.ca/lang/maximumOccurs|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "greatest occurrences"
+msgstr "最多出现次数"
+
+msgctxt "https://blackcatinformatics.ca/lang/maximumOccurs|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The greatest number of occurrences of a part that the format structure admits in each occurrence of its parent."
+msgstr "格式结构允许某部分在其父级每次出现中的最多出现次数。"
+
+msgctxt "https://blackcatinformatics.ca/lang/maximumOccurs|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Without this value the structure sets no maximum. The value is never a resource limit, which only the caller sets."
+msgstr "若无此值，则结构不设上限。该值绝非资源限制；资源限制只由调用方设定。"
+
+msgctxt "https://blackcatinformatics.ca/lang/maximumOccurs|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:header lang:maximumOccurs \"1\"^^xsd:nonNegativeInteger ."
+msgstr "ex:header lang:maximumOccurs \"1\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/lang/maximumOccurs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the format itself forbids further occurrences."
+msgstr "当格式本身禁止更多出现时使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/maximumOccurs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a ceiling that protects a receiver from large input."
+msgstr "不要用于保护接收方免受大输入影响的上限。"
+
+msgctxt "https://blackcatinformatics.ca/lang/maximumOccurs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give one integer, or leave the property out for a part that repeats freely."
+msgstr "给出一个整数；对于可自由重复的部分则省略该属性。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extent of the part"
+msgstr "部分的范围"
+
+msgctxt "https://blackcatinformatics.ca/lang/partExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the rule by which each occurrence of a part ends."
+msgstr "指明某部分每次出现据以结束的规则。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partExtent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A skipped or refused part needs the rule as much as a read one."
+msgstr "跳过或拒绝的部分与读取的部分同样需要该规则。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partExtent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:payload lang:partExtent lang:extentToEnd ."
+msgstr "ex:payload lang:partExtent lang:extentToEnd ."
+
+msgctxt "https://blackcatinformatics.ca/lang/partExtent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every part, so that no reader has to guess a boundary."
+msgstr "用于每个部分，使读取方无须猜测边界。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partExtent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the span of one concrete occurrence, which lang:occurrenceAnchor gives."
+msgstr "不要用于某次具体出现的跨度，那由 lang:occurrenceAnchor 给出。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partExtent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one published lang:ExtentRule and add the property that the rule needs."
+msgstr "指明一个已发布的 lang:ExtentRule，并补充该规则所需的属性。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentLength|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extent length"
+msgstr "范围长度"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentLength|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The number of octets in every occurrence of a part with a fixed extent."
+msgstr "固定范围的部分每次出现的八位组数。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentLength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The number is a structural constant of the format."
+msgstr "该数目是格式的结构常量。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentLength|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:header lang:extentLength \"8\"^^xsd:nonNegativeInteger ."
+msgstr "ex:header lang:extentLength \"8\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/lang/extentLength|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use together with lang:extentFixed."
+msgstr "与 lang:extentFixed 一起使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentLength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a length that was measured in one file."
+msgstr "不要用于在某个文件中测得的长度。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentLength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Count octets and not bits or characters."
+msgstr "以八位组计数，而非位或字符。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStatedBy|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extent stated by"
+msgstr "范围说明来源"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStatedBy|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the part whose content states the length or the end of this part."
+msgstr "指明其内容说明本部分长度或结束位置的那个部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStatedBy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names where the statement stands. How its bytes encode a number is an encoding rule of the named part."
+msgstr "该属性指明说明所在之处。其字节如何编码数字，是所指部分的编码规则。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStatedBy|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:record lang:extentStatedBy ex:footer ."
+msgstr "ex:record lang:extentStatedBy ex:footer ."
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStatedBy|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use together with lang:extentStated."
+msgstr "与 lang:extentStated 一起使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStatedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a part that can only be read after this one."
+msgstr "不要指向只能在本部分之后读取的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentStatedBy|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the bounded part to the part that a reader visits first."
+msgstr "从被界定的部分指向读取方先访问的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminatedRetained|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "terminated extent, terminator retained"
+msgstr "终止符范围（保留终止符）"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminatedRetained|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The occurrence runs up to and includes a declared octet sequence, which forms the last octets of its value."
+msgstr "该次出现一直延续到某个已声明的八位组序列并包含该序列，该序列是其值的最后几个八位组。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminatedRetained|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value of such an occurrence ends with the terminator, so an occurrence that lacks it is a different value. Whether that shorter final occurrence is admitted is a named feature of the definition and no part of this rule."
+msgstr "这种出现的值以终止符结尾，因此缺少终止符的出现是另一个值。是否允许这种较短的最后一次出现，是定义的一个具名特性，不属于本规则。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminatedRetained|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:line lang:partExtent lang:extentTerminatedRetained ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+msgstr "ex:line lang:partExtent lang:extentTerminatedRetained ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminatedRetained|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the terminator is part of the stored value, so a final LF and no final LF stay distinct."
+msgstr "当终止符是所存值的一部分时使用，使末尾有 LF 与没有 LF 保持区分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminatedRetained|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the separator belongs to the envelope; use lang:extentTerminated then."
+msgstr "当分隔符属于封装时不要使用；此时应使用 lang:extentTerminated。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminatedRetained|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Pair it with one lang:extentTerminator value, which the occurrence ends with."
+msgstr "与一个 lang:extentTerminator 值配对，该次出现以此值结束。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extent terminator"
+msgstr "范围终止符"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminator|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact octets that end each occurrence of a part."
+msgstr "结束某部分每次出现的确切八位组。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The terminator belongs to the envelope of a lang:extentTerminated part. For a lang:extentTerminatedRetained part it is the last octets of the content."
+msgstr "终止符属于 lang:extentTerminated 部分的封装；对于 lang:extentTerminatedRetained 部分，它是内容的最后几个八位组。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminator|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:line lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+msgstr "ex:line lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use together with lang:extentTerminated or lang:extentTerminatedRetained."
+msgstr "与 lang:extentTerminated 或 lang:extentTerminatedRetained 一起使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid character names or escapes, which leave the octets open."
+msgstr "不要使用字符名或转义写法，它们无法确定八位组。"
+
+msgctxt "https://blackcatinformatics.ca/lang/extentTerminator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write the octets in uppercase hexadecimal, in the order in which they stand in the data."
+msgstr "以大写十六进制书写八位组，按其在数据中的顺序。"
+
+msgctxt "https://blackcatinformatics.ca/lang/orderScope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "order scope"
+msgstr "顺序作用域"
+
+msgctxt "https://blackcatinformatics.ca/lang/orderScope|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the layout or part within which the order of the occurrences of a repeated part is significant."
+msgstr "指明在哪个布局或部分之内，重复部分各次出现的顺序具有意义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/orderScope|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Where it is not stated, the definition assigns no meaning to the order of the occurrences."
+msgstr "若未说明，则定义不赋予各次出现的顺序任何含义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/orderScope|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:record lang:orderScope ex:framedLayout ."
+msgstr "ex:record lang:orderScope ex:framedLayout ."
+
+msgctxt "https://blackcatinformatics.ca/lang/orderScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the position of a page or record among its siblings carries information."
+msgstr "当页或记录在同级中的位置承载信息时使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/orderScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the sequence of different parts, which lang:layoutParts gives."
+msgstr "不要用于不同部分之间的先后次序，那由 lang:layoutParts 给出。"
+
+msgctxt "https://blackcatinformatics.ca/lang/orderScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the repeated part to the layout or part in which its order holds."
+msgstr "从重复的部分指向其顺序在其中成立的布局或部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/identityScope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "identity scope"
+msgstr "标识作用域"
+
+msgctxt "https://blackcatinformatics.ca/lang/identityScope|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the layout or part within which the name or key of an occurrence of a part identifies it."
+msgstr "指明在哪个布局或部分之内，某部分出现处的名称或键可以标识它。"
+
+msgctxt "https://blackcatinformatics.ca/lang/identityScope|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The same key in two scopes names two occurrences."
+msgstr "同一键在两个作用域中指称两次不同的出现。"
+
+msgctxt "https://blackcatinformatics.ca/lang/identityScope|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:member lang:identityScope ex:archiveLayout ."
+msgstr "ex:member lang:identityScope ex:archiveLayout ."
+
+msgctxt "https://blackcatinformatics.ca/lang/identityScope|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for archive members, shared strings and other occurrences that references reach by key."
+msgstr "用于归档成员、共享字符串以及通过键引用的其他出现处。"
+
+msgctxt "https://blackcatinformatics.ca/lang/identityScope|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for occurrences distinguished only by position, which need lang:orderScope."
+msgstr "不要用于仅凭位置区分的出现处，它们需要 lang:orderScope。"
+
+msgctxt "https://blackcatinformatics.ca/lang/identityScope|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the identified part to the layout or part in which its keys are unique."
+msgstr "从被标识的部分指向其键在其中唯一的布局或部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partDisposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition of the part"
+msgstr "部分的处置"
+
+msgctxt "https://blackcatinformatics.ca/lang/partDisposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States what a definition does with a part or member: its values are read, skip and refuse."
+msgstr "说明定义对某部分或成员的处理：其值为读取、跳过和拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partDisposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The statement says nothing about whether the part must occur, which lang:minimumOccurs gives."
+msgstr "该陈述不涉及该部分是否必须出现，那由 lang:minimumOccurs 给出。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partDisposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:footer lang:partDisposition lang:partRead ."
+msgstr "ex:footer lang:partDisposition lang:partRead ."
+
+msgctxt "https://blackcatinformatics.ca/lang/partDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every declared part, so that no treatment is left to the reader."
+msgstr "用于每个已声明的部分，使处理方式不由读取方自行决定。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for members that no declaration matches; lang:unmatchedDisposition covers them."
+msgstr "不要用于没有声明与之匹配的成员；它们由 lang:unmatchedDisposition 涵盖。"
+
+msgctxt "https://blackcatinformatics.ca/lang/partDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name exactly one of lang:partRead, lang:partSkipped and lang:partRefused."
+msgstr "在 lang:partRead、lang:partSkipped 和 lang:partRefused 中恰好指明一个。"
+
+msgctxt "https://blackcatinformatics.ca/lang/unmatchedDisposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "disposition of unmatched members"
+msgstr "未匹配成员的处置"
+
+msgctxt "https://blackcatinformatics.ca/lang/unmatchedDisposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States what a definition does with a member that the syntax permits and no part declaration matches."
+msgstr "说明对于语法允许但没有部分声明与之匹配的成员，定义如何处理。"
+
+msgctxt "https://blackcatinformatics.ca/lang/unmatchedDisposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Its subject is the layout or part whose syntax is open. Without the statement the treatment is undeclared and not a silent skip."
+msgstr "其主语为语法开放的布局或部分。若无此陈述，则处理方式未声明，并非默认跳过。"
+
+msgctxt "https://blackcatinformatics.ca/lang/unmatchedDisposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:archiveLayout lang:unmatchedDisposition lang:partRefused ."
+msgstr "ex:archiveLayout lang:unmatchedDisposition lang:partRefused ."
+
+msgctxt "https://blackcatinformatics.ca/lang/unmatchedDisposition|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for archives, chunked files and tagged records that may hold members unknown to the definition."
+msgstr "用于可能含有定义未知成员的归档、分块文件和带标签记录。"
+
+msgctxt "https://blackcatinformatics.ca/lang/unmatchedDisposition|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on a layout whose syntax admits only the declared parts."
+msgstr "不要用于语法只允许已声明部分的布局。"
+
+msgctxt "https://blackcatinformatics.ca/lang/unmatchedDisposition|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one lang:PartDisposition on the layout or part that encloses the members."
+msgstr "在包含这些成员的布局或部分上断言一个 lang:PartDisposition。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodingRuleOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encoding rule of part"
+msgstr "所属部分的编码规则"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodingRuleOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the layout part that an encoding rule governs."
+msgstr "指明编码规则所支配的布局部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodingRuleOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A rule governs one part and does not pass to the parts nested inside it."
+msgstr "一条规则支配一个部分，不延及其中嵌套的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodingRuleOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lengthRule lang:encodingRuleOf ex:header ."
+msgstr "ex:lengthRule lang:encodingRuleOf ex:header ."
+
+msgctxt "https://blackcatinformatics.ca/lang/encodingRuleOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every encoding rule."
+msgstr "用于每条编码规则。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodingRuleOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for grammar rules, which name their grammar with lang:grammarRuleOf."
+msgstr "不要用于文法规则，它们用 lang:grammarRuleOf 指明所属文法。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodingRuleOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point from the rule to one lang:LayoutPart."
+msgstr "从规则指向一个 lang:LayoutPart。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodedRole|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "encoded role"
+msgstr "被编码的角色"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodedRole|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the aspect of the part whose encoding a rule decides."
+msgstr "指明规则所决定编码的那个方面。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodedRole|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Rules for different roles of one part all apply together."
+msgstr "同一部分中不同角色的规则一并适用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodedRole|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lengthRule lang:encodedRole ex:lengthPrefix ."
+msgstr "ex:lengthRule lang:encodedRole ex:lengthPrefix ."
+
+msgctxt "https://blackcatinformatics.ca/lang/encodedRole|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every encoding rule, also when the part has only one role."
+msgstr "用于每条编码规则，即使该部分只有一个角色。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodedRole|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming several roles in one rule."
+msgstr "不要在一条规则中指明多个角色。"
+
+msgctxt "https://blackcatinformatics.ca/lang/encodedRole|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one lang:EncodingRole that the format publisher defines."
+msgstr "指明一个由格式发布者定义的 lang:EncodingRole。"
+
+msgctxt "https://blackcatinformatics.ca/lang/admitsEncoding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "admits encoding"
+msgstr "接纳编码"
+
+msgctxt "https://blackcatinformatics.ca/lang/admitsEncoding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names an alternative that a rule allows."
+msgstr "指明规则允许的一个备选编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/admitsEncoding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The admitted alternatives are the whole choice for the role under the condition of the rule."
+msgstr "被接纳的备选项构成该角色在规则条件下的全部选择。"
+
+msgctxt "https://blackcatinformatics.ca/lang/admitsEncoding|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lengthRule lang:admitsEncoding ex:littleEndian32 , ex:bigEndian32 ."
+msgstr "ex:lengthRule lang:admitsEncoding ex:littleEndian32 , ex:bigEndian32 ."
+
+msgctxt "https://blackcatinformatics.ca/lang/admitsEncoding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each encoding that a reader under this definition accepts."
+msgstr "用于按此定义读取时接受的每种编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/admitsEncoding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for an encoding that a receiver happens to support and the definition does not allow."
+msgstr "不要用于接收方恰好支持而定义不允许的编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/admitsEncoding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one triple per alternative."
+msgstr "每个备选项断言一个三元组。"
+
+msgctxt "https://blackcatinformatics.ca/lang/emitsEncoding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "emits encoding"
+msgstr "输出编码"
+
+msgctxt "https://blackcatinformatics.ca/lang/emitsEncoding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the alternative that a rule selects for generation under its condition."
+msgstr "指明规则在其条件下为生成所选定的备选编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/emitsEncoding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The selected alternative is one of the admitted ones, so a reader under the same rule accepts what the writer produces."
+msgstr "所选备选项属于被接纳者之一，因此遵循同一规则的读取方会接受写入方的产物。"
+
+msgctxt "https://blackcatinformatics.ca/lang/emitsEncoding|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lengthRule lang:emitsEncoding ex:littleEndian32 ."
+msgstr "ex:lengthRule lang:emitsEncoding ex:littleEndian32 ."
+
+msgctxt "https://blackcatinformatics.ca/lang/emitsEncoding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the definition offers writing and the rule applies to what is written."
+msgstr "当定义提供写入且规则适用于所写内容时使用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/emitsEncoding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid on a rule that is only there to read a variant that the writer never produces."
+msgstr "不要用于仅为读取写入方从不产生的变体而设的规则。"
+
+msgctxt "https://blackcatinformatics.ca/lang/emitsEncoding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name at most one encoding, which the same rule also admits."
+msgstr "至多指明一个编码，且同一规则也接纳它。"
+
+msgctxt "https://blackcatinformatics.ca/lang/whenEncoding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "when encoding applies"
+msgstr "当编码生效时"
+
+msgctxt "https://blackcatinformatics.ca/lang/whenEncoding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names an encoding that must be in force in the data for the subject to apply."
+msgstr "指明数据中必须生效、主语才适用的编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/whenEncoding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Several values must all hold. Without a value the subject always applies."
+msgstr "若有多个值，则必须全部成立。若无值，则主语始终适用。"
+
+msgctxt "https://blackcatinformatics.ca/lang/whenEncoding|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:checksumRule lang:whenEncoding ex:framedVersion2 ."
+msgstr "ex:checksumRule lang:whenEncoding ex:framedVersion2 ."
+
+msgctxt "https://blackcatinformatics.ca/lang/whenEncoding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard an encoding rule or a planned step by a variant that an earlier rule selected."
+msgstr "用于以先前规则选定的变体来限定编码规则或计划步骤。"
+
+msgctxt "https://blackcatinformatics.ca/lang/whenEncoding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a condition on the receiver, on permissions or on the input size."
+msgstr "不要用于针对接收方、权限或输入大小的条件。"
+
+msgctxt "https://blackcatinformatics.ca/lang/whenEncoding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name an encoding that a rule read earlier admits."
+msgstr "指明一个由先读取的规则所接纳的编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EmittedEncodingIsAdmittedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "emitted encoding is admitted"
+msgstr "输出的编码须被接纳"
+
+msgctxt "https://blackcatinformatics.ca/lang/EmittedEncodingIsAdmittedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The encoding that a rule emits is one that the same rule admits."
+msgstr "规则输出的编码须是同一规则所接纳的编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EmittedEncodingIsAdmittedConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint compares statements of one rule and not rules with each other."
+msgstr "该约束比较同一规则内的陈述，而不在规则之间比较。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EmittedEncodingIsAdmittedConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lengthRule lang:admitsEncoding ex:littleEndian32 ; lang:emitsEncoding ex:littleEndian32 ."
+msgstr "ex:lengthRule lang:admitsEncoding ex:littleEndian32 ; lang:emitsEncoding ex:littleEndian32 ."
+
+msgctxt "https://blackcatinformatics.ca/lang/EmittedEncodingIsAdmittedConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to find a definition whose reader would reject its own writer."
+msgstr "用于发现读取方会拒绝自身写入方产物的定义。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EmittedEncodingIsAdmittedConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as evidence that a writer produced the named encoding."
+msgstr "不要将其作为写入方已产生所指编码的证据。"
+
+msgctxt "https://blackcatinformatics.ca/lang/EmittedEncodingIsAdmittedConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Correct the rule by admitting the emitted encoding or by selecting an admitted one."
+msgstr "修正规则：接纳所输出的编码，或改选一个已接纳的编码。"
+
+msgctxt "https://blackcatinformatics.ca/lang/OccurrenceBoundsOrderedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "occurrence bounds are ordered"
+msgstr "出现次数界限有序"
+
+msgctxt "https://blackcatinformatics.ca/lang/OccurrenceBoundsOrderedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The least number of occurrences of a part does not exceed the greatest."
+msgstr "某部分的最少出现次数不超过最多出现次数。"
+
+msgctxt "https://blackcatinformatics.ca/lang/OccurrenceBoundsOrderedConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Only a part that states both numbers is compared."
+msgstr "仅比较同时说明这两个数的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/OccurrenceBoundsOrderedConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:header lang:minimumOccurs \"1\"^^xsd:nonNegativeInteger ; lang:maximumOccurs \"1\"^^xsd:nonNegativeInteger ."
+msgstr "ex:header lang:minimumOccurs \"1\"^^xsd:nonNegativeInteger ; lang:maximumOccurs \"1\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/lang/OccurrenceBoundsOrderedConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to find a part declaration that no data can satisfy."
+msgstr "用于发现任何数据都无法满足的部分声明。"
+
+msgctxt "https://blackcatinformatics.ca/lang/OccurrenceBoundsOrderedConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid as a check of how often a part occurs in one file."
+msgstr "不要用它检查某部分在某个文件中出现的次数。"
+
+msgctxt "https://blackcatinformatics.ca/lang/OccurrenceBoundsOrderedConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Correct the smaller or the larger number from the format specification."
+msgstr "依据格式规范修正较小或较大的数。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FixedExtentStatesLengthConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fixed extent states its length"
+msgstr "固定范围须说明长度"
+
+msgctxt "https://blackcatinformatics.ca/lang/FixedExtentStatesLengthConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A part with a fixed extent states the number of its octets."
+msgstr "固定范围的部分须说明其八位组数。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FixedExtentStatesLengthConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A length beside another extent rule is not judged here."
+msgstr "此处不评判与其他范围规则并存的长度。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FixedExtentStatesLengthConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:header lang:partExtent lang:extentFixed ; lang:extentLength \"8\"^^xsd:nonNegativeInteger ."
+msgstr "ex:header lang:partExtent lang:extentFixed ; lang:extentLength \"8\"^^xsd:nonNegativeInteger ."
+
+msgctxt "https://blackcatinformatics.ca/lang/FixedExtentStatesLengthConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to find a fixed part whose end a reader could not compute."
+msgstr "用于发现读取方无法计算其结束位置的固定部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FixedExtentStatesLengthConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a part whose length another part carries."
+msgstr "不要用于长度由另一部分承载的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/FixedExtentStatesLengthConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add lang:extentLength, or select the rule that the format really uses."
+msgstr "补充 lang:extentLength，或选择该格式实际使用的规则。"
+
+msgctxt "https://blackcatinformatics.ca/lang/StatedExtentNamesSourceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stated extent names its source"
+msgstr "声明范围须指明来源"
+
+msgctxt "https://blackcatinformatics.ca/lang/StatedExtentNamesSourceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A part whose extent is stated elsewhere names the part that states it."
+msgstr "范围由别处说明的部分须指明作出说明的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/StatedExtentNamesSourceConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The check covers the presence of the name. It does not show that the named part is read first."
+msgstr "该检查只涉及是否指明，不证明所指部分先被读取。"
+
+msgctxt "https://blackcatinformatics.ca/lang/StatedExtentNamesSourceConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:record lang:partExtent lang:extentStated ; lang:extentStatedBy ex:footer ."
+msgstr "ex:record lang:partExtent lang:extentStated ; lang:extentStatedBy ex:footer ."
+
+msgctxt "https://blackcatinformatics.ca/lang/StatedExtentNamesSourceConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to find a length or offset that a reader could not locate."
+msgstr "用于发现读取方无法定位的长度或偏移。"
+
+msgctxt "https://blackcatinformatics.ca/lang/StatedExtentNamesSourceConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a part that ends at a separator."
+msgstr "不要用于以分隔符结束的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/StatedExtentNamesSourceConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add lang:extentStatedBy, pointing at the prefix, index or footer."
+msgstr "补充 lang:extentStatedBy，指向前缀、索引或尾部。"
+
+msgctxt "https://blackcatinformatics.ca/lang/TerminatedExtentStatesTerminatorConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "terminated extent states its terminator"
+msgstr "终止符范围须说明终止符"
+
+msgctxt "https://blackcatinformatics.ca/lang/TerminatedExtentStatesTerminatorConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A part that runs up to a terminator states the octets of that terminator."
+msgstr "延续到终止符的部分须说明该终止符的八位组。"
+
+msgctxt "https://blackcatinformatics.ca/lang/TerminatedExtentStatesTerminatorConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint does not decide whether the last occurrence may lack the terminator."
+msgstr "该约束不决定最后一次出现是否可以缺少终止符。"
+
+msgctxt "https://blackcatinformatics.ca/lang/TerminatedExtentStatesTerminatorConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:line lang:partExtent lang:extentTerminated ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+msgstr "ex:line lang:partExtent lang:extentTerminated ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+
+msgctxt "https://blackcatinformatics.ca/lang/TerminatedExtentStatesTerminatorConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to find a separated part whose separator is not stated."
+msgstr "用于发现未说明分隔符的分隔部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/TerminatedExtentStatesTerminatorConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for content that shows its own end, which is lang:extentSelfDelimiting."
+msgstr "不要用于自身表明结束位置的内容，那是 lang:extentSelfDelimiting。"
+
+msgctxt "https://blackcatinformatics.ca/lang/TerminatedExtentStatesTerminatorConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add lang:extentTerminator with the exact octets."
+msgstr "补充带有确切八位组的 lang:extentTerminator。"
+
+msgctxt "https://blackcatinformatics.ca/lang/RetainedTerminatorIsStatedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "retained terminator is stated"
+msgstr "保留的终止符须予说明"
+
+msgctxt "https://blackcatinformatics.ca/lang/RetainedTerminatorIsStatedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A part whose value ends with its terminator states the octets of that terminator."
+msgstr "其值以终止符结尾的部分须说明该终止符的八位组。"
+
+msgctxt "https://blackcatinformatics.ca/lang/RetainedTerminatorIsStatedConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint checks the declaration of the part and does not inspect any value."
+msgstr "该约束检查部分的声明，不检查任何值。"
+
+msgctxt "https://blackcatinformatics.ca/lang/RetainedTerminatorIsStatedConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:line lang:partExtent lang:extentTerminatedRetained ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+msgstr "ex:line lang:partExtent lang:extentTerminatedRetained ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."
+
+msgctxt "https://blackcatinformatics.ca/lang/RetainedTerminatorIsStatedConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to find a part that keeps a terminator it does not state."
+msgstr "用于发现保留终止符却未加说明的部分。"
+
+msgctxt "https://blackcatinformatics.ca/lang/RetainedTerminatorIsStatedConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a terminator outside the value, which is lang:extentTerminated."
+msgstr "不要用于值之外的终止符，那是 lang:extentTerminated。"
+
+msgctxt "https://blackcatinformatics.ca/lang/RetainedTerminatorIsStatedConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add lang:extentTerminator with the octets that end the value."
+msgstr "补充 lang:extentTerminator，给出值末尾的八位组。"

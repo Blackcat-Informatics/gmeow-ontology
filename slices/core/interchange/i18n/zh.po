@@ -38,8 +38,8 @@ msgid "storage binding"
 msgstr "存储绑定"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/StorageBinding|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The assignment of a declared field to a physical carrier column, kept apart from the meaning of the field."
-msgstr "将声明字段指派给物理载体列，与字段含义分开保存。"
+msgid "The assignment of a declared field to its physical location, a carrier column or a part of a serialization layout, kept apart from the meaning of the field."
+msgstr "将声明字段指派给其物理位置，即载体列或序列化布局的某一部分，与字段含义分开保存。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DirectionalMapping|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "directional mapping"
@@ -54,8 +54,8 @@ msgid "adapter capability"
 msgstr "适配器能力声明"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/AdapterCapability|http://www.w3.org/2004/02/skos/core#definition"
-msgid "What an adapter states it supports for a mapping. The statement is a description and confers no execution or retrieval authority."
-msgstr "适配器声明其对某映射支持的内容。该声明仅为描述，不授予执行或获取权限。"
+msgid "What an adapter states it supports for a mapping or for the operations of a physical binding. The statement is a description and confers no execution or retrieval authority."
+msgstr "适配器声明其对某一映射或对物理绑定的操作所支持的内容。该声明只是描述，不赋予执行或获取权限。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/PreservationClaim|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "preservation claim"
@@ -1458,13 +1458,269 @@ msgid "GMEOW Interchange"
 msgstr "GMEOW 数据交换"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Versioned interchange profiles, directional mappings, preservation claims, loss ledgers, recovery obligations and conformance evidence."
-msgstr "版本化的交换配置、定向映射、保留性声明、损失台账、恢复义务与一致性证据。"
+msgid "Versioned interchange profiles, physical bindings, directional mappings, preservation claims, loss ledgers, recovery obligations and conformance evidence."
+msgstr "版本化的交换配置、物理绑定、定向映射、保留性声明、损失台账、恢复义务与一致性证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Interchange records: versioned profiles, directional mappings, feature preservation claims, loss ledgers, recovery obligations, exchange reports and bounded conformance evidence."
-msgstr "交换记录：版本化配置、定向映射、按特征划分的保留性声明、损失台账、恢复义务、交换报告与有界的一致性证据。"
+msgid "Interchange records: versioned profiles, physical bindings, directional mappings, feature preservation claims, loss ledgers, recovery obligations, exchange reports and bounded conformance evidence."
+msgstr "交换记录：版本化配置、物理绑定、定向映射、按特征划分的保留性声明、损失台账、恢复义务、交换报告与有界的一致性证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|https://blackcatinformatics.ca/gmeow/sliceConsumer"
-msgid "The isotrip fidelity contract, which names versioned profiles, directional mappings, preservation claims, loss ledgers and recovery witnesses for exchanges between tabular, JSON and columnar representations."
-msgstr "isotrip 保真度契约：为表格、JSON 与列式表示之间的交换指名版本化配置、定向映射、保留性声明、损失台账与恢复见证。"
+msgid "The isotrip project: its fidelity contract names versioned profiles, directional mappings, preservation claims, loss ledgers and recovery witnesses for exchanges between tabular, JSON and columnar representations, and its format definitions name physical bindings, plans and excluded features."
+msgstr "isotrip 项目：其保真度契约为表格、JSON 与列式表示之间的交换指名版本化配置、定向映射、保留性声明、损失台账与恢复见证，其格式定义指名物理绑定、计划与所排除的特性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PhysicalBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical binding"
+msgstr "物理绑定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PhysicalBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a profile revision to one layout and to its describe, read and write plans. The features that it excludes stay excluded for every receiver, whatever operations the receiver provides."
+msgstr "将规范集修订版与一个布局及其描述、读取和写入计划相关联。它所排除的特性对任何接收方都保持排除，无论该接收方提供哪些操作。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FormatFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "format feature"
+msgstr "格式特性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FormatFeature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named construct or variant that data in a format can exhibit and that a definition can exclude. The publisher of the format may own its identifier."
+msgstr "某格式的数据可能呈现、而定义可以排除的具名构造或变体。其标识符可归格式发布者所有。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationUse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operation use"
+msgstr "操作使用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationUse|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One bounded application of a versioned callable signature at a declared part, with a guard, a repetition bound and typed bindings. It states what is required and grants neither a resource ceiling nor permission to load code."
+msgstr "在已声明的部分上对一个带版本的可调用签名的一次有界应用，带有守卫条件、重复界限和类型化绑定。它说明所需内容，既不授予资源上限，也不授予加载代码的许可。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand binding"
+msgstr "操作数绑定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Connects a named parameter to a literal, an input extent, a schema value or an earlier result."
+msgstr "将具名参数连接到字面量、输入范围、模式值或先前的结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revisionNumber|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "revision number"
+msgstr "修订号"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revisionNumber|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The positive decimal number of a revision among the revisions of one definition, which gmeow:versionOf names by its absolute identifier. It is neither the edition of a cited specification nor the version of the language in which the definition is written."
+msgstr "某修订版在同一定义的各修订版中的正十进制编号，该定义由 gmeow:versionOf 以其绝对标识符指明。它既不是所引规范的版次，也不是书写该定义所用语言的版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRevision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds revision"
+msgstr "绑定修订版"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRevision|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the one profile revision that a physical binding serves."
+msgstr "指明物理绑定所服务的唯一规范集修订版。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesLayout|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "uses layout"
+msgstr "使用布局"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/usesLayout|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the layout of a physical binding."
+msgstr "指明物理绑定的布局。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/whenFeatureObserved|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "when feature observed"
+msgstr "观察到该特性时"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/whenFeatureObserved|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a format feature whose presence in the input selects an operation use. Without the feature the use does not apply, so a receiver that lacks the operation is refused only for inputs that exhibit the feature."
+msgstr "指定格式特性，其在输入中出现时才选择一次操作使用。没有该特性时该使用不适用，因此只有输入呈现该特性时，缺少该操作的接收方才会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/whenFeatureObserved|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an operation use needed only by inputs that exhibit one feature, such as a final line that lacks its separator."
+msgstr "用于仅对呈现某一特性的输入才需要的操作使用，例如缺少分隔符的最后一行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/excludesFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "excludes feature"
+msgstr "排除特性"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/excludesFeature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a feature that the bound revision forbids in every direction. A feature that no binding of a revision excludes is admitted by the definition, and a receiver still needs every operation that input with the feature requires. The exclusion belongs to the definition: it differs from an operation that a receiver lacks and from corrupt input, and no adapter capability lifts it."
+msgstr "命名绑定修订版本在各个方向上禁止的特征。未被修订版本的任何绑定排除的特征由定义允许，接收者仍需具备呈现该特征的输入所要求的每一项操作。排除属于定义：它不同于接收者缺少的操作，也不同于损坏的输入，任何适配器能力都不能解除它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/describeSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "describe steps"
+msgstr "描述步骤"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/describeSteps|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered list of operation uses that describes data in the layout. Without it, describing is unavailable."
+msgstr "描述布局中数据的有限有序操作使用列表。若无此列表，则描述不可用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/readSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "read steps"
+msgstr "读取步骤"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/readSteps|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered list of operation uses that reads data in the layout. Without it, reading is unavailable. Reading is an operational direction and not the return direction of a gmeow:DirectionalMapping."
+msgstr "读取布局中数据的有限有序操作使用列表。若无此列表，则读取不可用。读取是操作方向，而非 gmeow:DirectionalMapping 的返回方向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writeSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "write steps"
+msgstr "写入步骤"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/writeSteps|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The finite ordered list of operation uses that writes data in the layout. Without it, writing is unavailable. Writing is an operational direction and not the forward direction of a gmeow:DirectionalMapping."
+msgstr "写入布局中数据的有限有序操作使用列表。若无此列表，则写入不可用。写入是操作方向，而非 gmeow:DirectionalMapping 的正向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds part"
+msgstr "绑定部分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the layout part of a storage binding whose location is not a column."
+msgstr "当存储绑定的位置不是列时，指明其布局部分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requires operation"
+msgstr "需要操作"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the callable signature that an operation use applies. A receiver without it loses only the directions whose plans need it."
+msgstr "指明操作使用所应用的可调用签名。缺少该签名的接收方只失去其计划需要它的那些方向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/atPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "at part"
+msgstr "作用于部分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/atPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the declared part at which an operation use applies its signature."
+msgstr "指明操作使用在哪个已声明的部分上应用其签名。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repeatsOver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repeats over"
+msgstr "按部分重复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/repeatsOver|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the part whose occurrences bound the repetition: the operation applies once to each. Without it the operation applies once. The bound follows the data and is no resource limit."
+msgstr "指明以其出现次数界定重复的部分：操作对每次出现应用一次。若未指明，则操作只应用一次。该界限取决于数据，不是资源限制。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsOperand|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds operand"
+msgstr "绑定操作数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsOperand|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an operation use to one of its operand bindings."
+msgstr "将操作使用关联到它的一个操作数绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds parameter"
+msgstr "绑定参数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the input parameter of the required signature that an operand binding fills."
+msgstr "指明操作数绑定所填充的、所需签名的输入参数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandLiteral|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand literal"
+msgstr "操作数字面量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandLiteral|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The constant value that an operand binding supplies."
+msgstr "操作数绑定所提供的常量值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand extent"
+msgstr "操作数范围"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the part whose current occurrence supplies its octets as the operand."
+msgstr "指明以其当前出现的八位组作为操作数的部分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandDeclaration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand declaration"
+msgstr "操作数声明"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandDeclaration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the schema declaration, such as a gmeow:FieldDeclaration or a lang:ColumnForm, whose declared value is the operand."
+msgstr "指明以其声明值作为操作数的模式声明，例如 gmeow:FieldDeclaration 或 lang:ColumnForm。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandResult|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand result"
+msgstr "操作数结果"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/operandResult|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the output slot of an earlier operation use whose result is the operand."
+msgstr "指明以其结果作为操作数的先前操作使用的输出槽。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resultOfUse|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "result of use"
+msgstr "结果来源使用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resultOfUse|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the earlier operation use of the same plan that produced the operand result."
+msgstr "指明同一计划中产生该操作数结果的先前操作使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/providesOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "provides operation"
+msgstr "提供操作"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/providesOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Connects an adapter capability to a callable signature that the adapter supports. Support is neither local permission to run it nor admission of a feature that a definition excludes."
+msgstr "将适配器能力连接到适配器所支持的可调用签名。支持既不是在本地运行它的许可，也不意味着接纳定义所排除的特性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BoundRevisionIsIdentifiedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "bound revision is identified"
+msgstr "所绑定修订版须有标识"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BoundRevisionIsIdentifiedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A profile revision with a physical binding names its definition with gmeow:versionOf and its place there with gmeow:revisionNumber."
+msgstr "具有物理绑定的规范集修订版以 gmeow:versionOf 指明其定义，并以 gmeow:revisionNumber 指明其在该定义中的编号。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RevisionNumberNamesOneRevisionConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "revision number names one revision"
+msgstr "一个修订号只指一个修订版"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RevisionNumberNamesOneRevisionConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Within one definition, a revision number belongs to one revision only."
+msgstr "在同一定义内，一个修订号只属于一个修订版。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RevisionHasOnePhysicalBindingConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "one physical binding per revision"
+msgstr "每个修订版一个物理绑定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RevisionHasOnePhysicalBindingConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A profile revision has at most one physical binding, so that no second binding omits a feature that the first excludes."
+msgstr "一个规范集修订版至多有一个物理绑定，因此不会有第二个绑定遗漏第一个绑定所排除的特性。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageBindingNamesOneLocationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage binding names one location"
+msgstr "存储绑定指明一个位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageBindingNamesOneLocationConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A storage binding names either a column or a layout part, and not both."
+msgstr "存储绑定指明一个列或一个布局部分，而不同时指明两者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandHasOneSourceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand has one source"
+msgstr "操作数只有一个来源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandHasOneSourceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operand binding takes its value from exactly one kind of source."
+msgstr "操作数绑定恰好从一种来源取值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandResultNamesItsUseConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operand result names its use"
+msgstr "操作数结果须指明其来源使用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperandResultNamesItsUseConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operand taken from an earlier result names the operation use that produced it."
+msgstr "取自先前结果的操作数须指明产生该结果的操作使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionalReadSteps|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conditional read steps"
+msgstr "条件读取步骤"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionalReadSteps|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ordered list of operation uses that a read applies only to input that shows a feature, each use naming its feature with gmeow:whenFeatureObserved. The list is not part of the read plan."
+msgstr "有序列表，列出只对呈现某特征的输入才应用的读取操作使用；每个使用以 gmeow:whenFeatureObserved 指明其特征。该列表不属于读取计划。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conditionalReadSteps|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state which conditional operation uses belong to reading a revision, so that a receiver which lacks one is found through its binding."
+msgstr "用于说明属于某修订版本读取的条件操作使用，以便通过其绑定找出缺少其中一项的接收者。"

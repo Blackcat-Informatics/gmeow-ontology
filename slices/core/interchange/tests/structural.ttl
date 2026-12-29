@@ -11,3 +11,12 @@ ex:saNoLocalPreservationKind a gmeow:StructuralAssertion ;
     gmeow:saPattern """PREFIX logic: <https://blackcatinformatics.ca/logic/>
 ASK { ?kind a logic:PreservationKind }""" ;
     gmeow:saRationale "Claims take their preservation kind from logic:PreservationKind and this slice declares none of its own." .
+
+# A property from a capability to a feature would let a receiver lift an exclusion.
+ex:saNoCapabilityAdmitsAFeature a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:mustNot ;
+    gmeow:saScope gmeow:scopeModule ;
+    gmeow:saPattern """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+ASK { ?property logic:domain gmeow:AdapterCapability ; logic:range gmeow:FormatFeature }""" ;
+    gmeow:saRationale "Only a physical binding or an operation use speaks about format features, so no adapter capability can admit one that a definition excludes." .

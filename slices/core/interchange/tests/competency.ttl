@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Competency questions over three synthetic examples: what a profile means, which
+# Competency questions over synthetic examples: what a profile means, which
 # claims cover every value or one instance, what a conversion loses and what recovery
 # needs, and which conclusions the flat output still supports.
 
@@ -129,13 +129,13 @@ test:q2-storage-bindings a gmeow:CompetencyQuestion ;
 test:q2-storage-bindingsShape a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
     logic:declaresColumn [ logic:columnVariable "binding" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
-    logic:declaresColumn [ logic:columnVariable "column" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+    logic:declaresColumn [ logic:columnVariable "location" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
 test:q2-storage-bindingsRow0 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "binding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureBinding> ] ,
-        [ a gmeow:ExpectedCell ; gmeow:cellVar "column" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureColumn> ] .
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "location" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureColumn> ] .
 test:q2-storage-bindingsRow1 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "binding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureJsonBinding> ] ,
-        [ a gmeow:ExpectedCell ; gmeow:cellVar "column" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureJsonMember> ] .
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "location" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureJsonMember> ] .
 
 test:q2-csv-text-columns a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/csv-json.ttl" ;
@@ -803,3 +803,319 @@ test:q6-the-element-is-nullShape a logic:ResultShape ;
 test:q6-the-element-is-nullRow0 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "element" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/nullElement> ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "state" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presenceNull> ] .
+
+test:q7-read-variants a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/parquet-definition.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q7-read-variants.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A revision reads both page versions, and each version has its own levels, values and compression."@x-gmeow-english ;
+    gmeow:cqResultShape test:q7-read-variantsShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:q7-read-variantsRow0 , test:q7-read-variantsRow1 , test:q7-read-variantsRow2 , test:q7-read-variantsRow3 , test:q7-read-variantsRow4 , test:q7-read-variantsRow5 , test:q7-read-variantsRow6 , test:q7-read-variantsRow7 , test:q7-read-variantsRow8 , test:q7-read-variantsRow9 , test:q7-read-variantsRow10 , test:q7-read-variantsRow11 .
+test:q7-read-variantsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "revision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "part" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "role" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "rule" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "encoding" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q7-read-variantsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/pageKind> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/pageKindRule> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPageV1> ] .
+test:q7-read-variantsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/pageKind> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/pageKindRule> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPageV2> ] .
+test:q7-read-variantsRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/levels> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/levelsRuleV1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/prefixedRunLevels> ] .
+test:q7-read-variantsRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/levels> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/levelsRuleV2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/bareRunLevels> ] .
+test:q7-read-variantsRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/values> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/valuesRuleV1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/plainValues> ] .
+test:q7-read-variantsRow5 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/values> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/valuesRuleV1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dictionaryValues> ] .
+test:q7-read-variantsRow6 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/values> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/valuesRuleV2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/plainValues> ] .
+test:q7-read-variantsRow7 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/values> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/valuesRuleV2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dictionaryValues> ] .
+test:q7-read-variantsRow8 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compression> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compressionRuleV1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/uncompressed> ] .
+test:q7-read-variantsRow9 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compression> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compressionRuleV1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/snappyBody> ] .
+test:q7-read-variantsRow10 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compression> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compressionRuleV2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/uncompressed> ] .
+test:q7-read-variantsRow11 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compression> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compressionRuleV2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/snappyValues> ] .
+
+
+test:q7-emitted-variants a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/parquet-definition.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q7-emitted-variants.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The same revision emits version 1 pages only, with one choice for each role."@x-gmeow-english ;
+    gmeow:cqResultShape test:q7-emitted-variantsShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:q7-emitted-variantsRow0 , test:q7-emitted-variantsRow1 , test:q7-emitted-variantsRow2 , test:q7-emitted-variantsRow3 .
+test:q7-emitted-variantsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "revision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "part" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "role" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "rule" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "encoding" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q7-emitted-variantsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/pageKind> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/pageKindRule> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPageV1> ] .
+test:q7-emitted-variantsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/levels> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/levelsRuleV1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/prefixedRunLevels> ] .
+test:q7-emitted-variantsRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/values> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/valuesRuleV1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/plainValues> ] .
+test:q7-emitted-variantsRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "part" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/dataPage> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "role" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compression> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rule" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/compressionRuleV1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "encoding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/snappyBody> ] .
+
+
+test:q7-missing-operations a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/parquet-definition.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q7-missing-operations.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The receiver lacks the signature for version 2 levels, which only the read plan requires."@x-gmeow-english ;
+    gmeow:cqResultShape test:q7-missing-operationsShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:q7-missing-operationsRow0 .
+test:q7-missing-operationsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "revision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "receiver" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "plan" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "signature" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q7-missing-operationsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetReceiver> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "plan" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/readSteps> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "signature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/decodeLevelsV2> ] .
+
+test:q7-available-directions a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/parquet-definition.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q7-available-directions.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A missing operation removes the read direction alone; describing and writing stay available."@x-gmeow-english ;
+    gmeow:cqResultShape test:q7-available-directionsShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:q7-available-directionsRow0 , test:q7-available-directionsRow1 .
+test:q7-available-directionsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "revision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "receiver" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "plan" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q7-available-directionsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetReceiver> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "plan" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/describeSteps> ] .
+test:q7-available-directionsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/parquetReceiver> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "plan" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/writeSteps> ] .
+
+test:q8-definition-identity a gmeow:CompetencyQuestion ;
+    gmeow:cqExactRows true ;
+    gmeow:cqDataFile "examples/lines-definition.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q8-definition-identity.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The definition identifier and revision number are recovered apart from the shared edition and language version."@x-gmeow-english ;
+    gmeow:cqResultShape test:q8-definition-identityShape ;
+    gmeow:cqExpectRow test:q8-definition-identityRow0 , test:q8-definition-identityRow1 .
+test:q8-definition-identityShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "revision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "definition" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "number" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "edition" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "language" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] .
+test:q8-definition-identityRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "definition" ; gmeow:cellValueIri <urn:example:lines> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "number" ; gmeow:cellValueLiteral "1"^^xsd:positiveInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "edition" ; gmeow:cellValueLiteral "lines-1" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "language" ; gmeow:cellValueLiteral "1" ] .
+test:q8-definition-identityRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "definition" ; gmeow:cellValueIri <urn:example:lines> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "number" ; gmeow:cellValueLiteral "2"^^xsd:positiveInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "edition" ; gmeow:cellValueLiteral "lines-1" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "language" ; gmeow:cellValueLiteral "1" ] .
+
+test:q8-form-and-model a gmeow:CompetencyQuestion ;
+    gmeow:cqExactRows true ;
+    gmeow:cqDataFile "examples/lines-definition.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q8-form-and-model.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Both revisions keep one serialization form apart from one ordered model of UTF-8 text lines."@x-gmeow-english ;
+    gmeow:cqResultShape test:q8-form-and-modelShape ;
+    gmeow:cqExpectRow test:q8-form-and-modelRow0 , test:q8-form-and-modelRow1 .
+test:q8-form-and-modelShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "revision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "form" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "model" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "element" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] .
+test:q8-form-and-modelRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "form" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/separatedLines> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "model" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/sequenceConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "element" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/utf8LineDomain> ] .
+test:q8-form-and-modelRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "form" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/separatedLines> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "model" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/sequenceConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "element" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/utf8LineDomain> ] .
+
+test:q8-excluded-features a gmeow:CompetencyQuestion ;
+    gmeow:cqExactRows true ;
+    gmeow:cqDataFile "examples/lines-definition.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q8-excluded-features.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Revision 2 alone excludes an unterminated last line, and the query reads no receiver."@x-gmeow-english ;
+    gmeow:cqResultShape test:q8-excluded-featuresShape ;
+    gmeow:cqExpectRow test:q8-excluded-featuresRow0 .
+test:q8-excluded-featuresShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "definition" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "number" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "feature" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q8-excluded-featuresRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "definition" ; gmeow:cellValueIri <urn:example:lines> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "number" ; gmeow:cellValueLiteral "2"^^xsd:positiveInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://example.org/format/feature/unterminated-line> ] .
+
+test:q8-exclusion-per-receiver a gmeow:CompetencyQuestion ;
+    gmeow:cqExactRows true ;
+    gmeow:cqDataFile "examples/lines-definition.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q8-exclusion-per-receiver.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A receiver with more operations leaves the exclusion in place. Where the feature is admitted, an operation that only input with the feature requires counts as lacking."@x-gmeow-english ;
+    gmeow:cqResultShape test:q8-exclusion-per-receiverShape ;
+    gmeow:cqExpectRow test:q8-exclusion-per-receiverRow0 , test:q8-exclusion-per-receiverRow1 , test:q8-exclusion-per-receiverRow2 , test:q8-exclusion-per-receiverRow3 , test:q8-exclusion-per-receiverRow4 , test:q8-exclusion-per-receiverRow5 .
+test:q8-exclusion-per-receiverShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "revision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "receiver" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "feature" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "excluded" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "lacking" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:q8-exclusion-per-receiverRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesReceiver> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://example.org/format/feature/unterminated-line> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "excluded" ; gmeow:cellValueLiteral "false"^^xsd:boolean ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "lacking" ; gmeow:cellValueLiteral "true"^^xsd:boolean ] .
+test:q8-exclusion-per-receiverRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesReceiverWithRepair> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://example.org/format/feature/unterminated-line> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "excluded" ; gmeow:cellValueLiteral "false"^^xsd:boolean ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "lacking" ; gmeow:cellValueLiteral "false"^^xsd:boolean ] .
+test:q8-exclusion-per-receiverRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesReceiverWithoutSplit> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://example.org/format/feature/unterminated-line> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "excluded" ; gmeow:cellValueLiteral "false"^^xsd:boolean ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "lacking" ; gmeow:cellValueLiteral "true"^^xsd:boolean ] .
+test:q8-exclusion-per-receiverRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesReceiver> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://example.org/format/feature/unterminated-line> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "excluded" ; gmeow:cellValueLiteral "true"^^xsd:boolean ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "lacking" ; gmeow:cellValueLiteral "false"^^xsd:boolean ] .
+test:q8-exclusion-per-receiverRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesReceiverWithRepair> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://example.org/format/feature/unterminated-line> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "excluded" ; gmeow:cellValueLiteral "true"^^xsd:boolean ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "lacking" ; gmeow:cellValueLiteral "false"^^xsd:boolean ] .
+test:q8-exclusion-per-receiverRow5 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesReceiverWithoutSplit> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://example.org/format/feature/unterminated-line> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "excluded" ; gmeow:cellValueLiteral "true"^^xsd:boolean ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "lacking" ; gmeow:cellValueLiteral "true"^^xsd:boolean ] .
+
+
+test:q8-refused-when-observed a gmeow:CompetencyQuestion ;
+    gmeow:cqExactRows true ;
+    gmeow:cqDataFile "examples/lines-definition.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q8-refused-when-observed.rq" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Under revision 1, a receiver that has the whole read plan and lacks the final-line operation refuses only input that shows the feature; revision 2 excludes the feature and gives no row."@x-gmeow-english ;
+    gmeow:cqResultShape test:q8-refused-when-observedShape ;
+    gmeow:cqExpectRow test:q8-refused-when-observedRow0 .
+test:q8-refused-when-observedShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "revision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "receiver" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "feature" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "signature" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q8-refused-when-observedRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revision" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "receiver" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/linesReceiver> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://example.org/format/feature/unterminated-line> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "signature" ; gmeow:cellValueIri <https://example.org/format/operation/final-line/1> ] .

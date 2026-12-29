@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Which required signature does a receiver lack, and in which plan?
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX lang:  <https://blackcatinformatics.ca/lang/>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?revision ?receiver ?plan ?signature WHERE {
+  VALUES ?plan { gmeow:describeSteps gmeow:readSteps gmeow:writeSteps }
+  ?binding gmeow:bindsRevision ?revision ; ?plan ?steps .
+  ?steps rdf:rest*/rdf:first/gmeow:requiresOperation ?signature .
+  ?receiver a gmeow:AdapterCapability .
+  FILTER NOT EXISTS { ?receiver gmeow:providesOperation ?signature } }

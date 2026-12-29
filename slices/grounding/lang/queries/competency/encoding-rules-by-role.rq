@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Which encodings does each rule admit and emit, in which part, for which role and under which
+# conditions? The conditions of one rule hold together.
+PREFIX lang: <https://blackcatinformatics.ca/lang/>
+SELECT ?part ?rule ?role ?condition ?admitted ?emitted WHERE {
+  ?rule a lang:EncodingRule ; lang:encodingRuleOf ?part ; lang:encodedRole ?role ; lang:admitsEncoding ?admitted .
+  OPTIONAL { ?rule lang:whenEncoding ?condition }
+  OPTIONAL { ?rule lang:emitsEncoding ?emitted . FILTER (?emitted = ?admitted) } }

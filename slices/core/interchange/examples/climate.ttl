@@ -213,8 +213,12 @@ ix:sampleElementColumn a lang:ColumnForm ;
     lang:decimalPrecision "9"^^xsd:positiveInteger ;
     lang:decimalScale "3"^^xsd:nonNegativeInteger ;
     lang:repetitionMode lang:repetitionOptional .
-ix:temperatureJsonMember a lang:SerializedOccurrence ;
-    lang:decodedMemberName "temperature" .
+ix:temperatureJsonMember a lang:LayoutPart ;
+    lang:partName "temperature" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentSelfDelimiting ;
+    lang:partDisposition lang:partRead .
 ix:temperatureBinding a gmeow:StorageBinding ;
     gmeow:bindsField ix:temperatureField ;
     gmeow:bindsColumn ix:temperatureColumn .
@@ -226,7 +230,7 @@ ix:samplesBinding a gmeow:StorageBinding ;
     gmeow:bindsColumn ix:samplesColumn .
 ix:temperatureJsonBinding a gmeow:StorageBinding ;
     gmeow:bindsField ix:temperatureField ;
-    gmeow:bindsColumn ix:temperatureJsonMember .
+    gmeow:bindsPart ix:temperatureJsonMember .
 
 # A missing list, an empty list and a list holding one null are three values.
 ix:samplesNull a gmeow:ValueSlot ;

@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# One record per rule of layout parts and encoding rules.
+
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/lang/conformance/> .
+
+lang:extentFixed a lang:ExtentRule .
+lang:extentStated a lang:ExtentRule .
+lang:extentTerminated a lang:ExtentRule .
+lang:extentTerminatedRetained a lang:ExtentRule .
+lang:extentToEnd a lang:ExtentRule .
+lang:partRead a lang:PartDisposition .
+
+ex:invertedOccurrences a lang:LayoutPart ;
+    lang:partName "inverted" ;
+    lang:minimumOccurs "2"^^xsd:nonNegativeInteger ;
+    lang:maximumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentToEnd ;
+    lang:partDisposition lang:partRead .
+ex:fixedWithoutLength a lang:LayoutPart ;
+    lang:partName "fixed" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentFixed ;
+    lang:partDisposition lang:partRead .
+ex:statedWithoutSource a lang:LayoutPart ;
+    lang:partName "stated" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentStated ;
+    lang:partDisposition lang:partRead .
+ex:terminatedWithoutTerminator a lang:LayoutPart ;
+    lang:partName "terminated" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentTerminated ;
+    lang:partDisposition lang:partRead .
+ex:retainedWithoutTerminator a lang:LayoutPart ;
+    lang:partName "retained" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentTerminatedRetained ;
+    lang:partDisposition lang:partRead .
+
+ex:role a lang:EncodingRole .
+ex:admitted a lang:PhysicalEncoding .
+ex:emitted a lang:PhysicalEncoding .
+ex:unreadableOutput a lang:EncodingRule ;
+    lang:encodingRuleOf ex:fixedWithoutLength ;
+    lang:encodedRole ex:role ;
+    lang:admitsEncoding ex:admitted ;
+    lang:emitsEncoding ex:emitted .

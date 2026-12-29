@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# For each receiver and each feature, is the feature excluded, and does reading lack an operation?
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?revision ?receiver ?feature ?excluded ?lacking WHERE {
+  ?feature a gmeow:FormatFeature .
+  ?binding gmeow:bindsRevision ?revision ; gmeow:readSteps ?steps .
+  ?receiver a gmeow:AdapterCapability .
+  BIND (EXISTS { ?binding gmeow:excludesFeature ?feature } AS ?excluded)
+  BIND (EXISTS {
+    { ?steps rdf:rest*/rdf:first/gmeow:requiresOperation ?signature }
+    UNION
+    { ?binding gmeow:conditionalReadSteps/rdf:rest*/rdf:first ?use .
+      ?use gmeow:whenFeatureObserved ?feature ; gmeow:requiresOperation ?signature .
+      FILTER NOT EXISTS { ?binding gmeow:excludesFeature ?feature } }
+    FILTER NOT EXISTS { ?receiver gmeow:providesOperation ?signature } } AS ?lacking) }

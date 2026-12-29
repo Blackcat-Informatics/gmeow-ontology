@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Which encodings does a revision read, in which part, for which role and by which rule?
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX lang:  <https://blackcatinformatics.ca/lang/>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?revision ?part ?role ?rule ?encoding WHERE {
+  ?binding gmeow:bindsRevision ?revision ; gmeow:usesLayout ?layout ; gmeow:readSteps ?plan .
+  ?layout (lang:layoutParts/rdf:rest*/rdf:first)+ ?part .
+  ?rule lang:encodingRuleOf ?part ; lang:encodedRole ?role ; lang:admitsEncoding ?encoding .
+  FILTER NOT EXISTS {
+    ?layout (lang:layoutParts/rdf:rest*/rdf:first)+ ?enclosing .
+    ?enclosing (lang:layoutParts/rdf:rest*/rdf:first)* ?part ; lang:partDisposition ?disposition .
+    FILTER (?disposition != lang:partRead) } }

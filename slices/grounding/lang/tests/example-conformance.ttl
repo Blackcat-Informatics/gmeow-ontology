@@ -755,3 +755,64 @@ ex:ecFlagshipNonFailureClass a gmeow:ExampleConformance ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:conformanceRationale "The counter-example is a gmeow:FlagshipScenario whose gmeow:enforcesFailureClass names lang:Grammar — a real class that is NOT a lang:LangConformanceFailure subclass (the failure-range sh:sparql of the slice's thin lang:FlagshipScenarioShape). That constraint fires, so validation MUST emit shacl.SPARQLConstraintComponent (lang:UnwiredFlagshipScenario) — the enforcing failure class is checked by value." .
+
+# === Rule: layouts, parts and encoding rules ================================ #
+
+ex:physicalLayoutConforms a gmeow:ExampleConformance ;
+    gmeow:exampleFile "examples/physical-layout.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "A layout with fixed, stated and trailing parts, an unmatched-member rule and conditional encodings conforms." .
+
+ex:EmittedEncodingIsAdmitted a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/layout-rules.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape lang:EmittedEncodingIsAdmittedConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A rule emits an encoding that it does not admit." .
+
+ex:OccurrenceBoundsOrdered a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/layout-rules.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape lang:OccurrenceBoundsOrderedConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A part requires two occurrences and admits one." .
+
+ex:FixedExtentStatesLength a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/layout-rules.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape lang:FixedExtentStatesLengthConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A fixed part states no length." .
+
+ex:StatedExtentNamesSource a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/layout-rules.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape lang:StatedExtentNamesSourceConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A part with a stated extent names no stating part." .
+
+ex:TerminatedExtentStatesTerminator a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/layout-rules.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape lang:TerminatedExtentStatesTerminatorConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A terminated part states no terminator." .
+
+ex:RetainedTerminatorIsStated a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/layout-rules.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape lang:RetainedTerminatorIsStatedConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A part that retains its terminator states no terminator." .
+
+ex:partWithoutDisposition a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/part-without-disposition.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:conformanceRationale "A part states no disposition." .
+
+ex:layoutWithTwoOrders a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/layout-with-two-orders.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MaxCountConstraintComponent" ;
+    gmeow:conformanceRationale "A layout gives two byte orders for its parts." .

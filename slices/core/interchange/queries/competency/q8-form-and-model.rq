@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Which form carries the data, and which model does the revision read into?
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX lang:  <https://blackcatinformatics.ca/lang/>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?revision ?form ?model ?element WHERE {
+  ?binding gmeow:bindsRevision ?revision ; gmeow:usesLayout/lang:layoutOf ?form .
+  ?revision gmeow:profileFormat ?form ; gmeow:declaresField ?field .
+  ?field gmeow:fieldDomain ?model .
+  OPTIONAL { ?field gmeow:elementDeclaration/gmeow:fieldDomain ?element } }

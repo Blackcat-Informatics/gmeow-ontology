@@ -181,3 +181,67 @@ ex:claimWithoutFeature a gmeow:ExampleConformance ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
     gmeow:conformanceRationale "A claim names no feature." .
+
+ex:linesDefinitionConforms a gmeow:ExampleConformance ;
+    gmeow:exampleFile "examples/lines-definition.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "Two identified revisions share one layout, and one of them excludes a feature." .
+
+ex:parquetDefinitionConforms a gmeow:ExampleConformance ;
+    gmeow:exampleFile "examples/parquet-definition.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "A layout with nested parts, conditional rules and three plans conforms." .
+
+ex:BoundRevisionIsIdentified a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/physical-bindings.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:BoundRevisionIsIdentifiedConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A bound revision names no definition." .
+
+ex:RevisionNumberNamesOneRevision a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/physical-bindings.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:RevisionNumberNamesOneRevisionConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "Two revisions of one definition carry one number." .
+
+ex:RevisionHasOnePhysicalBinding a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/physical-bindings.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:RevisionHasOnePhysicalBindingConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A second binding of one revision omits an exclusion." .
+
+ex:StorageBindingNamesOneLocation a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/physical-bindings.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:StorageBindingNamesOneLocationConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A storage binding names no location." .
+
+ex:OperandHasOneSource a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/physical-bindings.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:OperandHasOneSourceConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "An operand has a literal and an extent." .
+
+ex:OperandResultNamesItsUse a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/physical-bindings.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:OperandResultNamesItsUseConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "An operand result does not name its operation use." .
+
+ex:bindingWithoutLayout a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/binding-without-layout.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:conformanceRationale "A physical binding names no layout." .
+
+ex:useWithoutSignature a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/use-without-signature.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:conformanceRationale "An operation use names no signature." .

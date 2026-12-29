@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A layout gives two byte orders for its parts.
+
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/lang/conformance/> .
+
+lang:extentFixed a lang:ExtentRule .
+lang:partRead a lang:PartDisposition .
+ex:form a lang:SerializationForm .
+ex:layout a lang:SerializationLayout ;
+    lang:layoutOf ex:form ;
+    lang:layoutParts ( ex:header ex:body ) , ( ex:body ex:header ) .
+ex:header a lang:LayoutPart ;
+    lang:partName "header" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentFixed ;
+    lang:extentLength "8"^^xsd:nonNegativeInteger ;
+    lang:partDisposition lang:partRead .
+ex:body a lang:LayoutPart ;
+    lang:partName "body" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentFixed ;
+    lang:extentLength "64"^^xsd:nonNegativeInteger ;
+    lang:partDisposition lang:partRead .

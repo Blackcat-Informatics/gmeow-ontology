@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# An operation use names no signature.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/interchange/conformance/> .
+
+ex:use a gmeow:OperationUse ;
+    gmeow:atPart ex:part .
+ex:part a lang:LayoutPart ;
+    lang:partName "part" ;
+    lang:minimumOccurs "1"^^xsd:nonNegativeInteger ;
+    lang:partExtent lang:extentToEnd ;
+    lang:partDisposition lang:partRead .
+lang:extentToEnd a lang:ExtentRule .
+lang:partRead a lang:PartDisposition .

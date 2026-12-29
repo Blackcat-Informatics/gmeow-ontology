@@ -13533,3 +13533,629 @@ lang:childColumn
     gmeow:howToUse "Assert lang:childColumn once per occurrence or declaration."@x-gmeow-english ;
     logic:domain lang:ColumnForm ;
     logic:range lang:ColumnForm .
+
+# Physical layouts of a serialization form and the encodings of their parts.
+
+lang:SerializationLayout
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "serialization layout"@x-gmeow-english ;
+    skos:definition "A physical arrangement of one serialization form, including its envelope."@x-gmeow-english ;
+    skos:scopeNote "One form may have several layouts. A layout states where octets stand and not what their values mean."@x-gmeow-english ;
+    skos:example "ex:framedLayout a lang:SerializationLayout ; lang:layoutOf ex:framedRecords ; lang:layoutParts ( ex:header ex:body ) ."@x-gmeow-english ;
+    gmeow:useWhen "Use to declare how the files or streams of a format are divided into bounded parts."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the abstract syntax itself, which is a lang:SerializationForm, and for one concrete file, which holds lang:SerializedOccurrence records."@x-gmeow-english ;
+    gmeow:howToUse "Name the arranged form with lang:layoutOf and list the top-level parts in byte order with lang:layoutParts."@x-gmeow-english .
+
+lang:LayoutPart
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "layout part"@x-gmeow-english ;
+    skos:definition "A declaration of one role in a layout, such as a header, payload, repeated page, footer or companion file."@x-gmeow-english ;
+    skos:scopeNote "The declaration covers every occurrence of the role. A grammar production stays a lang:GrammarRule and an actual instance stays a lang:SerializedOccurrence."@x-gmeow-english ;
+    skos:example "ex:footer a lang:LayoutPart ; lang:partName \"footer\" ; lang:minimumOccurs \"1\"^^xsd:nonNegativeInteger ; lang:maximumOccurs \"1\"^^xsd:nonNegativeInteger ; lang:partExtent lang:extentToEnd ; lang:partDisposition lang:partRead ."@x-gmeow-english ;
+    gmeow:useWhen "Use for each region or member that a reader has to find, bound and either read, skip or refuse."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a column of a columnar schema, which is a lang:ColumnForm."@x-gmeow-english ;
+    gmeow:howToUse "State the local name, the least number of occurrences, the extent rule and the disposition; nest parts with lang:layoutParts."@x-gmeow-english .
+
+lang:PartDisposition
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "part disposition kind"@x-gmeow-english ;
+    skos:definition "What a definition does with the content of a declared part: read, skip or refuse it."@x-gmeow-english ;
+    skos:scopeNote "Its three values are lang:partRead, lang:partSkipped and lang:partRefused. Whether the part must occur is a separate statement."@x-gmeow-english ;
+    skos:example "lang:partSkipped a lang:PartDisposition ."@x-gmeow-english ;
+    gmeow:useWhen "Use as the type of the treatment that a layout assigns to a part or to unmatched members."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the outcome of one conformance case, which judges an input and not a declaration."@x-gmeow-english ;
+    gmeow:howToUse "Select one of the three published values and mint no further one."@x-gmeow-english .
+
+lang:ExtentRule
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "extent rule"@x-gmeow-english ;
+    skos:definition "How a reader finds where one occurrence of a layout part ends."@x-gmeow-english ;
+    skos:scopeNote "The rule describes structure. It grants no resource ceiling, which only the caller sets."@x-gmeow-english ;
+    skos:example "lang:extentTerminated a lang:ExtentRule ."@x-gmeow-english ;
+    gmeow:useWhen "Use as the type of the end-finding method of a part."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the number of occurrences, which lang:minimumOccurs and lang:maximumOccurs state."@x-gmeow-english ;
+    gmeow:howToUse "Select a published rule with lang:partExtent and add the property that the rule needs, such as a terminator."@x-gmeow-english .
+
+lang:PhysicalEncoding
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "physical encoding"@x-gmeow-english ;
+    skos:definition "An identified convention for representing the content of a part in bytes or bits."@x-gmeow-english ;
+    skos:scopeNote "Each convention is an individual that its publisher may own; there is no class per codec. Character encoding of text stays with lang:encoding."@x-gmeow-english ;
+    skos:example "ex:littleEndian32 a lang:PhysicalEncoding ."@x-gmeow-english ;
+    gmeow:useWhen "Use to name a page variant, value representation or compression that a format can select."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the storage primitive of a column, which is a lang:PhysicalType, and for the operation that decodes the bytes."@x-gmeow-english ;
+    gmeow:howToUse "Give the convention its own IRI, label and definition, and refer to it from a lang:EncodingRule."@x-gmeow-english .
+
+lang:EncodingRole
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "encoding role"@x-gmeow-english ;
+    skos:definition "One aspect of a part whose representation is chosen on its own, such as page kind, levels, values or compression."@x-gmeow-english ;
+    skos:scopeNote "Separate roles keep a flat list of encodings from authorizing a combination that the format does not define."@x-gmeow-english ;
+    skos:example "ex:lengthPrefix a lang:EncodingRole ."@x-gmeow-english ;
+    gmeow:useWhen "Use when two aspects of one part vary independently or under different conditions."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a separately bounded region of bytes, which is a lang:LayoutPart."@x-gmeow-english ;
+    gmeow:howToUse "Let the format publisher name the role and bind it with lang:encodedRole."@x-gmeow-english .
+
+lang:EncodingRule
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "encoding rule"@x-gmeow-english ;
+    skos:definition "Binds one role and condition within a layout part to the encodings permitted there."@x-gmeow-english ;
+    skos:scopeNote "An encoding that no applicable rule admits is not permitted for that role. A rule without lang:emitsEncoding serves reading only."@x-gmeow-english ;
+    skos:example "ex:lengthRule a lang:EncodingRule ; lang:encodingRuleOf ex:header ; lang:encodedRole ex:lengthPrefix ; lang:admitsEncoding ex:littleEndian32 ."@x-gmeow-english ;
+    gmeow:useWhen "Use once for each role of a part, and once more for each condition that changes the choice."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid merging levels, values and compression into one rule, which would admit undefined combinations."@x-gmeow-english ;
+    gmeow:howToUse "Name the part, the role and every admitted encoding; add lang:whenEncoding for a conditional rule and lang:emitsEncoding for the writer’s choice."@x-gmeow-english .
+
+lang:partRead
+    a logic:NamedIndividual , lang:PartDisposition ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "read part"@x-gmeow-english ;
+    skos:definition "The values of the part are read."@x-gmeow-english ;
+    skos:scopeNote "Reading a part does not by itself claim that every distinction in it survives."@x-gmeow-english ;
+    skos:example "ex:header lang:partDisposition lang:partRead ."@x-gmeow-english ;
+    gmeow:useWhen "Use when the definition takes information from the part."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid when only the length of the part is checked, which is lang:partSkipped."@x-gmeow-english ;
+    gmeow:howToUse "Name it as the value of lang:partDisposition on the part."@x-gmeow-english .
+
+lang:partSkipped
+    a logic:NamedIndividual , lang:PartDisposition ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "skipped part"@x-gmeow-english ;
+    skos:definition "The extent of the part is checked and its content is passed over without a preservation claim."@x-gmeow-english ;
+    skos:scopeNote "A corrupt extent is still an error in a skipped part."@x-gmeow-english ;
+    skos:example "ex:padding lang:partDisposition lang:partSkipped ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a reader may continue past the part without its values."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid when the presence of the part has to stop the reader, which is lang:partRefused."@x-gmeow-english ;
+    gmeow:howToUse "Name it on the part or as lang:unmatchedDisposition, and keep a usable extent rule beside it."@x-gmeow-english .
+
+lang:partRefused
+    a logic:NamedIndividual , lang:PartDisposition ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "refused part"@x-gmeow-english ;
+    skos:definition "An occurrence of the part makes the definition refuse the input."@x-gmeow-english ;
+    skos:scopeNote "The refusal comes from the definition and holds for every reader, whatever operations it supports."@x-gmeow-english ;
+    skos:example "ex:macroStream lang:partDisposition lang:partRefused ."@x-gmeow-english ;
+    gmeow:useWhen "Use when the syntax knows the part and the definition does not accept it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a part that a particular receiver merely lacks an operation for."@x-gmeow-english ;
+    gmeow:howToUse "Name it on the part, with a least occurrence count of zero."@x-gmeow-english .
+
+lang:extentFixed
+    a logic:NamedIndividual , lang:ExtentRule ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "fixed extent"@x-gmeow-english ;
+    skos:definition "Every occurrence has the same declared number of octets."@x-gmeow-english ;
+    skos:scopeNote "The number is part of the format structure and is given by lang:extentLength."@x-gmeow-english ;
+    skos:example "ex:header lang:partExtent lang:extentFixed ; lang:extentLength \"8\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
+    gmeow:useWhen "Use for magic numbers and fixed headers."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid when a field in the data gives the length, which is lang:extentStated."@x-gmeow-english ;
+    gmeow:howToUse "Pair it with one lang:extentLength value."@x-gmeow-english .
+
+lang:extentStated
+    a logic:NamedIndividual , lang:ExtentRule ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "stated extent"@x-gmeow-english ;
+    skos:definition "Another part of the same data states the length or the end of the occurrence."@x-gmeow-english ;
+    skos:scopeNote "The stating part has to be read before the part that it bounds, so the traversal order can differ from the byte order."@x-gmeow-english ;
+    skos:example "ex:record lang:partExtent lang:extentStated ; lang:extentStatedBy ex:footer ."@x-gmeow-english ;
+    gmeow:useWhen "Use for length prefixes, and for indexes and footers that hold offsets."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid when the definition itself fixes the length, which is lang:extentFixed."@x-gmeow-english ;
+    gmeow:howToUse "Pair it with lang:extentStatedBy, naming the part that carries the statement."@x-gmeow-english .
+
+lang:extentTerminated
+    a logic:NamedIndividual , lang:ExtentRule ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "terminated extent"@x-gmeow-english ;
+    skos:definition "The occurrence runs up to a declared octet sequence."@x-gmeow-english ;
+    skos:scopeNote "Whether the last occurrence may lack the terminator is a named feature of the definition and no part of this rule."@x-gmeow-english ;
+    skos:example "ex:line lang:partExtent lang:extentTerminated ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."@x-gmeow-english ;
+    gmeow:useWhen "Use for lines, records and strings that end at a separator."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the ending that one concrete record exhibited, which lang:recordEnding states."@x-gmeow-english ;
+    gmeow:howToUse "Pair it with one lang:extentTerminator value."@x-gmeow-english .
+
+lang:extentTerminatedRetained
+    a logic:NamedIndividual , lang:ExtentRule ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "terminated extent, terminator retained"@x-gmeow-english ;
+    skos:definition "The occurrence runs up to and includes a declared octet sequence, which forms the last octets of its value."@x-gmeow-english ;
+    skos:scopeNote "The value of such an occurrence ends with the terminator, so an occurrence that lacks it is a different value. Whether that shorter final occurrence is admitted is a named feature of the definition and no part of this rule."@x-gmeow-english ;
+    skos:example "ex:line lang:partExtent lang:extentTerminatedRetained ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."@x-gmeow-english ;
+    gmeow:useWhen "Use when the terminator is part of the stored value, so a final LF and no final LF stay distinct."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid when the separator belongs to the envelope; use lang:extentTerminated then."@x-gmeow-english ;
+    gmeow:howToUse "Pair it with one lang:extentTerminator value, which the occurrence ends with."@x-gmeow-english .
+
+lang:extentSelfDelimiting
+    a logic:NamedIndividual , lang:ExtentRule ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "self-delimiting extent"@x-gmeow-english ;
+    skos:definition "The content of the occurrence itself shows where it ends."@x-gmeow-english ;
+    skos:scopeNote "The end becomes known only by decoding the content, so skipping such a part still runs its decoder."@x-gmeow-english ;
+    skos:example "ex:metadata lang:partExtent lang:extentSelfDelimiting ."@x-gmeow-english ;
+    gmeow:useWhen "Use for balanced structures and for codes that carry an end mark inside their own syntax."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid when a separate octet sequence follows the content, which is lang:extentTerminated."@x-gmeow-english ;
+    gmeow:howToUse "Name it alone; it takes no further extent property."@x-gmeow-english .
+
+lang:extentToEnd
+    a logic:NamedIndividual , lang:ExtentRule ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "extent to the end"@x-gmeow-english ;
+    skos:definition "The occurrence takes all octets that remain in its enclosing part or source."@x-gmeow-english ;
+    skos:scopeNote "Truncation cannot be seen from this rule alone."@x-gmeow-english ;
+    skos:example "ex:payload lang:partExtent lang:extentToEnd ."@x-gmeow-english ;
+    gmeow:useWhen "Use for a last part, or for a source that is one part."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a part that can repeat, because the first occurrence would take the rest."@x-gmeow-english ;
+    gmeow:howToUse "Name it alone, on a part that occurs at most once in its parent."@x-gmeow-english .
+
+lang:layoutOf
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "layout of form"@x-gmeow-english ;
+    skos:definition "Names the serialization form that a layout arranges."@x-gmeow-english ;
+    skos:scopeNote "A layout arranges exactly one form. The form stays separate from the model that a profile reads into."@x-gmeow-english ;
+    skos:example "ex:framedLayout lang:layoutOf ex:framedRecords ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every layout; an application may name its own instance of lang:SerializationForm."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing it at a data model, a grammar or a concrete file."@x-gmeow-english ;
+    gmeow:howToUse "Assert it once, from the layout to the form."@x-gmeow-english ;
+    logic:domain lang:SerializationLayout ;
+    logic:range lang:SerializationForm .
+
+lang:layoutParts
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "layout parts"@x-gmeow-english ;
+    skos:definition "The finite ordered list of part declarations of a layout or of a nested part."@x-gmeow-english ;
+    skos:scopeNote "The list order is the byte order. Its subject is a lang:SerializationLayout or a lang:LayoutPart."@x-gmeow-english ;
+    skos:example "ex:framedLayout lang:layoutParts ( ex:header ex:record ex:footer ) ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every layout, and on a part that contains other declared parts."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the order in which a reader visits the parts when it differs; lang:traversalParts states that."@x-gmeow-english ;
+    gmeow:howToUse "Give one RDF list whose members are lang:LayoutPart declarations, each listed once."@x-gmeow-english ;
+    logic:range rdf:List .
+
+lang:traversalParts
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "traversal order of parts"@x-gmeow-english ;
+    skos:definition "The finite ordered list of the same parts in the order in which a reader visits them."@x-gmeow-english ;
+    skos:scopeNote "Without this list a reader visits the parts in byte order."@x-gmeow-english ;
+    skos:example "ex:framedLayout lang:traversalParts ( ex:header ex:footer ex:record ) ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a trailing part, such as a footer or directory, has to be read before what it locates."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid repeating a list that equals lang:layoutParts."@x-gmeow-english ;
+    gmeow:howToUse "List every member of lang:layoutParts once, in reading order, on the same layout or part."@x-gmeow-english ;
+    logic:range rdf:List .
+
+lang:partName
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "part name"@x-gmeow-english ;
+    skos:definition "The local name of a part inside its definition."@x-gmeow-english ;
+    skos:scopeNote "The name comes from the definition and not from a host path or from the data."@x-gmeow-english ;
+    skos:example "ex:footer lang:partName \"footer\" ."@x-gmeow-english ;
+    gmeow:useWhen "Use to refer to a part in reports and in other declarations of the same definition."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the member name found in a concrete archive or object, which lang:decodedMemberName records."@x-gmeow-english ;
+    gmeow:howToUse "Give one plain string that no sibling part repeats."@x-gmeow-english ;
+    logic:domain lang:LayoutPart ;
+    logic:range xsd:string .
+
+lang:minimumOccurs
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "least occurrences"@x-gmeow-english ;
+    skos:definition "The least number of occurrences of a part in each occurrence of its parent."@x-gmeow-english ;
+    skos:scopeNote "Zero makes the part optional. A required part can still be skipped, because its disposition is stated separately."@x-gmeow-english ;
+    skos:example "ex:record lang:minimumOccurs \"0\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every part to say whether it must occur."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the repetition of a column, which lang:repetitionMode names."@x-gmeow-english ;
+    gmeow:howToUse "Give one non-negative integer, not above lang:maximumOccurs where that is stated."@x-gmeow-english ;
+    logic:domain lang:LayoutPart ;
+    logic:range xsd:nonNegativeInteger .
+
+lang:maximumOccurs
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "greatest occurrences"@x-gmeow-english ;
+    skos:definition "The greatest number of occurrences of a part that the format structure admits in each occurrence of its parent."@x-gmeow-english ;
+    skos:scopeNote "Without this value the structure sets no maximum. The value is never a resource limit, which only the caller sets."@x-gmeow-english ;
+    skos:example "ex:header lang:maximumOccurs \"1\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
+    gmeow:useWhen "Use when the format itself forbids further occurrences."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a ceiling that protects a receiver from large input."@x-gmeow-english ;
+    gmeow:howToUse "Give one integer, or leave the property out for a part that repeats freely."@x-gmeow-english ;
+    logic:domain lang:LayoutPart ;
+    logic:range xsd:nonNegativeInteger .
+
+lang:partExtent
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "extent of the part"@x-gmeow-english ;
+    skos:definition "Names the rule by which each occurrence of a part ends."@x-gmeow-english ;
+    skos:scopeNote "A skipped or refused part needs the rule as much as a read one."@x-gmeow-english ;
+    skos:example "ex:payload lang:partExtent lang:extentToEnd ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every part, so that no reader has to guess a boundary."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the span of one concrete occurrence, which lang:occurrenceAnchor gives."@x-gmeow-english ;
+    gmeow:howToUse "Name one published lang:ExtentRule and add the property that the rule needs."@x-gmeow-english ;
+    logic:domain lang:LayoutPart ;
+    logic:range lang:ExtentRule .
+
+lang:extentLength
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "extent length"@x-gmeow-english ;
+    skos:definition "The number of octets in every occurrence of a part with a fixed extent."@x-gmeow-english ;
+    skos:scopeNote "The number is a structural constant of the format."@x-gmeow-english ;
+    skos:example "ex:header lang:extentLength \"8\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
+    gmeow:useWhen "Use together with lang:extentFixed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a length that was measured in one file."@x-gmeow-english ;
+    gmeow:howToUse "Count octets and not bits or characters."@x-gmeow-english ;
+    logic:domain lang:LayoutPart ;
+    logic:range xsd:nonNegativeInteger .
+
+lang:extentStatedBy
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "extent stated by"@x-gmeow-english ;
+    skos:definition "Names the part whose content states the length or the end of this part."@x-gmeow-english ;
+    skos:scopeNote "The property names where the statement stands. How its bytes encode a number is an encoding rule of the named part."@x-gmeow-english ;
+    skos:example "ex:record lang:extentStatedBy ex:footer ."@x-gmeow-english ;
+    gmeow:useWhen "Use together with lang:extentStated."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming a part that can only be read after this one."@x-gmeow-english ;
+    gmeow:howToUse "Point from the bounded part to the part that a reader visits first."@x-gmeow-english ;
+    logic:domain lang:LayoutPart ;
+    logic:range lang:LayoutPart .
+
+lang:extentTerminator
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "extent terminator"@x-gmeow-english ;
+    skos:definition "The exact octets that end each occurrence of a part."@x-gmeow-english ;
+    skos:scopeNote "The terminator belongs to the envelope of a lang:extentTerminated part. For a lang:extentTerminatedRetained part it is the last octets of the content."@x-gmeow-english ;
+    skos:example "ex:line lang:extentTerminator \"0A\"^^xsd:hexBinary ."@x-gmeow-english ;
+    gmeow:useWhen "Use together with lang:extentTerminated or lang:extentTerminatedRetained."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid character names or escapes, which leave the octets open."@x-gmeow-english ;
+    gmeow:howToUse "Write the octets in uppercase hexadecimal, in the order in which they stand in the data."@x-gmeow-english ;
+    logic:domain lang:LayoutPart ;
+    logic:range xsd:hexBinary .
+
+lang:orderScope
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "order scope"@x-gmeow-english ;
+    skos:definition "Names the layout or part within which the order of the occurrences of a repeated part is significant."@x-gmeow-english ;
+    skos:scopeNote "Where it is not stated, the definition assigns no meaning to the order of the occurrences."@x-gmeow-english ;
+    skos:example "ex:record lang:orderScope ex:framedLayout ."@x-gmeow-english ;
+    gmeow:useWhen "Use when the position of a page or record among its siblings carries information."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the sequence of different parts, which lang:layoutParts gives."@x-gmeow-english ;
+    gmeow:howToUse "Point from the repeated part to the layout or part in which its order holds."@x-gmeow-english ;
+    logic:domain lang:LayoutPart .
+
+lang:identityScope
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "identity scope"@x-gmeow-english ;
+    skos:definition "Names the layout or part within which the name or key of an occurrence of a part identifies it."@x-gmeow-english ;
+    skos:scopeNote "The same key in two scopes names two occurrences."@x-gmeow-english ;
+    skos:example "ex:member lang:identityScope ex:archiveLayout ."@x-gmeow-english ;
+    gmeow:useWhen "Use for archive members, shared strings and other occurrences that references reach by key."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for occurrences distinguished only by position, which need lang:orderScope."@x-gmeow-english ;
+    gmeow:howToUse "Point from the identified part to the layout or part in which its keys are unique."@x-gmeow-english ;
+    logic:domain lang:LayoutPart .
+
+lang:partDisposition
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "disposition of the part"@x-gmeow-english ;
+    skos:definition "States what a definition does with a part or member: its values are read, skip and refuse."@x-gmeow-english ;
+    skos:scopeNote "The statement says nothing about whether the part must occur, which lang:minimumOccurs gives."@x-gmeow-english ;
+    skos:example "ex:footer lang:partDisposition lang:partRead ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every declared part, so that no treatment is left to the reader."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for members that no declaration matches; lang:unmatchedDisposition covers them."@x-gmeow-english ;
+    gmeow:howToUse "Name exactly one of lang:partRead, lang:partSkipped and lang:partRefused."@x-gmeow-english ;
+    logic:domain lang:LayoutPart ;
+    logic:range lang:PartDisposition .
+
+lang:unmatchedDisposition
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "disposition of unmatched members"@x-gmeow-english ;
+    skos:definition "States what a definition does with a member that the syntax permits and no part declaration matches."@x-gmeow-english ;
+    skos:scopeNote "Its subject is the layout or part whose syntax is open. Without the statement the treatment is undeclared and not a silent skip."@x-gmeow-english ;
+    skos:example "ex:archiveLayout lang:unmatchedDisposition lang:partRefused ."@x-gmeow-english ;
+    gmeow:useWhen "Use for archives, chunked files and tagged records that may hold members unknown to the definition."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid on a layout whose syntax admits only the declared parts."@x-gmeow-english ;
+    gmeow:howToUse "Assert one lang:PartDisposition on the layout or part that encloses the members."@x-gmeow-english ;
+    logic:range lang:PartDisposition .
+
+lang:encodingRuleOf
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "encoding rule of part"@x-gmeow-english ;
+    skos:definition "Names the layout part that an encoding rule governs."@x-gmeow-english ;
+    skos:scopeNote "A rule governs one part and does not pass to the parts nested inside it."@x-gmeow-english ;
+    skos:example "ex:lengthRule lang:encodingRuleOf ex:header ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every encoding rule."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for grammar rules, which name their grammar with lang:grammarRuleOf."@x-gmeow-english ;
+    gmeow:howToUse "Point from the rule to one lang:LayoutPart."@x-gmeow-english ;
+    logic:domain lang:EncodingRule ;
+    logic:range lang:LayoutPart .
+
+lang:encodedRole
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "encoded role"@x-gmeow-english ;
+    skos:definition "Names the aspect of the part whose encoding a rule decides."@x-gmeow-english ;
+    skos:scopeNote "Rules for different roles of one part all apply together."@x-gmeow-english ;
+    skos:example "ex:lengthRule lang:encodedRole ex:lengthPrefix ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every encoding rule, also when the part has only one role."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming several roles in one rule."@x-gmeow-english ;
+    gmeow:howToUse "Name one lang:EncodingRole that the format publisher defines."@x-gmeow-english ;
+    logic:domain lang:EncodingRule ;
+    logic:range lang:EncodingRole .
+
+lang:admitsEncoding
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "admits encoding"@x-gmeow-english ;
+    skos:definition "Names an alternative that a rule allows."@x-gmeow-english ;
+    skos:scopeNote "The admitted alternatives are the whole choice for the role under the condition of the rule."@x-gmeow-english ;
+    skos:example "ex:lengthRule lang:admitsEncoding ex:littleEndian32 , ex:bigEndian32 ."@x-gmeow-english ;
+    gmeow:useWhen "Use for each encoding that a reader under this definition accepts."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for an encoding that a receiver happens to support and the definition does not allow."@x-gmeow-english ;
+    gmeow:howToUse "Assert one triple per alternative."@x-gmeow-english ;
+    logic:domain lang:EncodingRule ;
+    logic:range lang:PhysicalEncoding .
+
+lang:emitsEncoding
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "emits encoding"@x-gmeow-english ;
+    skos:definition "Names the alternative that a rule selects for generation under its condition."@x-gmeow-english ;
+    skos:scopeNote "The selected alternative is one of the admitted ones, so a reader under the same rule accepts what the writer produces."@x-gmeow-english ;
+    skos:example "ex:lengthRule lang:emitsEncoding ex:littleEndian32 ."@x-gmeow-english ;
+    gmeow:useWhen "Use when the definition offers writing and the rule applies to what is written."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid on a rule that is only there to read a variant that the writer never produces."@x-gmeow-english ;
+    gmeow:howToUse "Name at most one encoding, which the same rule also admits."@x-gmeow-english ;
+    logic:domain lang:EncodingRule ;
+    logic:range lang:PhysicalEncoding .
+
+lang:whenEncoding
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "when encoding applies"@x-gmeow-english ;
+    skos:definition "Names an encoding that must be in force in the data for the subject to apply."@x-gmeow-english ;
+    skos:scopeNote "Several values must all hold. Without a value the subject always applies."@x-gmeow-english ;
+    skos:example "ex:checksumRule lang:whenEncoding ex:framedVersion2 ."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard an encoding rule or a planned step by a variant that an earlier rule selected."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a condition on the receiver, on permissions or on the input size."@x-gmeow-english ;
+    gmeow:howToUse "Name an encoding that a rule read earlier admits."@x-gmeow-english ;
+    logic:range lang:PhysicalEncoding .
+
+lang:EmittedEncodingIsAdmittedConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "emitted encoding is admitted"@x-gmeow-english ;
+    skos:definition "The encoding that a rule emits is one that the same rule admits."@x-gmeow-english ;
+    skos:scopeNote "The constraint compares statements of one rule and not rules with each other."@x-gmeow-english ;
+    skos:example "ex:lengthRule lang:admitsEncoding ex:littleEndian32 ; lang:emitsEncoding ex:littleEndian32 ."@x-gmeow-english ;
+    gmeow:useWhen "Use to find a definition whose reader would reject its own writer."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid as evidence that a writer produced the named encoding."@x-gmeow-english ;
+    gmeow:howToUse "Correct the rule by admitting the emitted encoding or by selecting an admitted one."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes lang:EncodingRule ;
+    logic:message "An encoding rule emits an encoding that it does not admit." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri lang:EncodingRule ] ] , [ a logic:Formula ; logic:relation lang:emitsEncoding ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "encoding" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:relation lang:admitsEncoding ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "encoding" ] ] ] ] .
+
+lang:OccurrenceBoundsOrderedConstraint
+    a logic:ComparisonConstraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "occurrence bounds are ordered"@x-gmeow-english ;
+    skos:definition "The least number of occurrences of a part does not exceed the greatest."@x-gmeow-english ;
+    skos:scopeNote "Only a part that states both numbers is compared."@x-gmeow-english ;
+    skos:example "ex:header lang:minimumOccurs \"1\"^^xsd:nonNegativeInteger ; lang:maximumOccurs \"1\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
+    gmeow:useWhen "Use to find a part declaration that no data can satisfy."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid as a check of how often a part occurs in one file."@x-gmeow-english ;
+    gmeow:howToUse "Correct the smaller or the larger number from the format specification."@x-gmeow-english ;
+    logic:onClass lang:LayoutPart ;
+    logic:leftPath lang:minimumOccurs ;
+    logic:rightPath lang:maximumOccurs ;
+    logic:compareOp ">" ;
+    logic:formalizes lang:LayoutPart ;
+    logic:message "A layout part requires more occurrences than it admits." .
+
+lang:FixedExtentStatesLengthConstraint
+    a logic:GuardedImplicationConstraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "fixed extent states its length"@x-gmeow-english ;
+    skos:definition "A part with a fixed extent states the number of its octets."@x-gmeow-english ;
+    skos:scopeNote "A length beside another extent rule is not judged here."@x-gmeow-english ;
+    skos:example "ex:header lang:partExtent lang:extentFixed ; lang:extentLength \"8\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
+    gmeow:useWhen "Use to find a fixed part whose end a reader could not compute."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a part whose length another part carries."@x-gmeow-english ;
+    gmeow:howToUse "Add lang:extentLength, or select the rule that the format really uses."@x-gmeow-english ;
+    logic:onClass lang:LayoutPart ;
+    logic:trigger lang:partExtent ;
+    logic:triggerValue lang:extentFixed ;
+    logic:requires lang:extentLength ;
+    logic:formalizes lang:LayoutPart ;
+    logic:message "A layout part with a fixed extent states no length." .
+
+lang:StatedExtentNamesSourceConstraint
+    a logic:GuardedImplicationConstraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "stated extent names its source"@x-gmeow-english ;
+    skos:definition "A part whose extent is stated elsewhere names the part that states it."@x-gmeow-english ;
+    skos:scopeNote "The check covers the presence of the name. It does not show that the named part is read first."@x-gmeow-english ;
+    skos:example "ex:record lang:partExtent lang:extentStated ; lang:extentStatedBy ex:footer ."@x-gmeow-english ;
+    gmeow:useWhen "Use to find a length or offset that a reader could not locate."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a part that ends at a separator."@x-gmeow-english ;
+    gmeow:howToUse "Add lang:extentStatedBy, pointing at the prefix, index or footer."@x-gmeow-english ;
+    logic:onClass lang:LayoutPart ;
+    logic:trigger lang:partExtent ;
+    logic:triggerValue lang:extentStated ;
+    logic:requires lang:extentStatedBy ;
+    logic:formalizes lang:LayoutPart ;
+    logic:message "A layout part with a stated extent does not name the part that states it." .
+
+lang:TerminatedExtentStatesTerminatorConstraint
+    a logic:GuardedImplicationConstraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "terminated extent states its terminator"@x-gmeow-english ;
+    skos:definition "A part that runs up to a terminator states the octets of that terminator."@x-gmeow-english ;
+    skos:scopeNote "The constraint does not decide whether the last occurrence may lack the terminator."@x-gmeow-english ;
+    skos:example "ex:line lang:partExtent lang:extentTerminated ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."@x-gmeow-english ;
+    gmeow:useWhen "Use to find a separated part whose separator is not stated."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for content that shows its own end, which is lang:extentSelfDelimiting."@x-gmeow-english ;
+    gmeow:howToUse "Add lang:extentTerminator with the exact octets."@x-gmeow-english ;
+    logic:onClass lang:LayoutPart ;
+    logic:trigger lang:partExtent ;
+    logic:triggerValue lang:extentTerminated ;
+    logic:requires lang:extentTerminator ;
+    logic:formalizes lang:LayoutPart ;
+    logic:message "A layout part with a terminated extent states no terminator." .
+
+lang:RetainedTerminatorIsStatedConstraint
+    a logic:GuardedImplicationConstraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "retained terminator is stated"@x-gmeow-english ;
+    skos:definition "A part whose value ends with its terminator states the octets of that terminator."@x-gmeow-english ;
+    skos:scopeNote "The constraint checks the declaration of the part and does not inspect any value."@x-gmeow-english ;
+    skos:example "ex:line lang:partExtent lang:extentTerminatedRetained ; lang:extentTerminator \"0A\"^^xsd:hexBinary ."@x-gmeow-english ;
+    gmeow:useWhen "Use to find a part that keeps a terminator it does not state."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a terminator outside the value, which is lang:extentTerminated."@x-gmeow-english ;
+    gmeow:howToUse "Add lang:extentTerminator with the octets that end the value."@x-gmeow-english ;
+    logic:onClass lang:LayoutPart ;
+    logic:trigger lang:partExtent ;
+    logic:triggerValue lang:extentTerminatedRetained ;
+    logic:requires lang:extentTerminator ;
+    logic:formalizes lang:LayoutPart ;
+    logic:message "A layout part that retains its terminator states no terminator." .
+
+# Required paths and single values of layouts, parts and encoding rules.
+
+lang:SerializationLayout logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:layoutOf ; logic:allValuesFrom lang:SerializationForm ] .
+lang:SerializationLayout logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:layoutOf ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:SerializationForm ] .
+[ a logic:ClosureEntry ; logic:onClass lang:SerializationLayout ; logic:closureKey "https://blackcatinformatics.ca/lang/layoutOf" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+[ a logic:ClosureEntry ; logic:onClass lang:SerializationLayout ; logic:closureKey "https://blackcatinformatics.ca/lang/layoutParts" ; logic:closureValue logic:ClosedWorldClosure ] .
+lang:SerializationLayout logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:layoutParts ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+lang:SerializationLayout logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:traversalParts ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:layoutParts ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:traversalParts ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:partName ; logic:allValuesFrom xsd:string ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:partName ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:string ] .
+[ a logic:ClosureEntry ; logic:onClass lang:LayoutPart ; logic:closureKey "https://blackcatinformatics.ca/lang/partName" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:minimumOccurs ; logic:allValuesFrom xsd:nonNegativeInteger ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:minimumOccurs ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:nonNegativeInteger ] .
+[ a logic:ClosureEntry ; logic:onClass lang:LayoutPart ; logic:closureKey "https://blackcatinformatics.ca/lang/minimumOccurs" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:maximumOccurs ; logic:allValuesFrom xsd:nonNegativeInteger ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:maximumOccurs ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:nonNegativeInteger ] .
+
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:partExtent ; logic:allValuesFrom lang:ExtentRule ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:partExtent ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:ExtentRule ] .
+[ a logic:ClosureEntry ; logic:onClass lang:LayoutPart ; logic:closureKey "https://blackcatinformatics.ca/lang/partExtent" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:extentLength ; logic:allValuesFrom xsd:nonNegativeInteger ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:extentLength ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:nonNegativeInteger ] .
+
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:extentStatedBy ; logic:allValuesFrom lang:LayoutPart ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:extentStatedBy ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:LayoutPart ] .
+
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:extentTerminator ; logic:allValuesFrom xsd:hexBinary ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:extentTerminator ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:hexBinary ] .
+
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:partDisposition ; logic:allValuesFrom lang:PartDisposition ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:partDisposition ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:PartDisposition ] .
+[ a logic:ClosureEntry ; logic:onClass lang:LayoutPart ; logic:closureKey "https://blackcatinformatics.ca/lang/partDisposition" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+lang:SerializationLayout logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:unmatchedDisposition ; logic:allValuesFrom lang:PartDisposition ] .
+lang:SerializationLayout logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:unmatchedDisposition ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:PartDisposition ] .
+
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:unmatchedDisposition ; logic:allValuesFrom lang:PartDisposition ] .
+lang:LayoutPart logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:unmatchedDisposition ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:PartDisposition ] .
+
+lang:EncodingRule logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:encodingRuleOf ; logic:allValuesFrom lang:LayoutPart ] .
+lang:EncodingRule logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:encodingRuleOf ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:LayoutPart ] .
+[ a logic:ClosureEntry ; logic:onClass lang:EncodingRule ; logic:closureKey "https://blackcatinformatics.ca/lang/encodingRuleOf" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+lang:EncodingRule logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:encodedRole ; logic:allValuesFrom lang:EncodingRole ] .
+lang:EncodingRule logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:encodedRole ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:EncodingRole ] .
+[ a logic:ClosureEntry ; logic:onClass lang:EncodingRule ; logic:closureKey "https://blackcatinformatics.ca/lang/encodedRole" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+lang:EncodingRule logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:admitsEncoding ; logic:allValuesFrom lang:PhysicalEncoding ] .
+[ a logic:ClosureEntry ; logic:onClass lang:EncodingRule ; logic:closureKey "https://blackcatinformatics.ca/lang/admitsEncoding" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+lang:EncodingRule logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:emitsEncoding ; logic:allValuesFrom lang:PhysicalEncoding ] .
+lang:EncodingRule logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:emitsEncoding ; logic:maxQualifiedCardinality 1 ; logic:onClass lang:PhysicalEncoding ] .
+
+lang:EncodingRule logic:subClassOf [ a logic:Restriction ; logic:onProperty lang:whenEncoding ; logic:allValuesFrom lang:PhysicalEncoding ] .
