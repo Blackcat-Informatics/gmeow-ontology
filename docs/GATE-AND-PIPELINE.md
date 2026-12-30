@@ -685,12 +685,21 @@ accurate. **A justification that names a path appearing only in an error string
 is a false claim about the build, and P11 applies to it.**
 
 **Corollary.** Splitting a node that declares itself serial is part of the same
-rule. The explicit fixture producer and `rust-build` both depend on sync and
-run concurrently; nextest waits for both.
+rule. The explicit fixture producer depends on `sync`. `rust-build` depends on the
+fixture producer, because its `verify-wasm-codebook` prerequisite reads the selector
+manifest that only the producer publishes; without that edge the build fails in every
+tree that holds no manifest from an earlier run. nextest waits for both.
 Clippy and doctests remain independent siblings, while carrier/coherence proofs
 run inside the one nextest inventory. `rust-gate` survives as an aggregate alias
 because `AGENTS.md` references it, but the gate no longer runs it, so nothing
 executes twice.
+
+**One whole-corpus task at a time.** `test-fixtures`, `nextest`, `medium-gate` and
+`reason-verify` each hold a decoded copy of the whole corpus or bundle. Together their
+peaks can exceed what the host has free, and its memory guard then ends the gate before
+they report. The runner starts at most one of them at a time (`WHOLE_CORPUS` in
+`crates/xtask/src/main.rs`). This is an order of execution and not an edge: when one
+fails, the others still run and still give their own verdicts.
 
 The fixture handoff is a selector, not a second traversal. The producer records
 the exact action context and receipt for every test-consumed persistent leaf in

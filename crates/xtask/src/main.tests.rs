@@ -69,6 +69,11 @@ fn the_rust_lanes_are_independent_siblings() {
         );
     }
     assert_eq!(task("test-fixtures").dependencies, AFTER_SYNC);
+    assert_eq!(
+        task("rust-build").dependencies,
+        AFTER_FIXTURE_MANIFEST,
+        "rust-build admits the browser codebook through the manifest test-fixtures publishes"
+    );
     assert_eq!(task("nextest").dependencies, AFTER_TEST_FIXTURES);
     assert!(
         !CHECK_DAG
@@ -80,6 +85,38 @@ fn the_rust_lanes_are_independent_siblings() {
         !CHECK_DAG.iter().any(|task| task.name == "rust-gate"),
         "the monolithic rust-gate node must not be scheduled alongside its parts"
     );
+}
+
+/// The peaks of the tasks that hold the whole corpus must not add up on the host, and a
+/// failure of one of them must not hide the verdict of another.
+#[test]
+fn whole_corpus_tasks_run_one_at_a_time_without_blocking_each_other() {
+    let passed = BTreeSet::from(["sync"]);
+    let mut pending = CHECK_DAG
+        .iter()
+        .map(|task| task.name)
+        .filter(|name| *name != "sync")
+        .collect::<BTreeSet<_>>();
+    let corpus = |names: &[&'static str]| {
+        names
+            .iter()
+            .copied()
+            .filter(|name| WHOLE_CORPUS.contains(name))
+            .collect::<Vec<_>>()
+    };
+
+    let first = ready_tasks(&pending, &passed, &BTreeSet::new(), usize::MAX);
+    assert_eq!(corpus(&first), ["test-fixtures"]);
+    assert!(first.contains(&"validate"), "other readers start beside it");
+
+    let running = BTreeSet::from(["test-fixtures"]);
+    pending.remove("test-fixtures");
+    let beside = ready_tasks(&pending, &passed, &running, usize::MAX);
+    assert_eq!(corpus(&beside), Vec::<&str>::new());
+
+    // `test-fixtures` has ended without passing.
+    let after = ready_tasks(&pending, &passed, &BTreeSet::new(), usize::MAX);
+    assert_eq!(corpus(&after), ["medium-gate"]);
 }
 
 /// A synchronization whose diagnostics refuse the tree must not hide the tasks that read

@@ -88,6 +88,13 @@ struct Task {
     dependencies: &'static [&'static str],
 }
 
+/// The tasks that each hold a decoded copy of the whole corpus or bundle in memory.
+///
+/// The runner starts at most one of them at a time, so their peaks do not add up on
+/// the host. This is an order of execution and no dependency: a failure of one leaves
+/// the others to run. When several are ready, the first in [`CHECK_DAG`] order starts.
+const WHOLE_CORPUS: &[&str] = &["test-fixtures", "nextest", "medium-gate", "reason-verify"];
+
 /// No dependency: the task reads only authored sources, so it starts in the first
 /// scheduling wave — concurrently with `sync` itself.
 const ROOT: &[&str] = &[];
@@ -115,12 +122,16 @@ fn generated_scope() -> bool {
 }
 
 /// The task needs compiled workspace test binaries. `rust-build` itself depends on
-/// `sync` (the consumer crates' `build.rs` embeds `generated/dist/gmeow.gts`), so this
-/// edge transitively carries the generated-tree dependency as well.
+/// `sync` through `test-fixtures` (the consumer crates' `build.rs` embeds
+/// `generated/dist/gmeow.gts`), so this edge transitively carries the generated-tree
+/// dependency as well.
 const AFTER_RUST_BUILD: &[&str] = &["rust-build"];
 
-/// Corpus fixtures and test binaries have independent producers.
-/// Test runners wait for both and never invoke corpus production themselves.
+/// The task reads the selector manifest that `test-fixtures` publishes.
+const AFTER_FIXTURE_MANIFEST: &[&str] = &["test-fixtures"];
+
+/// Test runners need the compiled binaries and the produced corpus fixtures. They wait
+/// for both and never invoke corpus production themselves.
 const AFTER_TEST_FIXTURES: &[&str] = &["rust-build", "test-fixtures"];
 
 const FINAL_DEPS: &[&str] = &[
@@ -205,11 +216,14 @@ const CHECK_DAG: &[Task] = &[
     },
     // `crates/gmeow-cli/build.rs` and `crates/lsp/build.rs` resolve
     // `generated/dist/gmeow.gts` and hard-fail when it is absent, so compiling the
-    // workspace requires the materialized bundle.
+    // workspace requires the materialized bundle. The target first runs
+    // `verify-wasm-codebook`, which reads
+    // `.cache/gmeow-sync/test-fixture-manifest-v2.json`; only `test-fixtures` publishes
+    // that manifest, so the edge is to that task.
     Task {
         name: "rust-build",
         target: "rust-build",
-        dependencies: AFTER_SYNC,
+        dependencies: AFTER_FIXTURE_MANIFEST,
     },
     // The sole pre-test fixture producer. Its separately compiled executables publish
     // exact test-profile action receipts and the generated-bundle import product, read
@@ -715,6 +729,33 @@ fn plan_waves() -> Vec<Vec<&'static str>> {
     waves
 }
 
+/// The pending tasks that may start now, in [`CHECK_DAG`] order, at most `slots` of them.
+///
+/// A task is ready when every dependency passed. Of the [`WHOLE_CORPUS`] tasks at most
+/// one is running or selected.
+fn ready_tasks(
+    pending: &BTreeSet<&'static str>,
+    passed: &BTreeSet<&'static str>,
+    running: &BTreeSet<&'static str>,
+    slots: usize,
+) -> Vec<&'static str> {
+    let mut corpus_free = !running.iter().any(|name| WHOLE_CORPUS.contains(name));
+    CHECK_DAG
+        .iter()
+        .filter(|task| pending.contains(task.name))
+        .filter(|task| {
+            task.dependencies
+                .iter()
+                .all(|dependency| passed.contains(dependency))
+        })
+        .filter(|task| {
+            !WHOLE_CORPUS.contains(&task.name) || std::mem::replace(&mut corpus_free, false)
+        })
+        .map(|task| task.name)
+        .take(slots)
+        .collect()
+}
+
 fn explain_plan(jobs: usize) {
     println!(
         "xtask check plan ({} tasks, up to {jobs} concurrent)",
@@ -723,6 +764,7 @@ fn explain_plan(jobs: usize) {
     for (index, wave) in plan_waves().into_iter().enumerate() {
         println!("  wave {index}: {}", wave.join(", "));
     }
+    println!("  one at a time: {}", WHOLE_CORPUS.join(", "));
     println!("(dry run: no host gate lock taken, no task executed)");
 }
 
@@ -745,7 +787,7 @@ fn run_check(jobs: usize, timings_json: Option<&Path>) -> ExitCode {
         .iter()
         .map(|task| task.name)
         .collect::<BTreeSet<_>>();
-    let mut running: BTreeMap<&str, (Child, Instant)> = BTreeMap::new();
+    let mut running: BTreeMap<&'static str, (Child, Instant)> = BTreeMap::new();
     let mut passed = BTreeSet::new();
     let mut failed = BTreeSet::new();
     let mut timings: BTreeMap<&str, (&str, u128)> = BTreeMap::new();
@@ -768,17 +810,12 @@ fn run_check(jobs: usize, timings_json: Option<&Path>) -> ExitCode {
             eprintln!("xtask: SKIP {name} (dependency failed)");
         }
 
-        let ready = pending
-            .iter()
-            .copied()
-            .filter(|name| {
-                task(name)
-                    .dependencies
-                    .iter()
-                    .all(|dependency| passed.contains(dependency))
-            })
-            .take(jobs.saturating_sub(running.len()))
-            .collect::<Vec<_>>();
+        let ready = ready_tasks(
+            &pending,
+            &passed,
+            &running.keys().copied().collect(),
+            jobs.saturating_sub(running.len()),
+        );
         for name in ready {
             pending.remove(name);
             let spec = task(name);
