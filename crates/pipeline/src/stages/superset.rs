@@ -39,6 +39,9 @@ use std::sync::Arc;
 use bytes::Bytes;
 use purrdf::RdfDataset;
 
+use crate::stages::carrier::GRAPH_PROJECTION_LEDGER;
+use crate::stages::compile_logic::PROJECTION_REPORT_PATH;
+
 pub(crate) mod source_contracts;
 
 /// The one terminal bundle that cannot byte-contain itself: it is the only
@@ -1143,12 +1146,18 @@ impl RdfFanoutClasses {
 /// The named graph IRI for any RDF committed file under `generated/` (other than the
 /// EDOAL projections): `graph/fanout/<path-without-the-generated/-prefix>`. The
 /// producing stage attaches its graph at this IRI and the gate folds it; the mapping
-/// is an identity in both directions.
+/// is an identity in both directions. The projection report is the one exception: it
+/// ships under its public name, `graph/projection-ledger`, and is rebuilt from there.
 pub(crate) const RDF_FANOUT_NS: &str = "https://blackcatinformatics.ca/gmeow/graph/fanout/";
 
 /// `Some(graph IRI)` for an RDF committed path (`.ttl`/`.nt`/`.nq`) under
 /// `generated/`, else `None` (an opaque output, carried as a blob).
 pub(crate) fn rdf_fanout_graph_iri(committed_path: &str) -> Option<String> {
+    // The provenance lane and every report entry name the ledger graph, so the bundle
+    // carries the report once, under that name.
+    if committed_path == PROJECTION_REPORT_PATH {
+        return Some(GRAPH_PROJECTION_LEDGER.to_owned());
+    }
     let rest = committed_path.strip_prefix("generated/")?;
     if !(rest.ends_with(".ttl") || rest.ends_with(".nt") || rest.ends_with(".nq")) {
         return None;
@@ -1159,6 +1168,9 @@ pub(crate) fn rdf_fanout_graph_iri(committed_path: &str) -> Option<String> {
 /// The committed path for an RDF-fanout graph IRI — the inverse of
 /// [`rdf_fanout_graph_iri`], used by the reverse (orphan) sweep.
 pub(crate) fn rdf_fanout_path_for_graph_iri(iri: &str) -> Option<String> {
+    if iri == GRAPH_PROJECTION_LEDGER {
+        return Some(PROJECTION_REPORT_PATH.to_owned());
+    }
     iri.strip_prefix(RDF_FANOUT_NS)
         .map(|rest| format!("generated/{rest}"))
 }
@@ -1193,14 +1205,16 @@ pub(crate) fn edoal_path_for_graph_iri(iri: &str) -> Option<String> {
 }
 
 /// Every distinct RDF-reconstruction graph IRI in the bundle: the per-file EDOAL
-/// projection graphs (`…/graph/projections/…`) and the RDF-fanout graphs
-/// (`…/graph/fanout/…`). For the reverse orphan sweep.
+/// projection graphs (`…/graph/projections/…`), the RDF-fanout graphs
+/// (`…/graph/fanout/…`) and the projection ledger. For the reverse orphan sweep.
 fn reconstruction_graph_iris(dataset: &RdfDataset) -> BTreeSet<String> {
     let projections = format!("{GRAPH_NS}projections/");
     let mut out = BTreeSet::new();
     for quad in dataset.owned_quads() {
         if let Some(purrdf::RdfTerm::Iri(iri)) = &quad.graph_name
-            && (iri.starts_with(&projections) || iri.starts_with(RDF_FANOUT_NS))
+            && (iri.starts_with(&projections)
+                || iri.starts_with(RDF_FANOUT_NS)
+                || iri == GRAPH_PROJECTION_LEDGER)
         {
             out.insert(iri.clone());
         }

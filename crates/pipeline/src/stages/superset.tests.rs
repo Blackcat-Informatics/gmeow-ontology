@@ -130,6 +130,16 @@ fn quality_assessment_nt_folds_as_ntriples_via_its_own_fanout_graph() {
     );
 }
 
+/// The bundle carries the projection report once, under the public name that the
+/// provenance lane and the report entries cite, and rebuilds the file from it.
+#[test]
+fn the_projection_report_is_rebuilt_from_its_public_ledger_graph() {
+    let path = crate::stages::compile_logic::PROJECTION_REPORT_PATH;
+    let ledger = crate::stages::carrier::GRAPH_PROJECTION_LEDGER;
+    assert_eq!(rdf_fanout_graph_iri(path).as_deref(), Some(ledger));
+    assert_eq!(rdf_fanout_path_for_graph_iri(ledger).as_deref(), Some(path));
+}
+
 #[test]
 fn edoal_graph_iri_convention_is_identity_in_both_directions() {
     assert_eq!(

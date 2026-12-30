@@ -115,8 +115,8 @@ fn projection_ledger_canonicalizes_stably() {
     );
 }
 
-/// Reusing the checked report under both graph names preserves the coherence
-/// preimage and refuses an independently loaded report that disagrees.
+/// Placing the checked ledger once carries exactly the report's statements, and an
+/// independently loaded report that disagrees is refused.
 #[test]
 fn projection_report_reuse_preserves_carrier_and_rejects_a_mismatch() {
     const REPORT: &[u8] = br#"<urn:report> <urn:kind> <urn:projection> ;
@@ -156,9 +156,6 @@ fn projection_report_reuse_preserves_carrier_and_rejects_a_mismatch() {
 
     let mut separate = CarrierParts::new(&upstream);
     separate
-        .push_graph("stage-mappings", GRAPH_PROJECTION_LEDGER)
-        .expect("attach the native projection ledger");
-    separate
         .push_parsed(REPORT, "text/turtle", &report_iri)
         .expect("attach the separately parsed report");
 
@@ -166,7 +163,6 @@ fn projection_report_reuse_preserves_carrier_and_rejects_a_mismatch() {
     let selection = shared
         .select_graph_source("stage-mappings", GRAPH_PROJECTION_LEDGER)
         .expect("select the native ledger once");
-    shared.place_graph_source(selection.clone(), GRAPH_PROJECTION_LEDGER);
     check_projection_report(REPORT, &report_iri, ledger, graph, rows)
         .expect("admit the report's exact terms");
     shared.place_graph_source(selection, &report_iri);
