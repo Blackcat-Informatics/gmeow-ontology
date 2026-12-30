@@ -294,9 +294,11 @@ fn doc_card_build_renders_card_and_not_found() {
         .lines()
         .find(|l| l.starts_with("- slice: "))
         .expect("folded card must carry the owning slice (term→slice provenance)");
-    assert!(
-        !slice_line.trim_start_matches("- slice: ").trim().is_empty(),
-        "slice value must be non-blank, got {slice_line:?}"
+    // `gmeow:EntityExistence` is declared in the lifecycle slice, so its
+    // `rdfs:isDefinedBy` names that slice and the card shows its local name.
+    assert_eq!(
+        slice_line, "- slice: lifecycle",
+        "owner slice must come from the term's rdfs:isDefinedBy"
     );
     assert!(card.ends_with('\n'));
     // `gmeow:EntityExistence` genuinely has a generated Pydantic model (it

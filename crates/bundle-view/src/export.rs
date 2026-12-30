@@ -298,6 +298,22 @@ impl<'a> FoldView<'a> {
         out.into_iter().collect()
     }
 
+    /// Subjects with a `p_iri` statement in scope, id-sorted unique.
+    pub fn subjects_with_predicate(&self, p_iri: &str, scope: &str) -> Vec<usize> {
+        let Some(p_tid) = self.tid_of_iri(p_iri) else {
+            return Vec::new();
+        };
+        let mut out: BTreeSet<usize> = BTreeSet::new();
+        if let Some(idx) = self.spo.get(scope) {
+            for (&s, rows) in idx {
+                if rows.iter().any(|&(p, _)| p == p_tid) {
+                    out.insert(s);
+                }
+            }
+        }
+        out.into_iter().collect()
+    }
+
     /// Objects of `(s, p, ?)` in scope, id-sorted unique.
     pub fn objects(&self, s_tid: usize, p_iri: &str, scope: &str) -> Vec<usize> {
         let Some(p_tid) = self.tid_of_iri(p_iri) else {
@@ -822,27 +838,23 @@ fn fold_related_terms(view: &FoldView, t: usize) -> Vec<String> {
     out.into_iter().collect()
 }
 
-/// Build a `term-IRI → owning-slice-IRI` map from the `gmeow:graph/documentation`
-/// named graph (`gmeow:DocumentedTerm` ⨝ `gmeow:docOwnerSlice`, keyed by
-/// `gmeow:documents`). This is the term→slice provenance the docs generator
-/// dogfoods into the bundle (`gmeow_docs::rdf::to_gmeow_rdf`), recovered here so
-/// the folded/MCP term card carries the same slice the published docs do. Empty
-/// when the documentation graph is absent (then the card omits the slice line).
+/// Build a `term-IRI → owning-slice-IRI` map from `rdfs:isDefinedBy` in the
+/// base scope. A term is declared in exactly one slice and its `isDefinedBy`
+/// names that slice, so the term's authored declaration is the owner-slice
+/// fact the folded/MCP term card shows (the same slice the published docs
+/// report). Lookups are by term IRI, so terms without a declaration are simply
+/// absent and the card omits the slice line.
 fn fold_owner_slice_map(view: &FoldView) -> std::collections::HashMap<String, String> {
-    let documents = format!("{NAMESPACE}documents");
-    let owner_slice = format!("{NAMESPACE}docOwnerSlice");
+    let is_defined_by = format!("{RDFS}isDefinedBy");
     let mut map = std::collections::HashMap::new();
-    for s in view.subjects_by_type(&format!("{NAMESPACE}DocumentedTerm"), DOCUMENTATION_GRAPH) {
-        let (Some(iri_tid), Some(slice_tid)) = (
-            view.value(s, &documents, DOCUMENTATION_GRAPH),
-            view.value(s, &owner_slice, DOCUMENTATION_GRAPH),
-        ) else {
+    for s in view.subjects_with_predicate(&is_defined_by, DEFAULT_SCOPE) {
+        if !view.is_iri(s) {
+            continue;
+        }
+        let Some(slice_tid) = view.value(s, &is_defined_by, DEFAULT_SCOPE) else {
             continue;
         };
-        map.insert(
-            view.lex(iri_tid).to_string(),
-            view.lex(slice_tid).to_string(),
-        );
+        map.insert(view.lex(s).to_string(), view.lex(slice_tid).to_string());
     }
     map
 }
