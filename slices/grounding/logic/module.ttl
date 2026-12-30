@@ -2505,6 +2505,20 @@ logic:currency
     gmeow:howToUse "Give each tracked state exactly one duration, in days, hours, minutes or seconds, so that ages compare without a calendar."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+logic:head
+    a logic:ObjectProperty ;
+    logic:domain logic:Rule ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "head"@x-gmeow-english ;
+    skos:definition "Relates a logic:Rule to an atom that the rule derives when its body holds. Quoting the atom in a rule states a conclusion the rule can reach; it does not assert the proposition."@x-gmeow-english ;
+    skos:scopeNote "The atom is an RDF 1.2 reifier of a quoted triple term, as for logic:body. The range stays open because a reifier has no class of its own."@x-gmeow-english ;
+    skos:example "ex:ruleKnows a logic:Rule ; logic:head [ rdf:reifies <<( ex:a ex:knows ex:b )>> ] ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state what a rule concludes."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a premise, which is logic:body or logic:negatedBody, and for a fact that holds without a rule."@x-gmeow-english ;
+    gmeow:howToUse "Quote the concluded triple in a reifier, declare the subject as logic:Rule, and bind every variable of the conclusion in the body."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:body
     a logic:ObjectProperty ;
     logic:domain logic:Rule ;
@@ -17530,6 +17544,42 @@ logic:termLangMatches
     skos:definition "A language-tag introspection relation the procedural-constraint SPARQL fragment lowers to a case-insensitive FILTER ( REGEX(LANG(x), 'pattern', 'i') ) over a bound term (rather than a triple pattern). It mirrors logic:termRegex but matches against the value's LANGUAGE TAG rather than its lexical form; it binds nothing, only tests the tag against a literal pattern."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+logic:termIsIri
+    a logic:Type ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "term is IRI"@x-gmeow-english ;
+    skos:definition "An intrinsic unary relation that holds exactly for an RDF term that is an IRI. It tests the term itself and reads no typing statement about it."@x-gmeow-english ;
+    skos:scopeNote "A Skolem IRI stands for a blank node, so it does not satisfy the relation."@x-gmeow-english ;
+    skos:example "A formula testing a link target uses logic:relation logic:termIsIri and one argument carrier naming that target."@x-gmeow-english ;
+    gmeow:useWhen "Use when a bound value must be a named resource."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it as evidence that the IRI resolves or that the resource has a given class."@x-gmeow-english ;
+    gmeow:howToUse "Supply one bound term as the only argument of a logic:Formula atom."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:termIsLiteral
+    a logic:Type ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "term is literal"@x-gmeow-english ;
+    skos:definition "An intrinsic unary relation that holds exactly for an RDF term that is a literal, whatever its datatype, language tag or base direction."@x-gmeow-english ;
+    skos:scopeNote "The relation says nothing about whether the lexical form is valid for the datatype."@x-gmeow-english ;
+    skos:example "A formula testing a stored value uses logic:relation logic:termIsLiteral and one argument carrier naming that value."@x-gmeow-english ;
+    gmeow:useWhen "Use when a bound value must be data and not a resource."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a numeric check, which is logic:termIsFiniteNumeric, and for a language check, which is logic:termHasLang."@x-gmeow-english ;
+    gmeow:howToUse "Supply one bound term as the only argument of a logic:Formula atom."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:termIsBlankOrIri
+    a logic:Type ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "term is blank node or IRI"@x-gmeow-english ;
+    skos:definition "An intrinsic unary relation that holds exactly for an RDF term that is a blank node or an IRI. A literal and a triple term do not satisfy it."@x-gmeow-english ;
+    skos:scopeNote "It is the test for a value that can be the subject of a statement in every RDF 1.2 syntax."@x-gmeow-english ;
+    skos:example "A formula testing a warrant uses logic:relation logic:termIsBlankOrIri and one argument carrier naming that warrant."@x-gmeow-english ;
+    gmeow:useWhen "Use when a bound value must be a resource and may have no name."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the resource must be named; use logic:termIsIri for that."@x-gmeow-english ;
+    gmeow:howToUse "Supply one bound term as the only argument of a logic:Formula atom."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:termIsFiniteNumeric
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
@@ -17757,6 +17807,30 @@ logic:aggThreshold
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "aggregate threshold"@x-gmeow-english ;
     skos:definition "The fixed literal value the group aggregate of a logic:JoinAggregateConstraint is tested against under logic:aggComparator (e.g. 0 for ∂²=0). Always a literal: the (focus, far-endpoint) group key already consumes the far endpoint, so unlike logic:aggCompareTo there is no per-focus property right-hand side. The projected sh:SPARQLConstraint HAVING negates the comparator, because a sh:select returns the VIOLATING groups."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:termSum
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "term sum"@x-gmeow-english ;
+    skos:definition "The ternary relation used inside a reified logic:Formula to bind its first argument to the numeric sum of its second and third arguments. The procedural SPARQL lowering realizes it as BIND over an addition."@x-gmeow-english ;
+    skos:scopeNote "The result comes first and must be a fresh variable, so a stored total is compared with it by a separate comparison atom."@x-gmeow-english ;
+    skos:example "A formula binds the variable s with logic:termSum over s, p and q, then tests s against a stored dimension count with logic:termDistinct."@x-gmeow-english ;
+    gmeow:useWhen "Use when a constraint must derive a total before comparing it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it as a stored statement that three resources are in a sum relation, and avoid passing an already bound variable as the result."@x-gmeow-english ;
+    gmeow:howToUse "Place the fresh result variable at index zero and the two summed terms at indices one and two."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:transitiveReach
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "transitive reach"@x-gmeow-english ;
+    skos:definition "The ternary relation used inside a reified logic:Formula to test whether its third argument is reached from its first by one or more steps along the property named by its second. The procedural SPARQL lowering realizes it as a one-or-more property path."@x-gmeow-english ;
+    skos:scopeNote "At least one step is required, so a resource reaches itself only through a cycle. The property itself is not declared transitive."@x-gmeow-english ;
+    skos:example "A constraint refuses a dependency cycle by negating logic:transitiveReach from a record to itself along the dependency property."@x-gmeow-english ;
+    gmeow:useWhen "Use when a constraint follows a chain of unknown length, such as a cycle check."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a single step, which is an atom over the property itself, and for a zero-length path."@x-gmeow-english ;
+    gmeow:howToUse "Place the start at index zero, the property IRI at index one and the target at index two."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:termEqual
