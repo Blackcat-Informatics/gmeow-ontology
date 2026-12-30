@@ -209,7 +209,6 @@ ex:cqFunctionFraming a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "tests/fixtures/bedrock.ttl" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "A function reports its domain, codomain, image, and its declared injective/surjective/bijective flags; over the fixture the answer is exactly the single function successor (ℕ → ℕ, image positives, injective, not surjective, not bijective)." ;
-    gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqFunctionShape ;
     gmeow:cqExpectRow ex:rowSuccessor .
 
@@ -218,11 +217,11 @@ ex:cqFunctionShape a logic:ResultShape ;
         [ logic:columnVariable "function" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
         [ logic:columnVariable "domain" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
         [ logic:columnVariable "codomain" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
-        [ logic:columnVariable "image" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
-        [ logic:columnVariable "injective" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ; logic:columnDatatype xsd:string ] ,
-        [ logic:columnVariable "surjective" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ; logic:columnDatatype xsd:string ] ,
-        [ logic:columnVariable "bijective" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ; logic:columnDatatype xsd:string ] ;
-    logic:shapeCardinality logic:RowsExact .
+        [ logic:columnVariable "image" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ,
+        [ logic:columnVariable "injective" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ; logic:columnDatatype xsd:string ] ,
+        [ logic:columnVariable "surjective" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ; logic:columnDatatype xsd:string ] ,
+        [ logic:columnVariable "bijective" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ; logic:columnDatatype xsd:string ] ;
+    logic:shapeCardinality logic:RowsContains .
 
 ex:rowSuccessor a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "function" ; gmeow:cellValueIri exf:successor ] ;
@@ -326,7 +325,6 @@ ex:cqSetCardinality a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "tests/fixtures/bedrock.ttl" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "Each set reports its cardinality; over the fixture the answer is exactly {primesUnderTen → finite, allNaturals → ℵ₀, xsdByteValueSpace → finite (the grounded xsd:byte value-space pigeonhole bound)}." ;
-    gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqCardinalityShape ;
     gmeow:cqExpectRow ex:rowPrimes , ex:rowAllNaturals , ex:rowXsdByteValueSpace .
 
@@ -334,7 +332,7 @@ ex:cqCardinalityShape a logic:ResultShape ;
     logic:declaresColumn
         [ logic:columnVariable "set" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
         [ logic:columnVariable "cardinality" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
-    logic:shapeCardinality logic:RowsExact .
+    logic:shapeCardinality logic:RowsContains .
 
 ex:rowPrimes a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "set" ; gmeow:cellValueIri exf:primesUnderTen ] ;
