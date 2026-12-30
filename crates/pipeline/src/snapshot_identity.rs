@@ -21,6 +21,7 @@ use std::sync::Arc;
 use gmeow_action_cache::content_digest;
 use purrdf::{PipelineBundle, RdfDataset, TermId, TermRef};
 use purrdf_hash::Domain;
+use purrdf_hash::fixed::FixedState;
 
 use crate::bundle::PipelineHandle;
 use crate::error::CarrierDigest;
@@ -141,7 +142,7 @@ type RowGroup<'a> = (Option<&'a str>, &'a str, &'a str);
 /// subject is an annotation unless its group is listed here, so the document and this
 /// list together determine the role of every row. A role outside that rule is refused.
 fn ordinary_reifier_rows(dataset: &RdfDataset) -> Result<Vec<RowGroup<'_>>, gmeow_errors::Diag> {
-    let reifiers: HashSet<(Option<TermId>, TermId)> = dataset
+    let reifiers: HashSet<(Option<TermId>, TermId), FixedState> = dataset
         .reifiers_with_graph()
         .map(|(reifier, _, graph)| (graph, reifier))
         .collect();
@@ -150,7 +151,7 @@ fn ordinary_reifier_rows(dataset: &RdfDataset) -> Result<Vec<RowGroup<'_>>, gmeo
         Some(predicate) == reifies && matches!(dataset.resolve(object), TermRef::Triple { .. })
     };
 
-    let mut annotated: HashSet<(Option<TermId>, TermId, TermId)> = HashSet::new();
+    let mut annotated: HashSet<(Option<TermId>, TermId, TermId), FixedState> = HashSet::default();
     for (reifier, predicate, object, graph) in dataset.annotations_with_graph() {
         if spells_binding(predicate, object) {
             return Err(refused("an annotation that spells a reifier binding"));

@@ -14,9 +14,6 @@
 //! chase with hundreds of typed instances across many worlds — the workload
 //! needed to measure any multi-world or within-stratum parallelization benefit.
 
-#[path = "../../../bench/harness.rs"]
-mod harness;
-
 use std::fs;
 
 use gmeow_logic::foundation::{AntiRigidityPolicy, evaluate};
@@ -169,4 +166,4 @@ fn bench_foundation_large(c: &mut Bench) {
     group.finish();
 }
 
-harness::benchmark_main!(bench_foundation, bench_foundation_large);
+gmeow_bench_main::benchmark_main!(bench_foundation, bench_foundation_large);

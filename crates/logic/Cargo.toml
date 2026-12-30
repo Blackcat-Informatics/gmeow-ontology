@@ -142,6 +142,8 @@ serde_json.workspace = true
 insta = { workspace = true, features = ["json"] }
 # Native wall-clock benchmark harness.
 thin-rust-testkit.workspace = true
+# The one `main` of the wall-clock benches: a filter that matches nothing fails.
+gmeow-bench-main.workspace = true
 # Harness-only allocator accounting for the OWL-RL oracle scan. This dependency
 # installs no allocator itself; the dedicated bench binary opts in explicitly.
 gmeow-cost-measure = { path = "../cost-measure" }

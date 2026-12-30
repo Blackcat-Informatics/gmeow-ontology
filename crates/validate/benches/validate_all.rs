@@ -13,9 +13,6 @@
 //! Measured: end-to-end `ValidationRun::run` over the per-file path with 8
 //! synthetic Turtle files (a realistic small-to-medium slice count).
 
-#[path = "../../../bench/harness.rs"]
-mod harness;
-
 use std::collections::{BTreeSet, HashSet};
 use std::path::PathBuf;
 
@@ -119,4 +116,4 @@ fn bench_validate_all(c: &mut Bench) {
     group.finish();
 }
 
-harness::benchmark_main!(bench_validate_all);
+gmeow_bench_main::benchmark_main!(bench_validate_all);

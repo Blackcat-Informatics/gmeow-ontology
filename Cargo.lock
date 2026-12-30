@@ -1164,6 +1164,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "gmeow-bench-main"
+version = "0.4.0"
+dependencies = [
+ "thin-rust-testkit",
+]
+
+[[package]]
 name = "gmeow-browser-host"
 version = "0.4.0"
 dependencies = [
@@ -1543,6 +1550,7 @@ dependencies = [
  "ciborium",
  "foldhash",
  "gmeow-action-cache",
+ "gmeow-bench-main",
  "gmeow-build-inputs",
  "gmeow-bundle-import",
  "gmeow-cost-measure",
@@ -1939,6 +1947,7 @@ version = "0.4.0"
 dependencies = [
  "gmeow-action-cache",
  "gmeow-affect-ingest",
+ "gmeow-bench-main",
  "gmeow-build-inputs",
  "gmeow-bundle-import",
  "gmeow-cost-measure",

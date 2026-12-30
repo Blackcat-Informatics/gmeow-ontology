@@ -14,9 +14,6 @@
 //!   transitive-closure step is the dominant cost there). The DAG is acyclic so
 //!   `read_from_world` does not reject it as an entrenchment cycle.
 
-#[path = "../../../bench/harness.rs"]
-mod harness;
-
 use std::collections::BTreeMap;
 
 use gmeow_logic::certify::tarjan_scc;
@@ -106,4 +103,4 @@ fn bench_closure(c: &mut Bench) {
     group.finish();
 }
 
-harness::benchmark_main!(bench_tarjan, bench_closure);
+gmeow_bench_main::benchmark_main!(bench_tarjan, bench_closure);

@@ -24,9 +24,6 @@
 //! only the reduct fixpoint materialization — the code path the SoA index is designed
 //! to accelerate.
 
-#[path = "../../../bench/harness.rs"]
-mod harness;
-
 use gmeow_logic::store::WorldStore;
 use gmeow_logic::wellfounded::bench_wf_materialize;
 use gmeow_logic_compile::ir::{ContextualScope, LogicAxiom, LogicProgram, LogicRule};
@@ -125,4 +122,4 @@ fn bench_reduct(c: &mut Bench) {
     group.finish();
 }
 
-harness::benchmark_main!(bench_reduct);
+gmeow_bench_main::benchmark_main!(bench_reduct);

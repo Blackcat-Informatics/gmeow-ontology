@@ -1085,7 +1085,7 @@ pub enum LogicCommands {
     /// Compile logic: vocabulary → IR → canonical artifact + projections.
     Compile = "compile" {
         check: bool => ["check";],
-        mode: Option<String> => ["mode"; checked(dev_logic::check_mode)],
+        mode: Option<String> => ["mode"; checked(|mode| dev_logic::check_mode(mode).map_err(|error| error.to_string()))],
     },
     /// Inspect the prepared native canon in a produced bundle without executing it.
     PreparedCanon = "prepared-canon" {

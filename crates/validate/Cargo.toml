@@ -116,6 +116,8 @@ serde_json.workspace = true
 purrdf-ed25519.workspace = true
 # Acceleration-program baselines (Phase 0); light feature set, see crates/logic.
 thin-rust-testkit.workspace = true
+# The one `main` of the wall-clock benches: a filter that matches nothing fails.
+gmeow-bench-main.workspace = true
 # Hermetic temp slices trees for the S6a merged-SHACL Merkle key integration test.
 tempfile.workspace = true
 # Snapshot goldens for the constitution parity regression test.

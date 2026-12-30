@@ -24,6 +24,8 @@ members = [
     # the future maint harness bin — NEVER by gmeow-cli, since its
     # #[global_allocator] is process-global.
     "crates/cost-measure",
+    # The shared `main` of the wall-clock bench targets. Dev-dependency only.
+    "crates/bench-main",
     "crates/errors",
     # Dependency-leaf action cache: canonical keys, immutable receipts/blobs,
     # cross-process election, and bounded reachability GC shared by pipeline/docs.
@@ -263,6 +265,7 @@ thin-rust-error = { version = "0.1.0", default-features = false }
 # Harness-scoped allocation accounting. Keeping the path here makes the workspace
 # the single dependency authority while individual crates retain dev-only scope.
 gmeow-cost-measure = { path = "crates/cost-measure" }
+gmeow-bench-main = { path = "crates/bench-main" }
 
 # --- Third-party dependencies: ONE declaration site each -----------------------
 # Every member crate inherits these with `<dep>.workspace = true` and never
