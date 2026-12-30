@@ -1,10 +1,11 @@
 # Competency question: "What is the cardinality of each set?"  This exercises the
 # cardinality vocabulary — finite counts, ℵ₀, and the continuum. Over the fixture the
-# answer is {primesUnderTen → finite, allNaturals → ℵ₀}.
+# answer is {primesUnderTen → finite, allNaturals → ℵ₀, xsdByteValueSpace → finite}; the
+# grounded xsdByteValueSpace is the one math: subject the answer includes.
 PREFIX math: <https://blackcatinformatics.ca/math/>
 
 SELECT ?set ?cardinality WHERE {
     ?set math:hasCardinality ?cardinality .
-    FILTER(STRSTARTS(STR(?set), "http://example.org/math/"))
+    FILTER(STRSTARTS(STR(?set), "http://example.org/math/") || ?set = math:xsdByteValueSpace)
 }
 ORDER BY ?set
