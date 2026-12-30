@@ -20,5 +20,6 @@ SELECT ?function ?domain ?codomain ?image ?injective ?surjective ?bijective WHER
     BIND(STR(?injRaw) AS ?injective)
     BIND(STR(?surjRaw) AS ?surjective)
     BIND(STR(?bijRaw) AS ?bijective)
+    FILTER(STRSTARTS(STR(?function), "http://example.org/math/"))
 }
 ORDER BY ?function
