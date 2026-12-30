@@ -11,4 +11,4 @@
 command = "build"
 package = "gmeow-dev-cli"
 profile = "pipeline"
-largest_unit_gib = 10
+largest_unit_gib = 22
