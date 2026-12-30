@@ -524,7 +524,7 @@ jobs:
   producer:
     needs: [generation]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     outputs:
       bundle_digest: ${{ steps.digest.outputs.sha256 }}
     steps:
