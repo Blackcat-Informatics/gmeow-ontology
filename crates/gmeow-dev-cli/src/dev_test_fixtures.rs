@@ -3,7 +3,7 @@
 
 //! Strict producer/consumer boundary for corpus-backed test fixtures.
 //!
-//! Production uses the authenticated O3/full-LTO `gmeow-dev` executable. Test
+//! Production uses the authenticated O3/thin-LTO `gmeow-dev` executable. Test
 //! binaries independently consume its selected receipts, even across Cargo profiles.
 
 use std::collections::BTreeMap;

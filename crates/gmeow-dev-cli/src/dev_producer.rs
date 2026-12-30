@@ -160,7 +160,7 @@ pub(crate) fn admit() -> gmeow_errors::Result<()> {
     let fail = |error: String| -> Diag { gmeow_dev_support::error::sync(error) };
     let contract = gmeow_pipeline::cache::PRODUCER_BUILD_CONTRACT;
     if contract.len() != 64 || !contract.bytes().all(|b| b.is_ascii_hexdigit()) {
-        return Err(fail("this executable is a test/debug build, not an admitted O3/full-LTO producer; run make producer-build".into()));
+        return Err(fail("this executable is a test/debug build, not an admitted O3/thin-LTO producer; run make producer-build".into()));
     }
     let executable = std::env::current_exe().map_err(|e| fail(e.to_string()))?;
     let receipt = ExecutableReceipt::read(&executable.with_extension("receipt.json"))

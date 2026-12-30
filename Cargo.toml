@@ -427,11 +427,13 @@ lto = "thin"
 strip = "symbols"
 
 # Corpus production has its own executable lineage. Runtime checks remain enabled
-# for workspace crates; tests keep their separate O3, non-LTO build.
+# for workspace crates; tests keep their separate O3, non-LTO build. Thin LTO is the
+# admitted link: the fat-LTO link of this closure was measured at 21.1 GiB of peak
+# RSS over 2 h 23 min, against 7.37 GB for the thin-LTO release build.
 [profile.pipeline]
 inherits = "release"
 opt-level = 3
-lto = "fat"
+lto = "thin"
 codegen-units = 1
 incremental = false
 debug = false

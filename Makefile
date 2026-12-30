@@ -379,7 +379,7 @@ lsp-release: ## Build the gmeow-lsp release binary and stage it into dist/bin/ w
 	cp $(CARGO_TARGET_DIR)/release/gmeow-lsp dist/bin/gmeow-lsp
 	@echo "gmeow-lsp release binary staged at dist/bin/gmeow-lsp"
 
-producer-build: ## Build and authenticate the O3/full-LTO producer independently of test/debug builds.
+producer-build: ## Build and authenticate the O3/thin-LTO producer independently of test/debug builds.
 	cargo xtask producer build
 
 producer-verify: ## Authenticate the staged producer against the current build recipe without compiling it.
@@ -1306,7 +1306,7 @@ maint-lang-corpus-sweeps: rust-build ## Round-trip a real UD treebank and OntoLe
 	cargo nextest run --run-ignored all -p gmeow-lang-bridge \
 	  -E 'test(maint_conllu_treebank_sweep) | test(maint_lexicon_extract_sweep)'
 
-maint-docs-measure-determinism: ## Verify two independent in-memory documentation productions and their size accounting (the print PDF is read from dist/ and checked against the source) with the admitted O3/full-LTO producer.
+maint-docs-measure-determinism: ## Verify two independent in-memory documentation productions and their size accounting (the print PDF is read from dist/ and checked against the source) with the admitted O3/thin-LTO producer.
 	@# The measurement takes the PDF as recorded, so the PDF compiler verifies it first:
 	@# `docs-finish SYNC_MODE=check` runs docs-print-pdf --check (record compiler digest, input key, PDF digest; the compiler itself is not admitted).
 	$(MAKE) docs-finish SYNC_MODE=check
@@ -1446,7 +1446,7 @@ maint-conformance-bless: ## Refresh the expected outputs of the named conformanc
 maint-refresh-reviewed-coverage-golden: ## Refresh the deterministic reviewed-translation coverage golden from all live slice catalogs.
 	cargo run -p gmeow-docs-model --example refresh-reviewed-coverage-golden
 
-maint-refresh-describe-witness: ## Refresh the verified explorer description attestation using O3/full LTO.
+maint-refresh-describe-witness: ## Refresh the verified explorer description attestation using O3/thin LTO.
 	cargo run --profile pipeline -p gmeow-mcp --example refresh-witness-describe
 
 maint-refresh-validate-asset: validate-wasm-pkg-test ## Re-vendor the gmeow-validate-wasm engine into crates/docs/assets/validate/ and re-pin its BLAKE3 manifest (only after the Node native↔wasm parity lane passes).
@@ -1555,7 +1555,7 @@ maint-bench-engines: ## (maintainer) Native benchmark over the committed mini co
 	  echo "✓ deterministic descriptors are byte-identical and total allocations remain in band ($$(wc -c < "$$tmpdir/cost-1.json")-byte artifact)"
 
 .PHONY: maint-cl-ingest-fixture
-maint-cl-ingest-fixture: ## (maintainer) Produce the committed CLIF ingestion fixture from its canonical logic source with O3/full LTO.
+maint-cl-ingest-fixture: ## (maintainer) Produce the committed CLIF ingestion fixture from its canonical logic source with O3/thin LTO.
 	CFLAGS=-O3 CXXFLAGS=-O3 cargo run --locked --profile pipeline -p gmeow-logic-compile --example cl_ingest_fixture -- \
 	  conformance/logic/cl-ingest/sample-kb.logic.ttl conformance/logic/cl-ingest/sample-kb.clif \
 	  https://example.org/cl-ingest/genealogy/kb

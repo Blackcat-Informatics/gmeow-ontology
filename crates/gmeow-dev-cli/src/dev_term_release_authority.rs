@@ -6,7 +6,7 @@
 //! Ordinary synchronization consumes this evidence and never rewrites it. The
 //! normal mode advances an existing accepted release boundary; `--bootstrap` is
 //! only for the repository's one-time initial authority and refuses an overwrite.
-//! The CLI authenticates its O3/full-LTO producer before dispatching this command.
+//! The CLI authenticates its O3/thin-LTO producer before dispatching this command.
 
 /// Compute and publish the selected checkout's accepted release authority.
 ///

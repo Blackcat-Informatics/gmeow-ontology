@@ -798,7 +798,7 @@ of registration, every panic is reported by contract name, and explicit ignored
 or expected-panic tests retain libtest semantics. The explorer witness compares
 an independent direct renderer with the public query route over that one dataset.
 
-Corpus production uses the dedicated `pipeline` Cargo profile: O3, full LTO,
+Corpus production uses the dedicated `pipeline` Cargo profile: O3, thin LTO,
 one codegen unit, no incremental compilation or debug information, and workspace
 debug assertions and overflow checks enabled. Dependency runtime checks retain
 their existing policy. Native C/C++ runtime dependencies use O3 too.

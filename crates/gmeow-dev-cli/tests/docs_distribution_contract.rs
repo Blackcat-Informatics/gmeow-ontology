@@ -901,7 +901,7 @@ fn docs_package_rejects_a_test_executable_before_writing_assets() {
         .assert()
         .code(1)
         .stderr(predicates::str::contains(
-            "test/debug build, not an admitted O3/full-LTO producer",
+            "test/debug build, not an admitted O3/thin-LTO producer",
         ));
     for name in [
         "gmeow-docs.tar",

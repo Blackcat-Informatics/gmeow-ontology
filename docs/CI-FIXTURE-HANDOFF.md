@@ -3,7 +3,7 @@
 
 # CI fixture production and transfer
 
-Corpus production uses the authenticated O3/full-LTO producer. Test compilation
+Corpus production uses the authenticated O3/thin-LTO producer. Test compilation
 starts independently and cannot produce corpus fixtures. The hosted lane runs two cold
 generations on pushes to `main`, on the nightly schedule and on pull requests labelled
 `generation`; neither generation restores an action cache. Each independent `generation`

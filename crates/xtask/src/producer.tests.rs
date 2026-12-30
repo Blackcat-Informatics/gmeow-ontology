@@ -220,7 +220,7 @@ fn runtime_unit(workspace: bool) -> CompilationUnit {
         profile: Object::new()
             .with("name", "pipeline")
             .with("opt_level", "3")
-            .with("lto", "fat")
+            .with("lto", "thin")
             .with("codegen_units", 1)
             .with("debuginfo", 0)
             .with("incremental", false)
@@ -512,7 +512,7 @@ fn runtime_dependency_policy_is_checked_transitively() {
     validate_units(&[root.clone(), dependency.clone()], &[0]).expect("admitted");
     for (key, weakened) in [
         ("opt_level", Value::from("2")),
-        ("lto", Value::from("thin")),
+        ("lto", Value::from("off")),
         ("codegen_units", Value::from(16)),
         ("debuginfo", Value::from(1)),
         ("incremental", Value::from(true)),

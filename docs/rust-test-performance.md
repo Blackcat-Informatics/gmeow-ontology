@@ -63,7 +63,7 @@ runaway termination remain hard failures.
 A numerical repository-wide speedup claim uses paired production-path samples;
 implementation acceptance does not require such a claim or historical comparison.
 Record conversion removal, fusion, incremental reuse and scheduling separately on
-the O3/full-LTO producer, including elapsed time, peak memory and intermediate bytes.
+the O3/thin-LTO producer, including elapsed time, peak memory and intermediate bytes.
 Both independent cold CI generations and exact output agreement remain required.
 When publishing a numerical comparison, record five baseline and five candidate
 samples when the runner population is available, and never report a conclusion from

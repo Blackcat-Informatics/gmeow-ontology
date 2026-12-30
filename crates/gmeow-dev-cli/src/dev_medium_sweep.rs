@@ -3,7 +3,7 @@
 
 //! Authenticated `gmeow-dev medium-sweep` and `medium-seed` maintenance commands.
 //!
-//! The CLI admits its O3/full-LTO producer before dispatching either command.
+//! The CLI admits its O3/thin-LTO producer before dispatching either command.
 //!
 //! It runs the real DAG once, then the full `(strategy × target length)` grid per
 //! MEASURABLE declared dictionary plus the global `(codec × level)` grid, and writes

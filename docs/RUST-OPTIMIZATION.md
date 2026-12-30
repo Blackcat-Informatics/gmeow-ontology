@@ -27,7 +27,7 @@ Rust-first / Python-surface boundary.
 - Do not restore debug symbols in local dev/test builds. Full debug-symbol trees
   are banned because they produce tens of GB of useless artifacts per worktree.
 - Keep build-memory measurements in the optimization evidence. The dedicated
-  producer pays the full-LTO build cost once per admitted recipe; keep its
+  producer pays the thin-LTO build cost once per admitted recipe; keep its
   compilation separate from the test and debugging profiles.
 
 ## Measurement Rules
@@ -163,7 +163,7 @@ GMEOW's canonical projection allocations, allocator overhead or process RSS.
 Retained payload includes the shared base for each binding, and Core/query adapters
 may also share storage. Do not sum those charges as resident memory. Pair these
 observations with separately scoped peak-memory measurements on the authenticated
-O3/full-LTO producer. They explain conversion removal and reuse; they cannot stand
+O3/thin-LTO producer. They explain conversion removal and reuse; they cannot stand
 in for fusion or scheduling measurements, semantic certificates, or output parity.
 
 ## Preferred Rust Optimization Shapes
@@ -405,7 +405,7 @@ The existing profile layout is part of the optimization surface:
   disable debug symbols, strip residual symbols, and use `opt-level = 3` for both
   first-party crates and dependencies. Dependency runtime checks remain off; workspace
   crates retain them. This is the measured checks-on O3 contract, not release mode.
-- The repository producer uses `profile.pipeline`: O3, full (fat) LTO, one codegen
+- The repository producer uses `profile.pipeline`: O3, thin LTO, one codegen
   unit, no incremental compilation, and no debug symbols. Workspace assertions and
   overflow checks remain enabled; dependency checks retain their existing policy.
   Its native C/C++ dependencies also compile at O3. `make producer-build` admits the

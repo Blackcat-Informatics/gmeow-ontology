@@ -1127,7 +1127,7 @@ fn validate_units(units: &[CompilationUnit], roots: &[usize]) -> Result<()> {
         let expected_checks = workspace;
         if profile["name"] != "pipeline"
             || profile["opt_level"] != "3"
-            || profile["lto"] != "fat"
+            || profile["lto"] != "thin"
             || profile["codegen_units"] != 1
             || profile["debuginfo"] != 0
             || profile["incremental"] != false

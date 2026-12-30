@@ -60,7 +60,7 @@ fn recipe(root: &Path) -> ExecutableRecipe {
                 mode: "build".into(),
                 platform: None,
                 features: vec!["selected feature é中😀".into()],
-                profile: json::record::read_document(r#"{"codegen_units":1,"debug_assertions":true,"debuginfo":0,"incremental":false,"lto":"fat","observations":[null,18446744073709551615,"escape\n\"\\ é中😀"],"opt_level":"3","overflow_checks":true}"#.as_bytes()).unwrap(),
+                profile: json::record::read_document(r#"{"codegen_units":1,"debug_assertions":true,"debuginfo":0,"incremental":false,"lto":"thin","observations":[null,18446744073709551615,"escape\n\"\\ é中😀"],"opt_level":"3","overflow_checks":true}"#.as_bytes()).unwrap(),
                 dependencies: vec![],
             },
             CompilationUnit {
