@@ -32994,3 +32994,171 @@ msgstr "不要用于动作适用之前必须满足的条件，那应使用 logic
 msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Add one edge for each independent addition and declare every added step as a logic:ActionSchema."
 msgstr "为每项独立的附加内容添加一条边，并将每个附加步骤声明为 logic:ActionSchema。"
+
+msgctxt "https://blackcatinformatics.ca/logic/head|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "head"
+msgstr "头部"
+
+msgctxt "https://blackcatinformatics.ca/logic/head|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Rule to an atom that the rule derives when its body holds. Quoting the atom in a rule states a conclusion the rule can reach; it does not assert the proposition."
+msgstr "将 logic:Rule 关联到规则主体成立时所推导的原子。在规则中引用该原子是陈述规则可以得出的结论，而不是断言该命题。"
+
+msgctxt "https://blackcatinformatics.ca/logic/head|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The atom is an RDF 1.2 reifier of a quoted triple term, as for logic:body. The range stays open because a reifier has no class of its own."
+msgstr "该原子是所引用三元组项的 RDF 1.2 具体化节点，与 logic:body 相同。值域保持开放，因为具体化节点没有自己的类。"
+
+msgctxt "https://blackcatinformatics.ca/logic/head|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ruleKnows a logic:Rule ; logic:head [ rdf:reifies <<( ex:a ex:knows ex:b )>> ] ."
+msgstr "ex:ruleKnows a logic:Rule ; logic:head [ rdf:reifies <<( ex:a ex:knows ex:b )>> ] ."
+
+msgctxt "https://blackcatinformatics.ca/logic/head|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state what a rule concludes."
+msgstr "用于陈述规则的结论。"
+
+msgctxt "https://blackcatinformatics.ca/logic/head|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a premise, which is logic:body or logic:negatedBody, and for a fact that holds without a rule."
+msgstr "不要用于前提，那应使用 logic:body 或 logic:negatedBody；也不要用于无需规则即成立的事实。"
+
+msgctxt "https://blackcatinformatics.ca/logic/head|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Quote the concluded triple in a reifier, declare the subject as logic:Rule, and bind every variable of the conclusion in the body."
+msgstr "在具体化节点中引用所得出的三元组，将主语声明为 logic:Rule，并在主体中绑定结论的每个变量。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term is IRI"
+msgstr "词项是 IRI"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An intrinsic unary relation that holds exactly for an RDF term that is an IRI. It tests the term itself and reads no typing statement about it."
+msgstr "内建一元关系，恰好对本身是 IRI 的 RDF 词项成立。它检验词项本身，不读取关于该词项的任何类型陈述。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A Skolem IRI stands for a blank node, so it does not satisfy the relation."
+msgstr "Skolem IRI 代表空白节点，因此不满足该关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|http://www.w3.org/2004/02/skos/core#example"
+msgid "A formula testing a link target uses logic:relation logic:termIsIri and one argument carrier naming that target."
+msgstr "检验链接目标的公式使用 logic:relation logic:termIsIri，并以一个参数载体指明该目标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a bound value must be a named resource."
+msgstr "当已绑定的值必须是具名资源时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as evidence that the IRI resolves or that the resource has a given class."
+msgstr "不要把它当作该 IRI 可解析或该资源属于某个类的证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one bound term as the only argument of a logic:Formula atom."
+msgstr "以一个已绑定词项作为 logic:Formula 原子的唯一参数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term is literal"
+msgstr "词项是字面量"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An intrinsic unary relation that holds exactly for an RDF term that is a literal, whatever its datatype, language tag or base direction."
+msgstr "内建一元关系，恰好对本身是字面量的 RDF 词项成立，不论其数据类型、语言标签或基本方向。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation says nothing about whether the lexical form is valid for the datatype."
+msgstr "该关系不说明词法形式对其数据类型是否有效。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|http://www.w3.org/2004/02/skos/core#example"
+msgid "A formula testing a stored value uses logic:relation logic:termIsLiteral and one argument carrier naming that value."
+msgstr "检验存储值的公式使用 logic:relation logic:termIsLiteral，并以一个参数载体指明该值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a bound value must be data and not a resource."
+msgstr "当已绑定的值必须是数据而不是资源时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a numeric check, which is logic:termIsFiniteNumeric, and for a language check, which is logic:termHasLang."
+msgstr "不要用于数值检验，那应使用 logic:termIsFiniteNumeric；也不要用于语言检验，那应使用 logic:termHasLang。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one bound term as the only argument of a logic:Formula atom."
+msgstr "以一个已绑定词项作为 logic:Formula 原子的唯一参数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term is blank node or IRI"
+msgstr "词项是空白节点或 IRI"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An intrinsic unary relation that holds exactly for an RDF term that is a blank node or an IRI. A literal and a triple term do not satisfy it."
+msgstr "内建一元关系，恰好对本身是空白节点或 IRI 的 RDF 词项成立。字面量和三元组项不满足该关系。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is the test for a value that can be the subject of a statement in every RDF 1.2 syntax."
+msgstr "它检验某个值能否在每种 RDF 1.2 语法中充当陈述的主语。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|http://www.w3.org/2004/02/skos/core#example"
+msgid "A formula testing a warrant uses logic:relation logic:termIsBlankOrIri and one argument carrier naming that warrant."
+msgstr "检验依据的公式使用 logic:relation logic:termIsBlankOrIri，并以一个参数载体指明该依据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a bound value must be a resource and may have no name."
+msgstr "当已绑定的值必须是资源且可以没有名称时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the resource must be named; use logic:termIsIri for that."
+msgstr "当资源必须具名时不要使用；此时应使用 logic:termIsIri。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one bound term as the only argument of a logic:Formula atom."
+msgstr "以一个已绑定词项作为 logic:Formula 原子的唯一参数。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term sum"
+msgstr "词项之和"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ternary relation used inside a reified logic:Formula to bind its first argument to the numeric sum of its second and third arguments. The procedural SPARQL lowering realizes it as BIND over an addition."
+msgstr "用于具体化 logic:Formula 的三元关系，将第一个参数绑定为第二个与第三个参数的数值之和。过程式 SPARQL 降低以对加法的 BIND 实现它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The result comes first and must be a fresh variable, so a stored total is compared with it by a separate comparison atom."
+msgstr "结果位于首位且必须是全新变量，因此存储的总数要由单独的比较原子与它比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|http://www.w3.org/2004/02/skos/core#example"
+msgid "A formula binds the variable s with logic:termSum over s, p and q, then tests s against a stored dimension count with logic:termDistinct."
+msgstr "公式先以 logic:termSum 对 s、p 和 q 绑定变量 s，再以 logic:termDistinct 将 s 与存储的维数比较。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a constraint must derive a total before comparing it."
+msgstr "当约束必须先求出总数再进行比较时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as a stored statement that three resources are in a sum relation, and avoid passing an already bound variable as the result."
+msgstr "不要把它当作三个资源处于求和关系的存储陈述，也不要把已绑定的变量作为结果传入。"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the fresh result variable at index zero and the two summed terms at indices one and two."
+msgstr "把全新的结果变量放在索引零处，把两个加数放在索引一和索引二处。"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transitive reach"
+msgstr "传递可达"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ternary relation used inside a reified logic:Formula to test whether its third argument is reached from its first by one or more steps along the property named by its second. The procedural SPARQL lowering realizes it as a one-or-more property path."
+msgstr "用于具体化 logic:Formula 的三元关系，检验能否从第一个参数出发，沿第二个参数所指明的属性经一步或多步到达第三个参数。过程式 SPARQL 降低以一步或多步属性路径实现它。"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "At least one step is required, so a resource reaches itself only through a cycle. The property itself is not declared transitive."
+msgstr "至少需要一步，因此资源只有经由环路才能到达自身。该属性本身并未被声明为传递属性。"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|http://www.w3.org/2004/02/skos/core#example"
+msgid "A constraint refuses a dependency cycle by negating logic:transitiveReach from a record to itself along the dependency property."
+msgstr "约束通过否定某记录沿依赖属性到自身的 logic:transitiveReach 来拒绝依赖环路。"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a constraint follows a chain of unknown length, such as a cycle check."
+msgstr "当约束沿未知长度的链行进时使用，例如环路检查。"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a single step, which is an atom over the property itself, and for a zero-length path."
+msgstr "不要用于单步情形，那是关于该属性本身的原子；也不要用于零长度路径。"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the start at index zero, the property IRI at index one and the target at index two."
+msgstr "把起点放在索引零处，把属性 IRI 放在索引一处，把目标放在索引二处。"

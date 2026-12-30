@@ -32994,3 +32994,171 @@ msgstr "À éviter pour une condition qui doit être remplie avant que l’actio
 msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Add one edge for each independent addition and declare every added step as a logic:ActionSchema."
 msgstr "Ajoutez une arête par ajout indépendant et déclarez chaque étape ajoutée comme logic:ActionSchema."
+
+msgctxt "https://blackcatinformatics.ca/logic/head|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "head"
+msgstr "tête"
+
+msgctxt "https://blackcatinformatics.ca/logic/head|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Rule to an atom that the rule derives when its body holds. Quoting the atom in a rule states a conclusion the rule can reach; it does not assert the proposition."
+msgstr "Relie une logic:Rule à un atome que la règle dérive lorsque son corps est satisfait. Citer l’atome dans une règle énonce une conclusion que la règle peut atteindre ; cela n’affirme pas la proposition."
+
+msgctxt "https://blackcatinformatics.ca/logic/head|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The atom is an RDF 1.2 reifier of a quoted triple term, as for logic:body. The range stays open because a reifier has no class of its own."
+msgstr "L’atome est un réificateur RDF 1.2 d’un terme triple cité, comme pour logic:body. Le codomaine reste ouvert, car un réificateur n’a pas de classe propre."
+
+msgctxt "https://blackcatinformatics.ca/logic/head|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ruleKnows a logic:Rule ; logic:head [ rdf:reifies <<( ex:a ex:knows ex:b )>> ] ."
+msgstr "ex:ruleKnows a logic:Rule ; logic:head [ rdf:reifies <<( ex:a ex:knows ex:b )>> ] ."
+
+msgctxt "https://blackcatinformatics.ca/logic/head|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state what a rule concludes."
+msgstr "À utiliser pour énoncer ce que conclut une règle."
+
+msgctxt "https://blackcatinformatics.ca/logic/head|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a premise, which is logic:body or logic:negatedBody, and for a fact that holds without a rule."
+msgstr "À éviter pour une prémisse, qui est logic:body ou logic:negatedBody, et pour un fait qui vaut sans règle."
+
+msgctxt "https://blackcatinformatics.ca/logic/head|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Quote the concluded triple in a reifier, declare the subject as logic:Rule, and bind every variable of the conclusion in the body."
+msgstr "Citez le triplet conclu dans un réificateur, déclarez le sujet comme logic:Rule et liez dans le corps chaque variable de la conclusion."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term is IRI"
+msgstr "terme est un IRI"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An intrinsic unary relation that holds exactly for an RDF term that is an IRI. It tests the term itself and reads no typing statement about it."
+msgstr "Relation unaire intrinsèque qui vaut exactement pour un terme RDF qui est un IRI. Elle teste le terme lui-même et ne lit aucun énoncé de typage à son sujet."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A Skolem IRI stands for a blank node, so it does not satisfy the relation."
+msgstr "Un IRI de Skolem représente un nœud anonyme ; il ne satisfait donc pas la relation."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|http://www.w3.org/2004/02/skos/core#example"
+msgid "A formula testing a link target uses logic:relation logic:termIsIri and one argument carrier naming that target."
+msgstr "Une formule qui teste la cible d’un lien utilise logic:relation logic:termIsIri et un seul support d’argument nommant cette cible."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a bound value must be a named resource."
+msgstr "À utiliser lorsqu’une valeur liée doit être une ressource nommée."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as evidence that the IRI resolves or that the resource has a given class."
+msgstr "À éviter comme preuve que l’IRI se résout ou que la ressource a une classe donnée."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsIri|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one bound term as the only argument of a logic:Formula atom."
+msgstr "Fournir un terme lié comme unique argument d’un atome logic:Formula."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term is literal"
+msgstr "terme est un littéral"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An intrinsic unary relation that holds exactly for an RDF term that is a literal, whatever its datatype, language tag or base direction."
+msgstr "Relation unaire intrinsèque qui vaut exactement pour un terme RDF qui est un littéral, quels que soient son type de données, son étiquette de langue ou sa direction de base."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation says nothing about whether the lexical form is valid for the datatype."
+msgstr "La relation ne dit rien de la validité de la forme lexicale pour le type de données."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|http://www.w3.org/2004/02/skos/core#example"
+msgid "A formula testing a stored value uses logic:relation logic:termIsLiteral and one argument carrier naming that value."
+msgstr "Une formule qui teste une valeur enregistrée utilise logic:relation logic:termIsLiteral et un seul support d’argument nommant cette valeur."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a bound value must be data and not a resource."
+msgstr "À utiliser lorsqu’une valeur liée doit être une donnée et non une ressource."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a numeric check, which is logic:termIsFiniteNumeric, and for a language check, which is logic:termHasLang."
+msgstr "À éviter pour un contrôle numérique, qui est logic:termIsFiniteNumeric, et pour un contrôle de langue, qui est logic:termHasLang."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsLiteral|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one bound term as the only argument of a logic:Formula atom."
+msgstr "Fournir un terme lié comme unique argument d’un atome logic:Formula."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term is blank node or IRI"
+msgstr "terme est un nœud anonyme ou un IRI"
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An intrinsic unary relation that holds exactly for an RDF term that is a blank node or an IRI. A literal and a triple term do not satisfy it."
+msgstr "Relation unaire intrinsèque qui vaut exactement pour un terme RDF qui est un nœud anonyme ou un IRI. Un littéral et un terme triple ne la satisfont pas."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "It is the test for a value that can be the subject of a statement in every RDF 1.2 syntax."
+msgstr "C’est le test d’une valeur qui peut être le sujet d’un énoncé dans toute syntaxe RDF 1.2."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|http://www.w3.org/2004/02/skos/core#example"
+msgid "A formula testing a warrant uses logic:relation logic:termIsBlankOrIri and one argument carrier naming that warrant."
+msgstr "Une formule qui teste une justification utilise logic:relation logic:termIsBlankOrIri et un seul support d’argument nommant cette justification."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a bound value must be a resource and may have no name."
+msgstr "À utiliser lorsqu’une valeur liée doit être une ressource et peut ne pas avoir de nom."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the resource must be named; use logic:termIsIri for that."
+msgstr "À éviter lorsque la ressource doit être nommée ; utiliser alors logic:termIsIri."
+
+msgctxt "https://blackcatinformatics.ca/logic/termIsBlankOrIri|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply one bound term as the only argument of a logic:Formula atom."
+msgstr "Fournir un terme lié comme unique argument d’un atome logic:Formula."
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "term sum"
+msgstr "somme de termes"
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ternary relation used inside a reified logic:Formula to bind its first argument to the numeric sum of its second and third arguments. The procedural SPARQL lowering realizes it as BIND over an addition."
+msgstr "Relation ternaire employée dans une logic:Formula réifiée pour lier son premier argument à la somme numérique de ses deuxième et troisième arguments. L’abaissement SPARQL procédural la réalise par un BIND sur une addition."
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The result comes first and must be a fresh variable, so a stored total is compared with it by a separate comparison atom."
+msgstr "Le résultat vient en premier et doit être une variable nouvelle ; un total enregistré lui est donc comparé par un atome de comparaison distinct."
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|http://www.w3.org/2004/02/skos/core#example"
+msgid "A formula binds the variable s with logic:termSum over s, p and q, then tests s against a stored dimension count with logic:termDistinct."
+msgstr "Une formule lie la variable s par logic:termSum sur s, p et q, puis compare s à un nombre de dimensions enregistré par logic:termDistinct."
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a constraint must derive a total before comparing it."
+msgstr "À utiliser lorsqu’une contrainte doit calculer un total avant de le comparer."
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as a stored statement that three resources are in a sum relation, and avoid passing an already bound variable as the result."
+msgstr "À éviter comme énoncé enregistré d’une relation de somme entre trois ressources, et éviter de passer comme résultat une variable déjà liée."
+
+msgctxt "https://blackcatinformatics.ca/logic/termSum|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the fresh result variable at index zero and the two summed terms at indices one and two."
+msgstr "Placer la variable de résultat nouvelle à l’indice zéro et les deux termes additionnés aux indices un et deux."
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "transitive reach"
+msgstr "atteinte transitive"
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The ternary relation used inside a reified logic:Formula to test whether its third argument is reached from its first by one or more steps along the property named by its second. The procedural SPARQL lowering realizes it as a one-or-more property path."
+msgstr "Relation ternaire employée dans une logic:Formula réifiée pour tester si son troisième argument est atteint depuis le premier en une ou plusieurs étapes le long de la propriété nommée par le deuxième. L’abaissement SPARQL procédural la réalise par un chemin de propriété à une ou plusieurs étapes."
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "At least one step is required, so a resource reaches itself only through a cycle. The property itself is not declared transitive."
+msgstr "Au moins une étape est requise ; une ressource ne s’atteint donc elle-même que par un cycle. La propriété elle-même n’est pas déclarée transitive."
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|http://www.w3.org/2004/02/skos/core#example"
+msgid "A constraint refuses a dependency cycle by negating logic:transitiveReach from a record to itself along the dependency property."
+msgstr "Une contrainte refuse un cycle de dépendances en niant logic:transitiveReach d’un enregistrement vers lui-même le long de la propriété de dépendance."
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a constraint follows a chain of unknown length, such as a cycle check."
+msgstr "À utiliser lorsqu’une contrainte suit une chaîne de longueur inconnue, comme un contrôle de cycle."
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a single step, which is an atom over the property itself, and for a zero-length path."
+msgstr "À éviter pour une seule étape, qui est un atome sur la propriété elle-même, et pour un chemin de longueur nulle."
+
+msgctxt "https://blackcatinformatics.ca/logic/transitiveReach|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Place the start at index zero, the property IRI at index one and the target at index two."
+msgstr "Placer le départ à l’indice zéro, l’IRI de la propriété à l’indice un et la cible à l’indice deux."
