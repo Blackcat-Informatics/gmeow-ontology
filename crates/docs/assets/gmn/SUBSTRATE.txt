@@ -1,1 +1,1 @@
-purrdf 5.1.2; purrdf.git-rev 3e34a5c0893600f0ce405c0480cb55ba08ea6874; wasm-bindgen 0.2.130; binaryen version_130
+purrdf 6.0.0; purrdf.git-rev 438a0bf07b62b082e4623c0e851272e95d39afa8; wasm-bindgen 0.2.130; binaryen version_130
