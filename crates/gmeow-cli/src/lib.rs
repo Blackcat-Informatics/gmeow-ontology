@@ -86,7 +86,7 @@ pub const GMN_CODEBOOK: &[u8] = include_bytes!(env!("GMEOW_CODEBOOK_PATH"));
 /// The GMEOW IRI namespace the discipline checks and term catalog key on.
 pub(crate) const NAMESPACE: &str = "https://blackcatinformatics.ca/gmeow/";
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// The `describe` output serialization — the CLI spelling of
 /// [`gmeow_docs::card::CardFormat`].
 #[derive(Debug, Clone, Copy, Default)]
@@ -112,7 +112,7 @@ impl From<DescribeFormat> for gmeow_docs::card::CardFormat {
     }
 }
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// The output serialization every structured `gmeow logic` reader shares
 /// (`fragments`, `frontier`, `explain`, `refine`, `saga`).
 ///
@@ -132,7 +132,7 @@ pub enum OutputFormat {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// The `gmeow` consumer CLI.
 #[derive(Debug)]
 pub struct Cli {
@@ -148,7 +148,7 @@ pub struct Cli {
 @subcommand pub command: Commands;
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The consumer subcommands.
 #[derive(Debug)]
 pub enum Commands {
@@ -168,7 +168,7 @@ pub enum Commands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The inspection, validation and conversion subcommands.
 #[derive(Debug)]
 pub enum CoreCommands {
@@ -328,7 +328,7 @@ pub enum CoreCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The reasoning, domain-pack and conformance subcommands.
 #[derive(Debug)]
 pub enum EngineCommands {
@@ -546,7 +546,7 @@ pub enum EngineCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow medium` nested subcommands — the consumer read of the MEDIUM axis.
 ///
 /// Every one answers from the ARTIFACT: the registry, the realizations, the envelopes
@@ -585,7 +585,7 @@ pub enum MediumCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow slice` nested subcommands.
 #[derive(Debug)]
 pub enum SliceCommands {
@@ -652,7 +652,7 @@ pub enum SliceCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow docs` nested subcommands.
 #[derive(Debug)]
 pub enum DocsCmd {
@@ -673,7 +673,7 @@ pub enum DocsCmd {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow gmn` nested subcommands (the GMN-1 conformance surface over
 /// `gmeow_lang_bridge`'s digest / codec / witness / pack layer).
 #[derive(Debug)]
@@ -766,7 +766,7 @@ pub enum GmnCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow conjecture` nested subcommands (native `gmeow_pipeline` engine).
 #[derive(Debug)]
 pub enum ConjectureCommands {
@@ -800,7 +800,7 @@ pub enum ConjectureCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow candidate` nested subcommands — the neurosymbolic propose/verify seam over the
 /// native `gmeow_pipeline` engine (the same shared cores the MCP `submit_candidate` /
 /// `withdraw_candidate` / `list_candidates` tools run: one implementation, not two).
@@ -853,7 +853,7 @@ pub enum CandidateCommands {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Explicit location for the witness carried by a blood pressure projection.
 #[derive(Debug)]
 pub struct WitnessLocation {
@@ -865,7 +865,7 @@ pub struct WitnessLocation {
 groups vec![gmeow_cli_core::arguments::Group { ids: &["embedded", "sidecar"], required: true }];
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// Operations on a Blutdruck composition and its RDF source.
 #[derive(Debug)]
 pub enum BloodPressureCommands {
@@ -902,7 +902,7 @@ pub enum BloodPressureCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow correspondence` repo-free calculus surface.
 #[derive(Debug)]
 pub enum CorrespondenceCommands {
@@ -1007,7 +1007,7 @@ pub enum CorrespondenceCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow logic` nested subcommands (native `gmeow_logic` engine).
 #[derive(Debug)]
 pub enum LogicCommands {
@@ -1190,7 +1190,7 @@ pub enum LogicCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow logic session` nested subcommands — the production consumer of the
 /// operational [`gmeow_logic::runtime::ReasoningSession`] façade.
 ///
@@ -1310,7 +1310,7 @@ pub enum LogicSessionCommands {
 }
 }
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// The metric lens for `gmeow affect classify`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ClassifyMetric {
@@ -1322,7 +1322,7 @@ pub enum ClassifyMetric {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow affect` nested subcommands (native `gmeow_affect` engine).
 #[derive(Debug)]
 pub enum AffectCommands {
@@ -1387,7 +1387,7 @@ pub enum AffectCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// Financial computations admitted against authenticated installed owner contracts.
 #[derive(Debug)]
 pub enum FinanceCommands {
@@ -1403,7 +1403,7 @@ pub enum FinanceCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow math` nested subcommands (native `gmeow_math_lift` ingestion bridges).
 ///
 /// Each leaf is one of the three shipped `math:` ingestion bridges. Every one reads a REAL
@@ -1506,7 +1506,7 @@ pub enum MathCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow gts` verbs: a closed set implemented in-process on the linked
 /// `purrdf::gts` codec. Every verb reads FILE, or the embedded bundle when omitted.
 #[derive(Debug)]
@@ -1558,7 +1558,7 @@ pub enum GtsCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The `gmeow music` nested subcommands (native `gmeow_music` engine).
 #[derive(Debug)]
 pub enum MusicCommands {
@@ -2160,7 +2160,7 @@ fn run_engine(reporter: &dyn gmeow_cli_core::Reporter, command: EngineCommands) 
     }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Owned `hybrid-query` inputs, threaded from argument parsing to the mode selector.
 #[derive(Debug)]
 pub struct HybridQueryInputs {

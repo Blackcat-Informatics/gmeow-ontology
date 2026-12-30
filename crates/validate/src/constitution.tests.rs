@@ -223,7 +223,7 @@ fn strip_rust_comments_and_strings_blanks_noise_keeps_code() {
 #[test]
 fn cli_command_names_from_rust_reads_declared_names() {
     let rust = r#"
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// Commands with independent spellings.
 #[derive(Debug)]
 pub enum Commands {
@@ -241,12 +241,12 @@ flatten {
     Other(OtherCommands),
 }
 }
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 pub enum LogicCommands {
     Query = "query",
 }
 }
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 pub enum OutputFormat {
     Json = "json",
 }
@@ -268,12 +268,12 @@ fn cli_surface_command_names_reads_both_rust_bins() {
     fs::create_dir_all(&dev).unwrap();
     fs::write(
             public.join("lib.rs"),
-            "gmeow_cli_core::cli_commands! {\npub enum Commands {\n    VerifyReleaseBundle = \"verify-release-bundle\",\n}\n}\n",
+            "::gmeow_cli_core::cli_commands! {\npub enum Commands {\n    VerifyReleaseBundle = \"verify-release-bundle\",\n}\n}\n",
         )
         .unwrap();
     fs::write(
             dev.join("lib.rs"),
-            "gmeow_cli_core::cli_commands! {\npub enum Commands {\n    ReleaseBundle = \"release-bundle\",\n}\n}\n",
+            "::gmeow_cli_core::cli_commands! {\npub enum Commands {\n    ReleaseBundle = \"release-bundle\",\n}\n}\n",
         )
         .unwrap();
 
@@ -618,7 +618,7 @@ fn unbound_symbol_fires_when_target_cannot_run_it() {
         (
             "crates/gmeow-dev-cli/src/lib.rs",
             r#"mod gates;
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 pub enum EngineCommands {
     Check = "live-check",
 }

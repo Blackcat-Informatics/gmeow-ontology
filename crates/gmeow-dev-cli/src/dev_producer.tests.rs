@@ -3,6 +3,15 @@
 
 use super::*;
 
+impl crate::Cli {
+    /// Parse a command line whose first element is the program name.
+    fn try_parse_from<'a>(
+        argv: impl IntoIterator<Item = &'a str>,
+    ) -> Result<Self, gmeow_cli_core::arguments::Outcome> {
+        Self::parse_args(argv.into_iter().skip(1).map(Into::into).collect())
+    }
+}
+
 /// Classify source-bound operations without executing them or constructing a corpus.
 #[test]
 fn source_bound_commands_require_admission_without_dispatching_them() {
