@@ -281,10 +281,8 @@ pub(crate) fn parse_mode(mode: &str) -> gmeow_errors::Result<String> {
 }
 
 /// Refuse an unknown mode during argument parsing.
-pub(crate) fn check_mode(mode: &str) -> Result<(), String> {
-    parse_mode(mode)
-        .map(drop)
-        .map_err(|error| error.to_string())
+pub(crate) fn check_mode(mode: &str) -> gmeow_errors::Result<()> {
+    parse_mode(mode).map(drop)
 }
 
 /// `gmeow-dev logic compile [--check] [--mode M]` — emit or drift-check the

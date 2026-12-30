@@ -18,9 +18,6 @@
 //!   `subClassOf` chain (O(n^2) derived facts), reusing the materialization test
 //!   ruleset.
 
-#[path = "../../../bench/harness.rs"]
-mod harness;
-
 use gmeow_logic::cost::run_native_forward;
 use gmeow_logic::reason::refute::{
     ClassDiagnosticOutcome, NativeFamilyCompletion, NativeProofOrigin, class_diagnostic,
@@ -303,7 +300,7 @@ fn bench_class_evidence(c: &mut Bench) {
     group.finish();
 }
 
-harness::benchmark_main!(
+gmeow_bench_main::benchmark_main!(
     bench_reason_all,
     bench_el_closure,
     bench_native_forward,

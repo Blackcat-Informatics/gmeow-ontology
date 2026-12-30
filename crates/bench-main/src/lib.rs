@@ -3,12 +3,20 @@
 
 //! Shared entry point for wall-clock benchmarks with required filter matches.
 
+#[doc(hidden)]
+pub use thin_rust_testkit as testkit;
+
+/// Defines `main` for a bench target from its registration functions.
+///
+/// Each function takes `&mut thin_rust_testkit::bench::Bench`. The process fails when a
+/// filter is given and no benchmark matches it, so a mistyped name is not a silent pass.
+#[macro_export]
 macro_rules! benchmark_main {
     ($($register:path),+ $(,)?) => {
         fn main() -> std::process::ExitCode {
             use std::process::ExitCode;
             use std::sync::atomic::{AtomicBool, Ordering};
-            use thin_rust_testkit::bench::{self, Arguments, Bench, Mode};
+            use $crate::testkit::bench::{self, Arguments, Bench, Mode};
 
             static SELECTED: AtomicBool = AtomicBool::new(false);
 
@@ -32,5 +40,3 @@ macro_rules! benchmark_main {
         }
     };
 }
-
-pub(super) use benchmark_main;

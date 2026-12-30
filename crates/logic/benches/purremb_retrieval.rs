@@ -12,9 +12,6 @@
 //! PURREMB scan baselines (purrdf's `purremb_alloc` bench and its timed
 //! sibling) as a cross-reference — they are corroboration, not a threshold.
 
-#[path = "../../../bench/harness.rs"]
-mod harness;
-
 #[allow(
     dead_code,
     reason = "Cargo compiles this shared module once per test binary, so a helper is reported dead in each binary that does not call it"
@@ -75,4 +72,4 @@ fn bench_retrieval(bench: &mut Bench) {
     group.finish();
 }
 
-harness::benchmark_main!(bench_retrieval);
+gmeow_bench_main::benchmark_main!(bench_retrieval);

@@ -6,9 +6,6 @@
 //! exact partial products between branches as it computes the marginal of a
 //! goal that any true fact entails.
 
-#[path = "../../../bench/harness.rs"]
-mod harness;
-
 use gmeow_logic::probabilistic::evaluate;
 use gmeow_logic::query_ir::parse_query_program;
 use gmeow_logic::store::WorldStore;
@@ -61,4 +58,4 @@ fn bench_evaluate(c: &mut Bench) {
     group.finish();
 }
 
-harness::benchmark_main!(bench_evaluate);
+gmeow_bench_main::benchmark_main!(bench_evaluate);
