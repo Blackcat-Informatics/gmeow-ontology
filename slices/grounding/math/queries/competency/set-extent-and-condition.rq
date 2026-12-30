@@ -8,5 +8,6 @@ PREFIX math: <https://blackcatinformatics.ca/math/>
 SELECT ?set ?condition WHERE {
     ?set a math:SetBuilderExpression ;
          math:memberCondition ?condition .
+    FILTER(STRSTARTS(STR(?set), "http://example.org/math/"))
 }
 ORDER BY ?set
