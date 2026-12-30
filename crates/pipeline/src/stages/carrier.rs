@@ -1281,7 +1281,6 @@ fn assemble_carrier(
     let ledger_rows = graph_quad_count(ledger, GRAPH_PROJECTION_LEDGER);
     let ledger_source = parts.select_graph_source("stage-mappings", GRAPH_PROJECTION_LEDGER)?;
     log_carrier_part("stage-mappings", GRAPH_PROJECTION_LEDGER, ledger_rows);
-    parts.place_graph_source(ledger_source.clone(), GRAPH_PROJECTION_LEDGER);
     for graph_iri in [
         GRAPH_LANG_TRANSLATION_CORPUS,
         GRAPH_LANG_FORM_CORPUS,
