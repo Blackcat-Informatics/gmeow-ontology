@@ -275,6 +275,30 @@ fn a_marker_a_witness_may_carry_is_open() {
     );
 }
 
+/// A relation that witnesses always write leaves the closure before its first bounded
+/// round. The datatype obligation joins restricted datatype properties with typed
+/// individuals on no shared variable, so 520 properties among 521 or more typed
+/// individuals would exceed the match bound if `instanceOf` were still a member.
+#[test]
+fn a_relation_witnesses_always_write_never_spends_the_closure_bound() {
+    const PROPERTIES: usize = 520;
+    const { assert!(PROPERTIES * (PROPERTIES + 1) > MAX_BINDINGS) };
+    let mut rows = restriction("urn:witness-class");
+    for index in 0..PROPERTIES {
+        let property = format!("urn:data-property:{index}");
+        rows.push(fact(&property, TYPE, &format!("{OWL}DatatypeProperty")));
+        rows.push(fact(
+            &format!("urn:data-restriction:{index}"),
+            &format!("{OWL}onProperty"),
+            &property,
+        ));
+    }
+    rows.push(fact("urn:chain", TYPE, TRANSITIVE));
+    let (closure, _) = closed(&[], rows);
+    assert!(!closure.predicates.contains(SEMANTICS.predicate(TYPE)));
+    assert!(closure.pairs.contains(&transitive_marker()));
+}
+
 /// A sparse disjoint pair decides emptiness within the native closure match budget,
 /// even when the unrestricted superclass cross product exceeds that budget.
 #[test]

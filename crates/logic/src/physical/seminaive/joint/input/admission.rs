@@ -570,6 +570,45 @@ impl Template {
                 .all(|atom| Self::settled(atom, immutable, closure, semantics))
     }
 
+    /// Drop every member that an ineligible producer writes whatever its variables hold:
+    /// its head predicate, and for a pair its head object, is the member's own constant.
+    ///
+    /// [`Self::close`] drops these members after its first round in any case, because no
+    /// column can exclude a constant head, and eligibility never returns as members
+    /// leave. Dropping them first keeps joins over a relation that cannot be closed out
+    /// of the bounded round and leaves the greatest fixpoint unchanged.
+    fn drop_unconditionally_written(
+        &self,
+        immutable: &BTreeSet<String>,
+        closure: &mut Closure,
+        semantics: SemanticVocabulary,
+    ) {
+        loop {
+            let before = (closure.predicates.len(), closure.pairs.len());
+            for rule in &self.rules {
+                if Self::eligible(rule, immutable, closure, semantics) {
+                    continue;
+                }
+                for head in &rule.heads {
+                    let Some(predicate) = constant_iri(&head[1]) else {
+                        continue;
+                    };
+                    let predicate = semantics.predicate(predicate);
+                    closure.predicates.remove(predicate);
+                    if let Some(object) = constant_iri(&head[2]) {
+                        closure.pairs.remove(&(
+                            predicate.to_owned(),
+                            semantics.analysis_symbol(object).to_owned(),
+                        ));
+                    }
+                }
+            }
+            if before == (closure.predicates.len(), closure.pairs.len()) {
+                return;
+            }
+        }
+    }
+
     /// Compute the closed relations of this input and their complete extension (see
     /// [`Closure`]). `Ok(Err(reason))` when the closure exceeds the analysis bound;
     /// the certificate then joins immutable relations only, coarser but sound.
@@ -580,6 +619,7 @@ impl Template {
         semantics: SemanticVocabulary,
     ) -> gmeow_errors::Result<Result<(Closure, RelationStore, ListCells), EvidenceGap>> {
         let mut closure = closable.candidates.clone();
+        self.drop_unconditionally_written(&evidence.predicates, &mut closure, semantics);
         loop {
             let rows: Vec<&Fact> = closable
                 .facts
