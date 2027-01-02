@@ -36,7 +36,7 @@ use error::{
     DocsProjectionFailed, EmptyArtifactSelection, UnknownArtifactKind, UnknownConsoleMode,
 };
 
-cli_choices! {
+crate::cli_choices! {
 /// The output surface a CLI run presents on, resolved once at startup.
 ///
 /// A closed vocabulary shared by the reporting and argument surfaces.
@@ -290,7 +290,7 @@ impl DiagnosticsConfig {
     }
 }
 
-cli_choices! {
+crate::cli_choices! {
 /// The documentation projection `export-docs` writes, shared by the consumer
 /// `gmeow` and repo-maintenance `gmeow-dev` binaries — one closed vocabulary,
 /// never two copies drifting apart.

@@ -3,6 +3,16 @@
 
 use super::*;
 
+impl Cli {
+    /// Parse `argv` (program name first) the way the binary does, returning the clap outcome
+    /// on failure. Test-only: production code reaches parsing through `Cli::parse_args`.
+    fn try_parse_from<'a>(
+        argv: impl IntoIterator<Item = &'a str>,
+    ) -> Result<Self, gmeow_cli_core::arguments::Outcome> {
+        Self::parse_args(argv.into_iter().skip(1).map(Into::into).collect())
+    }
+}
+
 /// Classify source-bound operations without executing them or constructing a corpus.
 #[test]
 fn source_bound_commands_require_admission_without_dispatching_them() {

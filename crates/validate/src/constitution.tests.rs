@@ -246,7 +246,7 @@ pub enum LogicCommands {
     Query = "query",
 }
 }
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 pub enum OutputFormat {
     Json = "json",
 }

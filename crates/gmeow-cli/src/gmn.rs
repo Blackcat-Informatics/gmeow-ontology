@@ -65,7 +65,7 @@ const GMN_VERBALIZATIONS: &str = "https://blackcatinformatics.ca/gmeow/gmnVerbal
 const GMN_VERBALIZATIONS_DIGEST: &str =
     "https://blackcatinformatics.ca/gmeow/gmnVerbalizationsDigest";
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// The `gmn digest` output serialization.
 #[derive(Debug, Clone, Copy, Default)]
 pub enum DigestFormat {
@@ -77,7 +77,7 @@ pub enum DigestFormat {
 }
 }
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// The `gmn decode` output serialization for the reconstructed GMN-0 model.
 #[derive(Debug, Clone, Copy, Default)]
 pub enum DecodeFormat {

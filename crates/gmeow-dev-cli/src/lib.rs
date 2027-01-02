@@ -52,7 +52,7 @@ use std::path::PathBuf;
 
 use gmeow_cli_core::ConsoleMode;
 use gmeow_dev_slice_quality::dev_slice_quality;
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// Whether synchronization updates the worktree or verifies it read-only.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SyncMode {
@@ -70,7 +70,7 @@ impl SyncMode {
     }
 }
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// Which projections the unified synchronization phase materializes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SyncOutput {
@@ -83,7 +83,7 @@ pub enum SyncOutput {
 }
 }
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// Which kind of build `gmeow-dev sync` runs. A release is selected explicitly, never
 /// inferred from the output scope or the environment.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -109,7 +109,7 @@ impl SyncProfile {
     }
 }
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// What `gmeow-dev sync` reports for a pipeline run that wrote its outputs without drift
 /// and whose diagnostic ledger refuses it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -127,7 +127,7 @@ pub enum SyncVerdict {
 }
 }
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// Which side of the strict pre-test fixture boundary to execute.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TestFixtureMode {
@@ -138,7 +138,7 @@ pub enum TestFixtureMode {
 }
 }
 
-gmeow_cli_core::cli_choices! {
+::gmeow_cli_core::cli_choices! {
 /// Fixture subset used by the split CI producer/archive lanes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TestFixtureScope {
@@ -169,7 +169,7 @@ impl SyncOutput {
 
 use gmeow_dev_support::dev_common::{self, project_root, snapshot_bytes};
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// The `gmeow-dev` repo-maintenance CLI.
 #[derive(Debug)]
 pub struct Cli {
@@ -179,7 +179,7 @@ pub struct Cli {
 @subcommand pub command: Commands;
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ProducerBoundary`].
 #[derive(Debug)]
 pub struct ProducerBoundaryArgs {
@@ -188,7 +188,7 @@ pub struct ProducerBoundaryArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::TestFixtures`].
 #[derive(Debug)]
 pub struct TestFixturesArgs {
@@ -200,7 +200,7 @@ pub struct TestFixturesArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceSpecWorker`].
 #[derive(Debug)]
 pub struct SliceSpecWorkerArgs {
@@ -210,7 +210,7 @@ pub struct SliceSpecWorkerArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Sync`].
 #[derive(Debug)]
 pub struct SyncArgs {
@@ -234,7 +234,7 @@ pub struct SyncArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Fanout`].
 #[derive(Debug)]
 pub struct FanoutArgs {
@@ -243,7 +243,7 @@ pub struct FanoutArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ConsoleAssemble`].
 #[derive(Debug)]
 pub struct ConsoleAssembleArgs {
@@ -251,7 +251,7 @@ pub struct ConsoleAssembleArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::DocsSeal`].
 #[derive(Debug)]
 pub struct DocsSealArgs {
@@ -260,7 +260,7 @@ pub struct DocsSealArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::DocsPackage`].
 #[derive(Debug)]
 pub struct DocsPackageArgs {
@@ -268,7 +268,7 @@ pub struct DocsPackageArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ReleaseBundle`].
 #[derive(Debug)]
 pub struct ReleaseBundleArgs {
@@ -284,7 +284,7 @@ pub struct ReleaseBundleArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::GtsFrameProfile`].
 #[derive(Debug)]
 pub struct GtsFrameProfileArgs {
@@ -292,7 +292,7 @@ pub struct GtsFrameProfileArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::MediumGate`].
 #[derive(Debug)]
 pub struct MediumGateArgs {
@@ -303,7 +303,7 @@ pub struct MediumGateArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::MediumSweep`].
 #[derive(Debug)]
 pub struct MediumSweepArgs {
@@ -317,7 +317,7 @@ pub struct MediumSweepArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::PipelineReads`].
 #[derive(Debug)]
 pub struct PipelineReadsArgs {
@@ -328,7 +328,7 @@ pub struct PipelineReadsArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SyncVerdict`].
 #[derive(Debug)]
 pub struct SyncVerdictArgs {
@@ -339,7 +339,7 @@ pub struct SyncVerdictArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::PipelineRunGrade`].
 #[derive(Debug)]
 pub struct PipelineRunGradeArgs {
@@ -350,7 +350,7 @@ pub struct PipelineRunGradeArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::MediumSeed`].
 #[derive(Debug)]
 pub struct MediumSeedArgs {
@@ -359,7 +359,7 @@ pub struct MediumSeedArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::TermReleaseAuthority`].
 #[derive(Debug)]
 pub struct TermReleaseAuthorityArgs {
@@ -368,7 +368,7 @@ pub struct TermReleaseAuthorityArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Validate`].
 #[derive(Debug)]
 pub struct ValidateArgs {
@@ -382,7 +382,7 @@ pub struct ValidateArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Feedback`].
 #[derive(Debug)]
 pub struct FeedbackArgs {
@@ -395,7 +395,7 @@ pub struct FeedbackArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ExternalTool`].
 #[derive(Debug)]
 pub struct ExternalToolArgs {
@@ -410,7 +410,7 @@ pub struct ExternalToolArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Audit`].
 #[derive(Debug)]
 pub struct AuditArgs {
@@ -420,7 +420,7 @@ pub struct AuditArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ComplianceReport`].
 #[derive(Debug)]
 pub struct ComplianceReportArgs {
@@ -428,7 +428,7 @@ pub struct ComplianceReportArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Reason`].
 #[derive(Debug)]
 pub struct ReasonArgs {
@@ -443,7 +443,7 @@ pub struct ReasonArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Verify`].
 #[derive(Debug)]
 pub struct VerifyArgs {
@@ -455,7 +455,7 @@ pub struct VerifyArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ReasonVerify`].
 #[derive(Debug)]
 pub struct ReasonVerifyArgs {
@@ -466,7 +466,7 @@ pub struct ReasonVerifyArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Temporal`].
 #[derive(Debug)]
 pub struct TemporalArgs {
@@ -482,7 +482,7 @@ pub struct TemporalArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Extract`].
 #[derive(Debug)]
 pub struct ExtractArgs {
@@ -490,7 +490,7 @@ pub struct ExtractArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceCompetency`].
 #[derive(Debug)]
 pub struct SliceCompetencyArgs {
@@ -499,7 +499,7 @@ pub struct SliceCompetencyArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::LintAlignment`].
 #[derive(Debug)]
 pub struct LintAlignmentArgs {
@@ -508,7 +508,7 @@ pub struct LintAlignmentArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::RefreshTargetAxioms`].
 #[derive(Debug)]
 pub struct RefreshTargetAxiomsArgs {
@@ -516,7 +516,7 @@ pub struct RefreshTargetAxiomsArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::LozeCoverage`].
 #[derive(Debug)]
 pub struct LozeCoverageArgs {
@@ -525,7 +525,7 @@ pub struct LozeCoverageArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::LozeTrace`].
 #[derive(Debug)]
 pub struct LozeTraceArgs {
@@ -534,7 +534,7 @@ pub struct LozeTraceArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::LozeInventory`].
 #[derive(Debug)]
 pub struct LozeInventoryArgs {
@@ -545,7 +545,7 @@ pub struct LozeInventoryArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::BfoInventory`].
 #[derive(Debug)]
 pub struct BfoInventoryArgs {
@@ -556,7 +556,7 @@ pub struct BfoInventoryArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Wikidata`].
 #[derive(Debug)]
 pub struct WikidataArgs {
@@ -565,7 +565,7 @@ pub struct WikidataArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::WikidataCoverage`].
 #[derive(Debug)]
 pub struct WikidataCoverageArgs {
@@ -574,7 +574,7 @@ pub struct WikidataCoverageArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::DcCoverage`].
 #[derive(Debug)]
 pub struct DcCoverageArgs {
@@ -583,7 +583,7 @@ pub struct DcCoverageArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::UpProjectionAudit`].
 #[derive(Debug)]
 pub struct UpProjectionAuditArgs {
@@ -592,7 +592,7 @@ pub struct UpProjectionAuditArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Coverage`].
 #[derive(Debug)]
 pub struct CoverageArgs {
@@ -602,7 +602,7 @@ pub struct CoverageArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Project`].
 #[derive(Debug)]
 pub struct ProjectArgs {
@@ -613,7 +613,7 @@ pub struct ProjectArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Transform`].
 #[derive(Debug)]
 pub struct TransformArgs {
@@ -626,7 +626,7 @@ pub struct TransformArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::UpProject`].
 #[derive(Debug)]
 pub struct UpProjectArgs {
@@ -635,7 +635,7 @@ pub struct UpProjectArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Acceptance`].
 #[derive(Debug)]
 pub struct AcceptanceArgs {
@@ -645,7 +645,7 @@ pub struct AcceptanceArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Quality`].
 #[derive(Debug)]
 pub struct QualityArgs {
@@ -654,7 +654,7 @@ pub struct QualityArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::CompileGts`].
 #[derive(Debug)]
 pub struct CompileGtsArgs {
@@ -666,7 +666,7 @@ pub struct CompileGtsArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ImportFoundation`].
 #[derive(Debug)]
 pub struct ImportFoundationArgs {
@@ -676,7 +676,7 @@ pub struct ImportFoundationArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Describe`].
 #[derive(Debug)]
 pub struct DescribeArgs {
@@ -686,7 +686,7 @@ pub struct DescribeArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ShapeEquivalence`].
 #[derive(Debug)]
 pub struct ShapeEquivalenceArgs {
@@ -696,7 +696,7 @@ pub struct ShapeEquivalenceArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ConformanceBless`].
 #[derive(Debug)]
 pub struct ConformanceBlessArgs {
@@ -707,7 +707,7 @@ pub struct ConformanceBlessArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ShapeLift`].
 #[derive(Debug)]
 pub struct ShapeLiftArgs {
@@ -717,7 +717,7 @@ pub struct ShapeLiftArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ShapeMigrate`].
 #[derive(Debug)]
 pub struct ShapeMigrateArgs {
@@ -732,7 +732,7 @@ pub struct ShapeMigrateArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Certify`].
 #[derive(Debug)]
 pub struct CertifyArgs {
@@ -741,7 +741,7 @@ pub struct CertifyArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceQualitySeedFloors`].
 #[derive(Debug)]
 pub struct SliceQualitySeedFloorsArgs {
@@ -754,7 +754,7 @@ pub struct SliceQualitySeedFloorsArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceQualityRelocationPreview`].
 #[derive(Debug)]
 pub struct SliceQualityRelocationPreviewArgs {
@@ -767,7 +767,7 @@ pub struct SliceQualityRelocationPreviewArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceFixDeps`].
 #[derive(Debug)]
 pub struct SliceFixDepsArgs {
@@ -776,7 +776,7 @@ pub struct SliceFixDepsArgs {
 }
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::BoxRoles`].
 #[derive(Debug)]
 pub struct BoxRolesArgs {
@@ -785,7 +785,7 @@ pub struct BoxRolesArgs {
 @subcommand command: BoxRolesCommands;
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Logic`].
 #[derive(Debug)]
 pub struct LogicArgs {
@@ -794,7 +794,7 @@ pub struct LogicArgs {
 @subcommand command: LogicCommands;
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::I18n`].
 #[derive(Debug)]
 pub struct I18nArgs {
@@ -803,7 +803,7 @@ pub struct I18nArgs {
 @subcommand command: I18nCommands;
 }
 
-gmeow_cli_core::cli_fields! {
+::gmeow_cli_core::cli_fields! {
 /// Select the slice or repository scope and its quality report format.
 #[derive(Debug)]
 pub struct SliceQualityArgs {
@@ -832,7 +832,7 @@ pub struct SliceQualityArgs {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// The developer subcommands.
 #[derive(Debug)]
 pub enum Commands {
@@ -1057,7 +1057,7 @@ pub enum Commands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// `gmeow-dev box-roles` subcommands.
 #[derive(Debug)]
 pub enum BoxRolesCommands {
@@ -1068,7 +1068,7 @@ pub enum BoxRolesCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// `gmeow-dev logic` subcommands.
 #[derive(Debug)]
 pub enum LogicCommands {
@@ -1095,7 +1095,7 @@ pub enum LogicCommands {
 }
 }
 
-gmeow_cli_core::cli_commands! {
+::gmeow_cli_core::cli_commands! {
 /// `gmeow-dev i18n` subcommands.
 #[derive(Debug)]
 pub enum I18nCommands {
@@ -1673,13 +1673,6 @@ impl Cli {
                 "producer-boundary",
             ],
         )
-    }
-
-    #[cfg(test)]
-    fn try_parse_from<'a>(
-        argv: impl IntoIterator<Item = &'a str>,
-    ) -> Result<Self, gmeow_cli_core::arguments::Outcome> {
-        Self::parse_args(argv.into_iter().skip(1).map(Into::into).collect())
     }
 }
 

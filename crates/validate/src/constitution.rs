@@ -617,7 +617,10 @@ fn cli_command_declarations(rust_text: &str) -> Vec<(&str, &str, &str)> {
     let mut names = Vec::new();
     let mut lines = rust_text.lines().map(str::trim_end);
     while let Some(line) = lines.next() {
-        if line.trim_start() != "gmeow_cli_core::cli_commands! {" {
+        // The macro may be named by its bare or its leading-colon external path.
+        let invocation = line.trim_start();
+        let invocation = invocation.strip_prefix("::").unwrap_or(invocation);
+        if invocation != "gmeow_cli_core::cli_commands! {" {
             continue;
         }
 
