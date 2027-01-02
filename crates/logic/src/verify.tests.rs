@@ -37,37 +37,25 @@ fn store() -> std::sync::Arc<RdfDataset> {
     builder.freeze().expect("valid test dataset")
 }
 
-/// The embedded verify query set is non-empty, sorted by stem, contains a
-/// known top-level query, and carries no empty sparql text — proving
-/// `build.rs` actually walked `queries/verify/` + `slices/**/queries/verify/`
-/// and embedded real content rather than an empty/degenerate set.
+/// The embedded verify query set is exactly the authored one: every query file under
+/// `queries/verify/` and the slices, by stem and text. A build that kept an earlier set
+/// after a query was added or changed fails here.
 #[test]
-fn embedded_verify_queries_are_sorted_nonempty_and_known() {
-    let queries = embedded_verify_queries();
-    assert!(
-        !queries.is_empty(),
-        "the embedded verify query set must not be empty"
-    );
-    for window in queries.windows(2) {
-        let (prev, next) = (&window[0].0, &window[1].0);
-        assert!(
-            prev < next,
-            "embedded_verify_queries() must be strictly sorted by stem: {prev:?} >= {next:?}"
-        );
-    }
-    assert!(
-        queries
-            .iter()
-            .any(|(stem, _)| stem == "notability-without-secondary"),
-        "the known top-level query `notability-without-secondary` must be embedded: {:?}",
-        queries.iter().map(|(s, _)| s).collect::<Vec<_>>()
-    );
-    for (stem, sparql) in &queries {
-        assert!(
-            !sparql.trim().is_empty(),
-            "embedded query {stem:?} must carry non-empty sparql text"
-        );
-    }
+fn embedded_verify_queries_are_the_authored_files() {
+    let workspace = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../..")
+        .canonicalize()
+        .expect("the crate lies in its workspace");
+    let authored: Vec<(String, String)> = gmeow_build_inputs::VerifyQueries::collect(&workspace)
+        .expect("the authored query set is valid")
+        .files
+        .into_iter()
+        .map(|(stem, path)| {
+            let text = std::fs::read_to_string(path).expect("an authored query is readable");
+            (stem, text)
+        })
+        .collect();
+    assert_eq!(embedded_verify_queries(), authored);
 }
 
 #[test]

@@ -211,6 +211,15 @@ impl CompilerInputs {
                     "selected Rust implementation absent from compiler reads: {path}"
                 )));
             }
+            if input.owners.contains(crate::embedded::VERIFY_QUERY_OWNER)
+                && input.roles.contains(&InputRole::Dynamic)
+                && !observed.contains(path)
+            {
+                return Err(fail(format!(
+                    "embedded verify query absent from compiler reads: {path}; the reasoning \
+                     core was built before the query was added, so rebuild gmeow-logic"
+                )));
+            }
         }
         Ok(())
     }

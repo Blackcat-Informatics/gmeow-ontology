@@ -11,14 +11,17 @@ use std::path::{Path, PathBuf};
 pub struct VerifyQueries {
     pub files: BTreeMap<String, PathBuf>,
     pub memberships: BTreeMap<String, Vec<String>>,
+    /// Query trees whose edits select or change an embedded query.
     watchers: BTreeSet<String>,
 }
+/// Inventory owner of every embedded verify query.
+pub(crate) const VERIFY_QUERY_OWNER: &str = "logic-verify-queries";
 impl VerifyQueries {
     pub fn collect(workspace: &Path) -> Result<Self> {
         let mut result = Self {
             files: BTreeMap::new(),
             memberships: BTreeMap::new(),
-            watchers: BTreeSet::new(),
+            watchers: BTreeSet::from(["queries/verify".to_owned()]),
         };
         result.queries(workspace, &workspace.join("queries/verify"))?;
         result.slices(workspace, &workspace.join("slices"))?;
@@ -34,9 +37,8 @@ impl VerifyQueries {
         }
         Ok(result)
     }
-    fn children(&mut self, workspace: &Path, directory: &Path) -> Result<Vec<PathBuf>> {
+    fn children(workspace: &Path, directory: &Path) -> Result<Vec<PathBuf>> {
         let directory = checked_path(workspace, Path::new(&relative(workspace, directory)?))?;
-        self.watchers.insert(relative(workspace, &directory)?);
         let mut paths = std::fs::read_dir(&directory)
             .map_err(fail)?
             .map(|entry| entry.map(|entry| entry.path()).map_err(fail))
@@ -48,7 +50,7 @@ impl VerifyQueries {
         Ok(paths)
     }
     fn queries(&mut self, workspace: &Path, directory: &Path) -> Result<()> {
-        let children = self.children(workspace, directory)?;
+        let children = Self::children(workspace, directory)?;
         let mut members = Vec::new();
         for path in children {
             if path.extension().is_some_and(|extension| extension == "rq") {
@@ -71,10 +73,14 @@ impl VerifyQueries {
         Ok(())
     }
     fn slices(&mut self, workspace: &Path, directory: &Path) -> Result<()> {
-        let children = self.children(workspace, directory)?;
+        let children = Self::children(workspace, directory)?;
         for path in children {
             if path.is_dir() {
-                let verify = path.join("queries/verify");
+                let queries = path.join("queries");
+                if queries.is_dir() {
+                    self.watchers.insert(relative(workspace, &queries)?);
+                }
+                let verify = queries.join("verify");
                 if verify.is_dir() {
                     self.queries(workspace, &verify)?;
                 }
@@ -83,11 +89,16 @@ impl VerifyQueries {
         }
         Ok(())
     }
+    /// The directories a build script watches for this selection: `queries/verify` and
+    /// the `queries` tree of each slice that has one. Cargo watches a directory
+    /// recursively, so a wider root would rebuild the reasoning core on every slice edit.
+    /// The first query of a slice without a `queries` tree is outside this watch; the
+    /// compiler-read check refuses a producer that lacks it.
+    pub fn watched_directories(&self) -> impl Iterator<Item = &str> {
+        self.watchers.iter().map(String::as_str)
+    }
     pub fn emit_cargo_rerun_directives(&self, workspace: &Path) {
-        for path in self.files.values() {
-            println!("cargo:rerun-if-changed={}", path.display());
-        }
-        for path in &self.watchers {
+        for path in self.watched_directories() {
             println!("cargo:rerun-if-changed={}", workspace.join(path).display());
         }
     }
@@ -105,7 +116,7 @@ pub(crate) fn generated(
                 inventory.add_file(
                     workspace,
                     &relative(workspace, path)?,
-                    "logic-verify-queries",
+                    VERIFY_QUERY_OWNER,
                     InputRole::Dynamic,
                 )?;
             }

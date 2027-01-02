@@ -153,7 +153,10 @@ impl InputInventory {
         }
         Ok(())
     }
-    /// Watch selected files and declared directory memberships, never full src trees.
+    /// Watch selected files and the directories that hold them, never full src trees.
+    /// An owner whose members are themselves directories is not watched: Cargo would
+    /// watch its whole tree, and the admitted build contract in the environment already
+    /// changes when a file joins the selection.
     pub fn emit_cargo_rerun_directives(&self, workspace: &Path) {
         for path in self.files.keys().chain(self.manifests.keys()) {
             println!("cargo:rerun-if-changed={}", workspace.join(path).display());
@@ -162,7 +165,14 @@ impl InputInventory {
             "cargo:rerun-if-changed={}",
             workspace.join("Cargo.lock").display()
         );
-        for path in self.memberships.keys() {
+        for (path, members) in &self.memberships {
+            if !members.is_empty()
+                && members
+                    .iter()
+                    .all(|member| self.memberships.contains_key(member))
+            {
+                continue;
+            }
             println!("cargo:rerun-if-changed={}", workspace.join(path).display());
         }
     }

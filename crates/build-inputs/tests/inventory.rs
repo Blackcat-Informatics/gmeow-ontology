@@ -742,6 +742,9 @@ fn development_cargo_config_and_unused_features_are_not_production_policy() {
     );
 }
 
+/// The embedded query set follows the query files alone: an unrelated slice file neither
+/// changes the inventory nor lies under a watched directory, a new query changes the
+/// inventory, and a compilation that did not read a selected query is refused.
 #[test]
 fn generated_query_owner_tracks_only_query_contents_and_selected_membership() {
     let root = fixture("pub fn production() {}\n");
@@ -781,6 +784,34 @@ fn generated_query_owner_tracks_only_query_contents_and_selected_membership() {
         original,
         InputInventory::collect(root.path(), &selected).unwrap()
     );
+    write(
+        root.path(),
+        "slices/group/name/queries/other/list.rq",
+        "ASK {}\n",
+    );
+    let queries = gmeow_build_inputs::VerifyQueries::collect(root.path()).unwrap();
+    assert_eq!(
+        queries.watched_directories().collect::<Vec<_>>(),
+        ["queries/verify", "slices/group/name/queries"]
+    );
+    let resolution = resolution(root.path(), &selected);
+    let reads = |queries: &[&str]| CompilerInputs {
+        files: ["crates/logic/src/lib.rs", "crates/logic/build.rs"]
+            .iter()
+            .chain(queries)
+            .map(|path| root.path().join(path))
+            .collect(),
+        ..CompilerInputs::default()
+    };
+    let slice_query = "slices/group/name/queries/verify/slice.rq";
+    reads(&["queries/verify/root.rq", slice_query])
+        .verify(root.path(), &original, &resolution, &[], &[])
+        .unwrap();
+    let error = reads(&["queries/verify/root.rq"])
+        .verify(root.path(), &original, &resolution, &[], &[])
+        .unwrap_err()
+        .to_string();
+    assert!(error.contains(slice_query), "{error}");
     write(
         root.path(),
         "slices/group/new/queries/verify/new.rq",
