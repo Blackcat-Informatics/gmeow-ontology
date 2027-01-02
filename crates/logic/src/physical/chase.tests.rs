@@ -2195,3 +2195,61 @@ fn a_model_summarizing_fixpoint_out_of_budget_names_its_bound_and_never_certifie
     };
     assert!(bound.contains("1-step budget"), "{bound}");
 }
+
+/// Disposable study: certify small programs written in the format of the dump.
+#[test]
+fn study_small_programs() {
+    let Ok(dir) = std::env::var("GMEOW_STUDY_SMALL") else {
+        return;
+    };
+    let mut files: Vec<_> = std::fs::read_dir(dir)
+        .unwrap()
+        .map(|f| f.unwrap().path())
+        .collect();
+    files.sort();
+    for file in files {
+        let text = std::fs::read_to_string(&file).unwrap();
+        let term = |t: &serde_json::Value| {
+            let t = t.as_str().unwrap();
+            if let Some(v) = t.strip_prefix('V') {
+                EvalTerm::Var(v.to_owned())
+            } else {
+                EvalTerm::ConstNamed(t[1..].to_owned())
+            }
+        };
+        let atoms = |v: &serde_json::Value| {
+            v.as_array()
+                .unwrap()
+                .iter()
+                .map(|a| [term(&a[0]), term(&a[1]), term(&a[2])])
+                .collect::<Vec<_>>()
+        };
+        let rules: Vec<_> = text
+            .lines()
+            .skip(1)
+            .map(|line| {
+                let v: serde_json::Value = serde_json::from_str(line).unwrap();
+                StatementRule {
+                    name: v["name"].as_str().unwrap().to_owned(),
+                    body: atoms(&v["body"]),
+                    heads: atoms(&v["head"]),
+                    frontier: None,
+                    position_only: false,
+                    list_cells: Vec::new(),
+                    witness_family: None,
+                    rja_exact: true,
+                }
+            })
+            .collect();
+        let admission = ChaseAdmission::certify_statements(
+            &rules,
+            crate::native_semantics::SemanticVocabulary::Exact,
+            Ladder::Complete,
+        );
+        println!(
+            "STUDY {} {}",
+            file.file_name().unwrap().to_string_lossy(),
+            admission.to_finding().code
+        );
+    }
+}

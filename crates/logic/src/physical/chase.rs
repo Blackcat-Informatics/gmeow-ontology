@@ -1838,6 +1838,7 @@ impl ChaseAdmission {
             "joint statement value-flow abstraction of {} native producer(s)",
             rules.len()
         );
+        study_dump(rules, semantics, &admission, started.elapsed().as_millis());
         match &mut admission {
             Self::WeaklyAcyclic { evidence }
             | Self::JointlyAcyclic { evidence }
@@ -3870,4 +3871,65 @@ fn rja_trigger_blocked(
 
 fn rel_debug(seen: &BTreeSet<FactKey>) -> Vec<String> {
     seen.iter().take(60).map(|key| format!("{key:?}")).collect()
+}
+
+/// Disposable study: write the exact statements of a certification and its verdict.
+fn study_dump(
+    rules: &[StatementRule],
+    semantics: crate::native_semantics::SemanticVocabulary,
+    admission: &ChaseAdmission,
+    elapsed: u128,
+) {
+    use std::io::Write;
+    static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let Ok(dir) = std::env::var("GMEOW_STUDY_DUMP") else {
+        return;
+    };
+    let number = NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    let atoms = |atoms: &[[EvalTerm; 3]]| {
+        atoms
+            .iter()
+            .map(|atom| {
+                atom.each_ref().map(|term| {
+                    let mut term = term.clone();
+                    semantics.abstract_term(&mut term);
+                    match term {
+                        EvalTerm::Var(name) => format!("V{name}"),
+                        EvalTerm::ConstNamed(iri)
+                        | EvalTerm::ConstLit(purrdf::TermValue::Iri(iri)) => format!("I{iri}"),
+                        EvalTerm::ConstLit(value) => format!("L{value:?}"),
+                    }
+                })
+            })
+            .collect::<Vec<_>>()
+    };
+    let mut out = std::io::BufWriter::new(
+        std::fs::File::create(format!("{dir}/program-{number:04}.jsonl")).expect("create dump"),
+    );
+    let head = serde_json::json!({
+        "code": admission.to_finding().code.to_string(),
+        "violations": match admission {
+            ChaseAdmission::Uncertified { violations, .. } => violations.clone(),
+            _ => Vec::new(),
+        },
+        "bounds": match admission {
+            ChaseAdmission::Uncertified { bounds, .. } => bounds.clone(),
+            _ => Vec::new(),
+        },
+        "elapsed_ms": elapsed as u64,
+        "rules": rules.len(),
+    });
+    writeln!(out, "{head}").expect("write dump");
+    for rule in rules {
+        let line = serde_json::json!({
+            "name": rule.name,
+            "body": atoms(&rule.body),
+            "head": atoms(rule.analysed_heads()),
+            "frontier": rule.frontier,
+            "exact": rule.exact(),
+            "rja_exact": rule.rja_exact,
+            "family": rule.witness_family.as_ref().map(|family| format!("{:?}", family.count)),
+        });
+        writeln!(out, "{line}").expect("write dump");
+    }
 }
