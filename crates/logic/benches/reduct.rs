@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Criterion benchmark for the SoA/predicate-indexed `FactStore` inside the
+//! Wall-clock benchmark for the SoA/predicate-indexed `FactStore` inside the
 //! Gelfond-Lifschitz reduct engine (`rule_ir::least_model_of_reduct`), measuring
 //! the shipped reduct path rather than a benchmark-only implementation.
 //!
@@ -24,10 +24,13 @@
 //! only the reduct fixpoint materialization — the code path the SoA index is designed
 //! to accelerate.
 
-use criterion::{Criterion, criterion_group, criterion_main};
+#[path = "../../../bench/harness.rs"]
+mod harness;
+
 use gmeow_logic::store::WorldStore;
 use gmeow_logic::wellfounded::bench_wf_materialize;
 use gmeow_logic_compile::ir::{ContextualScope, LogicAxiom, LogicProgram, LogicRule};
+use thin_rust_testkit::bench::Bench;
 
 const NS: &str = "https://example.org/b/";
 const WORLD: &str = "https://example.org/b/world";
@@ -85,7 +88,7 @@ fn ancestor_program() -> LogicProgram {
     )
 }
 
-fn bench_reduct(c: &mut Criterion) {
+fn bench_reduct(c: &mut Bench) {
     // 30-node chain: 30 parent edges → 435 ancestor derivations (n*(n-1)/2).
     // The bench builds the WorldStore and typed program once outside `b.iter`; only
     // the reduct fixpoint materialization runs inside the hot loop.
@@ -101,7 +104,7 @@ fn bench_reduct(c: &mut Criterion) {
     //   total = 2*CHAIN_LEN + CHAIN_LEN*(CHAIN_LEN-1)/2
     const EXPECTED_ROWS: usize = 2 * CHAIN_LEN + CHAIN_LEN * (CHAIN_LEN - 1) / 2;
 
-    // Smoke-check once outside criterion to catch correctness regressions early.
+    // Smoke-check once outside the measurement loop to catch correctness regressions early.
     let actual = bench_wf_materialize(&store, &program).expect("bench_wf_materialize");
     assert_eq!(
         actual, EXPECTED_ROWS,
@@ -122,5 +125,4 @@ fn bench_reduct(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, bench_reduct);
-criterion_main!(benches);
+harness::benchmark_main!(bench_reduct);

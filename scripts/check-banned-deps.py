@@ -129,6 +129,7 @@ BANNED_ANY_EDGE: dict[str, str] = {
     "sha1": "purrdf_hash::sha1::Sha1",
     "serde_yml": "purrdf_lex::yaml",
     "jsonschema": "purrdf_jsonschema::{Registry, Schema}",
+    "proptest": "thin_rust_testkit::prop",
 }
 
 # Removed as a direct dependency of every workspace member, while a direct

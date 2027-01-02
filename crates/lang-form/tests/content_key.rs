@@ -5,7 +5,7 @@
 //! structural-sensitivity, feature-set order-independence, and interning.
 
 use gmeow_lang_form::{Form, Interner, MorphFeature, Slot, SurfaceForm, dedup_by_content_key};
-use proptest::prelude::*;
+use thin_rust_testkit::prop::prelude::*;
 
 const EN: &str = "https://blackcatinformatics.ca/lang/english";
 
@@ -320,10 +320,17 @@ fn worked_example_stable_id_is_pinned() {
     insta::assert_snapshot!(cats_chase_mice().stable_id());
 }
 
-proptest! {
+fn lowercase(size: std::ops::RangeInclusive<usize>) -> impl Strategy<Value = String> {
+    prop::collection::vec(b'a'..=b'z', size)
+        .prop_map(|bytes| bytes.into_iter().map(char::from).collect())
+}
+
+prop_test! {
+    #![prop_config(Config::with_env_cases(256))]
+
     /// Idempotence: keying a form and its clone agree; keying is a pure function.
     #[test]
-    fn key_is_idempotent(lemma in "[a-z]{1,8}", n in 0u8..3) {
+    fn key_is_idempotent(lemma in lowercase(1..=8), n in 0u8..3) {
         let feats = (0..n)
             .map(|i| feat("Number", &[if i % 2 == 0 { "Sing" } else { "Plur" }]))
             .collect::<Vec<_>>();
@@ -334,7 +341,11 @@ proptest! {
     /// Order-independence: permuting a feature set never changes the key.
     #[test]
     fn feature_permutation_is_order_independent(
-        keys in prop::collection::vec("[A-Z][a-z]{1,6}", 0..5)
+        keys in prop::collection::vec(
+            (b'A'..=b'Z', lowercase(1..=6))
+                .prop_map(|(initial, suffix)| format!("{}{suffix}", char::from(initial))),
+            0..5,
+        )
     ) {
         let mut features: Vec<MorphFeature> =
             keys.iter().enumerate().map(|(i, k)| {

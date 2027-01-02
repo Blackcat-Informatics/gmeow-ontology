@@ -98,7 +98,7 @@ members = [
     # Row-at-a-time SELECT consumption through the native cursor; depends only on purrdf, so
     # the wasm-clean surfaces and the reasoner share it.
     "crates/select-rows",
-    # Owned TOML value tree over the PurRDF TOML parser, for manifests and policy files.
+    # Owned TOML value tree for manifests and policy files.
     "crates/toml-value",
     # PurRDF lock-identity check for the fuzz gate: a leaf, so the gate never builds the CLI.
     "crates/substrate",
@@ -212,8 +212,7 @@ smallvec = "1"
 petgraph = { version = "0.8", default-features = false }
 rayon = "1"
 chrono = { version = "0.4", default-features = false }
-proptest = "1"
-criterion = { version = "0.5", default-features = false }
+thin-rust-testkit = "0.1.2"
 gungraun = "=0.19.4"
 memmap2 = "0.9"
 inventory = "0.3"
@@ -224,8 +223,15 @@ ahash = "0.8"
 same-file = "1.0.6"
 rustix = { version = "1.1.4", features = ["fs"] }
 cargo-config2 = "0.1.45"
+# INTERIM: the TOML 1.1 parser behind the workspace's one owned TOML value tree.
+# Its home is `isotrip-toml`, pinned by Git revision like PurRDF. Every isotrip
+# crate requires PurRDF `^5.1.3` from the registry, which cannot unify with the
+# major 6 pin below and would place a second PurRDF in the lockfile. Only
+# `gmeow-toml-value` names this crate, so the replacement is confined to it.
+toml = { version = "1.1.3", default-features = false, features = ["std", "parse"] }
 # CLI argument parsing; consumers select their own derive feature.
-clap = "4"
+thin-rust-args = "0.1.2"
+anstream = "1"
 # Compatible PurRDF releases or exact official Git revisions. Cargo.lock is the
 # exact version/source authority (a checksum for registry releases, a commit for Git).
 # fuzz/Cargo.lock must select the same substrate, and every shipped
@@ -234,23 +240,25 @@ clap = "4"
 # major bump edits every requirement here and in fuzz/Cargo.toml first. Every
 # declared `purrdf*` requirement must agree and admit nothing below major 3
 # (`gmeow_validate::substrate::PURRDF_MAJOR_FLOOR`).
-purrdf = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+purrdf = { version = "=6", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "438a0bf07b62b082e4623c0e851272e95d39afa8" }
 # Diagnostics and gate orchestration use the RDF kernel without parser/query/shape engines.
-purrdf-core = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+purrdf-core = { version = "=6", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "438a0bf07b62b082e4623c0e851272e95d39afa8" }
 # The substrate's one JSON/YAML/CBOR/XML home; the facade does not re-export it.
-purrdf-lex = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+purrdf-lex = { version = "=6", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "438a0bf07b62b082e4623c0e851272e95d39afa8" }
 # The substrate JSON Schema engine; meta-schemas are embedded by the validator.
-purrdf-jsonschema = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+purrdf-jsonschema = { version = "=6", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "438a0bf07b62b082e4623c0e851272e95d39afa8" }
 # The substrate's one Ed25519 implementation (GTS signing and verification keys).
-purrdf-ed25519 = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+purrdf-ed25519 = { version = "=6", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "438a0bf07b62b082e4623c0e851272e95d39afa8" }
 # The substrate's one BLAKE3/hex home.
-purrdf-hash = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+purrdf-hash = { version = "=6", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "438a0bf07b62b082e4623c0e851272e95d39afa8" }
 # Allocation-free IRI verdicts (`absolute_verdict`) for callers that only validate.
-purrdf-iri = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
-# The substrate TOML 1.1 parser behind the workspace's one owned TOML value tree.
-purrdf-toml = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+purrdf-iri = { version = "=6", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "438a0bf07b62b082e4623c0e851272e95d39afa8" }
 # Native compression bounds for the selected GTS opaque-transport profiles.
-purrdf-zstd = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+purrdf-zstd = { version = "=6", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "438a0bf07b62b082e4623c0e851272e95d39afa8" }
+# Structured error inspection, the bound PurRDF places on a view's read errors.
+# PurRDF takes it from the registry; the source here must match for one copy, and
+# one trait identity, to resolve.
+thin-rust-error = { version = "0.1.0", default-features = false }
 
 # Harness-scoped allocation accounting. Keeping the path here makes the workspace
 # the single dependency authority while individual crates retain dev-only scope.
@@ -492,7 +500,7 @@ codegen-units = 1
 
 # `cargo bench` (used by `make bench`) runs under the `bench` profile, which
 # inherits the BASE release settings but NOT the per-package overrides above.
-# Our own crates bench at the release base (opt-level 3); criterion deltas across
+# Our own crates bench at the release base (opt-level 3); wall-clock deltas across
 # phases are relative, so codegen-units fidelity to the wheel is not required here.
 #
 # Thin-LTO is the one base-release setting we DROP for bench: bench

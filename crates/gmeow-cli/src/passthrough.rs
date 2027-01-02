@@ -587,11 +587,11 @@ pub(crate) fn affect(reporter: &dyn Reporter, command: &AffectCommands) -> i32 {
                 }
             };
             if let Some(to) = to {
-                // clap enforces `--to requires --observation`, so `observation`
+                // the argument parser enforces `--to requires --observation`, so `observation`
                 // is always present here.
-                let observation = observation
-                    .as_ref()
-                    .expect("clap `requires` guarantees --observation when --to is set");
+                let observation = observation.as_ref().expect(
+                    "the argument parser `requires` guarantees --observation when --to is set",
+                );
                 let graph = purrdf::gts::reader::read(&bytes, false, None);
                 match gmeow_affect::distance_and_cosine(&graph, observation, to) {
                     Ok((distance, cosine)) => {
@@ -931,7 +931,7 @@ pub(crate) fn finance(reporter: &dyn Reporter, command: &FinanceCommands) -> i32
 /// conflation:
 ///
 /// - Exit `2` is reserved by this CLI's console convention for USAGE errors: defects in the
-///   argument vector, which clap detects before a single byte of the input is read. Both lift
+///   argument vector, which the argument parser detects before a single byte of the input is read. Both lift
 ///   failures happen on a correctly spelled invocation over a file that was found and read,
 ///   so neither is a usage error. (`gmeow music` maps its unsupported-format failures to `2`
 ///   because there the defect genuinely IS an argument value — a `--to` the engine has no

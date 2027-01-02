@@ -5,8 +5,8 @@ use super::*;
 
 use std::collections::BTreeSet;
 
-use proptest::prelude::*;
 use purrdf::TermValue;
+use thin_rust_testkit::prop::prelude::*;
 
 impl SortOrder {
     /// Build the order from covering `(sub, super)` edges with its reflexive-transitive
@@ -58,18 +58,6 @@ impl SortContext {
 /// Unify under a context that declares no sorts.
 fn unify(dag: &mut TermDag, a: NodeId, b: NodeId, s: &mut Subst) -> Unified {
     unify_sorted(dag, a, b, s, &SortContext::default())
-}
-
-fn config() -> ProptestConfig {
-    let cases = std::env::var("PROPTEST_CASES")
-        .ok()
-        .and_then(|v| v.parse::<u32>().ok())
-        .unwrap_or(256);
-    ProptestConfig {
-        cases,
-        failure_persistence: None,
-        ..ProptestConfig::default()
-    }
 }
 
 fn iri(dag: &mut TermDag, s: &str) -> NodeId {
@@ -349,7 +337,7 @@ fn apply_under_binders_avoids_capture() {
     );
 }
 
-// ── Test 3: free_meta exactness after apply/shift (proptest) ────────────────────────
+// ── Test 3: free_meta exactness after apply/shift (generated terms) ────────────────────────
 
 /// A tiny term specification over a fixed metavariable pool, for the property tests.
 #[derive(Clone, Debug)]
@@ -423,8 +411,8 @@ fn fresh_pool(dag: &mut TermDag) -> (Vec<MetaId>, Vec<NodeId>) {
     (metas, nodes)
 }
 
-proptest! {
-    #![proptest_config(config())]
+prop_test! {
+    #![prop_config(Config::with_env_cases(256))]
 
     /// After ANY `apply`/`shift`, every newly-interned node's cached free-metavariable
     /// set equals a from-scratch recomputation — the cache is never stale.
@@ -455,7 +443,7 @@ proptest! {
     }
 }
 
-// ── Test 4: soundness + MGU generality (proptest, brute-forced on tiny terms) ───────
+// ── Test 4: soundness + MGU generality (brute-forced on tiny generated terms) ───────
 
 /// The small ground universe every metavariable is exhaustively instantiated to, for the
 /// brute-force unifier enumeration. Rich enough that any unifiable tiny-term pair has a
@@ -498,8 +486,8 @@ fn all_assignments(universe_len: usize) -> Vec<Vec<usize>> {
     out
 }
 
-proptest! {
-    #![proptest_config(config())]
+prop_test! {
+    #![prop_config(Config::with_env_cases(256))]
 
     /// Soundness: if `unify` returns `Ok`, the substitution IS a unifier
     /// (`apply(s,a) == apply(s,b)`). Completeness: `unify` returns `Ok` exactly when a

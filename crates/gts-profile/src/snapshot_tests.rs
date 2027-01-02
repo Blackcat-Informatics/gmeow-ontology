@@ -238,6 +238,84 @@ fn runtime_ingestion_counts_do_not_change_snapshot_bytes() {
     );
 }
 
+/// A published snapshot frame holds the canonical payload bytes, and is the exact
+/// frame a writer makes from the payload value tree. Bundle digests are taken over
+/// these bytes, so both snapshot doors keep them, with the RDF 1.2 statement layer
+/// and a pack dictionary in the payload path.
+#[test]
+fn snapshot_doors_author_the_frame_of_the_payload_tree() {
+    let source = purrdf::parse_dataset(
+        br#"@prefix ex: <https://example.org/> .
+ex:s ex:p "value"@en, 7, _:b ~ ex:r {| ex:confidence 0.7 |} .
+ex:g { _:b ex:p ex:o . }"#,
+        "application/trig",
+        None,
+    )
+    .expect("synthetic RDF 1.2 source");
+
+    let samples: Vec<Vec<u8>> = (0..256)
+        .map(|row| format!("https://example.org/term/{row} \"value {row}\"@en").into_bytes())
+        .collect();
+    let corpus: Vec<&[u8]> = samples.iter().map(Vec::as_slice).collect();
+    let dictionary = (
+        "test-dictionary".to_owned(),
+        purrdf::gts::dict::trained_dict(&corpus, 1024).expect("synthetic dictionary"),
+    );
+    let mut medium = baseline_medium_plan();
+    medium.dicts = vec![dictionary.clone()];
+    medium.assignment.insert(
+        FrameSlot::Snapshot,
+        DictSelection::Named(dictionary.0.clone()),
+    );
+    let snapshot = || {
+        let mut builder = SnapshotBuilder::new();
+        let _ingestion = builder.add_view(&source).expect("synthetic input");
+        builder
+    };
+    let tree_frame = |payload: Value, dict: Option<String>| FrameOptions {
+        payload: Some(payload),
+        transform: vec![GMEOW_GTS_FRAME_TRANSFORM.to_owned()],
+        zstd_level: Some(GMEOW_GTS_ZSTD_LEVEL),
+        dict,
+        ..FrameOptions::default()
+    };
+
+    let mut writer = Writer::with_options(
+        "dist",
+        purrdf::gts::writer::WriterOptions {
+            dicts: vec![dictionary.clone()],
+            zstd_level: Some(GMEOW_GTS_ZSTD_LEVEL),
+            ..Default::default()
+        },
+    )
+    .expect("dictionary header");
+    writer
+        .add_frame_with_options(
+            "snapshot",
+            tree_frame(snapshot().snapshot_payload(), Some(dictionary.0)),
+        )
+        .expect("payload tree frame");
+    // gmeow-test-input: synthetic-only
+    let bundle = emit_gmeow_gts(snapshot(), Vec::new(), Vec::new(), None, &medium)
+        .expect("published bundle");
+    assert_eq!(bundle.bytes, writer.into_bytes());
+
+    let mut scoped = SnapshotBuilder::new();
+    let _ingestion = scoped
+        .add_view_scoped(&source, None, Some("call"))
+        .expect("scoped input");
+    // gmeow-test-input: synthetic-only
+    let mut segment = GmeowGtsWriter::new("dist").inner;
+    segment
+        .add_frame_with_options("snapshot", tree_frame(scoped.snapshot_payload(), None))
+        .expect("payload tree frame");
+    // gmeow-test-input: synthetic-only
+    let appended = GmeowGtsWriter::new("dist")
+        .finish_view_scoped(&source, "call")
+        .expect("published segment");
+    assert_eq!(appended.bytes, segment.into_bytes());
+}
+
 #[test]
 fn native_view_exit_does_not_materialize_the_shared_input() {
     let view = CompositeDatasetView::from_sources(
@@ -394,8 +472,8 @@ impl std::fmt::Display for MissingFindingPartition {
 
 impl std::error::Error for MissingFindingPartition {}
 
-impl purrdf::error::StructuredError for MissingFindingPartition {
-    fn visit<'error>(&'error self, visitor: &mut dyn purrdf::error::ErrorVisitor<'error>) {
+impl thin_rust_error::StructuredError for MissingFindingPartition {
+    fn visit<'error>(&'error self, visitor: &mut dyn thin_rust_error::ErrorVisitor<'error>) {
         visitor.variant("missing-finding-partition");
     }
 }

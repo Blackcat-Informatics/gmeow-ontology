@@ -4,12 +4,20 @@
 # `bench/` — the committed perf reference run
 
 `baseline.json` is the **committed reference run**: a flattened snapshot of a
-criterion benchmark pass, one entry per `"<group>/<bench>"` with its `mean_ns`
+wall-clock benchmark pass, one entry per `"<group>/<bench>"` with its `mean_ns`
 and `median_ns` point estimates in **integer nanoseconds**.
 
 It is the single source of truth for the committed perf leaderboard
 (`generated/bench/leaderboard.md`, the `stage-export-bench` generator) and the
 baseline the report-only regression scoreboard compares a live run against.
+
+## Selecting benchmarks
+
+Select one Cargo benchmark target with `--bench`, then pass a literal
+substring after `--` to select benchmark names. Add `--exact` for a full
+name match. Use `--list` to discover names. A filtered measurement or
+smoke run fails when the target has no matching benchmarks.
+`CLASS_EVIDENCE_FILTER` applies the same rule to the class-evidence target.
 
 ## Why integer nanoseconds
 
@@ -25,11 +33,12 @@ There is **one** producer — the Rust `bench-compare --emit-baseline` path:
 
 ```sh
 make maint-bench-baseline   # runs `make bench`, then emits bench/baseline.json
-git add bench/baseline.json generated/bench/leaderboard.md
+git add bench/baseline.json
 ```
 
 Refreshing is a deliberate, hand-committed act — never auto-drift. Numbers are
-machine-specific evidence; record exactly what ran and do not hand-edit them.
+machine-specific evidence. The committed measurements use Criterion. Record
+the harness and command when refreshing the baseline with thin-rust-testkit.
 
 ## Report-only regression scoreboard
 
@@ -42,7 +51,7 @@ It is advisory: runner jitter is expected and it **never** fails a PR
 
 `cost-baseline.json` is the **committed deterministic cost/agreement baseline**:
 the `gmeow-bench-engines --emit-cost` artifact over the committed mini corpora
-(`conformance/logic/cases/bench/`). Unlike `baseline.json` (criterion timings),
+(`conformance/logic/cases/bench/`). Unlike `baseline.json` (wall-clock timings),
 every value here is an **integer count or a fingerprint or a boolean verdict** —
 per `(corpus, case, engine)` the sorted cost-vector tuples, `consumed_steps`, the
 derived / answer counts, the deterministic `peak_live_bytes` allocation scalar,

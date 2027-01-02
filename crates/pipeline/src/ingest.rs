@@ -235,6 +235,7 @@ impl SourceAdapter for PurrdfAdapter {
             media_type,
             None,
             &ParseOptions {
+                syntax: purrdf::SyntaxProfile::Rdf12,
                 track_source_spans: true,
                 yaml_ld: None,
                 yaml_ld_context: None,

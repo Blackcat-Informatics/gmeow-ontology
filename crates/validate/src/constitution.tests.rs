@@ -219,88 +219,44 @@ fn strip_rust_comments_and_strings_blanks_noise_keeps_code() {
     assert_eq!(src.matches('\n').count(), stripped.matches('\n').count());
 }
 
+/// The constitution gate uses declared command spellings, including nested commands.
 #[test]
-fn variant_to_kebab_matches_clap_default_rename() {
-    assert_eq!(variant_to_kebab("Version"), "version");
-    assert_eq!(variant_to_kebab("SliceQuality"), "slice-quality");
-    assert_eq!(
-        variant_to_kebab("VerifyReleaseBundle"),
-        "verify-release-bundle"
-    );
-    assert_eq!(variant_to_kebab("Mcp"), "mcp");
-    assert_eq!(variant_to_kebab("BoxRoles"), "box-roles");
-    assert_eq!(variant_to_kebab("I18n"), "i18n");
-    assert_eq!(variant_to_kebab("ExportCsv"), "export-csv");
+fn cli_command_names_from_rust_reads_declared_names() {
+    let rust = r#"
+gmeow_cli_core::cli_commands! {
+/// Commands with independent spellings.
+#[derive(Debug)]
+pub enum Commands {
+    Version = "version",
+    Info = "info" (InfoArgs),
+    Sync = "sync-now" {
+        mode: String => ["mode";],
+    },
+    Logic = "logic" {
+        subcommand command: LogicCommands;
+    },
+    // Fake = "comment",
 }
-
-#[test]
-fn cli_command_names_from_rust_reads_variants_and_forms() {
-    let rust = "\
-            #[derive(Debug, Subcommand)]\n\
-            pub enum Commands {\n\
-            \x20   /// bare variant.\n\
-            \x20   Version,\n\
-            \x20   /// tuple variant.\n\
-            \x20   Info(InfoArgs),\n\
-            \x20   /// struct variant with a field carrying its own attr.\n\
-            \x20   Sync {\n\
-            \x20       #[arg(long = \"mode\")]\n\
-            \x20       mode: String,\n\
-            \x20   },\n\
-            }\n";
-    let got = cli_command_names_from_rust(rust);
-    assert!(got.contains("version"));
-    assert!(got.contains("info"));
-    assert!(got.contains("sync"));
-    // A field attribute inside a variant body must not leak as a command.
-    assert!(!got.contains("mode"));
+flatten {
+    Other(OtherCommands),
 }
-
-#[test]
-fn cli_command_names_from_rust_honors_command_name_override() {
-    let rust = "\
-            #[derive(Debug, Subcommand)]\n\
-            pub enum Commands {\n\
-            \x20   /// override wins over the kebab of the identifier.\n\
-            \x20   #[command(name = \"sync-now\")]\n\
-            \x20   SyncNow,\n\
-            \x20   /// a non-name command attr must not become an override.\n\
-            \x20   #[command(disable_help_flag = true)]\n\
-            \x20   Gts {\n\
-            \x20       #[arg(trailing_var_arg = true)]\n\
-            \x20       args: Vec<String>,\n\
-            \x20   },\n\
-            }\n";
-    let got = cli_command_names_from_rust(rust);
-    assert!(got.contains("sync-now"));
-    assert!(!got.contains("sync_now"));
-    assert!(got.contains("gts"));
 }
-
-#[test]
-fn cli_command_names_from_rust_includes_subapp_groups_and_nested() {
-    let rust = "\
-            #[derive(Debug, Subcommand)]\n\
-            pub enum Commands {\n\
-            \x20   /// group carrier variant.\n\
-            \x20   Logic {\n\
-            \x20       #[command(subcommand)]\n\
-            \x20       command: LogicCommands,\n\
-            \x20   },\n\
-            }\n\
-            #[derive(Debug, Subcommand)]\n\
-            pub enum LogicCommands {\n\
-            \x20   /// backward goal resolution.\n\
-            \x20   Query,\n\
-            \x20   /// compile pipeline.\n\
-            \x20   Compile,\n\
-            }\n";
-    let got = cli_command_names_from_rust(rust);
-    // Sub-app group name surfaces from the top-level carrier variant.
-    assert!(got.contains("logic"));
-    // Nested sub-app subcommands surface from the nested enum.
-    assert!(got.contains("query"));
-    assert!(got.contains("compile"));
+gmeow_cli_core::cli_commands! {
+pub enum LogicCommands {
+    Query = "query",
+}
+}
+gmeow_cli_core::cli_choices! {
+pub enum OutputFormat {
+    Json = "json",
+}
+}
+"#;
+    let expected = ["info", "logic", "query", "sync-now", "version"]
+        .map(str::to_owned)
+        .into_iter()
+        .collect();
+    assert_eq!(cli_command_names_from_rust(rust), expected);
 }
 
 #[test]
@@ -312,12 +268,12 @@ fn cli_surface_command_names_reads_both_rust_bins() {
     fs::create_dir_all(&dev).unwrap();
     fs::write(
             public.join("lib.rs"),
-            "#[derive(Subcommand)]\npub enum Commands {\n    #[command(name = \"verify-release-bundle\")]\n    VerifyReleaseBundle,\n}\n",
+            "gmeow_cli_core::cli_commands! {\npub enum Commands {\n    VerifyReleaseBundle = \"verify-release-bundle\",\n}\n}\n",
         )
         .unwrap();
     fs::write(
             dev.join("lib.rs"),
-            "#[derive(Subcommand)]\npub enum Commands {\n    #[command(name = \"release-bundle\")]\n    ReleaseBundle,\n}\n",
+            "gmeow_cli_core::cli_commands! {\npub enum Commands {\n    ReleaseBundle = \"release-bundle\",\n}\n}\n",
         )
         .unwrap();
 
@@ -618,7 +574,7 @@ fn unbound_symbol_fires_when_target_cannot_run_it() {
     write_binding_repo(
         &tmp,
         "runit: ## workflow\n\tcargo nextest run -p foo\n\
-         devit: ## workflow\n\tscripts/gmeow-dev-route check\n",
+         devit: ## workflow\n\tscripts/gmeow-dev-route live-check\n",
         "meta:reach a meta:Gate ;\n\
              meta:artifact \"crates/foo/src/lib.rs\" ; meta:symbol \"reached_fn\", \"aliased_fn\", \"method_fn\" ; meta:makeTarget \"runit\" .\n\
              meta:unreach a meta:Gate ;\n\
@@ -661,7 +617,16 @@ fn unbound_symbol_fires_when_target_cannot_run_it() {
         ),
         (
             "crates/gmeow-dev-cli/src/lib.rs",
-            "mod gates;\npub fn run(command: Commands) {\n    match command { Commands::Check => gates::check() }\n}\n",
+            r#"mod gates;
+gmeow_cli_core::cli_commands! {
+pub enum EngineCommands {
+    Check = "live-check",
+}
+}
+pub fn run(command: EngineCommands) {
+    match command { EngineCommands::Check => gates::check() }
+}
+"#,
         ),
         (
             "crates/gmeow-dev-cli/src/gates.rs",

@@ -10,7 +10,7 @@
 //! backend, following the shared console convention from [`gmeow_cli_core`]:
 //! product results → stdout, diagnostics → stderr, exit `0`/`1`/`2`.
 //!
-//! The clap `Cli`/`Commands` surface and its dispatch live here; the wired
+//! The `Cli`/`Commands` surface and its dispatch live here; the wired
 //! command bodies live in the per-area `dev_*` modules.
 
 // Successful producer inputs are shared without flattening failed initialization.
@@ -50,14 +50,15 @@ pub mod feedback_bundle;
 
 use std::path::PathBuf;
 
-use clap::{Parser, Subcommand, ValueEnum};
 use gmeow_cli_core::ConsoleMode;
 use gmeow_dev_slice_quality::dev_slice_quality;
+gmeow_cli_core::cli_choices! {
 /// Whether synchronization updates the worktree or verifies it read-only.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SyncMode {
-    Update,
-    Check,
+    Update = "update",
+    Check = "check",
+}
 }
 
 impl SyncMode {
@@ -69,26 +70,30 @@ impl SyncMode {
     }
 }
 
+gmeow_cli_core::cli_choices! {
 /// Which projections the unified synchronization phase materializes.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SyncOutput {
     /// Complete pipeline: committed/generated, runtime dist, and external docs.
-    All,
+    All = "all",
     /// Complete pipeline with only committed/generated outputs materialized.
-    Generated,
+    Generated = "generated",
     /// External site/book/print/snippet/model docs plus required fresh inputs.
-    Docs,
+    Docs = "docs",
+}
 }
 
+gmeow_cli_core::cli_choices! {
 /// Which kind of build `gmeow-dev sync` runs. A release is selected explicitly, never
 /// inferred from the output scope or the environment.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SyncProfile {
     /// An ordinary build: stale dictionary sweep evidence is recorded on the shipped
     /// realization and reported, and the build continues.
-    Ordinary,
+    Ordinary = "ordinary",
     /// A release build: stale dictionary sweep evidence is refused.
-    Release,
+    Release = "release",
+}
 }
 
 impl SyncProfile {
@@ -104,46 +109,52 @@ impl SyncProfile {
     }
 }
 
+gmeow_cli_core::cli_choices! {
 /// What `gmeow-dev sync` reports for a pipeline run that wrote its outputs without drift
 /// and whose diagnostic ledger refuses it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SyncVerdict {
     /// The command fails. Every caller that accepts, exports or signs the tree selects
     /// this, and it is the default.
-    Enforce,
+    Enforce = "enforce",
     /// The command reports materialization alone and succeeds. The run is not accepted:
     /// no clean manifest and no run record is written, and `gmeow-dev sync-verdict`
     /// fails until a clean run writes them. Drift and a stage that cannot produce its
     /// output still fail the command. Honoured only for `--outputs generated` and only
     /// for the producer a running `make check` of this worktree starts, whose own task
     /// grades the verdict; refused anywhere else.
-    Defer,
+    Defer = "defer",
+}
 }
 
+gmeow_cli_core::cli_choices! {
 /// Which side of the strict pre-test fixture boundary to execute.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TestFixtureMode {
     /// Run the explicit producer DAG before any test process starts.
-    Produce,
+    Produce = "produce",
     /// Authenticate existing receipts and products without a producer fallback.
-    Verify,
+    Verify = "verify",
+}
 }
 
+gmeow_cli_core::cli_choices! {
 /// Fixture subset used by the split CI producer/archive lanes.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TestFixtureScope {
-    All,
-    ProducerIndependent,
-    ProducerBound,
+    All = "all",
+    ProducerIndependent = "producer-independent",
+    ProducerBound = "producer-bound",
     /// Complete documentation fixtures from the authenticated catalog stages.
-    Docs,
-    Bundle,
+    Docs = "docs",
+    Bundle = "bundle",
     /// Exhaustive native divergence evidence, produced separately from required fixtures.
-    ConformanceHeavy,
+    ConformanceHeavy = "conformance-heavy",
     /// Produce only the native browser codebook closure, or verify its embedding read-only.
-    WasmCodebook,
+    WasmCodebook = "wasm-codebook",
     /// Produce or authenticate only compiler-owned module projections and callable inputs.
-    CompilerOwner,
+    CompilerOwner = "compiler-owner",
+}
 }
 
 impl SyncOutput {
@@ -158,982 +169,833 @@ impl SyncOutput {
 
 use gmeow_dev_support::dev_common::{self, project_root, snapshot_bytes};
 
+gmeow_cli_core::cli_fields! {
 /// The `gmeow-dev` repo-maintenance CLI.
-#[derive(Debug, Parser)]
-#[command(
-    name = "gmeow-dev",
-    version,
-    about = "The GMEOW ontology developer/maintenance CLI."
-)]
+#[derive(Debug)]
 pub struct Cli {
     /// The console output surface (flag > `GMEOW_CONSOLE` env > auto).
-    #[arg(long, global = true, value_enum)]
-    pub console: Option<ConsoleMode>,
-
-    #[command(subcommand)]
-    pub command: Commands,
+    pub console: Option<ConsoleMode> => ["console"; global()],
+}
+@subcommand pub command: Commands;
 }
 
-// Field-bearing commands delegate their argument builders through Args.
-
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ProducerBoundary`].
-#[derive(Debug, clap::Args)]
+#[derive(Debug)]
 pub struct ProducerBoundaryArgs {
     /// The `gmeow-dev` command line to classify, without the program name.
-    #[arg(required = true, trailing_var_arg = true, allow_hyphen_values = true)]
-    pub argv: Vec<String>,
+    pub argv: Vec<String> => [; required()],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::TestFixtures`].
-#[derive(Debug, clap::Args)]
-#[group(id = "TestFixtures")]
+#[derive(Debug)]
 pub struct TestFixturesArgs {
-    #[arg(value_enum)]
-    mode: TestFixtureMode,
-    #[arg(long = "scope", value_enum, default_value_t = TestFixtureScope::All)]
-    scope: TestFixtureScope,
-    #[arg(long = "timings-json")]
-    timings_json: Option<PathBuf>,
-    #[arg(long = "bundle-import-cache-root")]
-    bundle_import_cache_root: Option<PathBuf>,
-    #[arg(long = "expected-source-digest")]
-    expected_source_digest: Option<String>,
+    mode: TestFixtureMode => [;],
+    scope: TestFixtureScope => ["scope"; default_value("all")],
+    timings_json: Option<PathBuf> => ["timings-json";],
+    bundle_import_cache_root: Option<PathBuf> => ["bundle-import-cache-root";],
+    expected_source_digest: Option<String> => ["expected-source-digest";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceSpecWorker`].
-#[derive(Debug, clap::Args)]
-#[group(id = "SliceSpecWorker")]
+#[derive(Debug)]
 pub struct SliceSpecWorkerArgs {
-    #[arg(long)]
-    kind: String,
-    #[arg(long = "spec", required = true)]
-    specs: Vec<PathBuf>,
-    #[arg(long, default_value_t = 1)]
-    workers: usize,
+    kind: String => ["kind";],
+    specs: Vec<PathBuf> => ["spec"; required()],
+    workers: usize => ["workers"; default_value("1")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Sync`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Sync")]
+#[derive(Debug)]
 pub struct SyncArgs {
     /// Update locally or verify read-only. Defaults to check in CI, update elsewhere.
-    #[arg(long = "mode", value_enum)]
-    mode: Option<SyncMode>,
+    mode: Option<SyncMode> => ["mode";],
     /// Projection set. All outputs are made by default.
-    #[arg(long = "outputs", value_enum, default_value_t = SyncOutput::All)]
-    outputs: SyncOutput,
+    outputs: SyncOutput => ["outputs"; default_value("all")],
     /// Build profile. `release` refuses stale dictionary sweep evidence; the
     /// ordinary default records it on the bundle and warns.
-    #[arg(long = "profile", value_enum, default_value_t = SyncProfile::Ordinary)]
-    profile: SyncProfile,
+    profile: SyncProfile => ["profile"; default_value("ordinary")],
     /// Whether a refusing diagnostic ledger fails this command or is left to
     /// `gmeow-dev sync-verdict`.
-    #[arg(long = "verdict", value_enum, default_value_t = SyncVerdict::Enforce)]
-    verdict: SyncVerdict,
-    #[arg(short = 'j', long = "jobs")]
-    jobs: Option<usize>,
-    #[arg(long = "metadata")]
-    metadata: bool,
-    #[arg(long = "list-paths")]
-    list_paths: bool,
-    #[arg(long = "lang")]
-    lang: Option<String>,
-    #[arg(long = "timings-json")]
-    timings_json: Option<PathBuf>,
+    verdict: SyncVerdict => ["verdict"; default_value("enforce")],
+    jobs: Option<usize> => ["jobs"; short('j')],
+    metadata: bool => ["metadata";],
+    list_paths: bool => ["list-paths";],
+    lang: Option<String> => ["lang";],
+    timings_json: Option<PathBuf> => ["timings-json";],
     /// Stream live DAG stages and synchronization boundaries.
-    #[arg(short = 'v', long = "verbose")]
-    verbose: bool,
+    verbose: bool => ["verbose"; short('v')],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Fanout`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Fanout")]
+#[derive(Debug)]
 pub struct FanoutArgs {
-    #[arg(short = 'j', long = "jobs")]
-    jobs: Option<usize>,
-    #[arg(long = "timings-json")]
-    timings_json: Option<PathBuf>,
+    jobs: Option<usize> => ["jobs"; short('j')],
+    timings_json: Option<PathBuf> => ["timings-json";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ConsoleAssemble`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ConsoleAssemble")]
+#[derive(Debug)]
 pub struct ConsoleAssembleArgs {
-    #[arg(long = "out", default_value = "dist/console-smoke")]
-    out: PathBuf,
+    out: PathBuf => ["out"; default_value("dist/console-smoke")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::DocsSeal`].
-#[derive(Debug, clap::Args)]
-#[group(id = "DocsSeal")]
+#[derive(Debug)]
 pub struct DocsSealArgs {
     /// Verify the on-disk manifest against the finished trees instead of writing it.
-    #[arg(long = "check")]
-    check: bool,
+    check: bool => ["check";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::DocsPackage`].
-#[derive(Debug, clap::Args)]
-#[group(id = "DocsPackage")]
+#[derive(Debug)]
 pub struct DocsPackageArgs {
-    #[arg(long = "out", default_value = "dist/gmeow-docs.tar")]
-    out: PathBuf,
+    out: PathBuf => ["out"; default_value("dist/gmeow-docs.tar")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ReleaseBundle`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ReleaseBundle")]
+#[derive(Debug)]
 pub struct ReleaseBundleArgs {
-    #[arg(long = "out", default_value = "dist/gmeow.gts")]
-    out: PathBuf,
-    #[arg(long = "sign-key")]
-    sign_key: PathBuf,
-    #[arg(long = "public-key")]
-    public_key: PathBuf,
+    out: PathBuf => ["out"; default_value("dist/gmeow.gts")],
+    sign_key: PathBuf => ["sign-key";],
+    public_key: PathBuf => ["public-key";],
     /// Source GTS; its adjacent .ingestion.cbor receipt is required and retained.
-    #[arg(long = "source", default_value = "generated/dist/gmeow.gts")]
-    source: PathBuf,
-    #[arg(long = "issued-at")]
-    issued_at: String,
-    #[arg(
-        long = "attester",
-        default_value = "https://blackcatinformatics.ca/gmeow/agent/release-lane"
-    )]
-    attester: String,
-    #[arg(
-        long = "release-subject",
-        default_value = "https://blackcatinformatics.ca/gmeow/release/gmeow.gts"
-    )]
-    release_subject: String,
-    #[arg(long = "evidence")]
-    evidence: Vec<String>,
+    source: PathBuf => ["source"; default_value("generated/dist/gmeow.gts")],
+    issued_at: String => ["issued-at";],
+    attester: String => ["attester"; default_value("https://blackcatinformatics.ca/gmeow/agent/release-lane")],
+    release_subject: String => ["release-subject"; default_value("https://blackcatinformatics.ca/gmeow/release/gmeow.gts")],
+    evidence: Vec<String> => ["evidence";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::GtsFrameProfile`].
-#[derive(Debug, clap::Args)]
-#[group(id = "GtsFrameProfile")]
+#[derive(Debug)]
 pub struct GtsFrameProfileArgs {
-    #[arg(default_value = "generated/dist/gmeow.gts")]
-    gts: PathBuf,
+    gts: PathBuf => [; default_value("generated/dist/gmeow.gts")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::MediumGate`].
-#[derive(Debug, clap::Args)]
-#[group(id = "MediumGate")]
+#[derive(Debug)]
 pub struct MediumGateArgs {
-    #[arg(default_value = "generated/dist/gmeow.gts")]
-    gts: PathBuf,
+    gts: PathBuf => [; default_value("generated/dist/gmeow.gts")],
     /// The bundle whose medium registry an artifact that carries none of its own
     /// (a runtime store) is audited against — the bundle its dictionaries came from.
-    #[arg(long = "registry", default_value = "generated/dist/gmeow.gts")]
-    registry: PathBuf,
+    registry: PathBuf => ["registry"; default_value("generated/dist/gmeow.gts")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::MediumSweep`].
-#[derive(Debug, clap::Args)]
-#[group(id = "MediumSweep")]
+#[derive(Debug)]
 pub struct MediumSweepArgs {
     /// Write the complete measurement evidence to this path.
-    #[arg(long, default_value = "bench/medium-baseline.json")]
-    out: PathBuf,
+    out: PathBuf => ["out"; default_value("bench/medium-baseline.json")],
     /// Scheduler width for the measured pipeline run. Defaults to every CPU.
-    #[arg(short = 'j', long = "jobs")]
-    jobs: Option<usize>,
+    jobs: Option<usize> => ["jobs"; short('j')],
     /// How many dictionary-grid cells train and measure at once. Each holds a copy
     /// of its training corpus, so this bounds the grid's memory.
-    #[arg(long = "grid-width", default_value_t = gmeow_pipeline::medium::sweep::SweepConfig::DEFAULT_GRID_WIDTH)]
-    grid_width: std::num::NonZeroUsize,
+    grid_width: std::num::NonZeroUsize => ["grid-width"; default_value(grid_width_default())],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::PipelineReads`].
-#[derive(Debug, clap::Args)]
-#[group(id = "PipelineReads")]
+#[derive(Debug)]
 pub struct PipelineReadsArgs {
     /// Write the Turtle declarations to this path.
-    #[arg(long)]
-    out: PathBuf,
+    out: PathBuf => ["out";],
     /// Scheduler width for the recorded pipeline run. Defaults to every CPU.
-    #[arg(short = 'j', long = "jobs")]
-    jobs: Option<usize>,
+    jobs: Option<usize> => ["jobs"; short('j')],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SyncVerdict`].
-#[derive(Debug, clap::Args)]
-#[group(id = "SyncVerdict")]
+#[derive(Debug)]
 pub struct SyncVerdictArgs {
     /// The projection set of the synchronization whose verdict is read.
-    #[arg(long = "outputs", value_enum, default_value_t = SyncOutput::Generated)]
-    outputs: SyncOutput,
+    outputs: SyncOutput => ["outputs"; default_value("generated")],
     /// The build profile of the synchronization whose verdict is read.
-    #[arg(long = "profile", value_enum, default_value_t = SyncProfile::Ordinary)]
-    profile: SyncProfile,
+    profile: SyncProfile => ["profile"; default_value("ordinary")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::PipelineRunGrade`].
-#[derive(Debug, clap::Args)]
-#[group(id = "PipelineRunGrade")]
+#[derive(Debug)]
 pub struct PipelineRunGradeArgs {
     /// The projection set of the synchronization whose run record is graded.
-    #[arg(long = "outputs", value_enum, default_value_t = SyncOutput::Generated)]
-    outputs: SyncOutput,
+    outputs: SyncOutput => ["outputs"; default_value("generated")],
     /// The build profile of the synchronization whose run record is graded.
-    #[arg(long = "profile", value_enum, default_value_t = SyncProfile::Ordinary)]
-    profile: SyncProfile,
+    profile: SyncProfile => ["profile"; default_value("ordinary")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::MediumSeed`].
-#[derive(Debug, clap::Args)]
-#[group(id = "MediumSeed")]
+#[derive(Debug)]
 pub struct MediumSeedArgs {
     /// Write the temporary seed table to this path; it is not measurement evidence.
-    #[arg(long, default_value = "bench/medium-baseline.json")]
-    out: PathBuf,
+    out: PathBuf => ["out"; default_value("bench/medium-baseline.json")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::TermReleaseAuthority`].
-#[derive(Debug, clap::Args)]
-#[group(id = "TermReleaseAuthority")]
+#[derive(Debug)]
 pub struct TermReleaseAuthorityArgs {
     /// Initialize the authority once; refuse to overwrite an existing authority.
-    #[arg(long)]
-    bootstrap: bool,
+    bootstrap: bool => ["bootstrap";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Validate`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Validate")]
+#[derive(Debug)]
 pub struct ValidateArgs {
-    #[arg(long = "timings")]
-    timings: bool,
-    #[arg(long = "timings-json")]
-    timings_json: Option<PathBuf>,
-    #[arg(long = "gts")]
-    gts: Option<PathBuf>,
-    #[arg(long = "trust-policy")]
-    trust_policy: Option<PathBuf>,
-    #[arg(long = "require-signed")]
-    require_signed: bool,
-    #[arg(long = "trusted-key")]
-    trusted_key: Option<PathBuf>,
-    #[arg(long = "deep")]
-    deep: bool,
+    timings: bool => ["timings";],
+    timings_json: Option<PathBuf> => ["timings-json";],
+    gts: Option<PathBuf> => ["gts";],
+    trust_policy: Option<PathBuf> => ["trust-policy";],
+    require_signed: bool => ["require-signed";],
+    trusted_key: Option<PathBuf> => ["trusted-key";],
+    deep: bool => ["deep";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Feedback`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Feedback")]
+#[derive(Debug)]
 pub struct FeedbackArgs {
-    #[arg(long = "diagnostics-console")]
-    diagnostics_console: Option<String>,
-    #[arg(long = "diagnostics-artifacts")]
-    diagnostics_artifacts: Option<String>,
-    #[arg(long = "diagnostics-dir")]
-    diagnostics_dir: Option<PathBuf>,
-    #[arg(long = "diagnostics-stem")]
-    diagnostics_stem: Option<String>,
-    #[arg(long = "diagnostics-category")]
-    diagnostics_category: Option<String>,
-    #[arg(long = "timings")]
-    timings: bool,
+    diagnostics_console: Option<String> => ["diagnostics-console";],
+    diagnostics_artifacts: Option<String> => ["diagnostics-artifacts";],
+    diagnostics_dir: Option<PathBuf> => ["diagnostics-dir";],
+    diagnostics_stem: Option<String> => ["diagnostics-stem";],
+    diagnostics_category: Option<String> => ["diagnostics-category";],
+    timings: bool => ["timings";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ExternalTool`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ExternalTool")]
+#[derive(Debug)]
 pub struct ExternalToolArgs {
-    #[arg(long = "name")]
-    name: String,
-    #[arg(long = "diagnostics-console")]
-    diagnostics_console: Option<String>,
-    #[arg(long = "diagnostics-artifacts")]
-    diagnostics_artifacts: Option<String>,
-    #[arg(long = "diagnostics-dir")]
-    diagnostics_dir: Option<PathBuf>,
-    #[arg(long = "diagnostics-stem")]
-    diagnostics_stem: Option<String>,
-    #[arg(long = "diagnostics-category")]
-    diagnostics_category: Option<String>,
+    name: String => ["name";],
+    diagnostics_console: Option<String> => ["diagnostics-console";],
+    diagnostics_artifacts: Option<String> => ["diagnostics-artifacts";],
+    diagnostics_dir: Option<PathBuf> => ["diagnostics-dir";],
+    diagnostics_stem: Option<String> => ["diagnostics-stem";],
+    diagnostics_category: Option<String> => ["diagnostics-category";],
     /// The external command to run, e.g. `-- mypy src`.
-    #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
-    command: Vec<String>,
+    command: Vec<String> => [;],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Audit`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Audit")]
+#[derive(Debug)]
 pub struct AuditArgs {
-    files: Vec<PathBuf>,
-    #[arg(long = "json")]
-    json: bool,
-    #[arg(long = "strict")]
-    strict: bool,
+    files: Vec<PathBuf> => [;],
+    json: bool => ["json";],
+    strict: bool => ["strict";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ComplianceReport`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ComplianceReport")]
+#[derive(Debug)]
 pub struct ComplianceReportArgs {
-    #[arg(long = "from-passing-check")]
-    from_passing_check: bool,
+    from_passing_check: bool => ["from-passing-check";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Reason`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Reason")]
+#[derive(Debug)]
 pub struct ReasonArgs {
-    #[arg(long = "mode", default_value = "native")]
-    mode: String,
+    mode: String => ["mode"; default_value("native")],
     /// Recompute the closure instead of reusing the shipped graph/reasoning verdict.
-    #[arg(long = "fresh")]
-    fresh: bool,
-    #[arg(long = "merge")]
-    merge: bool,
-    #[arg(long = "profile", default_value = "DL")]
-    profile: String,
-    #[arg(long = "full")]
-    full: bool,
-    #[arg(long = "exclude-tautologies")]
-    exclude_tautologies: Option<String>,
-    #[arg(long = "timings-json")]
-    timings_json: Option<PathBuf>,
+    fresh: bool => ["fresh";],
+    merge: bool => ["merge";],
+    profile: String => ["profile"; default_value("DL")],
+    full: bool => ["full";],
+    exclude_tautologies: Option<String> => ["exclude-tautologies";],
+    timings_json: Option<PathBuf> => ["timings-json";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Verify`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Verify")]
+#[derive(Debug)]
 pub struct VerifyArgs {
-    #[arg(long = "mode", default_value = "native")]
-    mode: String,
+    mode: String => ["mode"; default_value("native")],
     /// Recompute the closure instead of reusing the shipped graph/reasoning verdict.
-    #[arg(long = "fresh")]
-    fresh: bool,
-    #[arg(long = "reasoned-input")]
-    reasoned_input: Option<PathBuf>,
-    #[arg(long = "timings-json")]
-    timings_json: Option<PathBuf>,
+    fresh: bool => ["fresh";],
+    reasoned_input: Option<PathBuf> => ["reasoned-input";],
+    timings_json: Option<PathBuf> => ["timings-json";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ReasonVerify`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ReasonVerify")]
+#[derive(Debug)]
 pub struct ReasonVerifyArgs {
     /// Recompute the closure instead of reusing the shipped graph/reasoning verdict.
-    #[arg(long = "fresh")]
-    fresh: bool,
-    #[arg(long = "merge")]
-    merge: bool,
-    #[arg(long = "timings-json")]
-    timings_json: Option<PathBuf>,
+    fresh: bool => ["fresh";],
+    merge: bool => ["merge";],
+    timings_json: Option<PathBuf> => ["timings-json";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Temporal`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Temporal")]
+#[derive(Debug)]
 pub struct TemporalArgs {
-    query: String,
-    #[arg(long = "data")]
-    data: Option<PathBuf>,
-    #[arg(long = "focus")]
-    focus: Option<String>,
+    query: String => [;],
+    data: Option<PathBuf> => ["data";],
+    focus: Option<String> => ["focus";],
     /// Zoned xsd:dateTime window start in the default UTC-Gregorian frame.
-    #[arg(long = "window-start")]
-    window_start: Option<String>,
+    window_start: Option<String> => ["window-start";],
     /// Zoned xsd:dateTime window end in the default UTC-Gregorian frame.
-    #[arg(long = "window-end")]
-    window_end: Option<String>,
-    #[arg(long = "valid-at")]
-    valid_at: Option<String>,
-    #[arg(long = "as-of")]
-    as_of: Option<String>,
+    window_end: Option<String> => ["window-end";],
+    valid_at: Option<String> => ["valid-at";],
+    as_of: Option<String> => ["as-of";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Extract`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Extract")]
+#[derive(Debug)]
 pub struct ExtractArgs {
-    #[arg(long = "target")]
-    target: String,
+    target: String => ["target";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceCompetency`].
-#[derive(Debug, clap::Args)]
-#[group(id = "SliceCompetency")]
+#[derive(Debug)]
 pub struct SliceCompetencyArgs {
     /// The slice's `tests/competency.ttl`.
-    path: std::path::PathBuf,
+    path: std::path::PathBuf => [;],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::LintAlignment`].
-#[derive(Debug, clap::Args)]
-#[group(id = "LintAlignment")]
+#[derive(Debug)]
 pub struct LintAlignmentArgs {
-    #[arg(long = "network")]
-    network: bool,
-    #[arg(long = "strict")]
-    strict: bool,
+    network: bool => ["network";],
+    strict: bool => ["strict";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::RefreshTargetAxioms`].
-#[derive(Debug, clap::Args)]
-#[group(id = "RefreshTargetAxioms")]
+#[derive(Debug)]
 pub struct RefreshTargetAxiomsArgs {
-    #[arg(long = "target", default_value = "all")]
-    target: String,
+    target: String => ["target"; default_value("all")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::LozeCoverage`].
-#[derive(Debug, clap::Args)]
-#[group(id = "LozeCoverage")]
+#[derive(Debug)]
 pub struct LozeCoverageArgs {
     /// Publish the derived coverage inventory to `imports/loze/coverage.json`.
-    #[arg(long = "write")]
-    write: bool,
+    write: bool => ["write";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::LozeTrace`].
-#[derive(Debug, clap::Args)]
-#[group(id = "LozeTrace")]
+#[derive(Debug)]
 pub struct LozeTraceArgs {
     /// Publish the derived trace to `imports/loze/composition-trace.json`.
-    #[arg(long = "write")]
-    write: bool,
+    write: bool => ["write";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::LozeInventory`].
-#[derive(Debug, clap::Args)]
-#[group(id = "LozeInventory")]
+#[derive(Debug)]
 pub struct LozeInventoryArgs {
     /// Publish the derived inventory to `imports/loze/inventory.json`.
-    #[arg(long = "write", conflicts_with = "vendor")]
-    write: bool,
+    write: bool => ["write"; conflicts(&["vendor"])],
     /// Fetch the pinned files at the pinned revision, verified against the pinned digests (network).
-    #[arg(long = "vendor")]
-    vendor: bool,
+    vendor: bool => ["vendor";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::BfoInventory`].
-#[derive(Debug, clap::Args)]
-#[group(id = "BfoInventory")]
+#[derive(Debug)]
 pub struct BfoInventoryArgs {
     /// Publish the derived inventory to `imports/bfo-2020/inventory.json`.
-    #[arg(long = "write", conflicts_with = "vendor")]
-    write: bool,
+    write: bool => ["write"; conflicts(&["vendor"])],
     /// Fetch the pinned files at the pinned revision, verified against the pinned digests (network).
-    #[arg(long = "vendor")]
-    vendor: bool,
+    vendor: bool => ["vendor";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Wikidata`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Wikidata")]
+#[derive(Debug)]
 pub struct WikidataArgs {
-    #[arg(long = "existence")]
-    existence: bool,
-    #[arg(long = "fixtures")]
-    fixtures: bool,
+    existence: bool => ["existence";],
+    fixtures: bool => ["fixtures";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::WikidataCoverage`].
-#[derive(Debug, clap::Args)]
-#[group(id = "WikidataCoverage")]
+#[derive(Debug)]
 pub struct WikidataCoverageArgs {
-    #[arg(long = "json")]
-    json: bool,
-    #[arg(long = "threshold", default_value_t = 0.5)]
-    threshold: f64,
+    json: bool => ["json";],
+    threshold: f64 => ["threshold"; default_value("0.5")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::DcCoverage`].
-#[derive(Debug, clap::Args)]
-#[group(id = "DcCoverage")]
+#[derive(Debug)]
 pub struct DcCoverageArgs {
-    #[arg(long = "json")]
-    json: bool,
-    #[arg(long = "threshold", default_value_t = 0.5)]
-    threshold: f64,
+    json: bool => ["json";],
+    threshold: f64 => ["threshold"; default_value("0.5")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::UpProjectionAudit`].
-#[derive(Debug, clap::Args)]
-#[group(id = "UpProjectionAudit")]
+#[derive(Debug)]
 pub struct UpProjectionAuditArgs {
-    #[arg(long = "report")]
-    report: Option<PathBuf>,
-    #[arg(long = "gaps")]
-    gaps: bool,
+    report: Option<PathBuf> => ["report";],
+    gaps: bool => ["gaps";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Coverage`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Coverage")]
+#[derive(Debug)]
 pub struct CoverageArgs {
-    #[arg(long = "gaps")]
-    gaps: bool,
-    #[arg(long = "min-class")]
-    min_class: Option<f64>,
-    #[arg(long = "min-predicate")]
-    min_predicate: Option<f64>,
+    gaps: bool => ["gaps";],
+    min_class: Option<f64> => ["min-class";],
+    min_predicate: Option<f64> => ["min-predicate";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Project`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Project")]
+#[derive(Debug)]
 pub struct ProjectArgs {
-    source: Option<PathBuf>,
-    #[arg(long = "profile", default_value = "all")]
-    profile: String,
-    #[arg(long = "data", default_value = "")]
-    data: String,
-    #[arg(long = "lang", short = 'l')]
-    lang: Option<String>,
+    source: Option<PathBuf> => [;],
+    profile: String => ["profile"; default_value("all")],
+    data: String => ["data"; default_value("")],
+    lang: Option<String> => ["lang"; short('l')],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Transform`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Transform")]
+#[derive(Debug)]
 pub struct TransformArgs {
-    abox: PathBuf,
-    #[arg(long = "out", short = 'o')]
-    out: Option<PathBuf>,
-    #[arg(long = "profiles", default_value = "all")]
-    profiles: String,
-    #[arg(long = "diff-target")]
-    diff_target: Option<PathBuf>,
-    #[arg(long = "report")]
-    report: Option<PathBuf>,
-    #[arg(long = "lang", short = 'l')]
-    lang: Option<String>,
+    abox: PathBuf => [;],
+    out: Option<PathBuf> => ["out"; short('o')],
+    profiles: String => ["profiles"; default_value("all")],
+    diff_target: Option<PathBuf> => ["diff-target";],
+    report: Option<PathBuf> => ["report";],
+    lang: Option<String> => ["lang"; short('l')],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::UpProject`].
-#[derive(Debug, clap::Args)]
-#[group(id = "UpProject")]
+#[derive(Debug)]
 pub struct UpProjectArgs {
-    source: PathBuf,
-    #[arg(long = "out", short = 'o')]
-    out: Option<PathBuf>,
+    source: PathBuf => [;],
+    out: Option<PathBuf> => ["out"; short('o')],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Acceptance`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Acceptance")]
+#[derive(Debug)]
 pub struct AcceptanceArgs {
-    source: Option<PathBuf>,
-    #[arg(long = "out", short = 'o')]
-    out: Option<PathBuf>,
-    #[arg(long = "min-recall")]
-    min_recall: Option<f64>,
+    source: Option<PathBuf> => [;],
+    out: Option<PathBuf> => ["out"; short('o')],
+    min_recall: Option<f64> => ["min-recall";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Quality`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Quality")]
+#[derive(Debug)]
 pub struct QualityArgs {
-    #[arg(long = "foops-url", default_value = "")]
-    foops_url: String,
-    #[arg(long = "strict")]
-    strict: bool,
+    foops_url: String => ["foops-url"; default_value("")],
+    strict: bool => ["strict";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::CompileGts`].
-#[derive(Debug, clap::Args)]
-#[group(id = "CompileGts")]
+#[derive(Debug)]
 pub struct CompileGtsArgs {
-    #[arg(long = "out", short = 'o')]
-    out: Option<PathBuf>,
-    #[arg(long = "sign-key")]
-    sign_key: Option<PathBuf>,
-    #[arg(long = "public-key")]
-    public_key: Option<PathBuf>,
+    out: Option<PathBuf> => ["out"; short('o')],
+    sign_key: Option<PathBuf> => ["sign-key";],
+    public_key: Option<PathBuf> => ["public-key";],
     /// The build profile the snapshot is regenerated under. Signing requires `release`.
-    #[arg(long = "profile", value_enum, default_value = "ordinary")]
-    profile: SyncProfile,
+    profile: SyncProfile => ["profile"; default_value("ordinary")],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ImportFoundation`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ImportFoundation")]
+#[derive(Debug)]
 pub struct ImportFoundationArgs {
-    jsonl: PathBuf,
-    #[arg(long = "out", default_value = "build/foundation")]
-    out: PathBuf,
-    #[arg(long = "nq")]
-    nq: Option<PathBuf>,
+    jsonl: PathBuf => [;],
+    out: PathBuf => ["out"; default_value("build/foundation")],
+    nq: Option<PathBuf> => ["nq";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Describe`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Describe")]
+#[derive(Debug)]
 pub struct DescribeArgs {
-    term: String,
-    #[arg(long = "gts")]
-    gts: Option<PathBuf>,
-    #[arg(long = "lang", short = 'l')]
-    lang: Option<String>,
+    term: String => [;],
+    gts: Option<PathBuf> => ["gts";],
+    lang: Option<String> => ["lang"; short('l')],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ShapeEquivalence`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ShapeEquivalence")]
+#[derive(Debug)]
 pub struct ShapeEquivalenceArgs {
     /// Restrict the scan (and the exit code) to legacy `shapes.ttl` under this directory
     /// (repo-relative or absolute); default scans every slice.
-    #[arg(long = "path")]
-    path: Option<PathBuf>,
+    path: Option<PathBuf> => ["path";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ConformanceBless`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ConformanceBless")]
+#[derive(Debug)]
 pub struct ConformanceBlessArgs {
     /// The cases to refresh; at least one is required.
-    #[arg(required = true)]
-    cases: Vec<PathBuf>,
+    cases: Vec<PathBuf> => [; required()],
     /// Seed a new case: write the full produced golden set, not only the goldens it commits.
-    #[arg(long)]
-    init: bool,
+    init: bool => ["init";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ShapeLift`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ShapeLift")]
+#[derive(Debug)]
 pub struct ShapeLiftArgs {
     /// Restrict the scan (and the exit code) to legacy `shapes.ttl` under this directory
     /// (repo-relative or absolute); default scans every slice.
-    #[arg(long = "path")]
-    path: Option<PathBuf>,
+    path: Option<PathBuf> => ["path";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::ShapeMigrate`].
-#[derive(Debug, clap::Args)]
-#[group(id = "ShapeMigrate")]
+#[derive(Debug)]
 pub struct ShapeMigrateArgs {
     /// Restrict the scan to legacy `shapes.ttl` under this directory (repo-relative or absolute);
     /// default scans every slice.
-    #[arg(long = "path")]
-    path: Option<PathBuf>,
+    path: Option<PathBuf> => ["path";],
     /// Write the changes (inject axioms, or delete blocks under `--prune`); default is dry-run.
-    #[arg(long = "apply")]
-    apply: bool,
+    apply: bool => ["apply";],
     /// Prune phase: delete `shapes.ttl` blocks the projector already reproduces (run after a
     /// regenerate) instead of injecting grounding.
-    #[arg(long = "prune")]
-    prune: bool,
+    prune: bool => ["prune";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Certify`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Certify")]
+#[derive(Debug)]
 pub struct CertifyArgs {
-    input_path: PathBuf,
-    #[arg(long = "profile")]
-    profile: Option<String>,
+    input_path: PathBuf => [;],
+    profile: Option<String> => ["profile";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceQualitySeedFloors`].
-#[derive(Debug, clap::Args)]
-#[group(id = "SliceQualitySeedFloors")]
+#[derive(Debug)]
 pub struct SliceQualitySeedFloorsArgs {
     /// Seed exactly one named rubric axis (its IRI local name, e.g.
     /// axisShapeMigration). Exactly one of --axis / --all-axes is required.
-    #[arg(long = "axis")]
-    axis: Option<String>,
+    axis: Option<String> => ["axis";],
     /// Seed every rubric axis that lacks a committed floor for a given slice.
     /// Exactly one of --axis / --all-axes is required.
-    #[arg(long = "all-axes")]
-    all_axes: bool,
+    all_axes: bool => ["all-axes";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceQualityRelocationPreview`].
-#[derive(Debug, clap::Args)]
-#[group(id = "SliceQualityRelocationPreview")]
+#[derive(Debug)]
 pub struct SliceQualityRelocationPreviewArgs {
     /// A term IRI that would move. Repeatable; at least one is required.
-    #[arg(long = "term", required = true)]
-    term: Vec<String>,
+    term: Vec<String> => ["term"; required()],
     /// The slice IRI (or slice local name) the terms would depart.
-    #[arg(long = "from")]
-    from: String,
+    from: String => ["from";],
     /// The slice IRI (or slice local name) the terms would arrive at.
-    #[arg(long = "to")]
-    to: String,
+    to: String => ["to";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::SliceFixDeps`].
-#[derive(Debug, clap::Args)]
-#[group(id = "SliceFixDeps")]
+#[derive(Debug)]
 pub struct SliceFixDepsArgs {
-    #[arg(long = "apply")]
-    apply: bool,
-    #[arg(long = "slices-dir")]
-    slices_dir: Option<PathBuf>,
+    apply: bool => ["apply";],
+    slices_dir: Option<PathBuf> => ["slices-dir";],
+}
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::BoxRoles`].
-#[derive(Debug, clap::Args)]
-#[group(id = "BoxRoles")]
+#[derive(Debug)]
 pub struct BoxRolesArgs {
-    #[command(subcommand)]
-    command: BoxRolesCommands,
+
+}
+@subcommand command: BoxRolesCommands;
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::Logic`].
-#[derive(Debug, clap::Args)]
-#[group(id = "Logic")]
+#[derive(Debug)]
 pub struct LogicArgs {
-    #[command(subcommand)]
-    command: LogicCommands,
+
+}
+@subcommand command: LogicCommands;
 }
 
+gmeow_cli_core::cli_fields! {
 /// Arguments for [`Commands::I18n`].
-#[derive(Debug, clap::Args)]
-#[group(id = "I18n")]
+#[derive(Debug)]
 pub struct I18nArgs {
-    #[command(subcommand)]
-    command: I18nCommands,
+
+}
+@subcommand command: I18nCommands;
 }
 
-/// Score a slice against the slice-quality rubric and emit ranked uplift advice.
-// Keep this field-rich command's builder outside Commands::augment_subcommands.
-#[derive(Debug, clap::Args)]
-#[group(id = "SliceQuality")]
+gmeow_cli_core::cli_fields! {
+/// Select the slice or repository scope and its quality report format.
+#[derive(Debug)]
 pub struct SliceQualityArgs {
     /// The slice directory to score (omit with --all).
-    #[arg(conflicts_with = "all")]
-    path: Option<PathBuf>,
+    path: Option<PathBuf> => [; conflicts(&["all"])],
     /// Sweep every slice under slices/ instead of one path.
-    #[arg(long = "all")]
-    all: bool,
+    all: bool => ["all";],
     /// Output rendering: text (default), json, sarif, or rdf.
-    #[arg(long = "format")]
-    format: Option<String>,
+    format: Option<String> => ["format";],
     /// Gate this run at an explicit tier: exit non-zero if the measured
     /// roll-up is below TIER (a tier local name or label, e.g. Grounded,
     /// Linked, Exemplified, Maximal, Registered). Unset = advisory (always
     /// exit 0). With --all, fails if ANY swept slice is below TIER, naming
     /// each. Render/emit still happen first; the gate only sets the exit code.
-    #[arg(long = "min-tier")]
-    min_tier: Option<String>,
+    min_tier: Option<String> => ["min-tier";],
     /// Diagnostics console surface (flag > env > auto).
-    #[arg(long = "diagnostics-console")]
-    diagnostics_console: Option<String>,
+    diagnostics_console: Option<String> => ["diagnostics-console";],
     /// Comma-separated diagnostics artifacts to write: json,sarif,html.
-    #[arg(long = "diagnostics-artifacts")]
-    diagnostics_artifacts: Option<String>,
+    diagnostics_artifacts: Option<String> => ["diagnostics-artifacts";],
     /// Directory the diagnostics artifacts are written under.
-    #[arg(long = "diagnostics-dir")]
-    diagnostics_dir: Option<PathBuf>,
+    diagnostics_dir: Option<PathBuf> => ["diagnostics-dir";],
     /// Filename stem for the written diagnostics artifacts.
-    #[arg(long = "diagnostics-stem")]
-    diagnostics_stem: Option<String>,
+    diagnostics_stem: Option<String> => ["diagnostics-stem";],
     /// Diagnostics category stamped into the report metadata.
-    #[arg(long = "diagnostics-category")]
-    diagnostics_category: Option<String>,
+    diagnostics_category: Option<String> => ["diagnostics-category";],
+}
 }
 
+gmeow_cli_core::cli_commands! {
 /// The developer subcommands.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum Commands {
     /// Print the build recipe embedded by the dedicated producer builder.
-    #[command(hide = true)]
-    BuildIdentity,
+    BuildIdentity = "build-identity",
     /// Print the gmeow package version.
-    Version,
+    Version = "version",
     /// Refresh strict native receipt references from a bounded original execution.
-    #[command(name = "native-receipt-vectors")]
-    NativeReceiptVectors,
+    NativeReceiptVectors = "native-receipt-vectors",
     /// Show a summary of the bundled GMEOW ontology snapshot.
-    Info,
+    Info = "info",
     /// Produce or authenticate the exact pre-test fixture DAG.
-    #[command(name = "test-fixtures", hide = true)]
-    TestFixtures(TestFixturesArgs),
+    TestFixtures = "test-fixtures" (TestFixturesArgs),
     /// Private child-process executor for one producer-owned declarative-spec wave.
-    #[command(name = "slice-spec-worker", hide = true)]
-    SliceSpecWorker(SliceSpecWorkerArgs),
+    SliceSpecWorker = "slice-spec-worker" (SliceSpecWorkerArgs),
     /// Run the canonical one-pass pipeline, strict gates, and output projections.
-    Sync(SyncArgs),
+    Sync = "sync" (SyncArgs),
     /// Project the flat consumer tree back out of gmeow.gts.
-    Fanout(FanoutArgs),
+    Fanout = "fanout" (FanoutArgs),
     /// Measure real, deterministic per-format documentation byte sizes and the
     /// three external-distribution design totals. The print format is the compiled
     /// PDF under `dist/gmeow-docs/pdf`, refused unless compiled from the current inputs.
-    #[command(name = "docs-measure")]
-    DocsMeasure,
+    DocsMeasure = "docs-measure",
     /// Verify two independent in-memory documentation productions and their size
     /// accounting; the print PDF is read from `dist/` and checked against the source.
-    DocsMeasureVerify,
+    DocsMeasureVerify = "docs-measure-verify",
     /// Assemble the standalone `<gmeow-console>` tree (shell + shared engine assets)
     /// into a directory, off the same bundle-backed exec the site render uses.
-    #[command(name = "console-assemble")]
-    ConsoleAssemble(ConsoleAssembleArgs),
+    ConsoleAssemble = "console-assemble" (ConsoleAssembleArgs),
     /// Package the materialized `dist/gmeow-docs/` external documentation
     /// distribution into one deterministic content-addressed release asset,
     /// alongside a `.blake3` sidecar for the DCAT release manifest.
-    #[command(name = "docs-package")]
-    DocsPackage(DocsPackageArgs),
+    DocsPackage = "docs-package" (DocsPackageArgs),
     /// Content-address the materialized `dist/gmeow-docs/` trees (including the
     /// compiled `gmeow.pdf`) and write the DCAT release manifest over them.
-    #[command(name = "docs-seal")]
-    DocsSeal(DocsSealArgs),
+    DocsSeal = "docs-seal" (DocsSealArgs),
     /// Fold evidence into a signed GTS output with its mandatory ingestion companion.
-    #[command(name = "release-bundle")]
-    ReleaseBundle(ReleaseBundleArgs),
+    ReleaseBundle = "release-bundle" (ReleaseBundleArgs),
     /// Audit the mandatory zstd-rsyncable frame profile of a GTS bundle.
-    #[command(name = "gts-frame-profile")]
-    GtsFrameProfile(GtsFrameProfileArgs),
+    GtsFrameProfile = "gts-frame-profile" (GtsFrameProfileArgs),
     /// Audit the whole MEDIUM axis of any GMEOW-authored GTS artifact — the dist
     /// bundle, a runtime `~/.gmeow/*.gts` store, or a whole-artifact product.
-    #[command(name = "medium-gate")]
-    MediumGate(MediumGateArgs),
+    MediumGate = "medium-gate" (MediumGateArgs),
     /// Measure the complete dictionary and codec grids on the optimized producer.
-    MediumSweep(MediumSweepArgs),
+    MediumSweep = "medium-sweep" (MediumSweepArgs),
     /// Run the pipeline once recording what every stage body reads through every
     /// dataflow edge, and write the declarations those reads need to the file named by
     /// `--out`.
-    #[command(name = "pipeline-reads")]
-    PipelineReads(PipelineReadsArgs),
+    PipelineReads = "pipeline-reads" (PipelineReadsArgs),
     /// Grade the reads the last pipeline run recorded against the pipeline slice's
     /// recorded-read constraints. Reads the published run record, the synchronization
     /// manifest and the authored description; it never runs the pipeline, and it refuses a
     /// record that is absent, stale or incomplete.
-    #[command(name = "pipeline-run-grade")]
-    PipelineRunGrade(PipelineRunGradeArgs),
+    PipelineRunGrade = "pipeline-run-grade" (PipelineRunGradeArgs),
     /// Read the verdict of the last synchronization: succeed only when a clean run wrote
     /// the manifest of the selected output and profile and the authored inputs have not
     /// changed since. Reads the manifest and the authored inputs; it never runs the
     /// pipeline.
-    #[command(name = "sync-verdict")]
-    SyncVerdict(SyncVerdictArgs),
+    SyncVerdict = "sync-verdict" (SyncVerdictArgs),
     /// Compare the authored output-scope query with every executable build profile.
-    PipelineScopeCheck,
+    PipelineScopeCheck = "pipeline-scope-check",
     /// Write a declaration-only bootstrap table with zero measured evidence.
-    MediumSeed(MediumSeedArgs),
+    MediumSeed = "medium-seed" (MediumSeedArgs),
     /// Advance the computed term-changelog authority at an accepted release boundary.
-    TermReleaseAuthority(TermReleaseAuthorityArgs),
+    TermReleaseAuthority = "term-release-authority" (TermReleaseAuthorityArgs),
     /// Validate Turtle syntax, term annotations, and SHACL conformance.
-    Validate(ValidateArgs),
+    Validate = "validate" (ValidateArgs),
     /// Write first-class diagnostics artifacts for the whole dev gate.
-    Feedback(FeedbackArgs),
+    Feedback = "feedback" (FeedbackArgs),
     /// Run an external gate tool and represent a failure as a canonical finding.
-    #[command(name = "external-tool")]
-    ExternalTool(ExternalToolArgs),
+    ExternalTool = "external-tool" (ExternalToolArgs),
     /// Verify every constitutional principle has live enforcement.
-    #[command(name = "constitution-check")]
-    ConstitutionCheck,
+    ConstitutionCheck = "constitution-check",
     /// Audit claims (ungrounded / contradicted / stale) over data files.
-    Audit(AuditArgs),
+    Audit = "audit" (AuditArgs),
     /// Emit the RDF compliance report.
-    #[command(name = "compliance-report")]
-    ComplianceReport(ComplianceReportArgs),
+    ComplianceReport = "compliance-report" (ComplianceReportArgs),
     /// Reason over the ontology (native EL/DL, Docker-free).
-    Reason(ReasonArgs),
+    Reason = "reason" (ReasonArgs),
     /// Explain unsatisfiable classes / inconsistency.
-    Explain,
+    Explain = "explain",
     /// Run reasoned-graph negative tests (native).
-    Verify(VerifyArgs),
+    Verify = "verify" (VerifyArgs),
     /// Run native reasoning followed by reasoned-graph verify.
-    #[command(name = "reason-verify")]
-    ReasonVerify(ReasonVerifyArgs),
+    ReasonVerify = "reason-verify" (ReasonVerifyArgs),
     /// Run TQL: typed placement display or scoped zoned UTC-Gregorian timestamp comparisons.
-    Temporal(TemporalArgs),
+    Temporal = "temporal" (TemporalArgs),
     /// Report the import/extract policy for an alignment target.
-    Extract(ExtractArgs),
+    Extract = "extract" (ExtractArgs),
     /// Lint SSSOM property mappings for direction/domain-range mismatches.
-    #[command(name = "lint-alignment")]
-    LintAlignment(LintAlignmentArgs),
+    LintAlignment = "lint-alignment" (LintAlignmentArgs),
     /// Lint the rust-rendered ontology-docs site.
-    #[command(name = "doc-lint")]
-    DocLint,
+    DocLint = "doc-lint",
     /// Verify Rust crate layering and repository-static policy.
-    #[command(name = "crate-check")]
-    CrateCheck,
+    CrateCheck = "crate-check",
     /// Print `producer` or `exempt`: whether the command line after it needs the
     /// authenticated producer. `scripts/gmeow-dev-route` asks before choosing a build.
-    #[command(name = "producer-boundary", hide = true)]
-    ProducerBoundary(ProducerBoundaryArgs),
+    ProducerBoundary = "producer-boundary" (ProducerBoundaryArgs),
     /// Run every competency question of one slice's `tests/competency.ttl`, read-only.
-    #[command(name = "slice-competency")]
-    SliceCompetency(SliceCompetencyArgs),
+    SliceCompetency = "slice-competency" (SliceCompetencyArgs),
     /// Re-vendor minimal target-axiom snapshots (network).
-    #[command(name = "refresh-target-axioms")]
-    RefreshTargetAxioms(RefreshTargetAxiomsArgs),
+    RefreshTargetAxioms = "refresh-target-axioms" (RefreshTargetAxiomsArgs),
     /// Derive and check the BFO 2020 Common Logic inventory from the pinned upstream files.
-    #[command(name = "bfo-inventory")]
-    BfoInventory(BfoInventoryArgs),
+    BfoInventory = "bfo-inventory" (BfoInventoryArgs),
     /// Derive and check the LOZE grounding-target inventory from the pinned RDF.
-    #[command(name = "loze-inventory")]
-    LozeInventory(LozeInventoryArgs),
+    LozeInventory = "loze-inventory" (LozeInventoryArgs),
     /// Derive and check the LOZE coverage inventory from the target inventory and slice manifests.
-    #[command(name = "loze-coverage")]
-    LozeCoverage(LozeCoverageArgs),
+    LozeCoverage = "loze-coverage" (LozeCoverageArgs),
     /// Compose LOZE grounding through the GMEOW identity into the gUFO, BFO, DUL and process-model bridge rows.
-    #[command(name = "loze-trace")]
-    LozeTrace(LozeTraceArgs),
+    LozeTrace = "loze-trace" (LozeTraceArgs),
     /// Build alignment axioms + VoID linksets from SSSOM.
-    Mappings,
+    Mappings = "mappings",
     /// Validate the Wikidata QIDs/PIDs used in the mappings.
-    Wikidata(WikidataArgs),
+    Wikidata = "wikidata" (WikidataArgs),
     /// Report Wikidata mapping coverage by domain/module.
-    #[command(name = "wikidata-coverage")]
-    WikidataCoverage(WikidataCoverageArgs),
+    WikidataCoverage = "wikidata-coverage" (WikidataCoverageArgs),
     /// Report Dublin Core mapping coverage by namespace.
-    #[command(name = "dc-coverage")]
-    DcCoverage(DcCoverageArgs),
+    DcCoverage = "dc-coverage" (DcCoverageArgs),
     /// Audit consumer→GMEOW up-projection invertibility.
-    #[command(name = "up-projection-audit")]
-    UpProjectionAudit(UpProjectionAuditArgs),
+    UpProjectionAudit = "up-projection-audit" (UpProjectionAuditArgs),
     /// Report how much of the vendored entity slice GMEOW covers.
-    Coverage(CoverageArgs),
+    Coverage = "coverage" (CoverageArgs),
     /// Generate the CrossRef DOI deposit XML.
-    Crossref,
+    Crossref = "crossref",
     /// Canonicalize the authored ontology sources.
-    Normalize,
+    Normalize = "normalize",
     /// Build serializations and OWL-native syntaxes into dist/.
-    Build,
+    Build = "build",
     /// Project GMEOW to a pure vocabulary profile.
-    Project(ProjectArgs),
+    Project = "project" (ProjectArgs),
     /// Transpile an A-Box to MAXIMAL(G).
-    Transform(TransformArgs),
+    Transform = "transform" (TransformArgs),
     /// Lift a consumer-vocabulary RDF file UP into pure GMEOW.
-    #[command(name = "up-project")]
-    UpProject(UpProjectArgs),
+    UpProject = "up-project" (UpProjectArgs),
     /// Score the full transpile against real data.
-    Acceptance(AcceptanceArgs),
+    Acceptance = "acceptance" (AcceptanceArgs),
     /// Run OOPS! (pitfalls) and optionally FOOPS! (FAIR).
-    Quality(QualityArgs),
+    Quality = "quality" (QualityArgs),
     /// Compile the statement-complete GTS snapshot and its ingestion companion.
-    #[command(name = "compile-gts")]
-    CompileGts(CompileGtsArgs),
+    CompileGts = "compile-gts" (CompileGtsArgs),
     /// Start the GMEOW MCP server (wired in the MCP task).
-    Mcp,
+    Mcp = "mcp",
     /// Import the foundation corpus.
-    #[command(name = "import-foundation")]
-    ImportFoundation(ImportFoundationArgs),
+    ImportFoundation = "import-foundation" (ImportFoundationArgs),
     /// Describe a GMEOW term as useful prose.
-    Describe(DescribeArgs),
+    Describe = "describe" (DescribeArgs),
     /// Prove legacy `shapes.ttl` blocks are reproduced by the projected validation shapes.
-    #[command(name = "shape-equivalence")]
-    ShapeEquivalence(ShapeEquivalenceArgs),
+    ShapeEquivalence = "shape-equivalence" (ShapeEquivalenceArgs),
     /// Refresh the expected outputs of the named conformance cases from the native runner.
     /// Every case is named explicitly, by path or by its id under `conformance/logic/cases`.
-    #[command(name = "conformance-bless")]
-    ConformanceBless(ConformanceBlessArgs),
+    ConformanceBless = "conformance-bless" (ConformanceBlessArgs),
     /// Propose (and certify) the OWL antecedent that would ground each legacy `shapes.ttl` block.
-    #[command(name = "shape-lift")]
-    ShapeLift(ShapeLiftArgs),
+    ShapeLift = "shape-lift" (ShapeLiftArgs),
     /// Automated shape migration: inject the lifted OWL grounding into each class's module.ttl
     /// (`--apply`), then delete the now-equivalent `shapes.ttl` blocks (`--prune`, after a
     /// regenerate). Default is a dry-run report.
-    #[command(name = "shape-migrate")]
-    ShapeMigrate(ShapeMigrateArgs),
+    ShapeMigrate = "shape-migrate" (ShapeMigrateArgs),
     /// Statically certify a logic program against its declared profile.
-    Certify(CertifyArgs),
+    Certify = "certify" (CertifyArgs),
     /// Score a slice against the slice-quality rubric and emit ranked uplift advice.
-    #[command(name = "slice-quality")]
-    SliceQuality(SliceQualityArgs),
+    SliceQuality = "slice-quality" (SliceQualityArgs),
     /// Enforce the opt-in slice-quality tier ratchet (a `make check` gate).
-    #[command(name = "slice-quality-gate")]
-    SliceQualityGate,
+    SliceQualityGate = "slice-quality-gate",
     /// Emit `gmeow:AxisFloorCommitment` TTL for the live measured scores, so a human
     /// can seed a NEW axis's floors at the actual measurement and paste them into
     /// `slices/core/slice-quality-rubric/module.ttl`. ONE-SHOT per axis: this seeds a
@@ -1142,8 +1004,7 @@ pub enum Commands {
     /// ratchet the floor up = banned auto-calibration). Raise a floor later only by a
     /// deliberate hand-edit of the individual, never a seeder re-run. Emit-only: the
     /// TTL goes to stdout for the human to commit.
-    #[command(name = "slice-quality-seed-floors")]
-    SliceQualitySeedFloors(SliceQualitySeedFloorsArgs),
+    SliceQualitySeedFloors = "slice-quality-seed-floors" (SliceQualitySeedFloorsArgs),
     /// Emit `gmeow:ProjectionCeilingCommitment` TTL at the CURRENT measured
     /// ungrounded residue for every (slice, guarded-vocabulary) pair with nonzero
     /// residue, so a human can grandfather the existing residue into
@@ -1157,8 +1018,8 @@ pub enum Commands {
     /// after a genuine measured migration grounds constructs out of the residue, is
     /// always a deliberate hand-edit of the individual, never a seeder re-run. The
     /// TTL goes to stdout for the human to commit.
-    #[command(name = "slice-quality-seed-ceilings")]
-    SliceQualitySeedCeilings {},
+    SliceQualitySeedCeilings = "slice-quality-seed-ceilings" {
+    },
     /// Report-only migration dashboard for the projection-vocabulary ratchet: for
     /// every (slice, guarded-vocabulary) cell with either a live measured residue
     /// or a committed ceiling, print measured/ceiling/headroom. `measured` is a
@@ -1167,8 +1028,8 @@ pub enum Commands {
     /// no resident individual). Always exits 0; never gates `make check`. A
     /// ceiling is never tuned to this report's numbers — lowering one is always a
     /// deliberate hand-edit after a genuine measured migration.
-    #[command(name = "slice-quality-projection-debt")]
-    SliceQualityProjectionDebt {},
+    SliceQualityProjectionDebt = "slice-quality-projection-debt" {
+    },
     /// Report-only PREVIEW of relocating named terms between two slices: per guarded
     /// vocabulary, the transport plan (how much residue would move, what credit the
     /// source lowering would raise, what the destination would have to ask for), the
@@ -1184,116 +1045,94 @@ pub enum Commands {
     /// the Turtle. Never gates on its findings; malformed input, rubric-load and
     /// measurement errors still fail non-zero. Its numbers are never fed back into a
     /// ceiling.
-    #[command(name = "slice-quality-relocation-preview")]
-    SliceQualityRelocationPreview(SliceQualityRelocationPreviewArgs),
+    SliceQualityRelocationPreview = "slice-quality-relocation-preview" (SliceQualityRelocationPreviewArgs),
     /// Propose manifest dependency edits as a reviewable unified diff.
-    #[command(name = "slice-fix-deps")]
-    SliceFixDeps(SliceFixDepsArgs),
+    SliceFixDeps = "slice-fix-deps" (SliceFixDepsArgs),
     /// Audit graph-box role coverage in authored sources.
-    #[command(name = "box-roles")]
-    BoxRoles(BoxRolesArgs),
+    BoxRoles = "box-roles" (BoxRolesArgs),
     /// Logic-stack operations.
-    Logic(LogicArgs),
+    Logic = "logic" (LogicArgs),
     /// Internationalization toolchain.
-    I18n(I18nArgs),
+    I18n = "i18n" (I18nArgs),
+}
 }
 
+gmeow_cli_core::cli_commands! {
 /// `gmeow-dev box-roles` subcommands.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum BoxRolesCommands {
     /// Audit explicit ABox/TBox/RBox/CBox/ConfigBox role coverage.
-    Audit {
-        #[arg(long = "json")]
-        json: bool,
+    Audit = "audit" {
+        json: bool => ["json";],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// `gmeow-dev logic` subcommands.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum LogicCommands {
     /// Resolve a backward goal over a materialized world.
-    Query {
-        world: PathBuf,
-        query_file: PathBuf,
-        #[arg(long = "profile", default_value = "PositiveHornProfile")]
-        profile: String,
-        #[arg(long = "world-iri")]
-        world_iri: Option<String>,
-        #[arg(long = "max-answers")]
-        max_answers: Option<usize>,
-        #[arg(long = "max-steps")]
-        max_steps: Option<u64>,
-        #[arg(long = "json")]
-        json: bool,
+    Query = "query" {
+        world: PathBuf => [;],
+        query_file: PathBuf => [;],
+        profile: String => ["profile"; default_value("PositiveHornProfile")],
+        world_iri: Option<String> => ["world-iri";],
+        max_answers: Option<usize> => ["max-answers";],
+        max_steps: Option<u64> => ["max-steps";],
+        json: bool => ["json";],
     },
     /// Compile logic: vocabulary → IR → canonical artifact + projections.
-    Compile {
-        #[arg(long = "check")]
-        check: bool,
-        #[arg(long = "mode", value_parser = dev_logic::mode_parser())]
-        mode: Option<String>,
+    Compile = "compile" {
+        check: bool => ["check";],
+        mode: Option<String> => ["mode"; checked(dev_logic::check_mode)],
     },
     /// Inspect the prepared native canon in a produced bundle without executing it.
-    PreparedCanon {
+    PreparedCanon = "prepared-canon" {
         /// Path to the produced GTS bundle.
-        bundle: PathBuf,
+        bundle: PathBuf => [;],
     },
 }
+}
 
+gmeow_cli_core::cli_commands! {
 /// `gmeow-dev i18n` subcommands.
-#[derive(Debug, Subcommand)]
+#[derive(Debug)]
 pub enum I18nCommands {
     /// Extract translatable ontology strings into gettext catalogs.
-    Extract {
-        #[arg(long = "root")]
-        root: Option<PathBuf>,
-        #[arg(long = "output-dir", short = 'o')]
-        output_dir: Option<PathBuf>,
-        #[arg(long = "lang", short = 'l')]
-        lang: Option<String>,
-        #[arg(long = "terms-only")]
-        terms_only: bool,
+    Extract = "extract" {
+        root: Option<PathBuf> => ["root";],
+        output_dir: Option<PathBuf> => ["output-dir"; short('o')],
+        lang: Option<String> => ["lang"; short('l')],
+        terms_only: bool => ["terms-only";],
     },
     /// Reject malformed, stale-risk, or mechanically corrupted translations.
-    Lint {
-        #[arg(long = "root")]
-        root: Option<PathBuf>,
-        #[arg(long = "max-fuzzy-ratio", default_value_t = 100.0)]
-        max_fuzzy_ratio: f64,
+    Lint = "lint" {
+        root: Option<PathBuf> => ["root";],
+        max_fuzzy_ratio: f64 => ["max-fuzzy-ratio"; default_value("100.0")],
     },
     /// Sync English translations from PO catalogs back to canonical sources.
-    #[command(name = "sync-english")]
-    SyncEnglish {
-        #[arg(long = "root")]
-        root: Option<PathBuf>,
-        #[arg(long = "dry-run")]
-        dry_run: bool,
+    SyncEnglish = "sync-english" {
+        root: Option<PathBuf> => ["root";],
+        dry_run: bool => ["dry-run";],
     },
     /// Merge committed PO translations into a multilingual RDF graph.
-    Merge {
-        #[arg(long = "root")]
-        root: Option<PathBuf>,
-        #[arg(long = "output", short = 'o')]
-        output: Option<PathBuf>,
-        #[arg(long = "lang")]
-        lang: Option<String>,
+    Merge = "merge" {
+        root: Option<PathBuf> => ["root";],
+        output: Option<PathBuf> => ["output"; short('o')],
+        lang: Option<String> => ["lang";],
     },
     /// Export translated PO catalogs to a flat CSV file.
-    #[command(name = "export-csv")]
-    ExportCsv {
-        #[arg(long = "root")]
-        root: Option<PathBuf>,
-        #[arg(long = "output", short = 'o')]
-        output: Option<PathBuf>,
+    ExportCsv = "export-csv" {
+        root: Option<PathBuf> => ["root";],
+        output: Option<PathBuf> => ["output"; short('o')],
     },
     /// Export translated PO catalogs to an XLIFF 1.2 file.
-    #[command(name = "export-xliff")]
-    ExportXliff {
-        #[arg(long = "root")]
-        root: Option<PathBuf>,
-        #[arg(long = "output", short = 'o')]
-        output: Option<PathBuf>,
+    ExportXliff = "export-xliff" {
+        root: Option<PathBuf> => ["root";],
+        output: Option<PathBuf> => ["output"; short('o')],
     },
+}
 }
 
 /// `gmeow-dev version` — print the package version to stdout.
@@ -1361,11 +1200,11 @@ pub fn report_stage_memory_log_failure(error: &gmeow_cli_core::StageMemoryLogErr
 
 /// Parse the arguments, dispatch to the wired backend, and return the exit code.
 pub fn run() -> i32 {
-    let cli = match Cli::try_parse() {
+    let cli = match Cli::parse_args(std::env::args_os().skip(1).collect()) {
         Ok(cli) => cli,
         Err(error) => {
             let status = error.exit_code();
-            if let Err(print_error) = error.print() {
+            if let Err(print_error) = gmeow_cli_core::arguments::write_outcome(&error) {
                 return dev_common::fail(format!("print CLI help or usage error: {print_error}"));
             }
             return status;
@@ -1813,4 +1652,40 @@ fn parse_console(value: &str) -> Option<ConsoleMode> {
         "silent" => Some(ConsoleMode::Silent),
         _ => None,
     }
+}
+
+impl Cli {
+    pub(crate) fn parse_args(
+        argv: Vec<std::ffi::OsString>,
+    ) -> Result<Self, gmeow_cli_core::arguments::Outcome> {
+        gmeow_cli_core::arguments::parse(
+            argv,
+            &gmeow_cli_core::arguments::Meta {
+                name: "gmeow-dev",
+                version: env!("CARGO_PKG_VERSION"),
+                about: "The GMEOW ontology developer/maintenance CLI.",
+            },
+            &["external-tool", "producer-boundary"],
+            &[
+                "build-identity",
+                "test-fixtures",
+                "slice-spec-worker",
+                "producer-boundary",
+            ],
+        )
+    }
+
+    #[cfg(test)]
+    fn try_parse_from<'a>(
+        argv: impl IntoIterator<Item = &'a str>,
+    ) -> Result<Self, gmeow_cli_core::arguments::Outcome> {
+        Self::parse_args(argv.into_iter().skip(1).map(Into::into).collect())
+    }
+}
+
+fn grid_width_default() -> &'static str {
+    static DEFAULT: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+        gmeow_pipeline::medium::sweep::SweepConfig::DEFAULT_GRID_WIDTH.to_string()
+    });
+    &DEFAULT
 }

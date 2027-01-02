@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! Package proof for the two syntax-only JSON macros in the pinned substrate.
-//! The source-input capability requires a verified package owner. The registry
-//! path admits the reviewed `purrdf-lex` 5.1.2 macro protocol.
+//! The source-input capability requires a verified package owner: the declared
+//! Git revision of the official repository. A registry declaration is refused.
 
 use crate::{Result, UnitSelection, checked_path, fail};
 use std::collections::{BTreeMap, BTreeSet};
@@ -20,41 +20,50 @@ fn document(workspace: &Path, relative: &str) -> Result<gmeow_toml_value::Value>
         .map_err(fail)
 }
 
-pub(crate) const REGISTRY: &str = "registry+https://github.com/rust-lang/crates.io-index";
-const REVIEWED_REGISTRY_VERSION: &str = "5.1.2";
-
-/// Exact resolved package owner; the lock checksum identifies registry bytes.
+/// Exact resolved package owner: the official repository at one revision.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Owner {
     pub source: String,
     pub version: String,
-    pub checksum: Option<String>,
 }
 
+/// One full Git revision and the version requirement declared beside it.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
-enum Declaration {
-    Git {
-        revision: String,
-        requirement: Option<String>,
-    },
-    Registry {
-        requirement: String,
-    },
+struct Declaration {
+    revision: String,
+    requirement: Option<String>,
 }
 
-/// Validate Cargo checksum syntax through the shared canonical hex reader.
-pub(crate) fn valid_checksum(value: &str) -> bool {
-    value.len() == 64 && purrdf_hash::hex::decode_canonical(value).is_ok()
+/// The refusal for a substrate package taken from a registry.
+pub(crate) fn registry_refusal(package: &str) -> crate::InputError {
+    fail(format!(
+        "{package} is declared from a registry, but no registry release of its major version is \
+         reviewed; declare it with git = \"{REPOSITORY}\" and the full rev the workspace pins"
+    ))
 }
 
-/// Admit only the official lexical package's supported source declarations.
-fn source(name: &str, value: &gmeow_toml_value::Value) -> Option<Declaration> {
-    if let Some(requirement) = value.as_str() {
-        semver::VersionReq::parse(requirement).ok()?;
-        return (name == PACKAGE).then(|| Declaration::Registry {
-            requirement: requirement.into(),
-        });
+/// Read a declaration of the official lexical package at one Git revision.
+///
+/// # Errors
+/// Refuses a declaration that takes the lexical package from a registry.
+fn source(name: &str, value: &gmeow_toml_value::Value) -> Result<Option<Declaration>> {
+    let package = match value.get("package") {
+        None => Some(name),
+        Some(package) => package.as_str(),
+    };
+    if package == Some(PACKAGE)
+        && ["git", "rev", "path"]
+            .iter()
+            .all(|key| value.get(key).is_none())
+        && (value.is_str() || value.get("version").is_some())
+    {
+        return Err(registry_refusal(PACKAGE));
     }
+    Ok(git_source(package, value))
+}
+
+/// Admit the official repository at a full immutable revision.
+fn git_source(package: Option<&str>, value: &gmeow_toml_value::Value) -> Option<Declaration> {
     let fields = value.as_table()?;
     if fields.keys().any(|key| {
         !matches!(
@@ -64,11 +73,7 @@ fn source(name: &str, value: &gmeow_toml_value::Value) -> Option<Declaration> {
     }) {
         return None;
     }
-    let package = match value.get("package") {
-        None => name,
-        Some(package) => package.as_str()?,
-    };
-    if package != PACKAGE {
+    if package != Some(PACKAGE) {
         return None;
     }
     let requirement = match value.get("version") {
@@ -79,30 +84,24 @@ fn source(name: &str, value: &gmeow_toml_value::Value) -> Option<Declaration> {
             Some(requirement.to_owned())
         }
     };
-    if value.get("git").is_some() || value.get("rev").is_some() {
-        if value.get("git").and_then(gmeow_toml_value::Value::as_str) != Some(REPOSITORY) {
-            return None;
-        }
-        let revision = value.get("rev")?.as_str()?;
-        if revision.len() != 40
-            || !revision
-                .bytes()
-                .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
-        {
-            return None;
-        }
-        Some(Declaration::Git {
-            revision: revision.into(),
-            requirement,
-        })
-    } else {
-        Some(Declaration::Registry {
-            requirement: requirement?,
-        })
+    if value.get("git").and_then(gmeow_toml_value::Value::as_str) != Some(REPOSITORY) {
+        return None;
     }
+    let revision = value.get("rev")?.as_str()?;
+    if revision.len() != 40
+        || !revision
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+    {
+        return None;
+    }
+    Some(Declaration {
+        revision: revision.into(),
+        requirement,
+    })
 }
 
-/// Bind a declaration to one exact lock owner and its reviewed macro protocol.
+/// Bind a declaration to one exact lock owner at the declared revision.
 fn resolved_owner(declaration: &Declaration, records: &[gmeow_toml_value::Value]) -> Option<Owner> {
     let mut matches = records.iter().filter(|record| {
         record.get("name").and_then(gmeow_toml_value::Value::as_str) == Some(PACKAGE)
@@ -114,47 +113,20 @@ fn resolved_owner(declaration: &Declaration, records: &[gmeow_toml_value::Value]
     let version = record.get("version")?.as_str()?;
     let parsed_version = semver::Version::parse(version).ok()?;
     let locked_source = record.get("source")?.as_str()?;
-    match declaration {
-        Declaration::Git {
-            revision,
-            requirement,
-        } => {
-            let source = format!("git+{REPOSITORY}?rev={revision}");
-            if record.get("checksum").is_some()
-                || locked_source != format!("{source}#{revision}")
-                || requirement.as_ref().is_some_and(|requirement| {
-                    !semver::VersionReq::parse(requirement)
-                        .is_ok_and(|requirement| requirement.matches(&parsed_version))
-                })
-            {
-                return None;
-            }
-            Some(Owner {
-                source,
-                version: version.into(),
-                checksum: None,
-            })
-        }
-        Declaration::Registry { requirement } => {
-            if locked_source != REGISTRY
-                || version != REVIEWED_REGISTRY_VERSION
-                || !semver::VersionReq::parse(requirement)
-                    .ok()?
-                    .matches(&parsed_version)
-            {
-                return None;
-            }
-            let checksum = record.get("checksum")?.as_str()?;
-            if !valid_checksum(checksum) {
-                return None;
-            }
-            Some(Owner {
-                source: REGISTRY.into(),
-                version: version.into(),
-                checksum: Some(checksum.into()),
-            })
-        }
+    let source = format!("git+{REPOSITORY}?rev={}", declaration.revision);
+    if record.get("checksum").is_some()
+        || locked_source != format!("{source}#{}", declaration.revision)
+        || declaration.requirement.as_ref().is_some_and(|requirement| {
+            !semver::VersionReq::parse(requirement)
+                .is_ok_and(|requirement| requirement.matches(&parsed_version))
+        })
+    {
+        return None;
     }
+    Some(Owner {
+        source,
+        version: version.into(),
+    })
 }
 
 /// Detect overrides that could replace or obscure the lexical macro provider.
@@ -229,7 +201,7 @@ fn declared_owners(
                 complete = false;
                 break;
             };
-            match source(name, value) {
+            match source(name, value)? {
                 Some(source) => {
                     sources.insert(source);
                 }

@@ -24,7 +24,6 @@ purrdf-hash.workspace = true
 gmeow-action-cache = { path = "../action-cache" }
 gmeow-lang-bridge = { path = "../lang-bridge" }
 gmeow-cli-core = { path = "../cli-core" }
-clap = { workspace = true, features = ["derive"] }
 gmeow-ns = { path = "../ns" }
 gmeow-errors = { path = "../errors" }
 # The repo-maintenance engines the dev toolchain drives (default features, no python).
@@ -67,7 +66,7 @@ tracing.workspace = true
 # site loader still comes from `gmeow-docs` above.
 gmeow-docs-model = { path = "../docs-model" }
 gmeow-dev-support = { path = "../dev-support" }
-# The `slice-quality*` command bodies; the clap surface and dispatch stay here.
+# The `slice-quality*` command bodies; the argument surface and dispatch stay here.
 gmeow-dev-slice-quality = { path = "../dev-slice-quality" }
 gmeow-foundation-corpus = { path = "../foundation-corpus" }
 # The RDF-1.2 umbrella: GTS read/fold, the slice ownership/fix-deps analyzer, and

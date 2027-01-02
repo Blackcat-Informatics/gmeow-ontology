@@ -35,7 +35,7 @@ use regex::Regex;
 
 use gmeow_errors::Finding;
 
-use super::{collect_rs_files, error, strip_rust_comments_and_strings, variant_to_kebab};
+use super::{cli_command_declarations, collect_rs_files, error, strip_rust_comments_and_strings};
 use crate::crate_layering::{crate_name, dependency_tables};
 
 static FN_RE: OnceLock<Regex> = OnceLock::new();
@@ -215,7 +215,7 @@ impl CallGraph {
                 if CLI_PACKAGES.contains(&package.as_str())
                     && file.relative == Path::new("src/lib.rs")
                 {
-                    graph.index_dispatch(&file.stripped, next_file + at, package, &scope);
+                    graph.index_dispatch(file, next_file + at, package, &scope);
                 }
             }
             next_file += files.len();
@@ -521,16 +521,23 @@ impl CallGraph {
         }
     }
 
-    /// Record the handler of every `Commands::Variant … => path::handler(…)` arm.
-    fn index_dispatch(&mut self, stripped: &str, id: usize, package: &str, imports: &Imports) {
+    /// Record the handler of every declared CLI command with a dispatch arm.
+    fn index_dispatch(&mut self, file: &SourceFile, id: usize, package: &str, imports: &Imports) {
         let arm_re = regex(
             &DISPATCH_ARM_RE,
-            r"Commands::([A-Za-z_][A-Za-z0-9_]*)(?:\s*\{[^}]*\}|\s*\([^)]*\))?\s*=>\s*(?:\{[\s\S]*?)?((?:[A-Za-z_][A-Za-z0-9_]*::)*[A-Za-z_][A-Za-z0-9_]*\s*\()",
+            r"\b([A-Za-z_0-9]*Commands|DocsCmd)::([A-Za-z_][A-Za-z0-9_]*)(?:\s*\{[^}]*\}|\s*\([^)]*\))?\s*=>\s*(?:\{[\s\S]*?)?((?:[A-Za-z_][A-Za-z0-9_]*::)*[A-Za-z_][A-Za-z0-9_]*\s*\()",
         );
-        for cap in arm_re.captures_iter(stripped) {
+        let names: BTreeMap<_, _> = cli_command_declarations(&file.raw)
+            .into_iter()
+            .map(|(kind, variant, command)| ((kind, variant), command))
+            .collect();
+        for cap in arm_re.captures_iter(&file.stripped) {
+            let Some(name) = names.get(&(&cap[1], &cap[2])) else {
+                continue;
+            };
             self.handlers
-                .entry((package.to_string(), variant_to_kebab(&cap[1])))
-                .or_insert_with(|| calls(&cap[2], id, imports, None));
+                .entry((package.to_string(), (*name).to_owned()))
+                .or_insert_with(|| calls(&cap[3], id, imports, None));
         }
     }
 }

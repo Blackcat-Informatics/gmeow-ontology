@@ -131,7 +131,7 @@ fn math_negative_slot_index_hard_fails_as_malformed() {
 /// math:argumentSlot cells"; a `math:ModelFormula` is "a binder over indexed
 /// math:ArgumentSlot operands"), and the many-operand fold is a canonical form nothing else
 /// in this crate exercises: every other binder here has one slot, and the generator's
-/// `GenExpr::Bind` carries a single body, so the proptest cannot reach it either. Without
+/// `GenExpr::Bind` carries a single body, so the property generator cannot reach it either. Without
 /// this, a regrouping or an operand-order regression would be invisible to every direct
 /// test and caught only end-to-end by the R-lift fixture.
 #[test]

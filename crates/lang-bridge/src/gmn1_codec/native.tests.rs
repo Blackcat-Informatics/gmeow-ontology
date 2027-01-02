@@ -431,7 +431,7 @@ fn browser_source_identity_pin_matches_original_bytes_without_compilation() {
 }
 
 fn payload(bytes: &[u8]) -> Value {
-    cbor::decode(&bytes[HEADER_BYTES..], cbor::Limits { max_depth: 32 }).unwrap()
+    cbor::decode(&bytes[HEADER_BYTES..], CBOR_LIMITS).unwrap()
 }
 
 fn field<'a>(value: &'a mut Value, name: &str) -> &'a mut Value {

@@ -46,7 +46,7 @@ separate prerequisite; a filter never primes, regenerates, or repairs corpus sta
 
 Use evidence that identifies actual work:
 
-- Criterion comparisons through `make bench` and `make bench-compare`.
+- wall-clock comparisons through `make bench` and `make bench-compare`.
 - Allocation counts, retained bytes, rows scanned, candidate rows, and other
   deterministic cost measures.
 - Repeated before/after samples of the same production path, with cache state and

@@ -288,8 +288,8 @@ fn project_reason_artifacts(
     chase_report.normalize();
     // Non-merge (the regenerate path): the closure is told-vs-inferred plus the `math:`
     // expression-identity derivation. Serializing those edges here is what puts the
-    // joinable α-class node in a SHIPPED artifact — `gmeow.gts`'s default graph and the
-    // committed inferred-closure file — instead of only inside a gate process.
+    // joinable α-class node in a SHIPPED artifact, the committed inferred-closure file,
+    // instead of only inside a gate process.
     let mut builder = RdfDatasetBuilder::new();
     let closure = measure_stage_phase("stage-reason", "project-inferred-closure", || {
         build_inferred_closure_into(&result, alpha_edges, &mut builder)

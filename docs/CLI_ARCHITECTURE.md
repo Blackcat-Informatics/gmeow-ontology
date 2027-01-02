@@ -80,8 +80,8 @@ Bump deliberately, never float.
 
 | Concern | Crate | Version | Rationale |
 |---|---|---|---|
-| Argument parsing | **clap** (derive API) | 4 | The de-facto standard; the derive API is type-safe and its nested-subcommand support cleanly models `gmeow-dev`'s `box-roles` / `logic` / `i18n` sub-apps. |
-| Colour / styling | **anstyle** + **anstream** | 1 / 0.6 | `NO_COLOR`-aware, terminal- and Windows-aware; the transitive styling layer clap already uses, so no additional colour crate is pulled in. |
+| Argument parsing | **thin-rust-args** | 0.1 | One typed declaration drives accepted arguments, nested commands, help, and usage errors. |
+| Colour / styling | **anstyle** + **anstream** | 1 / 1 | Adapts diagnostic styling to the terminal and honours `NO_COLOR`. |
 | Live progress | **indicatif** | 0.17 | `MultiProgress` bars keyed to the scheduler's parallel topological *levels*; TTY-gated so agents never receive progress bytes. |
 | Tables | **comfy-table** | 7 | Replaces Rich `Table` for `info` / `coverage` / `audit` tabular views. |
 | Diagnostics model | **`gmeow_diagnostics`** (reuse) | in-repo | The canonical serde model with JSON/SARIF/RDF/HTML/text/NDJSON renderers, category taxonomy, and GTS-coordinate locations. Reused, not re-invented. |
@@ -101,9 +101,6 @@ Bump deliberately, never float.
   no-optionality law ([§1](#1-constraints-that-bind-the-design)) forbids; it also adds
   an async-runtime hazard to a synchronous CLI. Diagnostics stop at the `tracing`
   stderr sink and the machine-readable NDJSON product stream.
-- **clap_complete / clap_mangen** — *not* in the shipped surface. Shell completions and
-  generated man pages are DX niceties the port did not require to reach parity; they
-  are not linked.
 - **thiserror error enum** — *not* used by the CLI. Exit status is a small closed
   mapping from the diagnostics `Report` ([§4](#4-shared-core--cratescli-core-gmeow-cli-core)),
   not a typed error taxonomy, so no error-derive crate is pulled in.
@@ -157,8 +154,7 @@ by the `NdjsonReporter` (§4), which writes its frames to stdout in `jsonl` mode
 
 A library crate owning everything both binaries and the MCP launcher share:
 
-- **`ConsoleMode`** — a closed `clap::ValueEnum` `auto | pretty | text | jsonl | silent`,
-  mirroring the original Python vocabulary so behavior is continuous across the port.
+- **`ConsoleMode`** — a closed choice of `auto | pretty | text | jsonl | silent`.
   Resolution precedence is **flag > env (`GMEOW_*`) > default**; an unrecognized env
   value falls through to the default rather than hard-failing, and the flag stays the
   authoritative override.
@@ -176,12 +172,12 @@ A library crate owning everything both binaries and the MCP launcher share:
   default (Python's `auto` fell to `text`); human `auto` at a TTY → `pretty`.
 - **Exit codes:** the small, stable convention `0` = clean report, `1` = any failure
   (mapped from the diagnostics `Report` by `cli_core::exit_code`); `2` is reserved for
-  clap usage errors, which **clap** emits itself. No sysexits-style per-category codes.
+  argument usage errors.
 - **One-line `tracing` init:** `init_tracing` installs a stderr subscriber with a
   `GMEOW_LOG` (then `RUST_LOG`) `EnvFilter` defaulting to `warn`. It is idempotent
   (`try_init`), so every binary and the MCP launcher may call it once at startup;
   product output on stdout never mixes with logs.
-- **Common clap fragments:** the shared `--console` / `--format` / `--lang` /
+- **Shared argument types and declarations:** the shared `--console` / `--format` / `--lang` /
   `--diagnostics-*` flags and their `GMEOW_*` env vars, so both binaries expose an
   identical output-control surface.
 
@@ -207,7 +203,7 @@ not by convention.
 
 ### 5.1 Consumer parity (Python → Rust)
 
-The clap subcommand set is the command set of the former Python consumer CLI,
+The consumer command set matches the former Python CLI,
 preserving names, exit codes, `GTS_SNAPSHOT_FILE` injection, and `--lang` selection.
 `trycmd` snapshots pin the human surface; `assert_cmd` pins exit codes and the `jsonl`
 frames. This **retired** the Python consumer CLI-surface tests (the `gmeow` CLI, the
@@ -218,8 +214,7 @@ feedback seam, and the public wheel-path `gmeow validate`).
 - **Crate:** `crates/gmeow-dev-cli`, producing the `gmeow-dev` binary; may read the
   tree.
 - **Nested sub-apps:** `box-roles` (`audit`), `logic` (`query`, `compile`), `i18n`
-  (`extract`, `sync-english`, `merge`, `export-csv`, `export-xliff`) — modelled with
-  clap's nested subcommands.
+  (`extract`, `sync-english`, `merge`, `export-csv`, `export-xliff`).
 - **The heavy path:** `sync` and `fanout` call the existing `crates/pipeline`
   `run_full` **directly in Rust** — no PyO3 hop — and stream the `RunReport` through
   the `Reporter`. This is the *ultra-rich status* surface:

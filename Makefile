@@ -1345,7 +1345,10 @@ fuzz-smoke: fuzz-substrate-check ## Run bounded coverage-guided fuzz smoke tests
 	  cargo fuzz run $$t fuzz/corpus/$$t fuzz/seeds/$$t -- -max_total_time=$(FUZZ_TIME) || exit 1; \
 	done
 
-bench: ## Run criterion benchmarks with host-tuned codegen.
+# Keep the benchmark and scoreboard store together even when Cargo uses a separate build cache.
+bench bench-class-evidence bench-compare maint-bench-baseline: export THIN_RUST_BENCH_HOME := $(or $(THIN_RUST_BENCH_HOME),$(CURDIR)/target/thin-rust-bench)
+
+bench: ## Run wall-clock and instruction-count benchmarks with host-tuned codegen.
 	cargo bench -p gmeow-logic -p gmeow-validate
 
 .PHONY: bench-class-evidence bench-class-evidence-build
@@ -1353,7 +1356,7 @@ bench-class-evidence-build: ## Compile the class-evidence benchmark without runn
 	cargo bench -p gmeow-logic --bench reason --no-run
 
 CLASS_EVIDENCE_FILTER ?= class_restrictions
-bench-class-evidence: ## Measure native class evidence; CLASS_EVIDENCE_FILTER selects cases.
+bench-class-evidence: ## Measure native class evidence; CLASS_EVIDENCE_FILTER selects names by substring.
 	cargo bench -p gmeow-logic --bench reason -- '$(CLASS_EVIDENCE_FILTER)'
 
 .PHONY: bench-recorded-class-consistency check-recorded-class-consistency
@@ -1363,7 +1366,7 @@ check-recorded-class-consistency: ## Type-check the explicit recorded-input benc
 bench-recorded-class-consistency: ## Consume verified recorded pipeline inputs; select a world or list, without producing corpus.
 	cargo run --profile bench -p gmeow-pipeline --example recorded-class-consistency -- "$(RECORDED_CLASS_CACHE_REPO)" "$(RECORDED_CLASS_SOURCE_RECEIPT)" "$(RECORDED_CLASS_STATEMENTS_RECEIPT)" "$(RECORDED_CLASS_COMPILE_RECEIPT)" "$(RECORDED_CLASS_WORLD)"
 
-bench-compare: ## Report-only perf scoreboard: live criterion run vs committed bench/baseline.json.
+bench-compare: ## Report-only perf scoreboard: live wall-clock run vs committed bench/baseline.json.
 	@cargo run -q -p gmeow-pipeline --bin bench-compare
 
 bench-golden-gate: ## On-gate native-vs-golden agreement gate: run the native engine over the committed mini corpora and hard-fail on any golden divergence (no live oracle — cheap).
@@ -1467,7 +1470,7 @@ maint-evals-score: ## Score committed model emissions against the eval contract.
 maint-compliance-report-full: ## Run in-process gates and emit dist/compliance-report.ttl.
 	$(GMEOW_DEV) compliance-report
 
-maint-bench-baseline: ## (maintainer) Refresh bench/baseline.json from a fresh criterion run.
+maint-bench-baseline: ## (maintainer) Refresh bench/baseline.json from a fresh wall-clock run.
 	$(MAKE) bench
 	cargo run -q -p gmeow-pipeline --bin bench-compare -- --emit-baseline > bench/baseline.json
 	@echo "wrote bench/baseline.json ($$(wc -c < bench/baseline.json) bytes) — regenerate + commit"

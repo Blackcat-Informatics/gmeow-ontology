@@ -136,7 +136,7 @@ pub(crate) fn fail(reporter: &dyn Reporter, code: &str, message: impl Into<Strin
 }
 
 /// Emit an Error-grade CLI diagnostic through `reporter` and yield an explicit
-/// exit code (e.g. `2` for a usage-shaped failure that keeps clap's convention).
+/// exit code (e.g. `2` for a usage-shaped failure that keeps the parser's convention).
 pub(crate) fn fail_code(
     reporter: &dyn Reporter,
     code: &str,

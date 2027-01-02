@@ -26,6 +26,7 @@ use std::time::Duration;
 
 use gmeow_errors::render;
 use gmeow_errors::{Diag, DiagLedger, Report, StageId};
+pub mod arguments;
 mod ndjson;
 use ndjson::NdjsonEvent;
 
@@ -35,25 +36,25 @@ use error::{
     DocsProjectionFailed, EmptyArtifactSelection, UnknownArtifactKind, UnknownConsoleMode,
 };
 
+cli_choices! {
 /// The output surface a CLI run presents on, resolved once at startup.
 ///
-/// A CLOSED enum: these are the only surfaces the CLI supports, and adding one
-/// is a deliberate, breaking vocabulary change (never a silent fallback). The
-/// [`clap::ValueEnum`] derive makes it a first-class `--console <mode>` value.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, clap::ValueEnum)]
+/// A closed vocabulary shared by the reporting and argument surfaces.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ConsoleMode {
     /// Pick a concrete surface from the environment: [`ConsoleMode::Pretty`] on
     /// an interactive TTY, [`ConsoleMode::Jsonl`] otherwise (the DX rule — a
     /// non-TTY agent, pipe, or CI log wants machine-readable output by default).
-    Auto,
+    Auto = "auto",
     /// Rich, colored, human-facing terminal output.
-    Pretty,
+    Pretty = "pretty",
     /// Plain, uncolored human-facing text.
-    Text,
+    Text = "text",
     /// One JSON object per line (NDJSON), for agents and log pipelines.
-    Jsonl,
+    Jsonl = "jsonl",
     /// Suppress all diagnostic chrome (product results only).
-    Silent,
+    Silent = "silent",
+}
 }
 
 impl ConsoleMode {
@@ -289,24 +290,26 @@ impl DiagnosticsConfig {
     }
 }
 
+cli_choices! {
 /// The documentation projection `export-docs` writes, shared by the consumer
 /// `gmeow` and repo-maintenance `gmeow-dev` binaries — one closed vocabulary,
 /// never two copies drifting apart.
-#[derive(Debug, Clone, clap::ValueEnum)]
+#[derive(Debug, Clone, Copy)]
 pub enum ExportFormat {
     /// The browsable HTML ontology-docs site (one language subtree).
-    Site,
+    Site = "site",
     /// The mdbook source tree (`book.toml`, `SUMMARY.md`, `src/…`; English-only).
-    Mdbook,
+    Mdbook = "mdbook",
     /// The Typst print projection (`gmeow.pdf`, `gmeow.typ`; English-only).
-    Pdf,
+    Pdf = "pdf",
     /// The flattened prompt-ready per-term card snippets (`terms/<slug>.md`).
-    Snippets,
+    Snippets = "snippets",
     /// The generated Pydantic v2 model package (`gmeow_models/…`) — the functional
     /// documentation surface (importing the models IS reading the ontology).
-    Pydantic,
+    Pydantic = "pydantic",
     /// Every projection, each under its own subdirectory of the output directory.
-    All,
+    All = "all",
+}
 }
 
 /// Filesystem reconciliation accounting for one rendered documentation tree.
@@ -742,8 +745,8 @@ pub fn info(reporter: &dyn Reporter, tool: &str, code: &str, message: impl Into<
 /// The process exit code a report maps to: `0` when the report is clean
 /// ([`Report::ok`]), else `1`.
 ///
-/// This preserves the 0/1/2 convention: `2` is reserved for clap usage errors,
-/// which clap emits itself (this function never returns it).
+/// This preserves the 0/1/2 convention: `2` is reserved for usage errors,
+/// which the argument parser emits (this function never returns it).
 pub fn exit_code(report: &Report) -> i32 {
     if report.ok() { 0 } else { 1 }
 }

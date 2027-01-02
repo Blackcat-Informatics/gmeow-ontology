@@ -83,11 +83,39 @@ fn tables_are_editable_in_place() {
     );
 }
 
+/// A number outside its decoded type is refused with its spelling, never wrapped or
+/// widened.
+#[test]
+fn an_integer_outside_the_signed_64_bit_range_is_refused() {
+    assert_eq!(
+        Value::parse("n = -0x1")
+            .err()
+            .map(|error| matches!(error, super::Error::Syntax(_))),
+        Some(true)
+    );
+    assert_eq!(
+        Value::parse("n = 0x7fff_ffff_ffff_ffff")
+            .expect("the maximum parses")
+            .get("n")
+            .and_then(Value::as_integer),
+        Some(i64::MAX)
+    );
+    assert!(matches!(
+        Value::parse("n = 9_223_372_036_854_775_808"),
+        Err(super::Error::IntegerRange { digits, radix: 10, .. }) if digits == "9223372036854775808"
+    ));
+}
+
 /// Temporal and non-finite scalars keep their distinct types so a digest
 /// projection can refuse the ones it cannot represent.
 #[test]
 fn temporal_and_nonfinite_scalars_keep_their_types() {
-    let value = Value::parse("d = 2026-01-02\nf = inf\ng = -inf\n").expect("parses");
+    let value =
+        Value::parse("d = 2026-01-02\nt = 2026-01-02 03:04Z\nf = inf\ng = -inf\n").expect("parses");
+    assert_eq!(
+        value.get("t"),
+        Some(&Value::Datetime("2026-01-02T03:04:00Z".to_owned()))
+    );
     assert!(matches!(value.get("d"), Some(Value::Datetime(_))));
     assert!(matches!(value.get("f"), Some(Value::Float(f)) if f.is_infinite() && *f > 0.0));
     assert!(matches!(value.get("g"), Some(Value::Float(f)) if f.is_infinite() && *f < 0.0));

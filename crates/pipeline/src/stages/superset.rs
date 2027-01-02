@@ -1392,10 +1392,7 @@ fn read_blob_members(
         let Some((_, entry)) = graph.blobs.iter().find(|(d, _)| d == &record.digest) else {
             continue;
         };
-        let bytes = entry
-            .decoded_vec()
-            .map(Bytes::from)
-            .map_err(|e| stage_err(&format!("decode blob {}: {e:?}", record.digest)))?;
+        let bytes = decode_archive(entry, &record.digest)?;
         let members = purrdf::ustar::archive_members(&bytes)
             .collect::<Result<Vec<_>, _>>()
             .map_err(|e| stage_err(&format!("unpack archive {}: {e}", record.digest)))?
@@ -1441,6 +1438,63 @@ fn read_blob_members(
         files: out,
         opaque_paths,
     })
+}
+
+fn decode_archive(
+    entry: &purrdf::gts::model::BlobEntry,
+    digest: &str,
+) -> Result<Bytes, gmeow_errors::Diag> {
+    entry
+        .decoded_vec()
+        .map(Bytes::from)
+        .map_err(|e| stage_err(&format!("decode blob {digest}: {e:?}")))
+}
+
+/// The generated Python package files the bundle's package archive carries, keyed by
+/// repo-relative path. The files share one decoded archive.
+///
+/// The map is empty when the bundle carries no package archive, so a caller that needs
+/// a file must refuse its absence. A listed archive whose payload is absent, cannot be
+/// decoded or is malformed is an error.
+pub(crate) fn project_python_package(
+    source: &DecodedProjectionSource,
+) -> Result<BTreeMap<String, Bytes>, gmeow_errors::Diag> {
+    let mut files = BTreeMap::new();
+    for record in &source.lookaside().blobs {
+        if record.representation.as_deref() != Some(crate::bundle_blobs::REP_MODELS_PYTHON) {
+            continue;
+        }
+        let (_, entry) = source
+            .graph()
+            .blobs
+            .iter()
+            .find(|(digest, _)| digest == &record.digest)
+            .ok_or_else(|| {
+                stage_err(&format!(
+                    "package archive {} has no payload in gmeow.gts",
+                    record.digest
+                ))
+            })?;
+        let archive = decode_archive(entry, &record.digest)?;
+        for member in purrdf::ustar::archive_members(&archive) {
+            let member =
+                member.map_err(|e| stage_err(&format!("unpack archive {}: {e}", record.digest)))?;
+            let path = format!(
+                "{}{}",
+                crate::stages::pydantic::PACKAGE_DISK_PREFIX,
+                member.name
+            );
+            if files
+                .insert(path.clone(), archive.slice_ref(member.data))
+                .is_some()
+            {
+                return Err(stage_err(&format!(
+                    "{path} is carried twice by the package archive"
+                )));
+            }
+        }
+    }
+    Ok(files)
 }
 
 /// Every materialized file under `<root>/generated/`, repo-relative (`generated/...`),
