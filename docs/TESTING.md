@@ -74,6 +74,18 @@ computing the selected closure. To isolate an external corpus, name it with
 additional required Turtle file relative to the slice. Use distinct files inside the selected
 repository. External cells have no implicit ontology, module or transitive import inputs.
 
+A native cell (`gmeow:cqReasoning gmeow:reasoningLogic`) over the repository sources may name its
+premise set with `gmeow:cqTheoryTerm`, repeated for each IRI. The premise set is the statements whose
+subjects are those IRIs, closed over the blank nodes and triple-term components they reach, with the
+reifier and annotation records of those statements. The closure also follows an IRI reached as an object
+when that IRI is typed `logic:Formula`, so a named sub-formula of a law stays in the premise set. Other
+reached IRIs are not expanded. The
+native closure is computed over that set alone. An exact pin (`cqExactRows`, `cqExpectAsk false`,
+`cqExpectRowCount`, or a result shape) is then exact over the named premise set, not over the
+repository; a gap or unsupported construct inside it refuses the pin. A premise IRI that is the
+subject of no statement fails the cell. A cell with no `cqTheoryTerm` reasons over the whole
+native-reasoning source set. Its rationale states which of these it claims.
+
 ```turtle
 ex:membership a gmeow:CompetencyQuestion ;
     gmeow:cqExternalCorpus <urn:example:taxonomy> ;

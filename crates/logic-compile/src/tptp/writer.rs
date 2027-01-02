@@ -674,7 +674,8 @@ fn formula_term(term: &Term, env: &mut VariableEnv) -> Result<String, (String, S
     }
 }
 
-fn free_variables(formula: &Formula) -> Vec<String> {
+/// The variables of `formula` that no enclosing quantifier binds, in first-use order.
+pub(crate) fn free_variables(formula: &Formula) -> Vec<String> {
     fn term(value: &Term, bound: &[String], free: &mut Vec<String>) {
         match value {
             Term::Var(name) if !bound.contains(name) && !free.contains(name) => {

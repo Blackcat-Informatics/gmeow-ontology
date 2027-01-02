@@ -76,6 +76,74 @@ fn mathematical_backing_and_member_definitions_have_distinct_roles() {
     );
 }
 
+/// A member condition is evaluated through its owner's asserted membership law; any law that
+/// does not state exactly that equivalence leaves the condition reported as a gap.
+#[test]
+fn member_condition_is_covered_only_by_its_owners_asserted_membership_law() {
+    let gaps = |law: &str| {
+        let (program, diagnostics) = parse(&format!(
+            "ex:set math:memberCondition ex:condition ; math:definingLaw ex:membership .
+            ex:condition a logic:Formula ; logic:not [ a logic:Formula ; logic:relation ex:p ;
+                logic:argument [ logic:termIndex 0 ; logic:termVariable \"z\" ] ] .
+            {law}"
+        ));
+        let gaps = diagnostics
+            .iter()
+            .filter(|d| d.code == "OWNER_SCOPED_MEMBER_CONDITION")
+            .count();
+        (program.formulas.len(), gaps)
+    };
+    let law =
+        |variable: &str, set: &str, sides: [&str; 2]| {
+            let member = format!(
+                "[ a logic:Formula ; logic:relation math:hasElement ; logic:argument
+                [ logic:termIndex 0 ; logic:termIri {set} ] ,
+                [ logic:termIndex 1 ; logic:termVariable \"{variable}\" ] ]"
+            );
+            let link = |side: &str| {
+                if side == "member" {
+                    member.clone()
+                } else {
+                    side.to_owned()
+                }
+            };
+            format!(
+            "logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable \"{variable}\" ] ;
+            logic:forall [ a logic:Formula ; {} {} ; {} {} ] .",
+            sides[0], link("member"), sides[1], link("ex:condition")
+        )
+        };
+    let iff = ["logic:iff", "logic:iff"];
+    let root = "ex:membership a logic:Formula ;";
+    assert_eq!(gaps(&format!("{root} {}", law("z", "ex:set", iff))), (1, 0));
+
+    let one_way = ["logic:consequent", "logic:antecedent"];
+    for (case, source) in [
+        ("no law", String::new()),
+        (
+            "one-way law",
+            format!("{root} {}", law("z", "ex:set", one_way)),
+        ),
+        (
+            "another owner",
+            format!("{root} {}", law("z", "ex:other", iff)),
+        ),
+        (
+            "condition variable left open",
+            format!("{root} {}", law("y", "ex:set", iff)),
+        ),
+        (
+            "law owned by a constraint",
+            format!(
+                "{root} {} ex:c a logic:Constraint ; logic:integrity ex:membership .",
+                law("z", "ex:set", iff)
+            ),
+        ),
+    ] {
+        assert_eq!(gaps(&source).1, 1, "{case}");
+    }
+}
+
 #[test]
 fn literal_target_cannot_steal_a_same_spelled_resource_identity() {
     let (program, diagnostics) = parse(&format!(

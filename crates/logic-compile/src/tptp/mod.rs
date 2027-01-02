@@ -55,6 +55,7 @@ mod writer;
 mod canon_admission;
 pub use canon_admission::{CANON_ADMISSION_CHANNEL, CanonAdmissionPublication};
 
+pub(crate) use writer::free_variables;
 pub use writer::{
     FofProjection, FofProjectionBlocker, FofProjectionStatus, FofSentence, project_tptp_fof,
 };

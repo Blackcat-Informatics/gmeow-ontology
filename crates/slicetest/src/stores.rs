@@ -109,7 +109,8 @@ pub(crate) fn selected_store(cq: &CompetencyQuestion, slice_dir: &Path) -> Resul
                 rdfs_closed_store()?,
                 "rdfs-fixpoint",
             )),
-            ReasoningProfile::Native => native_closed_store(),
+            ReasoningProfile::Native if cq.theory_terms.is_empty() => native_closed_store(),
+            ReasoningProfile::Native => theory_closed_store(&cq.theory_terms),
         };
     };
     let mut files = Vec::new();
@@ -160,6 +161,22 @@ fn native_closed_store() -> Result<CompetencyStore> {
             detail: format!("shared native closure construction failed: {detail}"),
         })),
     }
+}
+
+/// Close only the named theory of the native-reasoning sources. The theory's gaps and
+/// unsupported constructs come from the same closure, so an exact cell over it refuses
+/// exactly when a gap lies inside that theory.
+fn theory_closed_store(terms: &std::collections::BTreeSet<String>) -> Result<CompetencyStore> {
+    let roots: Vec<String> = terms.iter().cloned().collect();
+    let sources =
+        native_query::dataset_from_files(&native_reasoning_source_files(&paths::repo_root()))
+            .map_err(|e| {
+                Diag::of_kind(LogicReasoning {
+                    detail: format!("loading the native-reasoning source files: {e}"),
+                })
+            })?;
+    let theory = native_query::select_theory(&sources, &roots)?;
+    native_close(&theory)
 }
 
 fn build_native_closed_store() -> Result<CompetencyStore> {

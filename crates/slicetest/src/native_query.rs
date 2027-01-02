@@ -28,7 +28,7 @@ use gmeow_select_rows::{SelectColumns, SelectFoldError, fold_select_rows};
 use purrdf::ir::RdfDatasetBuilder;
 use purrdf::parse_dataset;
 use purrdf::sparql::NativeSparqlEngine;
-use purrdf::{RdfDataset, SparqlEngine, SparqlRequest, SparqlResult, TermValue};
+use purrdf::{RdfDataset, RdfTerm, SparqlEngine, SparqlRequest, SparqlResult, TermValue};
 use sha2::{Digest, Sha256};
 
 use crate::error::{DatasetRead, SparqlEval, UnexpectedResultForm};
@@ -149,6 +149,131 @@ pub fn merge_preserving_blanks(datasets: &[&RdfDataset]) -> Result<Arc<RdfDatase
             builder.push_owned_reifier(&reifier)?;
         }
         for annotation in ds.owned_annotations() {
+            builder.push_owned_annotation(&annotation)?;
+        }
+    }
+    builder.freeze().map_err(Diag::from)
+}
+
+/// Select a named theory: the statements whose subjects are the `roots` IRIs, closed over
+/// the blank nodes and triple-term components they reach, and over the IRIs they reach
+/// that are typed `logic:Formula` (named sub-formulas of a law). Reifier and annotation
+/// records follow the reifier they are about. Other reached IRIs are not expanded, so a
+/// theory names its individuals and laws and nothing more.
+///
+/// Fails closed when a root IRI is the subject of no statement in `dataset`: a theory that
+/// names an absent term would otherwise be exact over an empty answer.
+///
+/// # Errors
+/// Returns `DatasetRead` for an absent root and the native diagnostic for a failed build.
+pub fn select_theory(dataset: &RdfDataset, roots: &[String]) -> Result<Arc<RdfDataset>> {
+    use std::collections::{BTreeSet, HashMap};
+
+    /// Identity key of a term that can be a subject: IRIs and blank nodes only.
+    fn key(term: &RdfTerm) -> Option<String> {
+        match term {
+            RdfTerm::Iri(iri) => Some(format!("I{iri}")),
+            RdfTerm::BlankNode(label) => Some(format!("B{label}")),
+            RdfTerm::Literal(_) | RdfTerm::Triple(_) => None,
+        }
+    }
+    /// The subject keys a term contributes once its statement is selected: the keys of its
+    /// IRI and blank components, descending into triple terms.
+    fn component_keys(term: &RdfTerm, out: &mut Vec<String>) {
+        match term {
+            RdfTerm::BlankNode(label) => out.push(format!("B{label}")),
+            RdfTerm::Iri(iri) => out.push(format!("I{iri}")),
+            RdfTerm::Triple(triple) => {
+                component_keys(&triple.subject, out);
+                component_keys(&triple.object, out);
+            }
+            RdfTerm::Literal(_) => {}
+        }
+    }
+    const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+    const LOGIC_FORMULA: &str = "https://blackcatinformatics.ca/logic/Formula";
+
+    // One pass indexes each statement under its subject, with the keys it reaches, and
+    // records which IRIs are formulas.
+    let mut formula_iris: BTreeSet<String> = BTreeSet::new();
+    let mut quads_by_subject: HashMap<String, Vec<(usize, Vec<String>)>> = HashMap::new();
+    for (index, quad) in dataset.owned_quads().enumerate() {
+        if quad.predicate == RDF_TYPE
+            && matches!(&quad.object, RdfTerm::Iri(class) if class == LOGIC_FORMULA)
+            && let Some(subject) = key(&quad.subject)
+        {
+            formula_iris.insert(subject);
+        }
+        if let Some(subject) = key(&quad.subject) {
+            let mut reached = Vec::new();
+            component_keys(&quad.object, &mut reached);
+            quads_by_subject
+                .entry(subject)
+                .or_default()
+                .push((index, reached));
+        }
+    }
+    let mut reifiers_by_subject: HashMap<String, Vec<(usize, Vec<String>)>> = HashMap::new();
+    for (index, reifier) in dataset.owned_reifiers().enumerate() {
+        if let Some(subject) = key(&reifier.reifier) {
+            let mut reached = Vec::new();
+            component_keys(&reifier.statement.subject, &mut reached);
+            component_keys(&reifier.statement.object, &mut reached);
+            reifiers_by_subject
+                .entry(subject)
+                .or_default()
+                .push((index, reached));
+        }
+    }
+
+    // Every reached blank node is followed: a rule head's reifier has a reifier record and
+    // no quad. A reached IRI is followed only when it is typed `logic:Formula`.
+    let follow = |k: &String| k.starts_with('B') || formula_iris.contains(k);
+    let mut queue: Vec<String> = Vec::new();
+    for root in roots {
+        let k = format!("I{root}");
+        if !quads_by_subject.contains_key(&k) {
+            return Err(Diag::of_kind(DatasetRead {
+                detail: format!(
+                    "theory term <{root}> is the subject of no statement in the sources"
+                ),
+            }));
+        }
+        queue.push(k);
+    }
+
+    // A selected subject admits its statements; the blank keys they reach are selected in
+    // turn. A term reached only through an excluded statement never enters the theory.
+    let mut selected: BTreeSet<String> = BTreeSet::new();
+    let mut quads: BTreeSet<usize> = BTreeSet::new();
+    let mut reifiers: BTreeSet<usize> = BTreeSet::new();
+    while let Some(k) = queue.pop() {
+        if !selected.insert(k.clone()) {
+            continue;
+        }
+        for (index, reached) in quads_by_subject.get(&k).into_iter().flatten() {
+            quads.insert(*index);
+            queue.extend(reached.iter().filter(|k| follow(k)).cloned());
+        }
+        for (index, reached) in reifiers_by_subject.get(&k).into_iter().flatten() {
+            reifiers.insert(*index);
+            queue.extend(reached.iter().filter(|k| follow(k)).cloned());
+        }
+    }
+
+    let mut builder = RdfDatasetBuilder::new();
+    for (index, quad) in dataset.owned_quads().enumerate() {
+        if quads.contains(&index) {
+            builder.push_owned_quad(&quad)?;
+        }
+    }
+    for (index, reifier) in dataset.owned_reifiers().enumerate() {
+        if reifiers.contains(&index) {
+            builder.push_owned_reifier(&reifier)?;
+        }
+    }
+    for annotation in dataset.owned_annotations() {
+        if key(&annotation.reifier).is_some_and(|k| selected.contains(&k)) {
             builder.push_owned_annotation(&annotation)?;
         }
     }

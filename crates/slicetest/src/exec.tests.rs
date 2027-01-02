@@ -87,6 +87,7 @@ fn cq_with(query: &str) -> CompetencyQuestion {
         data_file: None,
         external_corpus: None,
         import_files: BTreeSet::new(),
+        theory_terms: BTreeSet::new(),
         result_shape: None,
         input_shape: None,
         consumes: None,

@@ -70,6 +70,10 @@ pub struct CompetencyQuestion {
     pub external_corpus: Option<String>,
     /// Mandatory, slice-relative Turtle inputs of an external corpus, in stable order.
     pub import_files: BTreeSet<String>,
+    /// `gmeow:cqTheoryTerm` — the named theory the native lane reasons over: the IRIs whose
+    /// statements, with the blank nodes they reach, form the theory. Empty means the whole
+    /// native-reasoning source set. A non-empty theory is the cell's complete premise set.
+    pub theory_terms: BTreeSet<String>,
     /// `gmeow:cqResultShape` — the typed [`ResultShape`] the SELECT result is
     /// contracted to (the OUTPUT contract). The actual bindings are validated
     /// against it after execution.
@@ -364,6 +368,7 @@ fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> 
                 .map(|_| require_iri(sol, "external"))
                 .transpose()?,
             import_files: BTreeSet::new(),
+            theory_terms: BTreeSet::new(),
             result_shape: opt_shape(store, sol, "resultShape")?,
             input_shape: opt_shape(store, sol, "inputShape")?,
             consumes: opt_string(sol, "consumes"),
@@ -437,6 +442,33 @@ fn parse_competency(store: &Arc<RdfDataset>) -> Result<Vec<CompetencyQuestion>> 
             }));
         }
     }
+
+    select(
+        store,
+        &with_prefix("SELECT ?cq ?term WHERE { ?cq gmeow:cqTheoryTerm ?term }"),
+        |sol| {
+            let iri = require_iri(sol, "cq")?;
+            let term = require_iri(sol, "term")?;
+            let question = by_iri.get_mut(&iri).ok_or_else(|| {
+                Diag::of_kind(SpecCell {
+                    detail: format!("cqTheoryTerm subject <{iri}> has no competency definition"),
+                })
+            })?;
+            if question.reasoning != ReasoningProfile::Native
+                || question.data_file.is_some()
+                || question.external_corpus.is_some()
+            {
+                return Err(Diag::of_kind(SpecCell {
+                    detail: format!(
+                        "<{iri}> declares cqTheoryTerm, which needs cqReasoning gmeow:reasoningLogic \
+                         over the repository sources and no cqDataFile or cqExternalCorpus"
+                    ),
+                }));
+            }
+            question.theory_terms.insert(term);
+            Ok(())
+        },
+    )?;
 
     let rationales = rationale_literals(store, "CompetencyQuestion", "cqRationale")?;
     for (cq, values) in rationales {

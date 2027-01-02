@@ -408,7 +408,10 @@ ex:rowPiAnchor a gmeow:ExpectedRow ;
 ex:cqStructurePreservingMaps a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/structure-preserving-maps.rq" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
-    gmeow:cqRationale "The named E8 action explicitly identifies exa:e8Weyl, exa:e8Roots, exa:rootReflection and exa:groupActionLaw through the actor, target, operation and both law links. Its real logic:Formula over fixed-arity comp/act predications derives eq(gaWr, gaWr); that equality is not asserted. The query requires the exact descriptor links and the derived equality, returning exactly {gaWr}. Removing a descriptor law link empties the qualified answer but need not remove globally derived equality; removing the Formula is a separate entailment control. This witness does not prove identity action or construct the full E8 root action." ;
+    gmeow:cqTheoryTerm exa:e8WeylAction , exa:groupActionLaw , exa:compRel , exa:actRel , exa:eqRel ,
+        exa:gaWg , exa:gaWh , exa:gaWx , exa:gaWgh , exa:gaWhx ,
+        exa:gaWr , exa:gaComp , exa:gaAct1 , exa:gaAct2 , exa:gaAct3 ;
+    gmeow:cqRationale "The named E8 action explicitly identifies exa:e8Weyl, exa:e8Roots, exa:rootReflection and exa:groupActionLaw through the actor, target, operation and both law links. Its real logic:Formula over fixed-arity comp/act predications derives eq(gaWr, gaWr); that equality is not asserted. The query requires the exact descriptor links and the derived equality, returning exactly {gaWr}. Removing a descriptor law link empties the qualified answer but need not remove globally derived equality; removing the Formula is a separate entailment control. This witness does not prove identity action or construct the full E8 root action. Exactness is claimed over the named premise set in gmeow:cqTheoryTerm (the action record the query reads, the action law, the relations it predicates over and its witness instance, with the sub-formulas and blank nodes they reach), not over the whole repository; a gap inside that set refuses the exact answer." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqMapsShape ;
     gmeow:cqExpectRow ex:rowWeylMap .
@@ -508,7 +511,10 @@ ex:rowE8 a gmeow:ExpectedRow ;
 ex:cqStructureOperationAxioms a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/structure-operation-axioms.rq" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
-    gmeow:cqRationale "The associativity axiom made a LIVE entailment consumer: authored as a real logic:Formula over fixed-arity n-ary op(x,y,z) predications and evaluated by the native logic: reasoner over a concrete operation table, it DERIVES the binary consequent eq((a·b)·c, a·(b·c)) — the two bracketings reach the same element assocWv. Nothing asserts that eq tuple; only the law derives it. Over the reasoned closure the answer is exactly {assocWv}. Removing the law formula makes the answer empty." ;
+    gmeow:cqTheoryTerm exa:associativity , exa:opRel , exa:eqRel , exa:assocWa , exa:assocWb ,
+        exa:assocWc , exa:assocWab , exa:assocWbc , exa:assocWv , exa:assocOp1 ,
+        exa:assocOp2 , exa:assocOp3 , exa:assocOp4 ;
+    gmeow:cqRationale "The associativity axiom made a LIVE entailment consumer: authored as a real logic:Formula over fixed-arity n-ary op(x,y,z) predications and evaluated by the native logic: reasoner over a concrete operation table, it DERIVES the binary consequent eq((a·b)·c, a·(b·c)) — the two bracketings reach the same element assocWv. Nothing asserts that eq tuple; only the law derives it. Over the reasoned closure the answer is exactly {assocWv}. Removing the law formula makes the answer empty. Exactness is claimed over the named premise set in gmeow:cqTheoryTerm (the associativity law, the relations it predicates over and its witness operation table, with the sub-formulas and blank nodes they reach), not over the whole repository; a gap inside that set refuses the exact answer." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqStructOpShape ;
     gmeow:cqExpectRow ex:rowStructOp .
@@ -526,7 +532,10 @@ ex:rowStructOp a gmeow:ExpectedRow ;
 ex:cqHomomorphismKernel a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/homomorphism-preserved-operation-and-kernel.rq" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
-    gmeow:cqRationale "The determinant preservation law det(A·B) = det(A)·det(B) made a LIVE entailment consumer: authored as a real logic:Formula and evaluated by the native logic: reasoner, its n-ary HEAD atom mul(dA,dB,dAB) DERIVES a content-addressed reified tuple (logic:instanceOf exa:mulRel + logic:naryArg0/1/2 on a chase-minted reifier) over the concrete determinants — the head-derivation path. Nothing asserts that tuple; only the law derives it. Over the reasoned closure the answer is exactly {detWdA, detWdB, detWdAB}. Removing the law formula makes the answer empty." ;
+    gmeow:cqTheoryTerm exa:detProductLaw , exa:matMulRel , exa:detRel , exa:mulRel , exa:detWmatA ,
+        exa:detWmatB , exa:detWmatAB , exa:detWdA , exa:detWdB , exa:detWdAB ,
+        exa:detWmatMul ;
+    gmeow:cqRationale "The determinant preservation law det(A·B) = det(A)·det(B) made a LIVE entailment consumer: authored as a real logic:Formula and evaluated by the native logic: reasoner, its n-ary HEAD atom mul(dA,dB,dAB) DERIVES a content-addressed reified tuple (logic:instanceOf exa:mulRel + logic:naryArg0/1/2 on a chase-minted reifier) over the concrete determinants — the head-derivation path. Nothing asserts that tuple; only the law derives it. Over the reasoned closure the answer is exactly {detWdA, detWdB, detWdAB}. Removing the law formula makes the answer empty. Exactness is claimed over the named premise set in gmeow:cqTheoryTerm (the determinant law, the relations it predicates over and its witness instance, with the sub-formulas and blank nodes they reach), not over the whole repository; a gap inside that set refuses the exact answer." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqHomKernelShape ;
     gmeow:cqExpectRow ex:rowHomKernel .
@@ -548,7 +557,10 @@ ex:rowHomKernel a gmeow:ExpectedRow ;
 ex:cqHeSchemeFrame a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/he-scheme-frame.rq" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
-    gmeow:cqRationale "The homomorphic-encryption law Dec(E(a) ⊗ E(b)) = a · b made a LIVE entailment consumer: authored as a real logic:Formula over fixed-arity n-ary ctMul/ptMul predications joined with the binary enc/dec atoms and evaluated by the native logic: reasoner over concrete ciphertexts, it DERIVES the binary consequent eq(Dec(E(a) ⊗ E(b)), a · b) — both reach the same plaintext heWp. Nothing asserts that eq tuple; only the law derives it. Over the reasoned closure the answer is exactly {heWp}. Removing the law formula makes the answer empty. (This is the homomorphicEncryption flagship's pinned competency gate.)" ;
+    gmeow:cqTheoryTerm exa:heLaw , exa:encRel , exa:ctMulRel , exa:decRel , exa:ptMulRel ,
+        exa:eqRel , exa:heWa , exa:heWb , exa:heWea , exa:heWeb ,
+        exa:heWprod , exa:heWp , exa:heCtMul , exa:hePtMul ;
+    gmeow:cqRationale "The homomorphic-encryption law Dec(E(a) ⊗ E(b)) = a · b made a LIVE entailment consumer: authored as a real logic:Formula over fixed-arity n-ary ctMul/ptMul predications joined with the binary enc/dec atoms and evaluated by the native logic: reasoner over concrete ciphertexts, it DERIVES the binary consequent eq(Dec(E(a) ⊗ E(b)), a · b) — both reach the same plaintext heWp. Nothing asserts that eq tuple; only the law derives it. Over the reasoned closure the answer is exactly {heWp}. Removing the law formula makes the answer empty. (This is the homomorphicEncryption flagship's pinned competency gate.) Exactness is claimed over the named premise set in gmeow:cqTheoryTerm (the homomorphic-encryption law, the relations it predicates over and its witness instance, with the sub-formulas and blank nodes they reach), not over the whole repository; a gap inside that set refuses the exact answer." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqHeFrameShape ;
     gmeow:cqExpectRow ex:rowHeFrame .
@@ -3094,7 +3106,35 @@ ex:rowCoverageVectorSymbolic a gmeow:ExpectedRow ;
 ex:cqBoundarySquareZero a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/boundary-square-zero.rq" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
-    gmeow:cqRationale "The boundary square-zero law ∂∘∂ = 0 made a LIVE entailment consumer: authored as a real first-order logic:Formula over the reified incidence signature and evaluated by the native logic: reasoner over the concrete simplicial triangle, it DERIVES the binary consequent math:cancellingPairRel(edgeAB, edgeAC) — the two intermediate edges composing faceABC to vertexA with opposite sign products, the fixed-point-free involution of the codimension-2 diamond. Nothing asserts that tuple; only the law derives it. Over the reasoned closure, pinned by VALUES to edgeAB, the answer is exactly {edgeAB, edgeAC}. Removing the law formula makes the answer empty." ;
+    gmeow:cqTheoryTerm <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/boundaryB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/boundaryOp> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/chainComplex> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/coboundaryOp> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/cochainComplex> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/cycleZ> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/dim0> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/dim1> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/dim2> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/edgeAB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/edgeAC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/edgeBC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/faceABC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEabA> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEabB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEacA> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEacC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEbcB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEbcC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incFaceAB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incFaceAC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incFaceBC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/oneChain> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/triangle> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/vertexA> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/vertexB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/vertexC> ,
+        <https://blackcatinformatics.ca/math/boundarySquareZeroLaw> ;
+    gmeow:cqRationale "The boundary square-zero law ∂∘∂ = 0 made a LIVE entailment consumer: authored as a real first-order logic:Formula over the reified incidence signature and evaluated by the native logic: reasoner over the concrete simplicial triangle, it DERIVES the binary consequent math:cancellingPairRel(edgeAB, edgeAC) — the two intermediate edges composing faceABC to vertexA with opposite sign products, the fixed-point-free involution of the codimension-2 diamond. Nothing asserts that tuple; only the law derives it. Over the reasoned closure, pinned by VALUES to edgeAB, the answer is exactly {edgeAB, edgeAC}. Removing the law formula makes the answer empty. Exactness is claimed over the named premise set in gmeow:cqTheoryTerm (the boundary square-zero law and the chain-complex example individuals, with the sub-formulas and blank nodes they reach), not over the whole repository; a gap inside that set refuses the exact answer." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqBoundarySquareZeroShape ;
     gmeow:cqExpectRow ex:rowBoundarySquareZero .
@@ -3114,7 +3154,35 @@ ex:rowBoundarySquareZero a gmeow:ExpectedRow ;
 ex:cqCoboundarySquareZero a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/coboundary-square-zero.rq" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
-    gmeow:cqRationale "The coboundary square-zero formula takes its operator from math:cochainCoboundary and derives the co-cancelling pair of intermediate cofaces in the triangle. The shared graph includes a chain-boundary witness, so the query verifies the authored operator premise as well as the derived pair." ;
+    gmeow:cqTheoryTerm <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/boundaryB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/boundaryOp> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/chainComplex> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/coboundaryOp> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/cochainComplex> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/cycleZ> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/dim0> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/dim1> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/dim2> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/edgeAB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/edgeAC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/edgeBC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/faceABC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEabA> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEabB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEacA> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEacC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEbcB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incEbcC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incFaceAB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incFaceAC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/incFaceBC> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/oneChain> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/triangle> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/vertexA> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/vertexB> ,
+        <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/vertexC> ,
+        <https://blackcatinformatics.ca/math/coboundarySquareZeroLaw> ;
+    gmeow:cqRationale "The coboundary square-zero formula takes its operator from math:cochainCoboundary and derives the co-cancelling pair of intermediate cofaces in the triangle. The shared graph includes a chain-boundary witness, so the query verifies the authored operator premise as well as the derived pair. Exactness is claimed over the named premise set in gmeow:cqTheoryTerm (the coboundary square-zero law and the chain-complex example individuals, with the sub-formulas and blank nodes they reach), not over the whole repository; a gap inside that set refuses the exact answer." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqCoboundarySquareZeroShape ;
     gmeow:cqExpectRow ex:rowCoboundarySquareZero .

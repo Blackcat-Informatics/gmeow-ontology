@@ -110,7 +110,7 @@ use super::compat;
 use super::graphutil::{
     Iri, Node, RDF_OBJECT, RDF_PREDICATE, RDF_REIFIES, RDF_STATEMENT, RDF_SUBJECT, RDF_TYPE,
     Subject, canonicalize_blank_nodes, default_graph_quads, has_structural_class, is_empty, nn,
-    objects, structural_classes, subject_id, subject_is_blank, subject_str,
+    objects, structural_classes, subject_id, subject_is_blank, subject_of, subject_str,
     subjects_of_structural_class, subjects_with, term_as_subject, term_str, value,
 };
 use super::ir::{
@@ -2299,6 +2299,56 @@ struct FormulaExtraction {
     lowerings: Vec<FormulaLowering>,
 }
 
+/// Whether the source asserts the denotation of `owner`'s membership `condition` φ(v): one of
+/// the owner's `math:definingLaw` targets is an independently asserted, closed
+/// `∀v: math:hasElement(owner, v) ↔ φ(v)`. That law binds the condition's free variable and
+/// names its owner, so evaluating the law evaluates the condition. A missing, one-way, open,
+/// malformed or owned law, and a law about another owner or condition, does not qualify.
+fn membership_law_is_asserted(
+    reader: &mut FormulaReader<'_>,
+    source_graph: &StructuralSourceGraph,
+    owner: SourceNode,
+    condition: purrdf::TermId,
+) -> bool {
+    let store = reader.dataset();
+    let purrdf::TermRef::Iri(owner_iri) = store.resolve(owner.term) else {
+        return false;
+    };
+    let in_default_graph = |term| SourceNode { term, graph: None };
+    if !source_graph.declares(in_default_graph(condition), SourceUnitKind::Formula) {
+        return false;
+    }
+    let Ok(condition) = reader.read(&subject_of(store, condition)) else {
+        return false;
+    };
+    source_graph
+        .outgoing(owner)
+        .iter()
+        .filter(|edge| {
+            edge.predicate.iri(store) == "https://blackcatinformatics.ca/math/definingLaw"
+                && source_graph.declares(in_default_graph(edge.target), SourceUnitKind::Formula)
+                && !source_graph.formula_is_owned(in_default_graph(edge.target))
+        })
+        .any(|edge| {
+            let Ok(law) = reader.read(&subject_of(store, edge.target)) else {
+                return false;
+            };
+            let Formula::Forall { vars, body } = &law else {
+                return false;
+            };
+            let ([member], Formula::Iff(left, right)) = (vars.as_slice(), body.as_ref()) else {
+                return false;
+            };
+            let membership = Formula::Atom {
+                relation: Term::Iri("https://blackcatinformatics.ca/math/hasElement".to_owned()),
+                args: vec![Term::Iri(owner_iri.to_owned()), Term::Var(member.clone())],
+            };
+            let sides = (left.as_ref(), right.as_ref());
+            (sides == (&membership, &condition) || sides == (&condition, &membership))
+                && crate::tptp::free_variables(&law).is_empty()
+        })
+}
+
 fn extract_formulas(
     reader: &mut FormulaReader<'_>,
     source_graph: &StructuralSourceGraph,
@@ -2317,6 +2367,7 @@ fn extract_formulas(
     {
         if edge.predicate.iri(store) == "https://blackcatinformatics.ca/math/memberCondition"
             && member_uses.insert((edge.source, edge.target))
+            && !membership_law_is_asserted(reader, source_graph, edge.source, edge.target)
         {
             let formula = source_graph::focus(store, edge.target);
             diagnostics.push(Diagnostic::warning(

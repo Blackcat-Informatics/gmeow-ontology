@@ -38,3 +38,35 @@ fn ask_type(store: &Arc<RdfDataset>, s: &str, c: &str) -> bool {
         SparqlResult::Boolean(true)
     )
 }
+
+/// A named theory keeps every premise its laws are built from (reified rule atoms, which have
+/// no ordinary statement, and named sub-formulas), leaves other named resources out, and
+/// refuses a root the sources never describe.
+#[test]
+fn named_theory_keeps_rule_atoms_and_sub_formulas_and_refuses_an_absent_root() {
+    let source = crate::native_query::dataset_from_turtle(
+        "@prefix logic: <https://blackcatinformatics.ca/logic/> .
+         @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+         @prefix ex: <https://example.org/> .
+         ex:rule a logic:Rule ; ex:about ex:neighbour ;
+             logic:head [ rdf:reifies <<( ex:a ex:q ex:b )>> ] .
+         ex:law a logic:Formula ; logic:not ex:part .
+         ex:part a logic:Formula ; logic:relation ex:p .
+         ex:neighbour ex:p ex:b .",
+    )
+    .expect("the fixture is valid Turtle");
+    let select = |local: &str| {
+        crate::native_query::select_theory(&source, &[format!("https://example.org/{local}")])
+    };
+
+    let rule = select("rule").expect("the rule is described");
+    assert_eq!(rule.owned_reifiers().count(), 1, "the rule head survives");
+    assert_eq!(rule.owned_quads().count(), 3, "the neighbour stays out");
+    let law = select("law").expect("the law is described");
+    assert_eq!(
+        law.owned_quads().count(),
+        4,
+        "the named sub-formula follows"
+    );
+    assert!(select("absent").is_err());
+}
