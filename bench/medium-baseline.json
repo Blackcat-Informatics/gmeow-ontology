@@ -3,254 +3,218 @@
   "engine_identity": [
     {
       "name": "purrdf",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-aes",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-cdt",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-columnar",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-core",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-datalog",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-deflate",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-ed25519",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-entail",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-events",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-geo",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-geo-kernel",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-glob",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-gts",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-hash",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-hnsw",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-iri",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
-      "checksum": ""
-    },
-    {
-      "name": "purrdf-json",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-jsonschema",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
+      "checksum": ""
+    },
+    {
+      "name": "purrdf-layout",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-lex",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
-      "checksum": ""
-    },
-    {
-      "name": "purrdf-markdown",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
-      "checksum": ""
-    },
-    {
-      "name": "purrdf-mime",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
-      "checksum": ""
-    },
-    {
-      "name": "purrdf-model",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
-      "checksum": ""
-    },
-    {
-      "name": "purrdf-model-derive",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
-      "checksum": ""
-    },
-    {
-      "name": "purrdf-org",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-par",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-rdf",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-regex",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-retrieval",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-shapes",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-shex",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-slice",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-sparql-algebra",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-sparql-eval",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-sparql-results",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-stack",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-text",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
-      "checksum": ""
-    },
-    {
-      "name": "purrdf-toml",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-validate",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-xsd",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-yaml",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     },
     {
       "name": "purrdf-zstd",
-      "version": "5.1.2",
-      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874",
+      "version": "6.0.0",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=438a0bf07b62b082e4623c0e851272e95d39afa8#438a0bf07b62b082e4623c0e851272e95d39afa8",
       "checksum": ""
     }
   ],
@@ -258,7 +222,7 @@
     "mandated_codec": "zstd-rsyncable",
     "mandated_level": 12,
     "corpus_frame_count": 23,
-    "corpus_bytes": 4289470080,
+    "corpus_bytes": 4383666561,
     "excluded_reps": [
       "docs-book",
       "docs-print",
@@ -269,42 +233,42 @@
       {
         "codec": "zstd",
         "level": 3,
-        "bytes": 178400964
+        "bytes": 192333596
       },
       {
         "codec": "zstd",
         "level": 9,
-        "bytes": 155348015
+        "bytes": 158501962
       },
       {
         "codec": "zstd",
         "level": 12,
-        "bytes": 154171705
+        "bytes": 157287893
       },
       {
         "codec": "zstd",
         "level": 19,
-        "bytes": 131458703
+        "bytes": 134196750
       },
       {
         "codec": "zstd-rsyncable",
         "level": 3,
-        "bytes": 549432597
+        "bytes": 562259343
       },
       {
         "codec": "zstd-rsyncable",
         "level": 9,
-        "bytes": 510644706
+        "bytes": 522119435
       },
       {
         "codec": "zstd-rsyncable",
         "level": 12,
-        "bytes": 512219191
+        "bytes": 523979861
       },
       {
         "codec": "zstd-rsyncable",
         "level": 19,
-        "bytes": 480949489
+        "bytes": 491674483
       }
     ],
     "mandated_is_argmin": false
@@ -318,87 +282,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 262144,
       "declared_is_argmin": true,
-      "bytes_on_disk": 350268332,
-      "bytes_on_disk_baseline": 388021768,
+      "bytes_on_disk": 357244251,
+      "bytes_on_disk_baseline": 396809123,
       "dictionary_in_band_bytes": 262144,
-      "two_part_code_bytes": 350530476,
-      "dictionary_gain_fraction": "0.096622",
-      "corpus_sample_count": 1056,
+      "two_part_code_bytes": 357506395,
+      "dictionary_gain_fraction": "0.099047",
+      "corpus_sample_count": 1119,
       "held_out_sample_count": 18,
-      "corpus_digest": "blake3:4aa56682438b2257ece381726cd2288a46a1d1ce59add5310a78ff8338d7d839",
+      "corpus_digest": "blake3:aadba4babb1353c3de7dd8130da8ff827b19a10a84ffa2f58aa55cb5b462f460",
       "evaluated_frame_count": 7,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 378037398
+          "two_part_code_bytes": 387242286
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 367432604
+          "two_part_code_bytes": 375252000
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 354125944
+          "two_part_code_bytes": 362062697
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 350530476
+          "two_part_code_bytes": 357506395
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 385143351
+          "two_part_code_bytes": 393793103
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 382580211
+          "two_part_code_bytes": 391176041
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 375809695
+          "two_part_code_bytes": 384233890
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 374544539
+          "two_part_code_bytes": 382924021
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 388510112
+          "two_part_code_bytes": 397327366
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 389848504
+          "two_part_code_bytes": 398669951
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 390617884
+          "two_part_code_bytes": 399426768
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 376474378
+          "two_part_code_bytes": 385183962
         }
       ]
     },
@@ -410,87 +374,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 262144,
       "declared_is_argmin": true,
-      "bytes_on_disk": 16389245,
-      "bytes_on_disk_baseline": 20376563,
+      "bytes_on_disk": 17037999,
+      "bytes_on_disk_baseline": 21151720,
       "dictionary_in_band_bytes": 262144,
-      "two_part_code_bytes": 16651389,
-      "dictionary_gain_fraction": "0.182817",
-      "corpus_sample_count": 267,
-      "held_out_sample_count": 7,
-      "corpus_digest": "blake3:630cd371c53aead10b5379de46d654bfb3643a89dc2b9400e660a04a61f84212",
+      "two_part_code_bytes": 17300143,
+      "dictionary_gain_fraction": "0.182093",
+      "corpus_sample_count": 270,
+      "held_out_sample_count": 8,
+      "corpus_digest": "blake3:5a8b29c8ef99ac19ab889492b855d4e3bcb376ef696fd7c7ef919fd2b1c77276",
       "evaluated_frame_count": 3,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 19482982
+          "two_part_code_bytes": 20239631
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 18309272
+          "two_part_code_bytes": 19018659
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 16941242
+          "two_part_code_bytes": 17575269
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 16651389
+          "two_part_code_bytes": 17300143
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 20307802
+          "two_part_code_bytes": 21080145
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 20257220
+          "two_part_code_bytes": 21027146
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 20147721
+          "two_part_code_bytes": 20913011
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 19180691
+          "two_part_code_bytes": 21055318
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 20364406
+          "two_part_code_bytes": 21139016
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 20360810
+          "two_part_code_bytes": 21135709
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 20356923
+          "two_part_code_bytes": 21129252
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 20337280
+          "two_part_code_bytes": 21102667
         }
       ]
     },
@@ -502,87 +466,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 65536,
       "declared_is_argmin": true,
-      "bytes_on_disk": 6132802,
-      "bytes_on_disk_baseline": 7135590,
+      "bytes_on_disk": 6248949,
+      "bytes_on_disk_baseline": 7255720,
       "dictionary_in_band_bytes": 65536,
-      "two_part_code_bytes": 6198338,
-      "dictionary_gain_fraction": "0.131349",
-      "corpus_sample_count": 178,
+      "two_part_code_bytes": 6314485,
+      "dictionary_gain_fraction": "0.129723",
+      "corpus_sample_count": 181,
       "held_out_sample_count": 1,
-      "corpus_digest": "blake3:8f62769ab81e9202c20e5e1c376d8b7122a650fcb8e3cf3b22502ac896990ffc",
+      "corpus_digest": "blake3:74b7f0ca850327b6cd6c5e018ef45af6f140e4f29e6fd8deaf1ff8416bd480fe",
       "evaluated_frame_count": 6,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 6787195
+          "two_part_code_bytes": 6898569
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 6497978
+          "two_part_code_bytes": 6608647
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 6198338
+          "two_part_code_bytes": 6314485
         },
         {
           "strategy": "trained",
           "target_length": 262144,
-          "dictionary_bytes": 262144,
-          "two_part_code_bytes": 6236127
+          "dictionary_bytes": 262143,
+          "two_part_code_bytes": 6345532
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 7057255
+          "two_part_code_bytes": 7175642
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 6931450
+          "two_part_code_bytes": 7047809
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 6767107
+          "two_part_code_bytes": 6875989
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 6872969
+          "two_part_code_bytes": 6980767
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 7135782
+          "two_part_code_bytes": 7256122
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 7151194
+          "two_part_code_bytes": 7271586
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 7201745
+          "two_part_code_bytes": 7322230
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 7300606
+          "two_part_code_bytes": 7419826
         }
       ]
     },
@@ -594,87 +558,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 394286,
-      "bytes_on_disk_baseline": 421734,
+      "bytes_on_disk": 394400,
+      "bytes_on_disk_baseline": 421792,
       "dictionary_in_band_bytes": 4096,
-      "two_part_code_bytes": 398382,
-      "dictionary_gain_fraction": "0.055371",
+      "two_part_code_bytes": 398496,
+      "dictionary_gain_fraction": "0.055231",
       "corpus_sample_count": 1,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:c98edf6c685e3cdffa447b8b290ab9724d9b991cf681285dd10062b52d708d71",
+      "corpus_digest": "blake3:95dee18da642e5979fffc3f6b530dd755d818958b478df10151d3525a633b9d0",
       "evaluated_frame_count": 512,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 398382
+          "two_part_code_bytes": 398496
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 404113
+          "two_part_code_bytes": 404798
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 443377
+          "two_part_code_bytes": 445843
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 643692
+          "two_part_code_bytes": 640106
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 407452
+          "two_part_code_bytes": 407479
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 419755
+          "two_part_code_bytes": 419761
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 469002
+          "two_part_code_bytes": 468906
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 664833
+          "two_part_code_bytes": 664752
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 434838
+          "two_part_code_bytes": 434801
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 448203
+          "two_part_code_bytes": 448212
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 499171
+          "two_part_code_bytes": 499425
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 676573
+          "two_part_code_bytes": 676262
         }
       ]
     },
@@ -686,87 +650,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 394216,
-      "bytes_on_disk_baseline": 421823,
+      "bytes_on_disk": 392972,
+      "bytes_on_disk_baseline": 421827,
       "dictionary_in_band_bytes": 4096,
-      "two_part_code_bytes": 398312,
-      "dictionary_gain_fraction": "0.055737",
+      "two_part_code_bytes": 397068,
+      "dictionary_gain_fraction": "0.058695",
       "corpus_sample_count": 3,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:35129b6fb5f2023577521072c862bfe1d7f63f6410167f0edcc2044bc27e195b",
+      "corpus_digest": "blake3:c025e88b2817c65fd1ff6641cfd498bcfdc086c8d8613485b48cf6082f216900",
       "evaluated_frame_count": 512,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 398312
+          "two_part_code_bytes": 397068
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 399339
+          "two_part_code_bytes": 401525
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 444077
+          "two_part_code_bytes": 444620
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 637774
+          "two_part_code_bytes": 633583
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 407463
+          "two_part_code_bytes": 407461
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 419699
+          "two_part_code_bytes": 419743
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 468901
+          "two_part_code_bytes": 468879
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 664786
+          "two_part_code_bytes": 664826
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 434747
+          "two_part_code_bytes": 434893
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 448231
+          "two_part_code_bytes": 448339
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 499138
+          "two_part_code_bytes": 499435
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 676455
+          "two_part_code_bytes": 676354
         }
       ]
     },
@@ -778,87 +742,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 93713191,
-      "bytes_on_disk_baseline": 96663056,
-      "dictionary_in_band_bytes": 4094,
-      "two_part_code_bytes": 93717285,
-      "dictionary_gain_fraction": "0.030475",
+      "bytes_on_disk": 95708667,
+      "bytes_on_disk_baseline": 98741084,
+      "dictionary_in_band_bytes": 4095,
+      "two_part_code_bytes": 95712762,
+      "dictionary_gain_fraction": "0.030669",
       "corpus_sample_count": 3,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:116ff4f460444bc91b8570999b2e98200027900ac1d4a83fd7fb527b51daf3de",
+      "corpus_digest": "blake3:00dca85f2228241f82f39f123eed07a4fe49ee00c615dfc35215d7780d95ddd2",
       "evaluated_frame_count": 5,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
-          "dictionary_bytes": 4094,
-          "two_part_code_bytes": 93717285
+          "dictionary_bytes": 4095,
+          "two_part_code_bytes": 95712762
         },
         {
           "strategy": "trained",
           "target_length": 16384,
-          "dictionary_bytes": 16382,
-          "two_part_code_bytes": 94101857
+          "dictionary_bytes": 16383,
+          "two_part_code_bytes": 95972066
         },
         {
           "strategy": "trained",
           "target_length": 65536,
-          "dictionary_bytes": 65536,
-          "two_part_code_bytes": 94467597
+          "dictionary_bytes": 65535,
+          "two_part_code_bytes": 96430481
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 94958191
+          "two_part_code_bytes": 96965946
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 95018248
+          "two_part_code_bytes": 97027038
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 95108758
+          "two_part_code_bytes": 97130871
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 95458809
+          "two_part_code_bytes": 97452879
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 96772297
+          "two_part_code_bytes": 98818553
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 97402820
+          "two_part_code_bytes": 99465642
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 98674185
+          "two_part_code_bytes": 100750482
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 99295241
+          "two_part_code_bytes": 101383730
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 98427415
+          "two_part_code_bytes": 100484151
         }
       ]
     }
